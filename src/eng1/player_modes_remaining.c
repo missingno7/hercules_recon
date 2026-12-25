@@ -139,8 +139,8 @@ extern unsigned char g_eng1_image_53e58[];
 extern unsigned long __cdecl dispatch_local_15d00(void);
 extern void __cdecl dispatch_local_16790(void);
 extern void __cdecl unlink_0e4(void *);
-extern int __cdecl eng1_29c20(void *);
-extern int __cdecl eng1_29e20(void *);
+extern int __cdecl settle_on_support(void *);
+extern int __cdecl land_on_support(void *);
 extern void __cdecl title_04ea0(int);
 extern void __cdecl eng1_17340(void);
 extern void __cdecl eng1_176e0(void);
@@ -238,7 +238,7 @@ void __cdecl eng1_native_code_target_0018c30(void)
 void __cdecl eng1_native_code_target_0018ed0(void)
 {
     MODE_ACTOR()->parameter = 3;
-    if (!eng1_29c20(MODE_ACTOR())) {
+    if (!settle_on_support(MODE_ACTOR())) {
         eng1_17340();
         return;
     }
@@ -257,7 +257,7 @@ void __cdecl eng1_native_code_target_0019140(void)
 {
     ModeActor *actor = MODE_ACTOR();
     eng1_sim_state_6feb4 = 0;
-    eng1_29c20(actor);
+    settle_on_support(actor);
     dispatch_local_15d00();
 }
 
@@ -293,7 +293,7 @@ void __cdecl eng1_native_code_target_0019290(void)
     ModeActor *node;
     ModeDword left, right;
     eng1_19d70();
-    if (eng1_29e20(MODE_COLLISION())) {
+    if (land_on_support(MODE_COLLISION())) {
         if (eng1_sim_state_72110) {
             eng1_176e0();
             return;
@@ -342,7 +342,7 @@ selected_image:
 void __cdecl eng1_native_code_target_00193f0(void)
 {
     g_eng1_setup_word_6ef80 = 0x32;
-    eng1_29c20(MODE_ACTOR());
+    settle_on_support(MODE_ACTOR());
     if (!dispatch_local_15d00())
         return;
     if (((ModeActor *)g_title_frame_main_pool)->image == g_eng1_image_53e80) {
@@ -378,7 +378,7 @@ Eng1CommandPair g_eng1_image_53e28[12] = {
     { 399, 2 },
     { -1, 0 }
 };
-extern int __cdecl eng1_29da0(void *);
+extern int __cdecl settle_on_ground(void *);
 extern int __cdecl eng1_19970(int);
 extern void __cdecl eng1_170c0(void);
 extern void __cdecl eng1_19d30(void);
@@ -389,7 +389,7 @@ void __cdecl eng1_19d70(void)
 
     actor = MODE_ACTOR();
     if (actor->direction_y != 0) {
-        eng1_29da0(((ModeActor *)(void *)g_collision_context));
+        settle_on_ground(((ModeActor *)(void *)g_collision_context));
         actor = MODE_ACTOR();
         actor->velocity_y -= actor->limit_y;
         actor = MODE_ACTOR();
@@ -744,7 +744,7 @@ void __cdecl eng1_18f60(void)
     context = (ModeByte *)(void *)MODE_CONTEXT();
     context[1] = context[2];
     title_0c4e0();
-    eng1_29c20(((ModeActor *)(void *)g_title_frame_main_pool));
+    settle_on_support(((ModeActor *)(void *)g_title_frame_main_pool));
 
     positive = 0;
     negative = 0;

@@ -14,7 +14,7 @@ typedef unsigned long fixture_u32;
 typedef long (__cdecl *NativeQuery)(long, long, long, int);
 typedef void (__cdecl *NativeActorUpdate)(void *);
 
-extern void __cdecl eng1_native_code_target_002a290(void *actor);
+extern void __cdecl snap_to_ground(void *actor);
 static HMODULE native_module;
 static int helper_calls;
 static fixture_u32 helper_result;
@@ -112,10 +112,10 @@ int main(int argc, char **argv)
         update = (NativeActorUpdate)(void *)native_rva(0x2a290UL);
         update(actor);
     } else if (strcmp(argv[2], "source") == 0) {
-        eng1_native_code_target_002a290(actor);
+        snap_to_ground(actor);
     } else if (strcmp(argv[2], "source-fixed") == 0 ||
                strcmp(argv[2], "source-fixed-negative") == 0) {
-        eng1_native_code_target_002a290(actor);
+        snap_to_ground(actor);
     } else if (strcmp(argv[2], "probe") == 0) {
         NativeQuery query;
         query = (NativeQuery)(void *)native_rva(0x20b50UL);

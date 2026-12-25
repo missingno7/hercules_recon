@@ -148,9 +148,9 @@ extern void stop_actor_sounds(Actor *);
 extern void eng3_15340(Actor *);
 extern void eng3_19200(void);
 /* X/Z are unsigned 16-bit coordinates in the definition in handlers_16240.cpp. */
-extern unsigned short eng3_1b4a0(unsigned short, short, unsigned short, int);
+extern unsigned short grid_query_20d30(unsigned short, short, unsigned short, int);
 extern int eng3_1b920(Actor *, int);
-extern int eng3_1dbc0(Actor *);
+extern int interpret_signed_pairs(Actor *);
 extern int eng1_2a660(Actor *, Actor *);
 extern Actor *spawn_normal(long, long, long, int);
 extern void remove_actor(Actor *);
@@ -159,10 +159,10 @@ extern void remove_actor_variant(Actor *);
 extern Actor *attach_actor(Actor *, int);
 extern Actor *spawn_kind(long, long, long, int);
 extern void select_frame(Actor *, int);
-extern void eng3_1eeb0(Actor *);
+extern void snap_to_ground(Actor *);
 extern int title_0c4d0(int);
 extern PendingActionGroup *acquire_pending_action_group(void);
-extern Actor *eng3_1f410(PendingActionGroup *, long, long, long, int, int);
+extern Actor *append_middle_action(PendingActionGroup *, long, long, long, int, int);
 extern void remove_counted_value(PendingActionGroup *, Actor *);
 extern void release_pending_action(PendingActionGroup *);
 extern void advance_planar_motion(Actor *);
@@ -249,7 +249,7 @@ void eng3_01aa0(Actor *o)
     if (group == 0)
         return;
     o->unknown_120 = group;
-    c = eng3_1f410(group, o->x, o->y, o->z, 0x4029, o->profile);
+    c = append_middle_action(group, o->x, o->y, o->z, 0x4029, o->profile);
     if (c) {
         c->unknown_97 = 1;
         c->flags = 2;
@@ -270,7 +270,7 @@ void eng3_01aa0(Actor *o)
         c->unknown_d8 = 0;
         c->unknown_95 = 0;
     }
-    c = eng3_1f410(group, o->x, o->y - 0x800000, o->z, 0x4029, o->profile);
+    c = append_middle_action(group, o->x, o->y - 0x800000, o->z, 0x4029, o->profile);
     if (c) {
         c->flags = 2;
         c->render_flags |= 0x10000040;
@@ -291,7 +291,7 @@ void eng3_01aa0(Actor *o)
         c->unknown_d8 = 1;
         c->unknown_95 = 0;
     }
-    c = eng3_1f410(group, o->x, o->y - 0x1000000, o->z, 0x4029, o->profile);
+    c = append_middle_action(group, o->x, o->y - 0x1000000, o->z, 0x4029, o->profile);
     if (c) {
         c->unknown_97 = 1;
         c->render_flags |= 0x10000040;
@@ -312,7 +312,7 @@ void eng3_01aa0(Actor *o)
         c->unknown_d8 = 1;
         c->unknown_95 = 0;
     }
-    c = eng3_1f410(group, o->x, o->y - 0x11b0000, o->z, 0x4029, o->profile);
+    c = append_middle_action(group, o->x, o->y - 0x11b0000, o->z, 0x4029, o->profile);
     if (c == 0)
         return;
     c->flags = 2;
@@ -527,14 +527,14 @@ void eng3_02440(Actor *o)
     vec_diff_fixed_1420((const int *)o, (const int *)g_focus, d);
     if (d[0] < 0x300 && (o->state & 8)) {
         o->state = 2;
-        eng3_1dbc0(o);
+        interpret_signed_pairs(o);
     }
     if (o->state & 2) {
         o->render_flags &= ~0x10;
         o->z += 0x80000;
-        eng3_1dbc0(o);
+        interpret_signed_pairs(o);
     }
-    surface = eng3_1b4a0((short)(o->x >> 16), (short)(o->y >> 16), (short)(o->z >> 16), o->profile);
+    surface = grid_query_20d30((short)(o->x >> 16), (short)(o->y >> 16), (short)(o->z >> 16), o->profile);
     if (surface == 0x5e)
         o->state = 2;
     if (surface == 0x5d)
@@ -547,7 +547,7 @@ void eng3_02440(Actor *o)
         if (g_eng3_mode_41cb4 != 5)
             eng3_19200();
     }
-    eng3_1eeb0(o);
+    snap_to_ground(o);
     if (eng3_1b920(o, 0x100))
         remove_actor(o);
 }
@@ -574,7 +574,7 @@ void eng3_02580(Actor *o)
     if (group == 0)
         return;
     o->unknown_120 = group;
-    c = eng3_1f410(group, o->x, o->y, o->z, 0x4029, o->profile);
+    c = append_middle_action(group, o->x, o->y, o->z, 0x4029, o->profile);
     if (c) {
         c->unknown_97 = 1;
         c->flags = 2;
@@ -595,7 +595,7 @@ void eng3_02580(Actor *o)
         c->unknown_d8 = 0;
         c->unknown_95 = 0;
     }
-    c = eng3_1f410(group, o->x, o->y - 0x800000, o->z, 0x4029, o->profile);
+    c = append_middle_action(group, o->x, o->y - 0x800000, o->z, 0x4029, o->profile);
     if (c) {
         c->flags = 2;
         c->render_flags |= 0x10000040;
@@ -616,7 +616,7 @@ void eng3_02580(Actor *o)
         c->unknown_d8 = 1;
         c->unknown_95 = 0;
     }
-    c = eng3_1f410(group, o->x, o->y - 0x1000000, o->z, 0x4029, o->profile);
+    c = append_middle_action(group, o->x, o->y - 0x1000000, o->z, 0x4029, o->profile);
     if (c) {
         c->unknown_e0 = 0;
         c->ticks = 0;
@@ -637,7 +637,7 @@ void eng3_02580(Actor *o)
         c->unknown_d8 = 1;
         c->unknown_95 = 0;
     }
-    c = eng3_1f410(group, o->x, o->y - 0x11b0000, o->z, 0x4029, o->profile);
+    c = append_middle_action(group, o->x, o->y - 0x11b0000, o->z, 0x4029, o->profile);
     if (c == 0)
         return;
     c->flags = 2;
@@ -847,7 +847,7 @@ void eng3_02eb0(Actor *o)
         return;
     o->unknown_120 = group;
     for (i = 0; i < 3; i++) {
-        c = eng3_1f410(group, o->x, o->y, o->z, 0x4030, o->profile);
+        c = append_middle_action(group, o->x, o->y, o->z, 0x4030, o->profile);
         if (c) {
             c->ticks = 1;
             c->flags = 2;
@@ -860,7 +860,7 @@ void eng3_02eb0(Actor *o)
             c->script = o->script;
             if (i == 0) {
                 o->unknown_118 = c;
-                eng3_1eeb0(c);
+                snap_to_ground(c);
             }
             if (i == 1) {
                 c->z += 0x100000;
@@ -901,7 +901,7 @@ void eng3_03020(Actor *o)
                 play_sound(0x2a16, c);
                 c->unknown_e0 = 0;
             }
-            eng3_1dbc0(c);
+            interpret_signed_pairs(c);
             vec_diff_fixed_1420((const int *)c, (const int *)g_focus, d);
             if (i == 1 && eng1_2a660(c, g_focus)) {
                 g_focus->unknown_110 = c;
@@ -916,7 +916,7 @@ void eng3_03020(Actor *o)
                 c->unknown_96 = 0;
             if (i == 1) {
                 dispatch_primary(c);
-                eng3_1eeb0(c);
+                snap_to_ground(c);
                 advance_vertical_motion(c);
                 advance_planar_motion(c);
             }
@@ -1109,7 +1109,7 @@ void eng3_03610(void)
             g_eng3_actor_3fb0c->category = 7;
         else
             g_eng3_actor_3fb0c->category = 5;
-        eng3_1dbc0(g_eng3_actor_3fb0c);
+        interpret_signed_pairs(g_eng3_actor_3fb0c);
         if (g_eng3_actor_3fb0c->unknown_d8 == 0) {
             if (g_eng3_actor_3fb0c->sprite == 0x36)
                 g_eng3_actor_3fb0c->unknown_11e = 1;
@@ -1151,7 +1151,7 @@ void eng3_03610(void)
             g_eng3_actor_3fb0c->category = 7;
         else
             g_eng3_actor_3fb0c->category = 5;
-        eng3_1dbc0(g_eng3_actor_3fb0c);
+        interpret_signed_pairs(g_eng3_actor_3fb0c);
         if (g_eng3_actor_3fb0c->sprite == 0xf)
             select_frame(g_eng3_actor_3fb0c, 4);
         if (g_eng3_actor_3fb0c->sprite == 0x21)
@@ -1186,7 +1186,7 @@ void eng3_03610(void)
             g_eng3_actor_3fb0c->category = 7;
         else
             g_eng3_actor_3fb0c->category = 5;
-        eng3_1dbc0(g_eng3_actor_3fb0c);
+        interpret_signed_pairs(g_eng3_actor_3fb0c);
         if (g_eng3_actor_3fb0c->sprite == 0x20 && g_eng3_actor_3fb14 == 0) {
             g_eng3_actor_3fb14 = spawn_normal(g_eng3_actor_3fb0c->x + 0x1000000, g_eng3_actor_3fb0c->y,
                                             g_eng3_actor_3fb0c->z - 0x400000, 0x38);
@@ -1200,7 +1200,7 @@ void eng3_03610(void)
             g_eng3_actor_3fb0c->category = 7;
         else
             g_eng3_actor_3fb0c->category = 5;
-        eng3_1dbc0(g_eng3_actor_3fb0c);
+        interpret_signed_pairs(g_eng3_actor_3fb0c);
         if (g_eng3_actor_3fb0c->sprite == 0xa1 && g_eng3_actor_3fb0c->unknown_ac) {
             g_eng3_actor_3fb0c->unknown_118 = spawn_normal(g_eng3_actor_3fb0c->x, g_eng3_actor_3fb0c->y - 0x1800000,
                                                          g_eng3_actor_3fb0c->z + 0x800000, 0x30);
@@ -1221,7 +1221,7 @@ void eng3_03610(void)
     }
     if (g_eng3_actor_3fb0c->state == 0x47) {
         g_eng3_actor_3fb0c->unknown_ac = 1;
-        eng3_1dbc0(g_eng3_actor_3fb0c);
+        interpret_signed_pairs(g_eng3_actor_3fb0c);
     }
     if (g_engine_interface.context_004->unknown_03 == 2 && g_eng3_actor_3fb0c->state != 0x48) {
         g_eng3_actor_3fb0c->unknown_ac = 1;
@@ -1231,7 +1231,7 @@ void eng3_03610(void)
     }
     if (g_eng3_actor_3fb0c->state == 0x48) {
         g_eng3_actor_3fb0c->unknown_ac = 1;
-        eng3_1dbc0(g_eng3_actor_3fb0c);
+        interpret_signed_pairs(g_eng3_actor_3fb0c);
     }
 }
 
@@ -1256,7 +1256,7 @@ void eng3_03bf0(Actor *o)
         return;
     o->unknown_120 = group;
     for (i = 0; i < 3; i++) {
-        c = eng3_1f410(group, spawn->x + i * 0x200000, spawn->y, spawn->z + ((random_limit(0x20) * i) << 16),
+        c = append_middle_action(group, spawn->x + i * 0x200000, spawn->y, spawn->z + ((random_limit(0x20) * i) << 16),
                        0x402c, o->profile);
         if (c) {
             c->ticks = 1;
@@ -1312,8 +1312,8 @@ void eng3_03dc0(Actor *o)
         c = group->entries[++i];
         if (i == 3)
             c->render_flags |= 0x10;
-        eng3_1dbc0(c);
-        surface = eng3_1b4a0((short)(c->x >> 16), (short)(c->y >> 16), (short)(c->z >> 16), c->profile);
+        interpret_signed_pairs(c);
+        surface = grid_query_20d30((short)(c->x >> 16), (short)(c->y >> 16), (short)(c->z >> 16), c->profile);
         vec_diff_fixed_1420((const int *)c, (const int *)g_focus, d);
         if (surface == 0x5e) {
             c->unknown_96 = 0;
@@ -1321,7 +1321,7 @@ void eng3_03dc0(Actor *o)
         } else if (c->z > spawn->z + 0x3800000) {
             c->z = spawn->z;
         }
-        eng3_1eeb0(c);
+        snap_to_ground(c);
         advance_vertical_motion(c);
         advance_planar_motion(c);
         if (eng3_1b920(o, 0x100))
@@ -1350,7 +1350,7 @@ void eng3_03ef0(Actor *o)
         return;
     o->unknown_120 = group;
     for (i = 0; i < 18; i++) {
-        c = eng3_1f410(group, o->x - (row[i] << 23), o->y, o->z + (column[i] << 23), 0x402f, o->profile);
+        c = append_middle_action(group, o->x - (row[i] << 23), o->y, o->z + (column[i] << 23), 0x402f, o->profile);
         if (c) {
             c->y = 0x1800000;
             c->sprite = g_eng3_sprites_34f98[i];
@@ -1435,7 +1435,7 @@ void eng3_042a0(Actor *o)
         return;
     o->unknown_120 = group;
     for (i = 0; i < 8; i++) {
-        c = eng3_1f410(group, o->x - (row[i] << 23), o->y - (layer[i] << 23), o->z + (column[i] << 23), 0x4031,
+        c = append_middle_action(group, o->x - (row[i] << 23), o->y - (layer[i] << 23), o->z + (column[i] << 23), 0x4031,
                        o->profile);
         if (c) {
             c->sprite = 1;
@@ -1620,7 +1620,7 @@ void eng3_048e0(Actor *o)
         select_frame(o, 1);
     }
     o->ticks = 1;
-    eng3_1eeb0(o);
+    snap_to_ground(o);
 }
 
 void eng3_04a40(Actor *o)
@@ -1648,7 +1648,7 @@ void eng3_04a40(Actor *o)
             }
         }
     }
-    eng3_1dbc0(o);
+    interpret_signed_pairs(o);
     if (o->x < g_focus->x - 0x800000)
         remove_actor(o);
 }
@@ -1714,7 +1714,7 @@ void eng3_04ca0(Actor *o)
            - 0x600000;
     o->x -= 0x60000;
     o->unknown_11e += 0x4a;
-    eng3_1dbc0(o);
+    interpret_signed_pairs(o);
     if (eng1_2a660(o, g_focus)) {
         g_focus->unknown_110 = o;
         g_focus->unknown_116 = 0x800;
@@ -1745,7 +1745,7 @@ void eng3_04dc0(Actor *o)
         return;
     o->unknown_120 = group;
     for (i = 0; i < 1; i++) {
-        c = eng3_1f410(group, o->x + row[i] * 0x1800000, o->y, o->z + (column[i] << 22), 0x4032, o->profile);
+        c = append_middle_action(group, o->x + row[i] * 0x1800000, o->y, o->z + (column[i] << 22), 0x4032, o->profile);
         if (c) {
             c->ticks = 1;
             c->unknown_d8 = i << 8;
@@ -1811,7 +1811,7 @@ void eng3_05070(Actor *o)
                 c->state = 2;
             }
         }
-        eng3_1dbc0(c);
+        interpret_signed_pairs(c);
         if (eng3_01190(i, group, 1, 0x60))
             c->unknown_cc = random_limit(0x10000) + 0x10000;
         if (d[0] < 0x384) {
@@ -1835,7 +1835,7 @@ void eng3_05070(Actor *o)
             if (g_eng3_mode_41cb4 != 5)
                 eng3_19200();
         }
-        surface = eng3_1b4a0((short)(c->x >> 16), (short)(c->y >> 16), (short)((c->z >> 16) + 0x20), c->profile);
+        surface = grid_query_20d30((short)(c->x >> 16), (short)(c->y >> 16), (short)((c->z >> 16) + 0x20), c->profile);
         if (surface == 0x5e) {
             c->unknown_96 = 0;
             c->unknown_cc = random_limit(0x10000) + 0x60000;
@@ -1964,7 +1964,7 @@ void eng3_056a0(Actor *o)
         o->unknown_e0 = 1;
         o->unknown_4a = 0x80;
         o->state = 8;
-        eng3_1eeb0(o);
+        snap_to_ground(o);
         eng3_15340(o);
     }
 }
@@ -2006,7 +2006,7 @@ void eng3_05760(Actor *o)
     advance_planar_motion(o);
     if (o->y != 0x1c00000)
         o->y = 0x1c00000;
-    eng3_1dbc0(o);
+    interpret_signed_pairs(o);
     if (o->x < g_focus->x + 0x1000000) {
         if (o->state & 8) {
             if (o->script == g_eng3_script_33418)
@@ -2076,7 +2076,7 @@ void eng3_05a20(Actor *o)
             o->render_flags |= 0x10;
         select_frame(o, 0xb);
     }
-    eng3_1eeb0(o);
+    snap_to_ground(o);
     eng3_15340(o);
 }
 
@@ -2103,14 +2103,14 @@ void eng3_05b40(Actor *o)
     }
     if (o->state & 2) {
         if (o->unknown_116 == 0) {
-            surface = eng3_1b4a0((short)(o->x >> 16), (short)(o->y >> 16),
+            surface = grid_query_20d30((short)(o->x >> 16), (short)(o->y >> 16),
                                  (short)(o->unknown_11e + (o->z >> 16) + 0x100), o->profile);
             if (surface == 0x5d) {
                 o->unknown_96 = 0xff;
                 o->state = 4;
             }
         } else {
-            surface = eng3_1b4a0((short)(o->x >> 16), (short)(o->y >> 16),
+            surface = grid_query_20d30((short)(o->x >> 16), (short)(o->y >> 16),
                                  (short)((o->z >> 16) - o->unknown_11e - 0x80), o->profile);
             if (surface == 0x5e) {
                 o->unknown_96 = 0;
@@ -2157,7 +2157,7 @@ void eng3_05b40(Actor *o)
     }
     advance_vertical_motion(o);
     advance_planar_motion(o);
-    eng3_1dbc0(o);
+    interpret_signed_pairs(o);
     if (eng3_1b920(o, 0x100))
         remove_actor(o);
 }
@@ -2303,7 +2303,7 @@ void eng3_062f0(Actor *o)
     group = acquire_pending_action_group();
     if (group) {
         o->unknown_120 = group;
-        c = eng3_1f410(group, o->x, o->y, o->z, 0x4029, o->profile);
+        c = append_middle_action(group, o->x, o->y, o->z, 0x4029, o->profile);
         if (c) {
             c->flags = 2;
             c->render_flags |= 0x10000040;
@@ -2324,7 +2324,7 @@ void eng3_062f0(Actor *o)
             c->unknown_d8 = 0;
             c->unknown_95 = 0;
         }
-        c = eng3_1f410(group, o->x, o->y - 0x800000, o->z, 0x4029, o->profile);
+        c = append_middle_action(group, o->x, o->y - 0x800000, o->z, 0x4029, o->profile);
         if (c) {
             c->flags = 2;
             c->render_flags |= 0x10000040;
@@ -2345,7 +2345,7 @@ void eng3_062f0(Actor *o)
             c->unknown_d8 = 1;
             c->unknown_95 = 0;
         }
-        c = eng3_1f410(group, o->x, o->y - 0x1000000, o->z, 0x4029, o->profile);
+        c = append_middle_action(group, o->x, o->y - 0x1000000, o->z, 0x4029, o->profile);
         if (c) {
             c->unknown_97 = 1;
             c->unknown_e0 = 1;
@@ -2366,7 +2366,7 @@ void eng3_062f0(Actor *o)
             c->unknown_dc = 1;
             c->unknown_95 = 0;
         }
-        c = eng3_1f410(group, o->x, o->y - 0x11b0000, o->z, 0x4029, o->profile);
+        c = append_middle_action(group, o->x, o->y - 0x11b0000, o->z, 0x4029, o->profile);
         if (c) {
             c->flags = 0x400002;
             c->render_flags |= 0x10000040;
@@ -2515,7 +2515,7 @@ void eng3_06aa0(Actor *o)
     o->ticks = 1;
     o->unknown_116 = 30;
     o->scale = 0x180;
-    eng3_1eeb0(o);
+    snap_to_ground(o);
     select_frame(o, 0);
 }
 
@@ -2528,7 +2528,7 @@ void eng3_06af0(Actor *o)
         select_frame(o, 0);
     else
         select_frame(o, 1);
-    eng3_1eeb0(o);
+    snap_to_ground(o);
     eng3_15340(o);
     o->unknown_dc = o->y;
     o->unknown_126 = eng3_01010(0xfff);
@@ -2542,7 +2542,7 @@ void eng3_06b90(Actor *o)
     o->z += (o->unknown_116 + 3) << 16;
     o->y = o->unknown_dc - ((g_eng3_table_407b4[(o->unknown_126 - 0x400) & 0xfff] * o->unknown_11e) << 4) - 0x280000;
     o->unknown_126 += 0x20;
-    eng3_1dbc0(o);
+    interpret_signed_pairs(o);
     if (eng3_1b920(o, 0x100))
         remove_actor(o);
 }
@@ -2558,7 +2558,7 @@ void eng3_06c20(Actor *o)
     o->scale = 0x200;
     o->unknown_e0 = 0;
     o->unknown_97 = 2;
-    eng3_1eeb0(o);
+    snap_to_ground(o);
     o->y -= 0x200000;
 }
 

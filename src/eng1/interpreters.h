@@ -124,8 +124,8 @@ extern void __cdecl spawn_actor_at_group(long, long, long, unsigned short, unsig
 /* Native entry 0x7ef6 stops all active sound rows owned by the actor. */
 extern void __cdecl stop_actor_sounds(Actor *);
 
-unsigned long __cdecl eng1_interpret_signed_pairs(Actor *);
-unsigned long __cdecl eng1_interpret_word_stream(Actor *);
-unsigned long __cdecl eng1_interpret_animation_triples(Actor *);
+unsigned long __cdecl interpret_signed_pairs(Actor *);
+unsigned long __cdecl interpret_word_stream(Actor *);
+unsigned long __cdecl interpret_animation_triples(Actor *);
 
 #endif

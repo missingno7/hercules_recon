@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-#include "../src/shared/action_registry.c"
+#include "action_registry_view.h"
 
 unsigned short g_obj_action_group_count;
 PendingActionGroup *g_sprite_action_groups[16];

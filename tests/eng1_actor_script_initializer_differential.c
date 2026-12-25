@@ -3,7 +3,7 @@
  *
  * NATIVE enters the oracle DLL, whose original nested helpers run unchanged.
  * SOURCE enters the ordinary-C 0x13990 candidate, actual reset_frame_state,
- * actual eng1_interpret_word_stream, actual actor_update_2a290, and actual
+ * actual interpret_word_stream, actual actor_update_2a290, and actual
  * grid_scan_20b50/query_decode_20990 sources with their existing data owners.
  * Only the interpreter's registered-read boundary and unrelated interpreter
  * service arms are test shims; the selected measured program never reaches
@@ -24,7 +24,7 @@ typedef unsigned long fixture_u32;
 typedef void (__cdecl *NativeActorCallback)(Actor *);
 
 extern void __cdecl eng1_native_code_target_013990(Actor *actor);
-extern void __cdecl eng1_native_code_target_002a290(Actor *actor);
+extern void __cdecl snap_to_ground(Actor *actor);
 extern fixture_u16 g_eng1_config_word_prefix_53370[44];
 extern fixture_u16 g_eng1_config_word_pool_533c8[282];
 extern signed char g_active_row_70d01;

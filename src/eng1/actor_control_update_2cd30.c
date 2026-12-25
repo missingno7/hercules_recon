@@ -42,8 +42,8 @@ extern int __cdecl eng1_native_dep_002d3f0(Actor *actor,
                                           call_u32 selector);
 extern void __cdecl eng1_native_dep_002d440(Actor *actor);
 extern call_u32 eng1_sim_state_72110;
-extern void __cdecl eng1_native_code_target_002a290(Actor *actor);
-extern call_u32 __cdecl eng1_interpret_signed_pairs(Actor *actor);
+extern void __cdecl snap_to_ground(Actor *actor);
+extern call_u32 __cdecl interpret_signed_pairs(Actor *actor);
 
 static volatile call_u32 *eng1_call_2cd30_collision_word(void)
 {
@@ -277,7 +277,7 @@ pipeline_transition:
 
 actor_callback:
     if ((*eng1_call_2cd30_actor_byte(actor, 0x25U) & 1U) != 0U)
-        eng1_native_code_target_002a290(actor);
+        snap_to_ground(actor);
 
     classified = eng1_native_code_target_0041fd0(
         *eng1_call_2cd30_collision_word());
@@ -306,7 +306,7 @@ actor_callback:
     }
 
     *eng1_call_2cd30_actor_dword(actor, 0x54U) |= 0x80000000UL;
-    (void)eng1_interpret_signed_pairs(actor);
+    (void)interpret_signed_pairs(actor);
     eng1_guarded_apply_frame_motion_2d((void *)actor);
     *eng1_call_2cd30_actor_dword(actor, 0x54U) =
         (*eng1_call_2cd30_actor_dword(actor, 0x54U) & 0xffffffefUL) |

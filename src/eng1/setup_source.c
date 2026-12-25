@@ -39,7 +39,7 @@ extern void __cdecl dispatch_local_16790(void);
 extern unsigned long __cdecl eng1_native_code_target_0015d00(void);
 extern void __cdecl eng1_18f60(void);
 extern void __cdecl eng1_19160(void);
-extern void __cdecl eng1_native_code_target_002a290(void *actor);
+extern void __cdecl snap_to_ground(void *actor);
 extern void *__cdecl action_spawn_27d40(
     void *actor, unsigned long action);
 
@@ -55,7 +55,7 @@ void __cdecl dispatch_local_19440(void)
     if (*(unsigned long *)(void *)((eng1_setup_u8 *)g_title_frame_main_pool + 0x108) == 0)
         dispatch_local_16790();
     eng1_native_code_target_0015d00();
-    eng1_native_code_target_002a290(g_collision_context);
+    snap_to_ground(g_collision_context);
 }
 
 /* Native 0x16790's default branch uses the source-owned interior view at

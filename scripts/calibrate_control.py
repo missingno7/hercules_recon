@@ -14,6 +14,7 @@ TARGET = 'assets/pc/HERCULES/TITLE.DLL'
 TARGET_SHA256 = 'b17a37fb1bd5002c54cedb6dba1509bc1ca2d8483fa9724d8e4ade04fe79188b'
 CONTROL_SOURCE = 'src/title/title_control.c'
 PILOT_SOURCE = 'src/title/pilot.c'
+UNLINK_SOURCE = 'src/shared/actor_unit.c'
 # Original CALL operand offsets and their independently decoded destination RVAs.
 # No bytes from this mapping or oracle enter compilation or an output executable.
 CONTROL = [
@@ -28,8 +29,8 @@ CONTROL = [
                                 (58, '_title_0c620', 0xc620),
                                 (66, '_title_06480', 0x6480)]),
 ]
-PILOT = [('_unlink_12c', 0x97b0, 64), ('_unlink_0e4', 0x98a0, 80),
-         ('_make_colour', 0x189a0, 64), ('_sentinel_count', 0xcee0, 32)]
+UNLINK = [('_unlink_12c', 0x97b0, 64), ('_unlink_0e4', 0x98a0, 80)]
+PILOT = [('_make_colour', 0x189a0, 64), ('_sentinel_count', 0xcee0, 32)]
 FLAGS = [['/O2'], ['/O1'], ['/O2', '/Og-'], ['/O2', '/G5'],
          ['/O2', '/G6'], ['/Ox'], ['/O2', '/Ob0'], ['/O2', '/Op']]
 
@@ -68,18 +69,19 @@ def main():
         'scope': 'Compiler calibration only. REL32 diagnostic equality is not FUNCTION_MATCH.',
         'target': TARGET, 'target_sha256': TARGET_SHA256,
         'sources': {CONTROL_SOURCE: sha(ROOT / CONTROL_SOURCE),
+                    UNLINK_SOURCE: sha(ROOT / UNLINK_SOURCE),
                     args.pilot_source.relative_to(ROOT).as_posix(): sha(args.pilot_source)},
         'call_evidence': [{'symbol': symbol, 'rva': hex(rva), 'size': size,
                           'calls': [{'operand_offset': o, 'symbol': n, 'destination_rva': hex(d)}
                                     for o, n, d in calls]}
                          for symbol, rva, size, calls in CONTROL],
-        'symbol_order': [s for s, *_ in PILOT] + [s for s, *_ in CONTROL],
+        'symbol_order': [s for s, *_ in UNLINK + PILOT] + [s for s, *_ in CONTROL],
         'configurations': [],
     }
     for tc in manifest['toolchains']:
         for flags in FLAGS:
             row = {'toolchain': tc['id'], 'flags': flags, 'functions': []}
-            for source, specs in [(args.pilot_source, PILOT),
+            for source, specs in [(ROOT / UNLINK_SOURCE, UNLINK), (args.pilot_source, PILOT),
                                   (ROOT / CONTROL_SOURCE, CONTROL)]:
                 obj, _ = compile_source(source, flags, args.tools_root / tc['directory'])
                 coff = COFF(obj)

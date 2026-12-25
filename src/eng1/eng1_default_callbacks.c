@@ -100,16 +100,16 @@ struct Eng1Bounds3D {
 /* Unrecovered nested code stays a real link dependency, identified by RVA. */
 extern Eng1CallbackActor *__cdecl find_tag(eng1_u32);
 extern unsigned int __cdecl random_limit(int);
-extern void __cdecl eng1_native_code_target_002a290(Eng1CallbackActor *);
+extern void __cdecl snap_to_ground(Eng1CallbackActor *);
 extern eng1_u32 __cdecl eng1_native_code_target_002a9e0(Eng1CallbackActor *, eng1_u32);
-extern void __cdecl eng1_interpret_signed_pairs(Eng1CallbackActor *);
+extern void __cdecl interpret_signed_pairs(Eng1CallbackActor *);
 extern eng1_u32 __cdecl eng1_26de0(Eng1CallbackActor *);
 extern eng1_u32 __cdecl eng1_19b40(eng1_u32);
 extern void __cdecl eng1_1ab50(void);
 extern void __cdecl eng1_30290(eng1_u32, eng1_u32);
-extern int __cdecl eng1_29c20(Eng1CallbackActor *);
+extern int __cdecl settle_on_support(Eng1CallbackActor *);
 extern eng1_u32 __cdecl dispatch_local_2a170(long, long, long, int);
-extern int __cdecl eng1_native_code_target_002a710(void *, Eng1CallbackActor *);
+extern int __cdecl box_overlaps_actor(void *, Eng1CallbackActor *);
 extern int __cdecl eng1_native_code_target_002a880(Eng1CallbackActor *, Eng1Bounds3D *,
                                         eng1_u32);
 extern int __cdecl bounds_overlap(Eng1Bounds3D *, Eng1Bounds3D *);
@@ -118,7 +118,7 @@ extern void __cdecl eng1_native_code_target_00266a0(Eng1CallbackActor *, eng1_u3
 extern int __cdecl point_in_box_2a810(eng1_u32, eng1_u32, eng1_u32, void *);
 extern int __cdecl eng1_native_code_target_002aa30(Eng1CallbackActor *, eng1_u32,
                                         eng1_u32);
-extern void __cdecl eng1_native_code_target_0028820(Eng1CallbackActor *);
+extern void __cdecl interpret_word_stream(Eng1CallbackActor *);
 
 /* Existing measured providers, kept as ordinary external C functions. */
 extern void __cdecl append_chain(Eng1CallbackActor *, Eng1CallbackActor *);
@@ -175,7 +175,7 @@ void __cdecl eng1_native_code_target_001040(Eng1CallbackActor *actor)
     } else {
         actor->byte_01c = g_actor_state_map_004d6ec[random_limit(4)];
     }
-    eng1_native_code_target_002a290(actor);
+    snap_to_ground(actor);
 }
 
 /* RVA 0x1310: same initialization sequence with its observed constants. */
@@ -201,7 +201,7 @@ void __cdecl eng1_native_code_target_001310(Eng1CallbackActor *actor)
     } else {
         actor->byte_01c = g_actor_state_map_004d6ec[random_limit(4) + 4];
     }
-    eng1_native_code_target_002a290(actor);
+    snap_to_ground(actor);
 }
 
 /* RVA 0x10f0: actor update branch with a data-driven movement collision mask. */
@@ -219,11 +219,11 @@ void __cdecl eng1_native_code_target_0010f0(Eng1CallbackActor *actor)
     }
 
     if ((actor->byte_025 & 1) != 0) {
-        eng1_native_code_target_002a290(actor);
+        snap_to_ground(actor);
         goto continue_update;
     }
 
-    eng1_interpret_signed_pairs(actor);
+    interpret_signed_pairs(actor);
     if (actor->state_02a > 8)
         return;
 
@@ -261,7 +261,7 @@ void __cdecl eng1_native_code_target_0010f0(Eng1CallbackActor *actor)
         return;
     }
 
-    if (!eng1_29c20(actor)) {
+    if (!settle_on_support(actor)) {
         actor->x_000 = actor->origin_x_09c;
         actor->y_004 = actor->origin_y_0a0;
         select_frame(actor, 1);
@@ -282,7 +282,7 @@ void __cdecl eng1_native_code_target_0010f0(Eng1CallbackActor *actor)
 
 continue_update:
     if (actor->state_02a == 2) {
-        if (eng1_native_code_target_002a710(
+        if (box_overlaps_actor(
                 (void *)((unsigned char *)g_native_pointer_7217c + 0x88), actor))
             select_frame(actor, 6);
     } else {
@@ -314,11 +314,11 @@ void __cdecl eng1_native_code_target_0013c0(Eng1CallbackActor *actor)
     }
 
     if ((actor->byte_025 & 1) != 0) {
-        eng1_native_code_target_002a290(actor);
+        snap_to_ground(actor);
         goto continue_update;
     }
 
-    eng1_interpret_signed_pairs(actor);
+    interpret_signed_pairs(actor);
     if (actor->state_02a > 8)
         return;
 
@@ -356,7 +356,7 @@ void __cdecl eng1_native_code_target_0013c0(Eng1CallbackActor *actor)
         return;
     }
 
-    if (!eng1_29c20(actor)) {
+    if (!settle_on_support(actor)) {
         actor->x_000 = actor->origin_x_09c;
         actor->y_004 = actor->origin_y_0a0;
         select_frame(actor, 1);
@@ -377,7 +377,7 @@ void __cdecl eng1_native_code_target_0013c0(Eng1CallbackActor *actor)
 
 continue_update:
     if (actor->state_02a == 2) {
-        if (eng1_native_code_target_002a710(
+        if (box_overlaps_actor(
                 (void *)((unsigned char *)g_native_pointer_7217c + 0x88), actor))
             select_frame(actor, 6);
     } else {
@@ -422,7 +422,7 @@ void __cdecl eng1_native_code_target_001e00(Eng1CallbackActor *actor)
 void __cdecl eng1_native_code_target_001e30(Eng1CallbackActor *actor)
 {
     if (actor->timer_04c == 0)
-        eng1_native_code_target_0028820(actor);
+        interpret_word_stream(actor);
     else
         --actor->timer_04c;
 }

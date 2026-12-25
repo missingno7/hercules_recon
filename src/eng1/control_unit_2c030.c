@@ -162,7 +162,7 @@ extern unsigned short g_eng1_control_70f0a;
 extern unsigned short g_eng1_control_70f0c;
 
 extern EngineInterface g_engine_interface;
-extern long eng3_1f7b0(unsigned short a, unsigned short b);
+extern long lookup_tangent_angle(unsigned short a, unsigned short b);
 
 int eng1_2c030(int a, int b)
 {
@@ -189,7 +189,7 @@ int eng1_2c090(long x0, long y0, long x1, long y1)
         dy = (y1 - y0) >> 16;
         quadrant += 2;
     }
-    angle = eng3_1f7b0(dx, dy);
+    angle = lookup_tangent_angle(dx, dy);
     switch (quadrant) {
     case 0:
         return 0xff - (angle / 90 >> 8);
@@ -391,8 +391,8 @@ extern unsigned short g_eng1_classifier_rows_65678[18][6];
 
 extern int title_0c4d0(unsigned long value);
 extern unsigned char eng1_native_code_target_0041fd0(unsigned long value);
-extern void eng1_native_code_target_002a290(Actor *actor);
-extern int eng1_interpret_signed_pairs(Actor *actor);
+extern void snap_to_ground(Actor *actor);
+extern int interpret_signed_pairs(Actor *actor);
 extern void apply_frame_motion_2d(Actor *actor);
 extern void select_frame(Actor *actor, int index);
 extern unsigned int random_limit(int range);
@@ -519,7 +519,7 @@ void eng1_native_code_target_02cd30(Actor *actor)
     }
 
     if (actor->state_025 & 1)
-        eng1_native_code_target_002a290(actor);
+        snap_to_ground(actor);
     g_eng1_control_70f0c = eng1_native_code_target_0041fd0(*g_collision_context);
     g_eng1_control_70ef2 = eng1_native_code_target_0041fd0(actor->x);
     g_eng1_control_70efc = 0;
@@ -533,7 +533,7 @@ void eng1_native_code_target_02cd30(Actor *actor)
         actor->render_flags &= 0x7fffffff;
     } else {
         actor->render_flags |= 0x80000000;
-        eng1_interpret_signed_pairs(actor);
+        interpret_signed_pairs(actor);
         apply_frame_motion_2d(actor);
         actor->render_flags = (actor->direction_x & 0x10) | (actor->render_flags & ~0x10);
         g_eng1_control_70ee6 = (unsigned short)actor->interpolation_position;

@@ -1,0 +1,102 @@
+{
+  "evidence_files": {
+    "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+    "evidence/bindAB_bindings_2026_10_31.json": "26dd354f75e5e307bf5dc59bbe07f1f5320e77b6169bbd29a0397a0551230f21",
+    "evidence/rename_cb97babbf825_526063873a35.json": "50e2b39e7420ec8011a7337062e2c4280bea184be85bb24cbe403696f92cc3e2",
+    "evidence/velocity_y_orefs1_reference_review.json": "e9807154500e10538b1b374e8555e78aac5fa7d99eddb4357c46d0ddf14918f4",
+    "src/eng1/color_transition_init.c": "097c98f9ec8e1cf38a8beffa37218782cca77fb84a354b1c477eb09b64c529ac",
+    "src/eng1/color_transition_storage.c": "d5d1aacb830baa76e58cf488429d42b8cf4dbff75535f5c70dc02613ff7e691d",
+    "src/eng1/color_transition_views.h": "3f878398a1dcdd30cdb2703f6434b912ee41167e029a71f71ad5080f564d7f0e",
+    "src/eng1/level_frame_01e50.c": "9586d48a214b8aaaaf0f04d2df584fe9479907a1e64914f1499015c84a1bde96",
+    "evidence/velocity_y_orefs1_eng1_native_code_target_001eb60_bindings.json": "a283a84ad27ed7d63a0f635c0339b10fe5694d307aae2b50a68ce2216ce82795",
+    "evidence/y_o_units3_2_label_review_2026_12_25.json": "ea9548277d3aa0fdf0013aa79bb71ba8b2330bdcdf306e108adc38b970e3b1ce"
+  },
+  "function_identities": {
+    "eng1.02920": {
+      "accepted_proof": {
+        "bindings_path": "evidence/rename_cb97babbf825_526063873a35.json",
+        "bindings_sha256": "c683036d8c7715e0304379677b7fa87d1741d25222d4e035d9336d6fce8a7606",
+        "compiled_sha256": "18ffdd4355fa31588eef79294363a53ae06d56a41db162af2675a43fe0c987c6"
+      },
+      "ledger_status": "FUNCTION_MATCH_RELOCATED",
+      "origin": "recovery.json#functions.eng1.02920; the FUNCTION_MATCH_RELOCATED ledger row is the independent identity source, not derived from the pending caller",
+      "rva": 10528,
+      "size": 240,
+      "source": "src/eng1/level_frame_01e50.c",
+      "source_sha256": "9586d48a214b8aaaaf0f04d2df584fe9479907a1e64914f1499015c84a1bde96",
+      "symbol": "_eng1_02920",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+    }
+  },
+  "functions": {
+    "eng1.native_code_target_001eb60": {
+      "symbols": {
+        "_eng1_02920": {
+          "evidence": [
+            "function_identities:eng1.02920"
+          ],
+          "kind": "function",
+          "references": [
+            {
+              "addend": 0,
+              "offset": 44,
+              "type": 20
+            }
+          ],
+          "rva": 10528,
+          "size": 240
+        },
+        "_g_eng1_color_transition_state_6f4a8": {
+          "evidence": [
+            "evidence/velocity_y_orefs1_reference_review.json#symbols.ENG1.DLL:_g_eng1_color_transition_state_6f4a8"
+          ],
+          "identity": {
+            "operand": 0,
+            "rva": 125888,
+            "sha256": "0acaac6e241051fb434a3ba858dcbb2064ff6bd3b24d0d95dceda4ab2e82c649",
+            "size": 5
+          },
+          "kind": "bss",
+          "owner": {
+            "flags": [
+              "/O2"
+            ],
+            "source": "src/eng1/color_transition_storage.c",
+            "symbol": "_g_eng1_color_transition_state_6f4a8"
+          },
+          "references": [
+            {
+              "addend": 8,
+              "offset": 34,
+              "type": 6
+            }
+          ],
+          "rva": 455848,
+          "size": 32
+        },
+        "_g_243e0": {
+          "evidence": [
+            "evidence/angle_lookup_recovery_2026_10_25.json#differential.tables._g_243e0",
+            "src/title/title_sine.c:_g_243e0 complete freshly compiled payload",
+            "evidence/pointer_clients_references_2026_10_25.json#sine_table"
+          ],
+          "kind": "data",
+          "references": [
+            {
+              "addend": 0,
+              "offset": 25,
+              "type": 6
+            }
+          ],
+          "rva": 370760,
+          "sha256": "2b2d866b8efe4b0ee47853d0c292a9ffea6ebbf6379fc693b0bde2df6b056ac5",
+          "size": 2048
+        }
+      }
+    }
+  },
+  "schema": 1,
+  "scope": "Focused references binding for eng1.native_code_target_001eb60: symbol records copied from accepted bindings or issued from unique accepted/masked-equal ledger rows; 0 opaque indirect transfer site(s) claim instruction identity only. No acceptance claim.",
+  "binding_rename_review": "evidence/y_o_units3_2_label_review_2026_12_25.json"
+}

@@ -14,6 +14,7 @@ from match import DEFAULT_TOOLCHAIN, compile_source, digest, verify_toolchain
 from masked import masked_compare
 from pe import PE
 from title_link import read_map
+import unit_slice
 
 assert ROOT == SCRIPT_ROOT
 sys.path.insert(0, 'C:/tools/hercules/renderer-oracle-python')
@@ -43,7 +44,6 @@ def fixture_source(path):
 #include "{(ROOT / 'src/eng1/setup_shared_state.c').as_posix()}"
 #include "{(ROOT / 'src/shared/engine_interface_storage.c').as_posix()}"
 #include "{(ROOT / 'src/eng1/point_in_box_2a810.c').as_posix()}"
-#include "{(ROOT / 'src/shared/bounds.c').as_posix()}"
 #include "{(ROOT / 'src/eng1/actor_bounds_2a880.h').as_posix()}"
 unsigned char g_71ee0[0x600]; /* Synthetic rows; not a recovered storage owner/capacity. */
 int __cdecl actor_bounds_2a880(void *actor, Query2a170Bounds *out, unsigned long mode)
@@ -63,6 +63,8 @@ def build():
     candidate, cand_cmd = compile_source(SOURCE, ['/O2'])
     services, serv_cmd = compile_source(fixture, ['/O2', '/I' + str(ROOT / 'src/eng1'),
         '/I' + str(ROOT / 'src/shared')])
+    boxes, _ = compile_source(unit_slice.write(ROOT / 'src/shared/actor_unit.c', OUT,
+                                               ['point_in_box_2a810', 'bounds_overlap']), ['/O2'])
     image, mapfile = OUT / 'fixture.dll', OUT / 'fixture.map'
     env = os.environ.copy()
     for key in ('CL', '_CL_', 'LINK', '_LINK_'):
@@ -70,7 +72,7 @@ def build():
     env['PATH'] = str(DEFAULT_TOOLCHAIN / 'bin') + os.pathsep + env.get('PATH', '')
     command = [str(DEFAULT_TOOLCHAIN / 'bin/link.exe'), '/NOLOGO', '/DLL', '/NOENTRY',
         '/NODEFAULTLIB', '/INCREMENTAL:NO', '/OPT:NOREF', '/BASE:0x45000000',
-        '/OUT:' + str(image), '/MAP:' + str(mapfile), str(candidate), str(services)]
+        '/OUT:' + str(image), '/MAP:' + str(mapfile), str(candidate), str(services), str(boxes)]
     result = subprocess.run(command, cwd=OUT, env=env, capture_output=True, text=True, timeout=60)
     (OUT / 'link.log').write_text(result.stdout + result.stderr, encoding='utf-8')
     assert result.returncode == 0, result.stdout + result.stderr

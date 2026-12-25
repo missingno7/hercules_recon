@@ -121,7 +121,7 @@ extern long __cdecl eng1_native_dep_020b50(long, long, long, int);
 extern unsigned long __cdecl eng1_native_dep_0299d0(void *);
 extern unsigned int __cdecl random_limit(int);
 extern unsigned long __cdecl dispatch_engine_2c470(void);
-extern void __cdecl eng1_native_code_target_002a290(void *);
+extern void __cdecl snap_to_ground(void *);
 extern void __cdecl eng1_native_dep_0283e0(void *);
 extern unsigned long __cdecl eng1_native_dep_02a170(long, long, long, int);
 extern int __cdecl eng1_native_dep_029c20(void *);
@@ -352,7 +352,7 @@ void __cdecl eng1_native_code_target_00f430(SpatialTaskView *p)
     p->byte_01c = eng1_native_data_051fd4[value];
     advance_frame(p);
     restart_steps(p);
-    eng1_native_code_target_002a290(p);
+    snap_to_ground(p);
     value = random_limit(2);
     p->byte_094 = (unsigned char)(0 - (unsigned char)value);
     p->word_04a = (unsigned short)(random_limit(0x80) + 0x60);
@@ -395,7 +395,7 @@ void __cdecl eng1_native_code_target_00f4f0(SpatialTaskView *p)
     p->byte_097 = 0;
     p->word_028 = 0;
     if (p->byte_025 & 1) {
-        eng1_native_code_target_002a290(p);
+        snap_to_ground(p);
     } else {
         eng1_native_dep_0283e0(p);
         eng1_guarded_apply_frame_motion_3d(p);

@@ -128,8 +128,8 @@ void dispatch_local_258e0(void)
     (*(unsigned long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x400]) = 0;
     (*(unsigned short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x784]) = (short)(g_title_frame_main_pool->z >> 16);
     (*(unsigned short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x81c]) = (short)(g_title_frame_main_pool->z >> 16);
-    (*(long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x268]) = (g_sine_table_5a848[(g_engine_interface.context_004->tick_038 & 0x7f) << 3] << 6) >> 16;
-    (*(long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x2d8]) = (g_sine_table_5a848[((g_engine_interface.context_004->tick_038 + 0x10) << 4) & 0x3ff] * 80) >> 16;
+    (*(long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x268]) = (g_243e0[(g_engine_interface.context_004->tick_038 & 0x7f) << 3] << 6) >> 16;
+    (*(long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x2d8]) = (g_243e0[((g_engine_interface.context_004->tick_038 + 0x10) << 4) & 0x3ff] * 80) >> 16;
     (*(unsigned short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x860]) = 0;
     (*(unsigned short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x300]) = 0;
     (*(unsigned short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x2e0]) = 0;

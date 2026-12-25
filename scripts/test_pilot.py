@@ -7,7 +7,7 @@ import re
 import subprocess
 import tempfile
 
-import actor_pool_slice
+import unit_slice
 from env import ROOT
 from match import DEFAULT_TOOLCHAIN, compile_source, digest, verify_toolchain
 from coff import COFF
@@ -36,12 +36,10 @@ SUITES = {
     "host_file_service": ["src/pc/host_file_prepare.c", "src/pc/host_file_callbacks.c", "src/pc/host_file_open_close.c", "src/shared/resource_context.h", "src/shared/engine_interface.h"],
     "engine_file_bridge": ["src/eng1/engine_file_bridge.c", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
     "pilot": ["src/title/pilot.c"],
-    "shared": ["src/shared/object_commands.c", "src/shared/motion.c", "src/shared/relative.c",
-               "src/shared/counted_list.c", "src/shared/bounds.c"],
-    "engine": ["src/shared/motion.c", "src/shared/relative.c", "src/shared/frame_motion.c",
-               "src/shared/bounds.c"],
-    "macro": ["src/shared/macro_actor.c"],
-    "frame_state": ["src/shared/frame_state.c"],
+    "shared": ["src/shared/actor_pools.cpp", "src/shared/actor_unit.c", "src/shared/action_unit.c"],
+    "engine": ["src/shared/actor_unit.c", "src/shared/action_unit.c"],
+    "macro": ["src/shared/actor_unit.c"],
+    "frame_state": ["src/shared/actor_unit.c"],
     "refinery_blind": ["prototypes/reconstruction/refinery_blind.c"],
     "effect_state": ["src/shared/effect_state.c"],
     "linked_particle": ["src/shared/linked_particle.c"],
@@ -63,9 +61,9 @@ SUITES = {
     "archive_pipeline": ["src/pc/archive_array_prefixes.c", "src/pc/virtual_file.c", "src/pc/archive_positions.c", "src/pc/archive_backend.c", "src/pc/archive_read.c", "src/pc/archive_lifecycle.c", "src/pc/archive_shutdown.c", "src/pc/archive_names.c", "src/pc/exe_helpers.c"],
     "archive_names": ["src/pc/archive_names.c", "src/pc/exe_helpers.c"],
     "token_release": ["src/eng1/cleanup_helpers_writers.c"],
-    "action_registry": ["src/shared/action_registry.c"],
-    "action_registry_writers": ["src/eng1/action_group_writers.c"],
-    "registry_allocation": ["src/shared/registry_allocation.c"],
+    "action_registry": ["src/shared/action_unit.c"],
+    "action_registry_writers": ["src/shared/action_unit.c"],
+    "registry_allocation": ["src/shared/action_unit.c"],
     "actor_factories": ["src/shared/actor_pools.cpp"],
     "host_pool": ["src/pc/host_pool_repaired.c"],
     "actor_pool_reset_basic": ["src/shared/actor_pools.cpp"],
@@ -102,7 +100,7 @@ EXTRA_UNITS = {
     "resource_pool_pipeline": [s for s in SUITES["resource_pool_pipeline"] if s.endswith(".c")],
     "host_archive_pipeline": [s for s in SUITES["host_archive_pipeline"] if s.endswith(".c") and s != "src/pc/archive_array_prefixes.c"],
     "host_file_service": ["src/pc/host_file_prepare.c", "src/pc/host_file_callbacks.c", "src/pc/host_file_open_close.c"],
-    "action_registry_writers": ["src/eng1/action_group_writers.c"],
+    "action_registry_writers": ["src/shared/action_unit.c"],
     "actor_factories": ["src/shared/actor_pools.cpp"],
     "release_actor": ["src/shared/actor_pools.cpp"],
     "remove_actor": ["src/shared/actor_pools.cpp"],
@@ -110,22 +108,71 @@ EXTRA_UNITS = {
     "actor_pool_reset_basic": ["src/shared/actor_pools.cpp"],
     "actor_pool_reset": ["src/shared/actor_pools.cpp"],
     "archive_pipeline": SUITES["archive_pipeline"],
+    "shared": SUITES["shared"],
+    "engine": SUITES["engine"],
+    "macro": SUITES["macro"],
+    "frame_state": SUITES["frame_state"],
+    "action_registry": SUITES["action_registry"],
+    "registry_allocation": SUITES["registry_allocation"],
 }
 
-# The functions of the shared actor pool unit that each fixture tests; it supplies the other ones itself.
-ACTOR_POOL_FUNCTIONS = {
-    "frame_configuration": ["configure_actor_pools"],
-    "frame_bootstrap_family": ["configure_actor_pools"],
-    "actor_factories": ["spawn_normal", "spawn_kind"],
-    "release_actor": ["release_actor"],
-    "remove_actor": ["remove_actor", "remove_actor_variant"],
-    "actor_pools": ["allocate_normal_actor", "allocate_alternate_actor", "initialize_normal_actor",
-                    "initialize_middle_actor", "initialize_alternate_actor"],
-    "actor_pool_reset_basic": ["reset_normal_actor_pool", "reset_middle_actor_pool", "reset_alternate_actor_pool",
-                               "allocate_normal_actor", "allocate_middle_actor", "allocate_alternate_actor",
-                               "initialize_normal_actor", "initialize_middle_actor", "initialize_alternate_actor"],
-    "actor_pool_reset": ["reset_normal_actor_pool", "reset_middle_actor_pool", "reset_alternate_actor_pool",
-                         "initialize_normal_actor", "initialize_middle_actor", "initialize_alternate_actor"],
+# The functions of the shared actor units that each fixture tests; it supplies the other ones itself.
+UNIT_FUNCTIONS = {
+    "frame_configuration": {
+        "src/shared/actor_pools.cpp": ["configure_actor_pools"],
+    },
+    "frame_bootstrap_family": {
+        "src/shared/actor_pools.cpp": ["configure_actor_pools"],
+    },
+    "actor_factories": {
+        "src/shared/actor_pools.cpp": ["spawn_normal", "spawn_kind"],
+    },
+    "release_actor": {
+        "src/shared/actor_pools.cpp": ["release_actor"],
+    },
+    "remove_actor": {
+        "src/shared/actor_pools.cpp": ["remove_actor", "remove_actor_variant"],
+    },
+    "actor_pools": {
+        "src/shared/actor_pools.cpp": ["allocate_normal_actor", "allocate_alternate_actor", "initialize_normal_actor", "initialize_middle_actor",
+            "initialize_alternate_actor"],
+    },
+    "actor_pool_reset_basic": {
+        "src/shared/actor_pools.cpp": ["reset_normal_actor_pool", "reset_middle_actor_pool", "reset_alternate_actor_pool", "allocate_normal_actor",
+            "allocate_middle_actor", "allocate_alternate_actor", "initialize_normal_actor",
+            "initialize_middle_actor", "initialize_alternate_actor"],
+    },
+    "actor_pool_reset": {
+        "src/shared/actor_pools.cpp": ["reset_normal_actor_pool", "reset_middle_actor_pool", "reset_alternate_actor_pool",
+            "initialize_normal_actor", "initialize_middle_actor", "initialize_alternate_actor"],
+    },
+    "shared": {
+        "src/shared/actor_pools.cpp": ["clear_command_high_bit"],
+        "src/shared/actor_unit.c": ["measure_relative_vector", "bounds_overlap"],
+        "src/shared/action_unit.c": ["remove_counted_value", "advance_planar_motion", "advance_vertical_motion", "advance_object_motion"],
+    },
+    "engine": {
+        "src/shared/actor_unit.c": ["apply_frame_motion_2d", "apply_frame_motion_3d", "bounds_overlap", "planar_bounds_overlap",
+            "measure_relative_vector", "measure_absolute_vector", "measure_xz_vector"],
+        "src/shared/action_unit.c": ["advance_target_motion"],
+    },
+    "macro": {
+        "src/shared/actor_unit.c": ["reset_frame_state", "advance_frame", "restart_steps", "select_frame", "change_kind", "create_command",
+            "count_chain", "append_chain", "unlink_12c", "detach_attachment", "detach_child",
+            "detach_buffer", "insert_scene", "unlink_0e4", "find_tag", "hide_and_unlink"],
+    },
+    "frame_state": {
+        "src/shared/actor_unit.c": ["reset_frame_state", "advance_frame", "restart_steps", "select_frame", "count_chain", "append_chain"],
+    },
+    "action_registry": {
+        "src/shared/action_unit.c": ["acquire_pending_action_group", "release_pending_action"],
+    },
+    "action_registry_writers": {
+        "src/shared/action_unit.c": ["retire_pending_action_group", "append_normal_action", "append_kind_action"],
+    },
+    "registry_allocation": {
+        "src/shared/action_unit.c": ["initialize_pending_action_groups"],
+    },
 }
 
 
@@ -324,14 +371,12 @@ def run(toolchain, suite="pilot"):
                                 projection_sha256=digest(projected.read_bytes()),
                                 function='game_state_60f9',
                                 projection='isolated selected provider with fixture collaborator aliases'))
-    if suite in ACTOR_POOL_FUNCTIONS:
-        owner = actor_pool_slice.SOURCE
-        projected = actor_pool_slice.write(output, ACTOR_POOL_FUNCTIONS[suite])
+    for name, functions in UNIT_FUNCTIONS.get(suite, {}).items():
+        owner = ROOT / name
+        projected = unit_slice.write(owner, output, functions)
         units[units.index(owner)] = projected
-        projections.append(dict(source=owner.relative_to(ROOT).as_posix(),
-                                source_sha256=digest(owner.read_bytes()),
-                                projection_sha256=digest(projected.read_bytes()),
-                                functions=ACTOR_POOL_FUNCTIONS[suite],
+        projections.append(dict(source=name, source_sha256=digest(owner.read_bytes()),
+                                projection_sha256=digest(projected.read_bytes()), functions=functions,
                                 projection='tested definitions of the shared unit; the others are prototypes'))
     if suite == 'resource_destroy':
         owner = ROOT / 'src/title/r04d80.c'

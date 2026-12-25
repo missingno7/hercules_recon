@@ -153,7 +153,7 @@ extern int eng3_01460(Actor *);
 extern int eng3_01600(Actor *);
 extern void eng3_078f0(Actor *, void *);
 extern void play_sound(unsigned short, Actor *);
-extern long eng3_1b2e0(long, long, long, int);
+extern long grid_scan_20b50(long, long, long, int);
 extern int eng3_1b920(Actor *, int);
 extern void remove_actor(Actor *);
 extern void remove_actor_preserving_resource(Actor *);
@@ -161,13 +161,13 @@ extern void eng3_1cd80(Actor *);
 extern void remove_actor_variant(Actor *);
 extern Actor *attach_actor(Actor *, int);
 extern void release_actor(Actor *);
-extern int eng3_1dbc0(Actor *);
-extern int eng3_1e000(Actor *);
+extern int interpret_signed_pairs(Actor *);
+extern int interpret_word_stream(Actor *);
 extern void reset_frame_state(Actor *);
 extern void select_frame(Actor *, int);
-extern void eng3_1eeb0(Actor *);
+extern void snap_to_ground(Actor *);
 extern int eng1_2a660(Actor *, Actor *);
-extern int eng3_1f1a0(Actor *, Bounds3D *, unsigned short);
+extern int actor_bounds_2a880(Actor *, Bounds3D *, unsigned short);
 extern unsigned int random_limit(int);
 
 void eng3_14190(Actor *o)
@@ -180,9 +180,9 @@ void eng3_14190(Actor *o)
     else
         o->image = ((unsigned char *)&g_eng3_image_pair_37b24[1]);
     reset_frame_state(o);
-    eng3_1e000(o);
-    eng3_1f1a0(o, &o->shape, 0);
-    eng3_1eeb0(o);
+    interpret_word_stream(o);
+    actor_bounds_2a880(o, &o->shape, 0);
+    snap_to_ground(o);
 }
 
 void eng3_14200(Actor *o)
@@ -197,7 +197,7 @@ void eng3_14200(Actor *o)
         o->image = ((unsigned char *)&g_eng3_image_pair_37b24[1]);
         reset_frame_state(o);
     }
-    eng3_1e000(o);
+    interpret_word_stream(o);
 }
 
 void eng3_14270(Actor *o)
@@ -222,7 +222,7 @@ void eng3_142b0(Actor *o)
     o->x = p->x + 0x40000;
     o->render_flags = 0x80000004;
     o->profile = p->profile;
-    h = eng3_1b2e0(o->x >> 16, o->y >> 16, o->z >> 16, o->profile) << 16;
+    h = grid_scan_20b50(o->x >> 16, o->y >> 16, o->z >> 16, o->profile) << 16;
     if (h > 0x2000000) {
         o->render_flags &= 0x7fffffff;
     } else {
@@ -265,14 +265,14 @@ void eng3_142b0(Actor *o)
                     o->sprite = 0xcd;
                     o->scale = 0x200 - (h >> 16);
                     o->x = p->x + 0x100000;
-                    eng3_1eeb0(o);
+                    snap_to_ground(o);
                     break;
                 case 13:
                     o->category = 1;
                     o->sprite = 0xcf;
                     o->scale = 0x200 - (h >> 16);
                     o->x = p->x - 0x80000;
-                    eng3_1eeb0(o);
+                    snap_to_ground(o);
                     break;
                 }
             }
@@ -346,7 +346,7 @@ void eng3_145d0(Actor *o)
     o->unknown_4a = 0;
     o->speed = 0x190;
     o->step = 0x384;
-    h = eng3_1b2e0(o->x >> 16, o->y >> 16, o->z >> 16, o->profile) << 16;
+    h = grid_scan_20b50(o->x >> 16, o->y >> 16, o->z >> 16, o->profile) << 16;
     if (h > 0x1000000) {
         o->render_flags &= 0x7fffffff;
         return;
@@ -429,7 +429,7 @@ void eng3_14850(Actor *o)
     o->unknown_4a = p->unknown_4a;
     p->render_flags &= 0xfff8ffff;
     o->render_flags &= 0xfff8fffe;
-    h = eng3_1b2e0(o->x >> 16, o->y >> 16, o->z >> 16, o->profile) << 16;
+    h = grid_scan_20b50(o->x >> 16, o->y >> 16, o->z >> 16, o->profile) << 16;
     if (h > 0x1000000) {
         o->render_flags &= 0x7fffffff;
     } else {
@@ -608,7 +608,7 @@ void eng3_14f00(Actor *o)
         if (eng3_01460(o))
             o->unknown_d8 = 0;
         else
-            eng3_1dbc0(o);
+            interpret_signed_pairs(o);
     } else if (eng3_01600(o)) {
         o->speed = 0;
         o->step = 0;
@@ -660,7 +660,7 @@ void eng3_15110(Actor *o)
     if (eng3_01460(o))
         o->unknown_d8 = 0;
     else
-        eng3_1dbc0(o);
+        interpret_signed_pairs(o);
     if (o->unknown_9a && o->scale > 0x60)
         o->scale >>= 1;
     if (o->x < g_focus->x - 0x200000)
@@ -715,7 +715,7 @@ void eng3_15340(Actor *o)
 {
     unsigned int c;
 
-    c = (unsigned short)eng3_1b2e0(o->x >> 16, o->y >> 16, o->z >> 16, o->profile);
+    c = (unsigned short)grid_scan_20b50(o->x >> 16, o->y >> 16, o->z >> 16, o->profile);
     if (c == 0x7fff) {
         o->unknown_25 |= 2;
         return;
@@ -763,7 +763,7 @@ void eng3_15440(Actor *o)
     o->unknown_b8 = 0;
     o->unknown_c0 = 0x14000;
     o->unknown_c4 = 0x14000;
-    eng3_1eeb0(o);
+    snap_to_ground(o);
     eng3_15340(o);
     s->y = o->y;
     if (g_engine_interface.context_004->unknown_0c >= 9 && o->unknown_dc == 6)
@@ -981,7 +981,7 @@ void eng3_15680(Actor *o)
             o->unknown_4a = 0x40;
         if (o->unknown_dc != 3 && o->unknown_dc != 0 && o->unknown_dc != 1)
             eng3_1cd80(o);
-        if (eng3_1dbc0(o)) {
+        if (interpret_signed_pairs(o)) {
             /* The original keeps both dc tests and sends this arm to the trailing removal call;
              * that only compiles when the two arms call distinct symbols (both resolve to 0x1cb90,
              * e.g. identical functions folded by LINK /OPT:ICF). Unresolved; see result.json. */
@@ -1002,10 +1002,10 @@ void eng3_15680(Actor *o)
             select_frame(o, 7);
             o->state = 4;
         }
-        eng3_1dbc0(o);
+        interpret_signed_pairs(o);
     }
     if (o->state & 8)
-        eng3_1dbc0(o);
+        interpret_signed_pairs(o);
     if (eng3_1b920(o, 0x100))
         remove_actor(o);
 }
@@ -1078,7 +1078,7 @@ void eng3_15f30(Actor *o)
                 o->state = 2;
             }
         }
-        eng3_1dbc0(o);
+        interpret_signed_pairs(o);
     }
     if (o->state & 4) {
         o->render_flags = 0x84000005;
@@ -1088,7 +1088,7 @@ void eng3_15f30(Actor *o)
             o->unknown_4a = 0x20;
         if (g_engine_interface.context_004->level == 8)
             o->unknown_4a = 0x40;
-        if (eng3_1dbc0(o)) {
+        if (interpret_signed_pairs(o)) {
             remove_actor_preserving_resource(o);
             return;
         }
@@ -1099,7 +1099,7 @@ void eng3_15f30(Actor *o)
         o->category = 1;
         select_frame(o, 7);
         o->state = 4;
-        eng3_1dbc0(o);
+        interpret_signed_pairs(o);
     }
     if (eng3_1b920(o, 0x100))
         remove_actor(o);

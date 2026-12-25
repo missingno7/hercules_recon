@@ -75,7 +75,7 @@ int __cdecl release_actor(ActorDetachView *actor)
     return 1;
 }
 
-void __cdecl remove_fx_links(ActorDetachView *actor)
+void __cdecl RemoveFxLinksKeep_7cde(ActorDetachView *actor)
 {
     (void)actor;
     ++remove_fx_calls;

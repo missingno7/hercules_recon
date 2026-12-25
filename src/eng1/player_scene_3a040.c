@@ -273,13 +273,13 @@ void release_actor(Actor *p);
 void remove_counted_value(PendingActionGroup *g, Actor *p);
 void reset_frame_state(Actor *p);
 void select_frame(Actor *p, int frame);
-int eng1_interpret_word_stream(Actor *p);
-int eng1_interpret_signed_pairs(Actor *p);
-void eng1_native_code_target_002a290(Actor *p);
+int interpret_word_stream(Actor *p);
+int interpret_signed_pairs(Actor *p);
+void snap_to_ground(Actor *p);
 int eng1_native_code_target_002b130(Actor *p);
 int eng1_native_code_target_002aa30(Actor *p, int a, int b);
-int eng1_2a9e0(Actor *p, int range);
-int eng1_2bd20(Actor *p);
+int eng1_native_code_target_002a9e0(Actor *p, int range);
+int contact_motion(Actor *p);
 void eng1_native_code_target_002ae50(Actor *p);
 unsigned long eng1_26de0(Actor *p);
 void eng1_24980(Actor *p);
@@ -287,7 +287,7 @@ void eng1_30290(unsigned long hit, int b);
 void eng1_1aba0(void);
 void eng1_native_code_target_001a3e0(void);
 void eng1_native_code_target_001a410(void);
-void eng1_27410(Actor *p);
+void remove_actor_preserving_resource(Actor *p);
 void mark_actor_resource_for_release(Actor *p);
 void eng1_empty_c720(Actor *p);
 void measure_absolute_vector(FixedPosition *a, FixedPosition *b, RelativeMeasure *m);
@@ -321,7 +321,7 @@ typedef struct Callback8 {          /* 8-byte kind callbacks at g_middle_dispatc
     void (*update)(Actor *);
 } Callback8;
 
-extern short g_sine_table_5a848[];
+extern short g_243e0[];
 extern unsigned short g_player_palette_64270[256];
 /* Timer initial value and all eight choices are file-backed in ENG1. */
 long g_effect_timer_64474 = 40;
@@ -358,7 +358,7 @@ void eng1_131c0(long x, long y, long z, long id);
 void attach_entries(Actor *p, void *entries);
 Actor *spawn_middle(long x, long y, long z, unsigned short kind);
 void advance_frame(Actor *p);
-int eng1_2a710(Bounds *b, Actor *p);
+int box_overlaps_actor(Bounds *b, Actor *p);
 PendingActionGroup *acquire_pending_action_group(void);
 PendingActionGroup *retire_pending_action_group(PendingActionGroup *group);
 Actor *append_normal_action(PendingActionGroup *group, long x, long y, long z, int kind);
@@ -384,25 +384,25 @@ void eng1_3a040(Actor *p)
     switch (p->state) {
     case 0x2e:
         eng1_39ff0(p);
-        if (eng1_interpret_signed_pairs(p)) {
+        if (interpret_signed_pairs(p)) {
             eng1_39dc0(p);
         }
         break;
     case 0x32:
     case 0x33:
         eng1_39ff0(p);
-        if (eng1_interpret_signed_pairs(p)) {
+        if (interpret_signed_pairs(p)) {
             eng1_39dc0(p);
         }
         break;
     case 0x34:
         eng1_39ff0(p);
-        if (eng1_interpret_signed_pairs(p)) {
+        if (interpret_signed_pairs(p)) {
             eng1_39dc0(p);
         }
         break;
     case 0x37:
-        eng1_interpret_signed_pairs(p);
+        interpret_signed_pairs(p);
         p->unknown_108 += 4;
         if (p->unknown_108 > 0xff) {
             p->unknown_108 = 0xff;
@@ -419,12 +419,12 @@ void eng1_3a040(Actor *p)
             if (a != 0) {
                 g_title_object_normal_callbacks[0x57].init(a);
                 select_frame(a, (n >> 5) % 4);
-                eng1_interpret_signed_pairs(a);
+                interpret_signed_pairs(a);
             }
         }
         break;
     case 0x39:
-        eng1_interpret_signed_pairs(p);
+        interpret_signed_pairs(p);
         n = ++p->unknown_108;
         if (n > 200) {
             eng1_38490(p);
@@ -437,14 +437,14 @@ void eng1_3a040(Actor *p)
             if (a != 0) {
                 g_title_object_normal_callbacks[0x5b].init(a);
                 select_frame(a, (n >> 4) & 1);
-                eng1_interpret_signed_pairs(a);
+                interpret_signed_pairs(a);
             }
         }
         break;
     case 0x2b:
         p->y += 0x10000;
         p->scale += 0x2c;
-        eng1_interpret_signed_pairs(p);
+        interpret_signed_pairs(p);
         if (++p->unknown_108 == 0x50) {
             p->state = 0x2c;
         }
@@ -452,7 +452,7 @@ void eng1_3a040(Actor *p)
     case 0x2c:
         p->y -= 0x10000;
         p->scale -= 0x2c;
-        eng1_interpret_signed_pairs(p);
+        interpret_signed_pairs(p);
         if (--p->unknown_108 == 0) {
             eng1_39dc0(p);
         }
@@ -462,7 +462,7 @@ void eng1_3a040(Actor *p)
     if (p->x < -0x280000) {
         g_effect_timer_64474 = -1;
         g_player_flag_707f4 = 0;
-        eng1_27410(p);
+        remove_actor_preserving_resource(p);
         resource_cancel(0x34);
     }
 }
@@ -545,13 +545,13 @@ void eng1_3a550(Actor *p)
     o = p->owner_128;
     if (o->kind == 0x3e && o->unknown_108 == 0x12345675) {
         a = (long)p->script_10c + o->angle_72;
-        s = g_sine_table_5a848[a & 0x3ff] << 9;
-        c = -g_sine_table_5a848[(a + 0x100) & 0x3ff] << 9;
+        s = g_243e0[a & 0x3ff] << 9;
+        c = -g_243e0[(a + 0x100) & 0x3ff] << 9;
         p->x = s + o->x;
         p->z = g_title_frame_main_pool->z + c + 0x800000;
         p->angle_72 += 0x22;
-        eng1_interpret_signed_pairs(p);
-        if (p->state == 2 && eng1_2a710(&g_native_pointer_7217c->bounds, p)) {
+        interpret_signed_pairs(p);
+        if (p->state == 2 && box_overlaps_actor(&g_native_pointer_7217c->bounds, p)) {
             eng1_37e30(2);
         }
     } else {
@@ -574,7 +574,7 @@ void eng1_3a610(Actor *p)
         if (a != 0) {
             g_title_object_normal_callbacks[0x3f].init(a);
             select_frame(a, g_spawn_offsets_644f8[i].frame);
-            eng1_interpret_signed_pairs(a);
+            interpret_signed_pairs(a);
             a->owner_128 = p;
             a->script_10c = (long *)(i * 0x400 / 6);
             a->flags |= 0x10000000;
@@ -621,7 +621,7 @@ void eng1_3a7a0(Actor *p)
     p->motion_y_velocity = -0x150000;
     advance_frame(p);
     select_frame(p, random_limit(6));
-    eng1_interpret_signed_pairs(p);
+    interpret_signed_pairs(p);
 }
 
 void eng1_3a810(Actor *p)
@@ -637,7 +637,7 @@ void eng1_3a810(Actor *p)
     p->angle_70 += 0xc;
     p->angle_72 += 2;
     p->angle_74++;
-    eng1_interpret_signed_pairs(p);
+    interpret_signed_pairs(p);
     eng1_39d40(p);
     if (p->y > p->unknown_108) {
         remove_actor(p);
@@ -718,7 +718,7 @@ void eng1_3aa70(Actor *p)
     }
     p->y += p->motion_y_velocity;
     p->angle_74 += 0x14;
-    eng1_interpret_signed_pairs(p);
+    interpret_signed_pairs(p);
     if (g_burst_origin_707e4->x - p->x > 0x12c0000) {
         remove_actor(p);
     }
@@ -747,7 +747,7 @@ void eng1_3ab50(Actor *p)
     }
     p->y += p->motion_y_velocity;
     p->angle_74 += 0x14;
-    eng1_interpret_signed_pairs(p);
+    interpret_signed_pairs(p);
     if (p->x - g_burst_origin_707e4->x > 0x12c0000) {
         remove_actor(p);
     }
@@ -766,7 +766,7 @@ void eng1_3abd0(Actor *p)
 
 void eng1_3ac10(Actor *p)
 {
-    eng1_27410(p);
+    remove_actor_preserving_resource(p);
     if (p->kind == 0x2c) {
         resource_cancel(0x35);
     }
@@ -791,7 +791,7 @@ void eng1_3ac80(Actor *p)
     case 2:
         p->x += 0x60000;
         p->y -= 0x60000;
-        if (eng1_interpret_signed_pairs(p)) {
+        if (interpret_signed_pairs(p)) {
             eng1_3c490(p);
         }
         if (!(g_engine_interface.context_004->tick_038 & 9)) {
@@ -803,25 +803,25 @@ void eng1_3ac80(Actor *p)
         }
         break;
     case 0x2d:
-        if (eng1_interpret_signed_pairs(p)) {
+        if (interpret_signed_pairs(p)) {
             p->state = 2;
             select_frame(p, 2);
-            eng1_interpret_signed_pairs(p);
+            interpret_signed_pairs(p);
         }
         break;
     case 0x35:
-        eng1_interpret_signed_pairs(p);
-        if (eng1_2a710(&g_native_pointer_7217c->bounds, p)) {
+        interpret_signed_pairs(p);
+        if (box_overlaps_actor(&g_native_pointer_7217c->bounds, p)) {
             play_sound(0x627b, p);
             p->state = 0x2d;
             select_frame(p, 1);
-            eng1_interpret_signed_pairs(p);
+            interpret_signed_pairs(p);
         }
         break;
     default:
         p->x += 0x60000;
         p->y -= 0x60000;
-        eng1_interpret_signed_pairs(p);
+        interpret_signed_pairs(p);
         break;
     }
     if (eng1_native_code_target_002aa30(p, 0x200, 0x200)) {
@@ -839,17 +839,17 @@ void eng1_3adc0(Actor *p)
     }
     switch (p->state) {
     case 0x35:
-        eng1_interpret_signed_pairs(p);
-        if (eng1_2a710(&g_native_pointer_7217c->bounds, p)) {
+        interpret_signed_pairs(p);
+        if (box_overlaps_actor(&g_native_pointer_7217c->bounds, p)) {
             play_sound(0x627b, p);
             p->state = 0x2d;
             select_frame(p, 1);
-            eng1_interpret_signed_pairs(p);
+            interpret_signed_pairs(p);
             p->unknown_108 = 0x78;
         }
         break;
     case 0x2d:
-        eng1_interpret_signed_pairs(p);
+        interpret_signed_pairs(p);
         if (--p->unknown_108 == 0x10) {
             g_dispatch_key_7286c = 0xf8;
             g_dispatch_setting_4d858 = 0x80;
@@ -980,7 +980,7 @@ void eng1_3b190(Actor *p)
         p->motion_y_rate = p->motion_z_velocity = p->motion_z_rate = 0;
     advance_frame(p);
     select_frame(p, 0);
-    eng1_interpret_signed_pairs(p);
+    interpret_signed_pairs(p);
     p->limit_0e0 = 0;
 }
 
@@ -1013,7 +1013,7 @@ void eng1_3b200(Actor *p)
         p->state = 0x23;
         p->motion_y_velocity = 0;
         select_frame(p, 1);
-        eng1_interpret_signed_pairs(p);
+        interpret_signed_pairs(p);
         owner = p->owner_128;
         if (owner->group_120->count == 1) {
             eng1_3c460(p);
@@ -1038,28 +1038,28 @@ void eng1_3b310(Actor *p)
         eng1_3c5c0(p);
         /* fall through */
     case 2:
-        eng1_interpret_signed_pairs(p);
+        interpret_signed_pairs(p);
         eng1_3b200(p);
         break;
     case 0x4f:
         p->unknown_108 += 8;
-        p->x = p->owner_128->x + (g_sine_table_5a848[(p->unknown_108 + 0x100) & 0x3ff] << 8);
-        p->y = p->owner_128->y - (g_sine_table_5a848[p->unknown_108 & 0x3ff] << 8);
-        eng1_interpret_signed_pairs(p);
+        p->x = p->owner_128->x + (g_243e0[(p->unknown_108 + 0x100) & 0x3ff] << 8);
+        p->y = p->owner_128->y - (g_243e0[p->unknown_108 & 0x3ff] << 8);
+        interpret_signed_pairs(p);
         eng1_3b200(p);
         break;
     case 0x23:
         p->motion_y_velocity += 0x8000;
         p->y += p->motion_y_velocity;
-        if (eng1_interpret_signed_pairs(p)) {
+        if (interpret_signed_pairs(p)) {
             remove_actor(p);
             return;
         }
         break;
     case 9:
-        if (eng1_interpret_signed_pairs(p)) {
+        if (interpret_signed_pairs(p)) {
             select_frame(p, 0);
-            eng1_interpret_signed_pairs(p);
+            interpret_signed_pairs(p);
             p->state = 2;
         }
         eng1_3b200(p);
@@ -1071,7 +1071,7 @@ void eng1_3b310(Actor *p)
         }
         break;
     default:
-        eng1_interpret_signed_pairs(p);
+        interpret_signed_pairs(p);
         eng1_3b200(p);
         break;
     }
@@ -1298,7 +1298,7 @@ void eng1_3ba00(Actor *p)
     if (--p->unknown_108 < 0) {
         switch (*p->script_10c++) {
         case 0:
-            eng1_27410(p);
+            remove_actor_preserving_resource(p);
             return;
         case 2:
             a = spawn_normal(g_burst_origin_707e4->x + 0x12c0000, g_burst_origin_707e4->y,
@@ -1351,7 +1351,7 @@ void eng1_3bbe0(Actor *p)
 
 void eng1_3bc00(Actor *p)
 {
-    if (eng1_interpret_word_stream(p))
+    if (interpret_word_stream(p))
         remove_actor_variant(p);
 }
 
@@ -1372,7 +1372,7 @@ void eng1_3bc20(Actor *p)
     p->motion_x_velocity = 0;
     advance_frame(p);
     select_frame(p, 0);
-    eng1_interpret_signed_pairs(p);
+    interpret_signed_pairs(p);
     p->limit_0e0 = 0;
     p->state = 0x37;
 }
@@ -1400,7 +1400,7 @@ void eng1_3bcb0(Actor *p)
     p->flags &= ~0x200;
     p->motion_y_velocity = 0;
     select_frame(p, 2);
-    eng1_interpret_signed_pairs(p);
+    interpret_signed_pairs(p);
     p->state = 0x24;
     if (--p->hits <= 0) {
         eng1_131c0(p->x, p->y, p->z, 0x24a);
@@ -1424,7 +1424,7 @@ void eng1_3bde0(Actor *p)
     case 2:
         eng1_3c5c0(p);
     case 0x22:
-        eng1_interpret_signed_pairs(p);
+        interpret_signed_pairs(p);
         eng1_3bcb0(p);
         eng1_3bdc0(p);
         break;
@@ -1433,7 +1433,7 @@ void eng1_3bde0(Actor *p)
             g_player_cruise_707e8 += 0x1111;
         p->motion_y_velocity += 0x8000;
         p->y += p->motion_y_velocity;
-        eng1_interpret_signed_pairs(p);
+        interpret_signed_pairs(p);
         if (p->y - g_burst_origin_707e4->y > 0x12c0000) {
             g_player_cruise_707e8 = 0x40000;
             remove_actor(p);
@@ -1445,7 +1445,7 @@ void eng1_3bde0(Actor *p)
         break;
     case 0x37:
         p->x = g_burst_origin_707e4->x + 0x1100000;
-        eng1_interpret_signed_pairs(p);
+        interpret_signed_pairs(p);
         g_player_cruise_707e8 -= 0x888;
         if (g_player_cruise_707e8 < 0x20000) {
             p->state = 0x15;
@@ -1454,12 +1454,12 @@ void eng1_3bde0(Actor *p)
         break;
     case 0x15:
         p->x = g_burst_origin_707e4->x + 0x1100000;
-        eng1_interpret_signed_pairs(p);
+        interpret_signed_pairs(p);
         g_player_cruise_707e8 -= 0x888;
         if (g_player_cruise_707e8 < 0) {
             g_player_cruise_707e8 = 0;
             select_frame(p, 0);
-            eng1_interpret_signed_pairs(p);
+            interpret_signed_pairs(p);
             p->state = 0x50;
         }
         break;
@@ -1472,20 +1472,20 @@ void eng1_3bde0(Actor *p)
             p->script_10c = g_script_651f8;
             p->limit_0e0 = 1;
         }
-        eng1_interpret_signed_pairs(p);
+        interpret_signed_pairs(p);
         break;
     case 0x51:
-        eng1_interpret_signed_pairs(p);
+        interpret_signed_pairs(p);
         eng1_3bcb0(p);
         eng1_3bdc0(p);
         break;
     case 0x24:
-        if (eng1_interpret_signed_pairs(p)) {
+        if (interpret_signed_pairs(p)) {
             p->script_10c = g_script_652e8;
             p->limit_0e0 = 1;
             p->state = 2;
             select_frame(p, 0);
-            eng1_interpret_signed_pairs(p);
+            interpret_signed_pairs(p);
         }
         break;
     }
@@ -1501,22 +1501,22 @@ void eng1_3c070(Actor *p)
 {
     switch (p->state) {
     case 2:
-        eng1_interpret_signed_pairs(p);
-        if (g_pipeline_word_6fec4 && eng1_2a710((Bounds *)&g_actor_pipeline_storage_71440.byte_cells[0], p)) {
+        interpret_signed_pairs(p);
+        if (g_pipeline_word_6fec4 && box_overlaps_actor((Bounds *)&g_actor_pipeline_storage_71440.byte_cells[0], p)) {
             p->state = 0x23;
             p->motion_y_velocity = 0;
             select_frame(p, 1);
-            eng1_interpret_signed_pairs(p);
+            interpret_signed_pairs(p);
         }
     case 0x23:
         p->motion_y_velocity += 0x8000;
         p->y += p->motion_y_velocity;
-        if (eng1_interpret_signed_pairs(p)) {
+        if (interpret_signed_pairs(p)) {
             remove_actor(p);
             return;
         }
     }
-    eng1_interpret_signed_pairs(p);
+    interpret_signed_pairs(p);
     if (eng1_native_code_target_002aa30(p, 0x200, 0x200))
         remove_actor(p);
 }
@@ -1593,7 +1593,7 @@ void eng1_3c230(Actor *p)
                 break;
             case 5:
                 select_frame(p, *s++);
-                eng1_interpret_signed_pairs(p);
+                interpret_signed_pairs(p);
                 break;
             case 10:
                 p->state = (unsigned short)*s++;
@@ -1680,7 +1680,7 @@ extern short g_platform_sound_70004;
 void dispatch_engine_2c980(void *p, int dfe, int dtd, int tpage, int tw);
 void eng1_2ca50(void *p);
 int initialize_command_table(unsigned long bytes, unsigned int opcode, unsigned long count);
-int eng1_2a950(Actor *p, int frame);
+int eng1_native_code_target_002a950(Actor *p, int frame);
 int planar_bounds_overlap(Bounds *a, Bounds *b);
 unsigned char eng1_native_code_target_0041fd0(long x);
 void eng1_native_code_target_0041000(Actor *p, int category);
@@ -1732,18 +1732,18 @@ void eng1_3c490(Actor *p)
 void eng1_3c4d0(Actor *p)
 {
     if (g_title_frame_main_pool->state != 0x24 && g_title_frame_main_pool->state != 0x23 &&
-        eng1_2a710(&g_native_pointer_7217c->bounds, p))
+        box_overlaps_actor(&g_native_pointer_7217c->bounds, p))
         eng1_37e30(2);
 }
 
 void eng1_3c510(Actor *p)
 {
-    eng1_2a950(p, 1);
+    eng1_native_code_target_002a950(p, 1);
     p->bounds.min_x += p->x >> 16;
     p->bounds.max_x += p->x >> 16;
     p->bounds.min_y += p->y >> 16;
     p->bounds.max_y += p->y >> 16;
-    eng1_2a950(g_title_frame_main_pool, 1);
+    eng1_native_code_target_002a950(g_title_frame_main_pool, 1);
     g_title_frame_main_pool->bounds.min_x += g_title_frame_main_pool->screen_x;
     g_title_frame_main_pool->bounds.max_x += g_title_frame_main_pool->screen_x;
     g_title_frame_main_pool->bounds.min_y += g_title_frame_main_pool->screen_y;
@@ -1992,7 +1992,7 @@ void eng1_3cb90(Actor *p)
             g_platform_sound_70004 = 0;
         }
     }
-    if (eng1_2a9e0(p, 0x200)) {
+    if (eng1_native_code_target_002a9e0(p, 0x200)) {
         RemoveFxIdLinks_7f8e(0x5f, 0);
         g_platform_sound_70004 = 0;
         remove_actor(p);
@@ -2141,7 +2141,7 @@ void eng1_3cf90(Actor *p)
             g_platform_sound_70004 = 0;
         }
     }
-    if (eng1_2a9e0(p, 0x200))
+    if (eng1_native_code_target_002a9e0(p, 0x200))
         remove_actor(p);
 }
 
@@ -2247,9 +2247,9 @@ void eng1_3d440(Actor *p)
                 if (a)
                     a->unknown_026 = h;
             } else if (a->kind == 0x3a) {
-                a->x = g_sine_table_5a848[angle & 0x3ff] * 240 + x;
-                a->z = g_sine_table_5a848[(angle + 0x100) & 0x3ff] * 240 + z;
-                a->angle_74 = (g_sine_table_5a848[(angle - 0x200) & 0x3ff] << 8) >> 16;
+                a->x = g_243e0[angle & 0x3ff] * 240 + x;
+                a->z = g_243e0[(angle + 0x100) & 0x3ff] * 240 + z;
+                a->angle_74 = (g_243e0[(angle - 0x200) & 0x3ff] << 8) >> 16;
                 if (!a->parameter) {
                     angle &= 0x3ff;
                     if (z < 0x800000 && angle > 0x1f8 && angle < 0x208) {
@@ -2272,7 +2272,7 @@ void eng1_3d440(Actor *p)
             g_platform_sound_70004 = 0;
         }
     }
-    if (eng1_2a9e0(p, 0x200))
+    if (eng1_native_code_target_002a9e0(p, 0x200))
         remove_actor(p);
 }
 
@@ -2398,7 +2398,7 @@ void eng1_3d930(Actor *p)
             g_platform_sound_70004 = 0;
         }
     }
-    if (eng1_2a9e0(p, 0x200))
+    if (eng1_native_code_target_002a9e0(p, 0x200))
         remove_actor(p);
 }
 
@@ -2467,11 +2467,11 @@ void eng1_3dcd0(Actor *p)
     } else {
         p->unknown_030 = (p->unknown_030 + 8) & 0x3ff;
     }
-    s = (short)((g_sine_table_5a848[p->unknown_030 & 0x3ff] << 8) >> 16);
+    s = (short)((g_243e0[p->unknown_030 & 0x3ff] << 8) >> 16);
     delta = p->unknown_032 - s;
     p->unknown_032 = s;
-    dx = g_sine_table_5a848[s & 0x3ff] * 320;
-    dy = g_sine_table_5a848[(s + 0x100) & 0x3ff] * 320;
+    dx = g_243e0[s & 0x3ff] * 320;
+    dy = g_243e0[(s + 0x100) & 0x3ff] * 320;
     p->saved_z = p->x;
     p->x = p->saved_x + dx;
     p->y = p->saved_y + dy;
@@ -2570,7 +2570,7 @@ void eng1_3dcd0(Actor *p)
             g_platform_sound_70004 = 0;
         }
     }
-    if (eng1_2a9e0(p, 0x200))
+    if (eng1_native_code_target_002a9e0(p, 0x200))
         remove_actor(p);
 }
 
@@ -2579,7 +2579,7 @@ void eng1_3e160(Actor *p)
     unsigned long hit;
     int n;
 
-    eng1_interpret_signed_pairs(p);
+    interpret_signed_pairs(p);
     if (p->state != 9) {
         if (!p->lifetime && (hit = eng1_26de0(p)) != 0) {
             if (hit == 0x80) {
@@ -2622,7 +2622,7 @@ void eng1_3e280(Actor *p)
     unsigned long hit;
     int n;
 
-    eng1_interpret_signed_pairs(p);
+    interpret_signed_pairs(p);
     if (p->state != 9) {
         if (!p->lifetime && (hit = eng1_26de0(p)) != 0) {
             if (hit == 0x80) {
@@ -2644,7 +2644,7 @@ void eng1_3e280(Actor *p)
             select_frame(p, 0xb);
             p->state = 9;
             g_eng1_control_70f0e++;
-        } else if (eng1_2a710(&g_native_pointer_7217c->bounds, p)) {
+        } else if (box_overlaps_actor(&g_native_pointer_7217c->bounds, p)) {
             eng1_native_code_target_00266a0(p, 1, 0);
             g_eng1_control_70ef0++;
         }
@@ -2670,7 +2670,7 @@ void eng1_3e3d0(Actor *p)
     short v;
     short z;
 
-    eng1_interpret_signed_pairs(p);
+    interpret_signed_pairs(p);
     apply_frame_motion_3d(p);
     if (p->unknown_11e >= 0) {
         v = ((Step3D *)p->steps)[p->unknown_0f4].z;
@@ -2718,7 +2718,7 @@ void eng1_3e3d0(Actor *p)
             g_eng1_control_70f0e++;
         }
     }
-    if (!p->lifetime && eng1_2a710(&g_native_pointer_7217c->bounds, p)) {
+    if (!p->lifetime && box_overlaps_actor(&g_native_pointer_7217c->bounds, p)) {
         eng1_native_code_target_00266a0(p, 1, 0);
         g_eng1_control_70ef0 += 3;
     }
@@ -2759,7 +2759,7 @@ int eng1_2c090(long x0, long y0, long x1, long y1);
 long grid_scan_20b50(long x, long y, long z, int group);
 void measure_xz_vector(FixedPosition *a, FixedPosition *b, RelativeMeasure *m);
 void measure_relative_vector(FixedPosition *a, FixedPosition *b, RelativeMeasure *m);
-void eng1_2ad70(FixedPosition *a, Actor *p, RelativeMeasure *m);
+void eng1_native_code_target_002ad70(FixedPosition *a, Actor *p, RelativeMeasure *m);
 unsigned short lookup_cosine_phase(int x, int y);
 int eng1_26cd0(Actor *p);
 void eng1_41da0(Actor *p);
@@ -2770,7 +2770,7 @@ void advance_object_motion(Actor *p);
 int point_in_box_2a810(long x, long y, long z, Bounds *b);
 unsigned long dispatch_local_2a170(long x, long y, long z, int profile);
 void eng1_30380(Actor *p, int kind);
-int eng1_29e20(Actor *p);
+int land_on_support(Actor *p);
 int eng1_2a660(Actor *a, Actor *b);
 void detach_attachment(Actor *p);
 Actor *spawn_kind(unsigned long x, unsigned long y, unsigned long z, unsigned long kind);
@@ -2794,7 +2794,7 @@ void eng1_3e5d0(Actor *p)
     unsigned long hit;
     int n;
 
-    eng1_interpret_signed_pairs(p);
+    interpret_signed_pairs(p);
     if (p->state != 9) {
         if (p->parameter)
             p->parameter--;
@@ -2820,7 +2820,7 @@ void eng1_3e5d0(Actor *p)
                     g_eng1_control_70f0e++;
                 }
             }
-            if (!p->lifetime && eng1_2a710(&g_native_pointer_7217c->bounds, p)) {
+            if (!p->lifetime && box_overlaps_actor(&g_native_pointer_7217c->bounds, p)) {
                 eng1_native_code_target_00266a0(p, 1, 0);
                 g_eng1_control_70ef0++;
             }
@@ -2854,7 +2854,7 @@ void eng1_3e770(Actor *p)
     unsigned long hit;
     long d;
 
-    eng1_interpret_signed_pairs(p);
+    interpret_signed_pairs(p);
     if (p->state < 9 && (hit = eng1_26de0(p)) != 0) {
         if (hit == 0x80) {
             if (eng1_19b40(~g_native_word_72168 & 0x5f))
@@ -2902,10 +2902,10 @@ void eng1_3e770(Actor *p)
     case 0x13:
         p->y -= 0x20000;
         if (eng1_native_code_target_002aa30(p, 0x80, 0x40))
-            eng1_27410(p);
+            remove_actor_preserving_resource(p);
         break;
     }
-    if (eng1_2a9e0(p, 0x200))
+    if (eng1_native_code_target_002a9e0(p, 0x200))
         remove_actor(p);
 }
 
@@ -2998,7 +2998,7 @@ void eng1_3ebc0(Actor *p)
     p->flags |= 0x100000;
     p->unknown_0d8 = 1;
     p->state = 0;
-    eng1_native_code_target_002a290(p);
+    snap_to_ground(p);
     p->counter_021 = eng1_native_code_target_0041fd0(p->x);
     p->sprite = 0x35;
     p->state = g_eng1_classifier_rows_65678[p->counter_021].unknown_0a;
@@ -3034,7 +3034,7 @@ void eng1_3ecb0(Actor *p)
         g_eng1_control_actor_70ef8 = p;
     g_eng1_classifier_rows_65678[p->counter_021].unknown_0a = p->state;
     if (p->control_025 & 1) {
-        eng1_native_code_target_002a290(p);
+        snap_to_ground(p);
     } else {
         dy = 0;
         if (p->state == 3) {
@@ -3060,7 +3060,7 @@ void eng1_3ecb0(Actor *p)
             }
         }
     }
-    if (eng1_2a9e0(p, 0x200) && p->counter_021 != g_eng1_control_70f0c)
+    if (eng1_native_code_target_002a9e0(p, 0x200) && p->counter_021 != g_eng1_control_70f0c)
         remove_actor(p);
 }
 
@@ -3070,7 +3070,7 @@ void eng1_3edf0(Actor *p)
     p->flags |= 0x100000;
     p->unknown_0d8 = 1;
     p->state = 0;
-    eng1_native_code_target_002a290(p);
+    snap_to_ground(p);
     p->direction_y = 0xff;
     p->scale = 0x300;
     p->motion_y_target = 0x130000;
@@ -3096,7 +3096,7 @@ void eng1_3eec0(Actor *p)
         g_eng1_control_actor_70ef8 = p;
     g_eng1_classifier_rows_65678[p->counter_021].unknown_0a = p->state;
     if (p->control_025 & 1) {
-        eng1_native_code_target_002a290(p);
+        snap_to_ground(p);
     } else {
         switch (p->state) {
         case 1:
@@ -3131,7 +3131,7 @@ void eng1_3eec0(Actor *p)
             }
         }
     }
-    if (eng1_2a9e0(p, 0x200))
+    if (eng1_native_code_target_002a9e0(p, 0x200))
         remove_actor(p);
 }
 
@@ -3163,7 +3163,7 @@ void eng1_3f140(Actor *p)
     p->flags |= 0x100200;
     p->unknown_0d8 = 2;
     p->sprite = 0x41;
-    eng1_native_code_target_002a290(p);
+    snap_to_ground(p);
     p->state = 0;
     p->angle_72 = random_limit(0x100) - 0x80;
     p->hits = 3;
@@ -3181,7 +3181,7 @@ void eng1_3f1c0(Actor *p)
     Actor *a;
 
     if (p->control_025 & 1) {
-        eng1_native_code_target_002a290(p);
+        snap_to_ground(p);
     } else {
         if (p->hits)
             p->hits--;
@@ -3217,8 +3217,8 @@ void eng1_3f1c0(Actor *p)
             if (abs(p->angle_72 - angle) < 0xc && !p->hits && !eng1_sim_state_72110) {
                 a = spawn_at_group_300c0(p->x, p->y - 0x200000, p->z, 0x4028, 0);
                 if (a) {
-                    a->motion_x_target = g_sine_table_5a848[angle & 0x3ff] << 5;
-                    a->motion_z_target = g_sine_table_5a848[(angle + 0x100) & 0x3ff] << 5;
+                    a->motion_x_target = g_243e0[angle & 0x3ff] << 5;
+                    a->motion_z_target = g_243e0[(angle + 0x100) & 0x3ff] << 5;
                     a->motion_x_velocity = a->motion_x_target;
                     a->motion_z_velocity = a->motion_z_target;
                     p->hits = 0x14;
@@ -3244,19 +3244,19 @@ void eng1_3f1c0(Actor *p)
                 if (p->hits < 0) {
                     LinkedSoundFx_6da0(0xc05a, p);
                     eng1_41da0(p);
-                    eng1_27410(p);
+                    remove_actor_preserving_resource(p);
                     return;
                 }
             }
             if (eng1_26cd0(p)) {
                 eng1_41da0(p);
                 LinkedSoundFx_6da0(0xc05a, p);
-                eng1_27410(p);
+                remove_actor_preserving_resource(p);
                 return;
             }
         }
     }
-    if (eng1_2a9e0(p, 0x200))
+    if (eng1_native_code_target_002a9e0(p, 0x200))
         remove_actor(p);
 }
 
@@ -3266,7 +3266,7 @@ void eng1_3f460(Actor *p)
     p->flags |= 0x100200;
     p->unknown_0d8 = 2;
     p->sprite = 4;
-    eng1_native_code_target_002a290(p);
+    snap_to_ground(p);
     p->state = 0;
     p->angle_70 = -0x100;
 }
@@ -3278,7 +3278,7 @@ void eng1_3f4b0(Actor *p)
     int n;
 
     if (p->control_025 & 1) {
-        eng1_native_code_target_002a290(p);
+        snap_to_ground(p);
     } else {
         switch (p->state) {
         case 0:
@@ -3315,19 +3315,19 @@ void eng1_3f4b0(Actor *p)
                 if (p->hits <= 0) {
                     LinkedSoundFx_6da0(0xc05a, p);
                     eng1_41da0(p);
-                    eng1_27410(p);
+                    remove_actor_preserving_resource(p);
                     return;
                 }
             }
             if (eng1_26cd0(p)) {
                 eng1_41da0(p);
                 LinkedSoundFx_6da0(0xc05a, p);
-                eng1_27410(p);
+                remove_actor_preserving_resource(p);
                 return;
             }
         }
     }
-    if (eng1_2a9e0(p, 0x200))
+    if (eng1_native_code_target_002a9e0(p, 0x200))
         remove_actor(p);
 }
 
@@ -3377,7 +3377,7 @@ void eng1_3f720(Actor *p)
 
     if (g_switch_masks_70008[p->unknown_097] == 0xffff) {
         eng1_native_code_target_002ae50(p);
-        if (eng1_2a9e0(p, 0x200))
+        if (eng1_native_code_target_002a9e0(p, 0x200))
             remove_actor(p);
         return;
     }
@@ -3404,7 +3404,7 @@ void eng1_3f720(Actor *p)
         }
     }
     eng1_native_code_target_002ae50(p);
-    if (eng1_2a9e0(p, 0x200))
+    if (eng1_native_code_target_002a9e0(p, 0x200))
         remove_actor(p);
 }
 
@@ -3414,7 +3414,7 @@ void eng1_3f8d0(Actor *p)
     int n;
 
     if (p->control_025 & 1) {
-        eng1_native_code_target_002a290(p);
+        snap_to_ground(p);
         return;
     }
     switch (p->state) {
@@ -3498,7 +3498,7 @@ void eng1_3fb00(Actor *p)
 {
     unsigned long cell;
 
-    eng1_interpret_word_stream(p);
+    interpret_word_stream(p);
     if ((p->status_01f & 2) && !p->sound_06c)
         LinkedSoundFx_6da0((random_limit(3) + 0x57) | 0x5800, p);
     advance_object_motion(p);
@@ -3610,8 +3610,8 @@ void eng1_3ff30(Actor *p)
 
     flags = 5;
     child = p->link_130;
-    eng1_interpret_signed_pairs(p);
-    eng1_2ad70((FixedPosition *)g_native_pointer_7217c, p, &m);
+    interpret_signed_pairs(p);
+    eng1_native_code_target_002ad70((FixedPosition *)g_native_pointer_7217c, p, &m);
     switch (p->state) {
     case 0:
         break;
@@ -3664,7 +3664,7 @@ void eng1_3ff30(Actor *p)
         if (!p->direction_y) {
             if (child && child->unknown_114 < 3)
                 select_frame(child, 6);
-            if (eng1_29e20(p)) {
+            if (land_on_support(p)) {
                 p->y &= 0xffff0000;
                 p->motion_y_velocity = 0;
                 p->motion_y_target = 0;
@@ -3745,7 +3745,7 @@ void eng1_3ff30(Actor *p)
             }
         }
         if (!p->lifetime) {
-            if (eng1_2a710(&g_native_pointer_7217c->bounds, p)) {
+            if (box_overlaps_actor(&g_native_pointer_7217c->bounds, p)) {
                 eng1_native_code_target_00266a0(p, 3, 0);
                 p->direction_x = ~p->direction_x;
                 p->direction_z = ~p->direction_z;

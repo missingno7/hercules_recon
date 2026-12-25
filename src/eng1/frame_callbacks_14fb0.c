@@ -7,10 +7,10 @@ typedef char frame_callback_word_is_16[(sizeof(unsigned short) == 2) ? 1 : -1];
 typedef char frame_callback_pointer_is_32[(sizeof(Actor *) == 4) ? 1 : -1];
 
 extern void __cdecl reset_frame_state(Actor *actor);
-extern int __cdecl eng1_interpret_word_stream(Actor *actor);
+extern int __cdecl interpret_word_stream(Actor *actor);
 extern int __cdecl remove_actor(Actor *actor);
 extern int __cdecl release_actor(Actor *actor);
-extern int __cdecl eng1_2a9e0(Actor *actor, int margin);
+extern int __cdecl eng1_native_code_target_002a9e0(Actor *actor, int margin);
 
 void __cdecl eng1_native_code_target_014fb0(Actor *actor)
 {
@@ -20,14 +20,14 @@ void __cdecl eng1_native_code_target_014fb0(Actor *actor)
     *(unsigned short *)((unsigned char *)actor + 0x4a) = 0x80;
     *(unsigned int *)((unsigned char *)actor + 0x04) += 0xc0000;
     reset_frame_state(actor);
-    eng1_interpret_word_stream(actor);
+    interpret_word_stream(actor);
 }
 
 void __cdecl eng1_native_code_target_015000(Actor *actor)
 {
-    if (eng1_2a9e0(actor, 0x140))
+    if (eng1_native_code_target_002a9e0(actor, 0x140))
         remove_actor(actor);
-    eng1_interpret_word_stream(actor);
+    interpret_word_stream(actor);
 }
 
 void __cdecl eng1_native_code_target_015030(Actor *actor)
@@ -35,12 +35,12 @@ void __cdecl eng1_native_code_target_015030(Actor *actor)
     *(unsigned int *)((unsigned char *)actor + 0x50) = 0x802;
     *(unsigned char *)((unsigned char *)actor + 0x22) = 2;
     reset_frame_state(actor);
-    eng1_interpret_word_stream(actor);
+    interpret_word_stream(actor);
 }
 
 void __cdecl eng1_native_code_target_015060(Actor *actor)
 {
-    if (eng1_2a9e0(actor, 0x140))
+    if (eng1_native_code_target_002a9e0(actor, 0x140))
         release_actor(actor);
-    eng1_interpret_word_stream(actor);
+    interpret_word_stream(actor);
 }

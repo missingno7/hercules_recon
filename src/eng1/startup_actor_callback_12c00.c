@@ -12,7 +12,7 @@
 extern void __cdecl reset_frame_state(Actor *actor);
 extern Actor *__cdecl action_spawn_27d40(Actor *actor, unsigned long action);
 extern int __cdecl release_actor(Actor *actor);
-extern void __cdecl eng1_native_code_target_002a290(Actor *actor);
+extern void __cdecl snap_to_ground(Actor *actor);
 /* Native 0x12d10 pushes the actor pointer to this unresolved callee. */
 extern void __cdecl eng1_native_code_target_000ef10(Actor *actor);
 extern unsigned short g_eng1_config_word_pool_533c8[282];

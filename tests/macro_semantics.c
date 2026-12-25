@@ -2,7 +2,7 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>
-#include "../src/shared/macro_actor.c"
+#include "macro_actor_view.h"
 
 #define LAYOUT(name, expression) typedef char name[(expression) ? 1 : -1]
 LAYOUT(actor_kind, offsetof(Actor,kind)==0x2e);
@@ -24,7 +24,8 @@ Asset16 *g_actor_pool_normal_kinds;
 Callback8 *g_middle_dispatch, *g_pool_alternate_dispatch;
 Callback12 *g_title_object_normal_callbacks;
 Actor *g_scene_anchor;
-unsigned long g_tag_list[4];
+long g_actor_pipeline_storage_71440[0x230];
+#define TAGGED (g_actor_pipeline_storage_71440 + 0x280 / 4)
 static unsigned short words[10], *words_pointer=words;
 static int allocation_fails, route, refreshed;
 static Actor *released, *buffer_released;
@@ -35,11 +36,35 @@ static unsigned checks, failures;
 unsigned short **allocate_command(unsigned int opcode)
 { CHECK(opcode==0x3781); return allocation_fails ? 0 : &words_pointer; }
 void release_actor(Actor *p) { released=p; }
-void release_buffer(Actor *p) { buffer_released=p; }
-void refresh_actor(Actor *p) { CHECK(p->frame_ticks==0 && p->frame_state==0); ++refreshed; }
+void RemoveFxLinksKeep_7cde(Actor *p) { buffer_released=p; }
+void interpret_word_stream(Actor *p) { CHECK(p->frame_ticks==0 && p->frame_state==0); ++refreshed; }
 static void special(Actor *p) { route=1; p->frame_ticks=22; }
 static void alternate(Actor *p) { route=2; p->frame_ticks=23; }
 static void normal(Actor *p) { route=3; p->frame_ticks=24; }
+
+static void test_unlink(void)
+{
+    Actor left, item, right; unsigned mask;
+    for (mask=0; mask<4; ++mask) {
+        memset(&left,0,sizeof(left)); memset(&item,0,sizeof(item)); memset(&right,0,sizeof(right));
+        left.next_chain=&item; right.prev_chain=&item;
+        item.prev_chain=(mask&1) ? &left : 0; item.next_chain=(mask&2) ? &right : 0;
+        unlink_12c(&item);
+        CHECK(left.next_chain==((mask&1) ? item.next_chain : &item));
+        CHECK(right.prev_chain==((mask&2) ? item.prev_chain : &item));
+        /* This function keeps its own links; the other unlink clears them. */
+        CHECK(item.prev_chain==((mask&1) ? &left : 0) && item.next_chain==((mask&2) ? &right : 0));
+        left.next_scene=&item; right.prev_scene=&item; item.flags=0x100;
+        item.prev_scene=(mask&1) ? &left : 0; item.next_scene=(mask&2) ? &right : 0;
+        unlink_0e4(&item);
+        CHECK(left.next_scene==((mask&1) ? ((mask&2) ? &right : 0) : &item));
+        CHECK(right.prev_scene==((mask&2) ? ((mask&1) ? &left : 0) : &item));
+        CHECK(!item.prev_scene && !item.next_scene && item.flags==0x100);
+    }
+    item.prev_scene=&left; item.next_scene=&right; left.next_scene=&item; right.prev_scene=&item; item.flags=0x80000;
+    unlink_0e4(&item);
+    CHECK(item.prev_scene==&left && item.next_scene==&right && left.next_scene==&item && right.prev_scene==&item && item.flags==0x80000);
+}
 
 int main(void)
 {
@@ -93,10 +118,11 @@ int main(void)
     unlink_0e4(&p); CHECK(a.next_scene==&b && b.prev_scene==&a && !p.next_scene && !p.prev_scene);
     p.flags=0x80000; CHECK(insert_scene(&p,&a)==0);
     a.tag=17; b.tag=255; c.tag=42;
-    g_tag_list[0]=3; g_tag_list[1]=(unsigned long)&a; g_tag_list[2]=(unsigned long)&b; g_tag_list[3]=(unsigned long)&c;
+    TAGGED[0]=3; TAGGED[1]=(long)&a; TAGGED[2]=(long)&b; TAGGED[3]=(long)&c;
     CHECK(find_tag(17)==&a && find_tag(255)==&b && find_tag(42)==&c);
     CHECK(find_tag(256)==0 && find_tag(-1)==0);
-    g_tag_list[0]=0; CHECK(find_tag(17)==0);
+    TAGGED[0]=0; CHECK(find_tag(17)==0);
+    test_unlink();
     printf("%u semantic checks; %u failures\n",checks,failures);
     return failures ? 1 : 0;
 }

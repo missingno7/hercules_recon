@@ -2,10 +2,10 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>
-#include "../src/shared/motion.c"
-#include "../src/shared/relative.c"
-#include "../src/shared/frame_motion.c"
-#include "../src/shared/bounds.c"
+#include "motion_view.h"
+#include "relative_view.h"
+#include "frame_motion_view.h"
+#include "bounds_view.h"
 
 #define LAYOUT(name, expression) typedef char name[(expression) ? 1 : -1]
 LAYOUT(target_position, offsetof(MovingObject, target_x) == 0xd8);

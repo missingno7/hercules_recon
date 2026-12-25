@@ -327,7 +327,7 @@ extern short g_eng3_adjust_y_40642;
 extern short g_eng3_adjust_z_40644;
 
 extern void eng3_slot_2b8(long a, long b);
-extern long eng3_1b2e0(long x, long y, short z, int layer);
+extern long grid_scan_20b50(long x, long y, short z, int layer);
 extern int eng3_1b650(short *bounds, int id, int mode, long x);
 
 /* track rebuild: layer count byte of the map object, allocator wrappers */
@@ -1409,7 +1409,7 @@ void eng3_222c0(void)
             g_eng3_camera_y_405e4 = (g_eng3_actor_431d4->y >> 16) + adj;
         }
     }
-    h = eng3_1b2e0(g_eng3_camera_x_405e0 - ((g_engine_interface.context->level == 8) << 7),
+    h = grid_scan_20b50(g_eng3_camera_x_405e0 - ((g_engine_interface.context->level == 8) << 7),
         g_eng3_camera_y_405e4 - 0x14, (short)g_eng3_camera_z_405e8, g_special_frame_index) >> 16;
     if (h != 0x7fff)
         g_eng3_camera_y_405e4 -= h;

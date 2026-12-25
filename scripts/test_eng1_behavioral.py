@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-import actor_pool_slice
+import unit_slice
 from match import DEFAULT_TOOLCHAIN, digest, verify_toolchain
 
 def context(source, seen=None):
@@ -42,7 +42,7 @@ def run(output, wrapper_fixture):
                                      'tests/eng1_classifier_child_spy_alias.c',
                                      'src/eng1/actor_control_tables.c',
                                      'src/eng1/actor_position_classifier_41fd0.c',
-                                     'src/shared/frame_state.c'],
+                                     'src/shared/actor_unit.c'],
         'entry': ['tests/eng1_entry_semantics.c', 'src/eng1/entry.c',
                   'src/shared/engine_interface_storage.c'],
         'host_wrappers': [str(wrapper_fixture), 'src/eng1/host_wrappers.c'],
@@ -57,7 +57,7 @@ def run(output, wrapper_fixture):
         'mesh_traversal': ['tests/eng1_mesh_traversal.c'],
         'color': ['tests/eng1_color_semantics.c'],
         'program_interpreters': ['tests/eng1_program_interpreters.c',
-                                 'src/eng1/interpreters.c', 'src/shared/frame_state.c'],
+                                 'src/eng1/interpreters.c', 'src/shared/actor_unit.c'],
         'raw_rng_callback': ['tests/eng1_raw_rng_callback.c', 'src/eng1/host_control_wrappers.c'],
         'default_callbacks': ['tests/eng1_default_callback_semantics.c',
                               'src/eng1/eng1_default_callbacks.c',
@@ -76,7 +76,7 @@ def run(output, wrapper_fixture):
         'pool_startup_initializers': ['tests/eng1_pool_startup_initializers.c', 'src/shared/actor_pools.cpp'],
         'resource_rebind': ['tests/resource_rebind_semantics.c'],
         'worklist_factories': ['tests/eng1_worklist_factory_spies.c', 'src/eng1/worklist_factories.c', 'src/eng1/worklist_read_guards.c', 'src/shared/actor_pools.cpp'],
-        'command_table': ['tests/eng1_command_table.c', 'src/eng1/command_table.c', 'src/eng1/command_table_storage.c', 'src/eng1/engine_file_bridge.c', 'src/shared/engine_interface_storage.c'],
+        'command_table': ['tests/eng1_command_table.c', 'src/shared/actor_pools.cpp', 'src/eng1/command_table_storage.c', 'src/eng1/engine_file_bridge.c', 'src/shared/engine_interface_storage.c'],
         'forest_entry': ['tests/eng1_forest_entry.c', 'src/eng1/forest_entry.c', 'src/eng1/forest_entry_state_data.c', 'src/eng1/forest_entry_words_data.c', 'src/eng1/actor_pipeline_storage.c'],
         'context_dispatch': ['tests/eng1_context_dispatch.c', 'src/eng1/context_dispatch.c'],
         'cold_runtime_setup': ['tests/eng1_cold_runtime_setup.c', 'src/eng1/cold_sequence_setup.c', 'src/eng1/cold_sequence_storage.c', 'src/eng1/engine_fx_reset.c', 'src/eng1/audio_stop_wrapper.c', 'src/eng1/runtime_storage.c', 'src/eng1/actor_control_cells.c', 'src/shared/engine_fx_storage.c', 'src/eng1/host_wrappers.c'],
@@ -91,8 +91,8 @@ def run(output, wrapper_fixture):
     initial_sources = ['tests/eng1_initial_guard_owner_spies.c', 'src/eng1/initial_read_guards.c', 'src/eng1/initial_custom_roots.c', 'src/eng1/initial_motion_roots.c', 'src/eng1/initial_unreadable_identities.c', 'src/eng1/forest_entry_words_data.c']
     fixtures['default_callbacks'] += [*initial_sources, 'tests/eng1_custom_data_callback_spies.c']
     fixtures['spatial_effects'] += [*initial_sources, 'tests/eng1_custom_data_callback_spies.c']
-    fixtures['frame_token_setup'] += [*initial_sources, 'tests/eng1_custom_data_callback_spies.c', 'src/shared/frame_motion.c', 'src/eng1/incomplete.c']
-    fixtures['initial_read_guards'] = ['tests/eng1_initial_read_guards.c', *initial_sources, 'src/eng1/frame_token_setup.c', 'src/shared/frame_motion.c']
+    fixtures['frame_token_setup'] += [*initial_sources, 'tests/eng1_custom_data_callback_spies.c', 'src/shared/actor_unit.c', 'src/eng1/incomplete.c']
+    fixtures['initial_read_guards'] = ['tests/eng1_initial_read_guards.c', *initial_sources, 'src/eng1/frame_token_setup.c', 'src/shared/actor_unit.c']
     guard_sources = ['src/eng1/frame_data_config_word_pool.c', 'src/eng1/read_guard.c',
                      'src/eng1/flags_word_programs.c',
                      'src/eng1/provisional_frame_pairs.c',
@@ -103,13 +103,21 @@ def run(output, wrapper_fixture):
     fixtures['program_interpreters'] += ['src/eng1/incomplete.c']
     fixtures['runtime_read_guard'] = ['tests/eng1_runtime_read_guard.c',
                                     'src/eng1/interpreters.c',
-                                    'src/shared/frame_state.c', *guard_sources]
-    fixtures['initial_zero_word_runtime'] = ['tests/eng1_initial_zero_word_runtime.c', 'src/eng1/interpreters.c', 'src/shared/frame_state.c', *guard_sources]
+                                    'src/shared/actor_unit.c', *guard_sources]
+    fixtures['initial_zero_word_runtime'] = ['tests/eng1_initial_zero_word_runtime.c', 'src/eng1/interpreters.c', 'src/shared/actor_unit.c', *guard_sources]
     fixture_flags = {'worklist_factories': ['/DENG1_WORKLIST_GUARD_FIXTURE']}
     startup = ['initialize_normal_actor_pool', 'initialize_middle_actor_pool', 'initialize_alternate_actor_pool']
     initializers = ['initialize_normal_actor', 'initialize_middle_actor', 'initialize_alternate_actor']
+    commands = ['reset_command_table', 'initialize_command_table', 'allocate_command']
     pool_functions = {'pool_startup_spies': startup, 'pool_startup_initializers': startup + initializers,
-                      'worklist_factories': initializers}
+                      'worklist_factories': initializers, 'command_table': commands}
+    frames = ['reset_frame_state', 'advance_frame', 'restart_steps', 'select_frame', 'count_chain', 'append_chain']
+    motions = ['apply_frame_motion_2d', 'apply_frame_motion_3d']
+    unit_functions = {name: {'src/shared/actor_pools.cpp': functions} for name, functions in pool_functions.items()}
+    for name in ('forest_actor_child_source', 'program_interpreters', 'runtime_read_guard', 'initial_zero_word_runtime'):
+        unit_functions[name] = {'src/shared/actor_unit.c': frames}
+    for name in ('frame_token_setup', 'initial_read_guards'):
+        unit_functions[name] = {'src/shared/actor_unit.c': motions}
     reports = []
     for name, names in fixtures.items():
         directory = output / name
@@ -120,8 +128,8 @@ def run(output, wrapper_fixture):
         units = [ROOT / p for p in names]
         if len({p.stem.lower() for p in units}) != len(units):
             raise ValueError('Fixture object basenames collide: ' + name)
-        units = [actor_pool_slice.write(directory, pool_functions[name]) if p == actor_pool_slice.SOURCE else p
-                 for p in units]
+        slices = unit_functions.get(name, {})
+        units = [unit_slice.write(ROOT / p, directory, slices[p]) if p in slices else ROOT / p for p in names]
         inputs = {str(p.relative_to(ROOT)):digest(p.read_bytes())
                   for source in units for p in context(source)}
         executable = directory / 'fixture.exe'

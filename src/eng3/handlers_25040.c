@@ -163,15 +163,15 @@ extern Actor *spawn_middle(long, long, long, int);
 extern Actor *spawn_kind(long, long, long, int);
 extern void select_frame(Actor *, int);
 extern void remove_actor(Actor *);
-extern void eng3_1eeb0(Actor *);
-extern int eng3_1dbc0(Actor *);
+extern void snap_to_ground(Actor *);
+extern int interpret_signed_pairs(Actor *);
 extern int eng3_1b920(Actor *, int);
-extern int eng3_1ec20(Actor *);
+extern int land_on_ground(Actor *);
 extern int dispatch_local_2a170(long, long, long, int);
 extern int eng1_2a660(Actor *, Actor *);
 extern void eng3_19200(void);
 extern ActorGroup *acquire_pending_action_group(void);
-extern Actor *eng3_1f410(ActorGroup *, long, long, long, int, int);
+extern Actor *append_middle_action(ActorGroup *, long, long, long, int, int);
 extern void title_0c330(void *value);
 extern unsigned long title_0c3f0(const char *a, const char *b, void *c, unsigned long d);
 extern void *title_0c450(void **a, unsigned long b, unsigned long c);
@@ -393,7 +393,7 @@ void eng3_25770(Actor *o)
         o->unknown_118->y = o->y;
         o->unknown_118->z = o->z;
     }
-    eng3_1dbc0(o);
+    interpret_signed_pairs(o);
     if (d[0] > 0x400) {
         o->unknown_116 = 0;
         if (o->unknown_118)
@@ -435,7 +435,7 @@ void eng3_259e0(Actor *o)
     }
     if (o->state & 4) {
         o->y += o->unknown_b8;
-        o->unknown_116 = eng3_1ec20(o);
+        o->unknown_116 = land_on_ground(o);
         if (o->unknown_116) {
             o->unknown_c8 = 0;
             child = spawn_normal(o->x, o->y, o->z, 0x2b);
@@ -452,7 +452,7 @@ void eng3_259e0(Actor *o)
         else
             o->z -= o->unknown_c8;
     }
-    eng3_1dbc0(o);
+    interpret_signed_pairs(o);
 }
 
 void eng3_25b00(Actor *o)
@@ -496,7 +496,7 @@ void eng3_25b60(Actor *o)
     o->x = g_focus->x - (((g_engine_interface.sine[a & 0xfff] * 128) >> 12) << 16) + o->unknown_e0;
     o->y = g_focus->y - (((g_engine_interface.sine[(a * 2 - 0x400) & 0xfff] * 32) >> 12) << 16) - 0x400000;
     o->unknown_11e = (a + 0x20) & 0xfff;
-    eng3_1dbc0(o);
+    interpret_signed_pairs(o);
 }
 
 void eng3_25cb0(Actor *o)
@@ -526,7 +526,7 @@ void eng3_25d20(Actor *o)
     o->ticks = 1;
     o->unknown_e0 = 0;
     o->unknown_116 = 0x1e;
-    eng3_1eeb0(o);
+    snap_to_ground(o);
     select_frame(o, 3);
 }
 
@@ -535,7 +535,7 @@ void eng3_25d80(Actor *o)
     short d[6];
 
     vec_diff_fixed_1420((const int *)o, (const int *)g_focus, d);
-    eng3_1dbc0(o);
+    interpret_signed_pairs(o);
     if (o->unknown_e0 == 0 && o->phase == 10) {
         select_frame(o, 2);
         o->phase = 0;
@@ -600,7 +600,7 @@ void eng3_25ec0(Actor *o)
         return;
     o->unknown_120 = group;
     for (i = 0; i < o->unknown_dc; i++) {
-        child = eng3_1f410(group,
+        child = append_middle_action(group,
                            ((dz[i] * o->unknown_11e) << 16) + o->x,
                            dy[i] * (o->unknown_98 << 15) + o->y,
                            dx[i] * (o->unknown_98 << 16) + o->z,
@@ -672,7 +672,7 @@ void eng3_26340(Actor *o)
                 g_title_object_normal_callbacks->method_324(child);
                 child->profile = o->profile;
             }
-            eng3_1dbc0(a);
+            interpret_signed_pairs(a);
             a->x -= a->unknown_ac;
             a->y = (g_engine_interface.sine[(a->unknown_e0 & 0x7ff) * 2] * a->unknown_b8 - 0x40000) << 4;
             a->z = (g_engine_interface.sine[(a->unknown_e0 - 0x400) & 0xfff] * a->unknown_c8) << 4;
@@ -698,7 +698,7 @@ void eng3_26550(Actor *o)
     o->state = 8;
     o->ticks = 1;
     o->unknown_116 = 0x1e;
-    eng3_1eeb0(o);
+    snap_to_ground(o);
     select_frame(o, 3);
     o->unknown_11e = 2;
     if ((o->profile == 3 || o->profile == 4) && o->x > 0x74000000) {
@@ -718,7 +718,7 @@ void eng3_26600(Actor *o)
 
     vec_diff_fixed_1420((const int *)o, (const int *)g_focus, d);
     o->y += -0x8000 - random_limit(0x8000);
-    eng3_1dbc0(o);
+    interpret_signed_pairs(o);
     if (o->state & 8 && o->y < -0x600000) {
         play_sound(0xe28f, o);
         o->state = 2;

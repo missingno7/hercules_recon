@@ -220,7 +220,7 @@ int main(void)
     actor.image_or_program = g_eng1_flag_program_055538;
     actor.frame_ticks = 0;
     actor.frame_state = -1;
-    result = eng1_interpret_word_stream(&actor);
+    result = interpret_word_stream(&actor);
     if (result != 0 || actor.active_command != 0 || actor.frame_ticks != 0)
         return 1;
     eng1_guard_program_read(g_eng1_flag_program_055538, 3, 2U, 2U,
@@ -234,7 +234,7 @@ int main(void)
     actor.frame_state = 3;
     actor.active_command = 0x1234;
     if (setjmp(g_incomplete_escape) == 0) {
-        (void)eng1_interpret_word_stream(&actor);
+        (void)interpret_word_stream(&actor);
         return 2;
     }
     if (!expect_failure(0x55538UL, "index 4") ||
@@ -249,7 +249,7 @@ int main(void)
     actor.frame_state = 32767;
     actor.active_command = 0x4321;
     if (setjmp(g_incomplete_escape) == 0) {
-        (void)eng1_interpret_word_stream(&actor);
+        (void)interpret_word_stream(&actor);
         return 4;
     }
     if (!expect_failure(0x55538UL, "index -32768") ||
@@ -263,7 +263,7 @@ int main(void)
     actor.frame_state = 32767;
     actor.active_command = 0x6789;
     if (setjmp(g_incomplete_escape) == 0) {
-        (void)eng1_interpret_signed_pairs(&actor);
+        (void)interpret_signed_pairs(&actor);
         return 6;
     }
     if (!expect_failure(0x63248UL, "index -32768") ||
@@ -279,7 +279,7 @@ int main(void)
     actor.frame_ticks = 0;
     actor.frame_state = -1;
     if (setjmp(g_incomplete_escape) == 0) {
-        (void)eng1_interpret_animation_triples(&actor);
+        (void)interpret_animation_triples(&actor);
         return 8;
     }
     if (!expect_failure(0x63248UL, "animation-triple opcode/operands"))
@@ -323,7 +323,7 @@ int main(void)
     actor.image_or_program = unknown_program;
     actor.frame_ticks = 0;
     actor.frame_state = -1;
-    result = eng1_interpret_word_stream(&actor);
+    result = interpret_word_stream(&actor);
     if (result != 0 || actor.active_command != 0)
         return 15;
 
@@ -338,7 +338,7 @@ int main(void)
     actor.image_or_program = unknown_triples;
     actor.frame_ticks = 0;
     actor.frame_state = -1;
-    result = eng1_interpret_animation_triples(&actor);
+    result = interpret_animation_triples(&actor);
     if (result != 0 || actor.active_command != 0 || actor.frame_ticks != 1)
         return 16;
 

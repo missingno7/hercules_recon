@@ -19,6 +19,7 @@ from match import DEFAULT_TOOLCHAIN,compile_source,digest,verify_toolchain
 from pe import PE
 from title_behavioral import context_files
 from title_link import read_map
+import unit_slice
 
 sys.path.insert(0,'C:/tools/hercules/renderer-oracle-python')
 import unicorn
@@ -27,8 +28,9 @@ from unicorn.x86_const import (UC_X86_REG_EAX,UC_X86_REG_ECX,UC_X86_REG_EDX,
  UC_X86_REG_EBX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP,UC_X86_REG_ESP,UC_X86_REG_EIP)
 
 ORACLE=ROOT/'assets/pc/HERCULES/ENG1.DLL'
-SOURCES=[ROOT/'src/eng1/nearest_actor_2aea0.c',ROOT/'src/eng1/target_actor_motion.c',ROOT/'src/eng1/actor_pipeline_storage.c']
+SOURCES=[ROOT/'src/shared/actor_unit.c',ROOT/'src/shared/action_unit.c']
 SPANS={0x2aea0:224,0x2b5e0:960}
+TESTED={'actor_unit.c':['eng1_native_code_target_002aea0'],'action_unit.c':['eng1_native_code_target_002b5e0']}
 DATA=0x61000000;P=DATA+0x100;T=DATA+0x500
 ROWS=[DATA+0x1000+i*0x100 for i in range(8)]
 STACK=0x62000000;ESP=STACK+0x8000;STOP=STACK+0xf000
@@ -46,10 +48,10 @@ def build(out):
     for s in SOURCES:inputs.update(context_files(s))
     pins={str(p):digest(p.read_bytes()) for p in inputs}
     out.mkdir(parents=True,exist_ok=True)
-    service=out/'services.c';service.write_text('/* Intercepted fixture only. */\nint __cdecl actor_bounds_2a880(void*a,void*b,unsigned long m){for(;;){}}\n')
+    service=out/'services.c';service.write_text('/* Intercepted fixture and the worklist of the frame. */\nlong g_actor_worklist_71580[80];\nint __cdecl actor_bounds_2a880(void*a,void*b,unsigned long m){for(;;){}}\n')
     objects=[];commands=[];sizes={}
     for source in [*SOURCES,service]:
-        obj,command=compile_source(source,['/O2']);objects.append(obj);commands.append(command)
+        obj,command=compile_source(unit_slice.write(source,out,TESTED[source.name]) if source.name in TESTED else source,['/O2']);objects.append(obj);commands.append(command)
         if source in SOURCES[:2]:
             entry=0x2aea0 if source==SOURCES[0] else 0x2b5e0
             sizes[entry]=COFF(obj).function(f'_eng1_native_code_target_00{entry:05x}')['size']
@@ -72,7 +74,7 @@ def execute(pe,symbols,sizes,case,original):
     entry=base+case['entry'] if original else symbols[f'_eng1_native_code_target_00{case["entry"]:05x}']
     size=SPANS[case['entry']] if original else sizes[case['entry']]
     service=base+0x2a880 if original else symbols['_actor_bounds_2a880']
-    worklist=base+0x71580 if original else symbols['_g_actor_pipeline_storage_71440']+0x140
+    worklist=base+0x71580 if original else symbols['_g_actor_worklist_71580']
     def w32(at,x):u.mem_write(at,pack(x))
     def position(at,values):u.mem_write(at,b''.join(pack(v) for v in values))
     position(P,case.get('point',[0x100000,0x200000,0x300000]))

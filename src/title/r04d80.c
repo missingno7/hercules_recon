@@ -507,7 +507,7 @@ void title_0c700(void);
 void dispatch_engine_2cb70(int a);
 int title_016e0(const char *fmt, ...);
 
-void title_05a70(int arg)
+void RemoveFxLinksKeep_7cde(int arg)
 {
     int i;
     unsigned long mask;

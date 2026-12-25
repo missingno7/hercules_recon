@@ -90,7 +90,7 @@ static void test_pair_restart_uses_shared_advance_frame(void)
     actor.frames = frames;
     actor.image_or_program = original;
 
-    require(eng1_interpret_signed_pairs(&actor) == 1,
+    require(interpret_signed_pairs(&actor) == 1,
             "pair -4 returns its restart flag");
     require(actor.frame_index == 0 && actor.image_or_program == next,
             "pair -4 delegates frame selection to advance_frame");
@@ -115,7 +115,7 @@ static void test_pair_select_uses_shared_select_frame(void)
     actor.frames = frames;
     actor.image_or_program = original;
 
-    require(eng1_interpret_signed_pairs(&actor) == 1,
+    require(interpret_signed_pairs(&actor) == 1,
             "pair -12 returns its selection flag");
     require(actor.frame_index == 1 && actor.image_or_program == next,
             "pair -12 delegates image/program selection to select_frame");
@@ -134,7 +134,7 @@ static void test_word_stream_remove_and_duration(void)
     actor.frame_state = 0;
     actor.image_or_program = program;
 
-    require(eng1_interpret_word_stream(&actor) == 0,
+    require(interpret_word_stream(&actor) == 0,
             "word-stream removal does not claim a restart flag");
     require(remove_calls == 1 && actor.active_command == 0,
             "word-stream -6 calls remove_actor and clears the active command");
@@ -162,7 +162,7 @@ static void test_triple_program_switch_and_interpolation(void)
     actor.image_or_program = original;
     actor.animation_control = &control_handle;
 
-    require(eng1_interpret_animation_triples(&actor) == 1,
+    require(interpret_animation_triples(&actor) == 1,
             "triple -42 returns its program-switch flag");
     require(actor.image_or_program == selected && actor.frame_state == 0,
             "triple -42 selects actor frame-list entry one and restarts at zero");
@@ -194,7 +194,7 @@ static void test_triple_angle_command_uses_shared_ratio(void)
     actor.angle_yaw = 100;
     ratio_calls = 0;
 
-    require(eng1_interpret_animation_triples(&actor) == 0,
+    require(interpret_animation_triples(&actor) == 0,
             "triple angle frame has no restart flag");
     require(ratio_calls == 1 && ratio_a == 100 && ratio_b == 20 &&
             ratio_divisor == 10,
@@ -212,7 +212,7 @@ static void test_triple_requires_control_handle(void)
 
     memset(&actor, 0, sizeof(actor));
     actor.frame_ticks = 9;
-    require(eng1_interpret_animation_triples(&actor) == 0 &&
+    require(interpret_animation_triples(&actor) == 0 &&
             actor.frame_ticks == 9,
             "triple interpreter returns before touching state without +0x128");
 }
@@ -245,7 +245,7 @@ static void test_triple_zero_steps_preserve_raw_angles(void)
     expected.frame_ticks = 0;
     memcpy(expected_control, control_words, sizeof(control_words));
 
-    require(eng1_interpret_animation_triples(&actor) == 0,
+    require(interpret_animation_triples(&actor) == 0,
             "zero-step angle update returns the measured normal result");
     require(memcmp(&actor, &expected, sizeof(actor)) == 0,
             "zero steps preserve raw angle WORDs and decrement only the tick");
@@ -302,7 +302,7 @@ static void test_triple_clamp_masks_angles_and_preserves_equal_distance(void)
         expected_control->pitch_step = expected_steps[i];
         expected_control->roll_step = expected_steps[i];
 
-        require(eng1_interpret_animation_triples(&actor) == 0,
+        require(interpret_animation_triples(&actor) == 0,
                 "angle clamp matrix preserves the measured return");
         require(memcmp(&actor, &expected, sizeof(actor)) == 0,
                 "angle clamp matrix matches complete native-measured actor state");

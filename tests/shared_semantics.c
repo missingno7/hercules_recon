@@ -2,11 +2,11 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>
-#include "../src/shared/object_commands.c"
-#include "../src/shared/motion.c"
-#include "../src/shared/relative.c"
-#include "../src/shared/counted_list.c"
-#include "../src/shared/bounds.c"
+#include "object_commands_view.h"
+#include "motion_view.h"
+#include "relative_view.h"
+#include "counted_list_view.h"
+#include "bounds_view.h"
 
 #define LAYOUT(name, expression) typedef char name[(expression) ? 1 : -1]
 LAYOUT(long_is_32_bit, sizeof(long) == 4);

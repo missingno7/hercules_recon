@@ -148,7 +148,7 @@ unsigned int __cdecl random_limit(int value)
 unsigned long __cdecl dispatch_engine_2c470(void)
 { record_call(4, 0); ++raw_random_calls; return raw_random_result; }
 
-void __cdecl eng1_native_code_target_002a290(void *p)
+void __cdecl snap_to_ground(void *p)
 { record_call(7, (unsigned long)p); }
 
 void __cdecl eng1_native_dep_0283e0(void *p)

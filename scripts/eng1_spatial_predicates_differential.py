@@ -17,6 +17,7 @@ from env import ROOT
 from match import DEFAULT_TOOLCHAIN,compile_source,digest,verify_toolchain
 from pe import PE
 from title_link import read_map
+import unit_slice
 
 sys.path.insert(0,'C:/tools/hercules/renderer-oracle-python')
 import unicorn
@@ -24,7 +25,7 @@ from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import (UC_X86_REG_EAX,UC_X86_REG_ECX,UC_X86_REG_EDX,
  UC_X86_REG_EBX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP,UC_X86_REG_ESP,UC_X86_REG_EIP)
 
-SOURCE=ROOT/'src/eng1/actor_spatial_predicates.cpp'
+SOURCE=ROOT/'src/shared/actor_unit.c'
 ORACLE=ROOT/'assets/pc/HERCULES/ENG1.DLL'
 SPANS={0x2a710:144,0x2aa30:128}
 DATA=0x61000000;ACTOR=DATA+0x100;AREA=DATA+0x400
@@ -43,7 +44,7 @@ def build(out):
     out.mkdir(parents=True,exist_ok=True)
     fixture=out/'services.c'
     fixture.write_text('/* Intercepted synthetic service/storage, never production code. */\nunsigned short g_pipeline_word_71376;\nint __cdecl actor_bounds_2a880(void *a,void *b,unsigned long c) { for (;;) {} }\n')
-    obj,command=compile_source(SOURCE,['/O2']);fix,fixcommand=compile_source(fixture,['/O2'])
+    obj,command=compile_source(unit_slice.write(SOURCE,out,['box_overlaps_actor','eng1_native_code_target_002aa30']),['/O2']);fix,fixcommand=compile_source(fixture,['/O2'])
     image=out/'fixture.dll';mapfile=out/'fixture.map'
     link=[str(DEFAULT_TOOLCHAIN/'bin/link.exe'),'/NOLOGO','/DLL','/NOENTRY','/NODEFAULTLIB','/INCREMENTAL:NO','/OPT:NOREF','/BASE:0x45000000','/OUT:'+str(image),'/MAP:'+str(mapfile),str(obj),str(fix)]
     env=os.environ.copy()
@@ -62,7 +63,7 @@ def execute(pe,symbols,case,original):
     u.mem_map(base,extent);u.mem_write(base,pe.pe.get_memory_mapped_image().ljust(extent,b'\0'))
     u.mem_map(DATA,0x1000);u.mem_map(STACK,0x10000)
     u.mem_write(DATA,bytes((i*13+31)&255 for i in range(0x1000)))
-    entry=base+case['entry'] if original else symbols[f'_eng1_native_code_target_00{case["entry"]:05x}']
+    entry=base+case['entry'] if original else symbols[{0x2a710:'_box_overlaps_actor',0x2aa30:'_eng1_native_code_target_002aa30'}[case['entry']]]
     service=base+0x2a880 if original else symbols['_actor_bounds_2a880']
     timer=base+0x71376 if original else symbols['_g_pipeline_word_71376']
     u.mem_write(timer,struct.pack('<H',case.get('timer',0)))

@@ -152,7 +152,7 @@ extern Slot g_6f188[];
 extern Placement g_574d8[];
 extern Flash g_57b18[];
 extern long g_57778[][10],g_56398[][3],g_562d8[][3],g_56338[][3],g_578b8[][16],g_57ab8[],g_57ae8[];
-extern short g_562b8[],g_55c28[],g_sine_table_5a848[];
+extern short g_562b8[],g_55c28[],g_243e0[];
 extern short *g_57498[];
 extern Vec3s g_70840[];
 extern Eng1SpawnRecord g_eng1_spawn_records_0563f8[11];
@@ -165,7 +165,7 @@ extern void (**g_title_object_normal_callbacks)(NStype *),(**g_pool_alternate_di
 extern void (*g_562d0[])(NStype *);
 extern char g_56240[],g_56680[],g_56208[],g_561f0[],g_56220[],g_562a0[],g_56270[],g_56288[],g_56258[];
 extern unsigned int random_limit(int);
-extern int create_command(NStype *),eng1_interpret_animation_triples(NStype *),remove_actor(NStype *),eng1_native_code_target_002b130(NStype *),eng1_19b40(int);
+extern int create_command(NStype *),interpret_animation_triples(NStype *),remove_actor(NStype *),eng1_native_code_target_002b130(NStype *),eng1_19b40(int);
 extern void advance_frame(NStype *),select_frame(NStype *,int),initialize_normal_actor(NStype *),spawn_actor_with_owner(NStype *,long,long,long,int),eng1_1e110(void),play_sound(int,NStype *);
 extern int extent_producer_30e40(NStype *,Extent *,int);
 extern long eng1_native_code_target_00266a0(NStype *,int,int),rounded_sine_angle(long),wrap_delta_461a0(int,int);
@@ -198,7 +198,7 @@ void eng1_native_code_target_001b2a0(NStype *p)
  p->XvelActing=random_limit(5)+5;
  if(!random_limit(2))p->XvelActing=-p->XvelActing;
  p->YvelActing=-4;p->ZvelActing=-5;p->NAStatus=0;
- if(create_command(p)){advance_frame(p);eng1_interpret_animation_triples(p);}
+ if(create_command(p)){advance_frame(p);interpret_animation_triples(p);}
 }
 void eng1_native_code_target_001b370(NStype *p,NStype *q)
 {
@@ -256,7 +256,7 @@ int eng1_native_code_target_001b760(void)
 void eng1_native_code_target_01b7f0(NStype *p)
 {
  int index=p->Special1;NStype *q=g_6f188[index].actor;
- if(eng1_interpret_animation_triples(p))switch(g_6f188[index].state){
+ if(interpret_animation_triples(p))switch(g_6f188[index].state){
  case 1:p->StepRate=0;p->Aspeed=10;break;
  case 2:g_6f188[index].state=3;select_frame(p,1);play_sound(0x5984,p);break;
  case 3:g_6f188[index].state=0;g_6f188[index].timer=random_limit(30)+30;break;
@@ -286,12 +286,12 @@ void eng1_native_code_target_001b9a0(void)
  spawn_actor_with_owner(g_6f3f4,g_6f3f4->Xpos,g_6f3f4->Ypos,g_6f3f4->Zpos,0x2b);
  spawn_actor_with_owner(g_6f3f4,g_6f3f4->Xpos,g_6f3f4->Ypos,g_6f3f4->Zpos,0x2e);
  g_6f3f4->Aux1Ptr=g_56680;
- if(create_command(g_6f3f4)){advance_frame(g_6f3f4);eng1_interpret_animation_triples(g_6f3f4);}
+ if(create_command(g_6f3f4)){advance_frame(g_6f3f4);interpret_animation_triples(g_6f3f4);}
 }
 void eng1_native_code_target_001bab0(NStype *p)
 {
  int a,b,i;long rate;NStype *q;
- if(g_scene_cell_6efb8>0)eng1_interpret_animation_triples(p);
+ if(g_scene_cell_6efb8>0)interpret_animation_triples(p);
  a=g_6f3f4->Frame-34;b=g_6f3f4->SubFrame-34;rate=g_6f3f4->StepRate;
  g_scene_cell_6f3f8=g_56398[a][0]+((g_56398[b][0]-g_56398[a][0])*rate)/255;
  g_scene_cell_6f444=g_56398[a][1]+((g_56398[b][1]-g_56398[a][1])*rate)/255;
@@ -451,7 +451,7 @@ void eng1_native_code_target_001c720(NStype *p)
     else radius=g_578b8[index][i]*(t-lo)/(hi-lo);
    }
    if(i==1&&t<24){if(index==1)radius+=(24-t)*110/24;if(index==3)radius+=(24-t)*40/24;if(index==5)radius+=(24-t)*114/24;}
-   x+=g_sine_table_5a848[(p->Zmove+(short)(i*102))&1023]*i*6;break;
+   x+=g_243e0[(p->Zmove+(short)(i*102))&1023]*i*6;break;
   case 1:
    t=p->Aux3Index;lo=g_57ab8[i];
    if(t<lo)radius=0;
@@ -460,16 +460,16 @@ void eng1_native_code_target_001c720(NStype *p)
     if(t>hi)radius=g_578b8[index][i];
     else{changed=1;radius=g_578b8[index][i]*(t-lo)/(hi-lo);}
    }
-   x+=(g_sine_table_5a848[(p->Zmove+(short)(i*102))&1023]*i)<<6;break;
+   x+=(g_243e0[(p->Zmove+(short)(i*102))&1023]*i)<<6;break;
   case 2:radius=0;break;
-  case 3:radius=g_578b8[index][i];x+=g_sine_table_5a848[(p->Zmove+(short)(i*102))&1023]*i*6;break;
+  case 3:radius=g_578b8[index][i];x+=g_243e0[(p->Zmove+(short)(i*102))&1023]*i*6;break;
   case 4:
    radius=g_578b8[index][i]+g_6f188[index].bend;x+=g_6f188[index].shift*i/10;
-   if(p->Aux3Index<=16)x+=g_sine_table_5a848[(p->Zmove+(short)(i*102))&1023]*(16-p->Aux3Index)*i*6/16;
-   else if(p->Aux3Index>=56)x+=g_sine_table_5a848[(p->Zmove+(short)(i*102))&1023]*(p->Aux3Index-56)*i*6/8;
+   if(p->Aux3Index<=16)x+=g_243e0[(p->Zmove+(short)(i*102))&1023]*(16-p->Aux3Index)*i*6/16;
+   else if(p->Aux3Index>=56)x+=g_243e0[(p->Zmove+(short)(i*102))&1023]*(p->Aux3Index-56)*i*6/8;
    break;
   }
-  y+=(g_sine_table_5a848[angle&1023]<<1)*radius;z-=(g_sine_table_5a848[(angle+256)&1023]<<1)*radius;
+  y+=(g_243e0[angle&1023]<<1)*radius;z-=(g_243e0[(angle+256)&1023]<<1)*radius;
   q->Xpos=x;q->Ypos=y;q->Zpos=z;
   a+=program[p->Xaim*11+i];b+=program[p->Yaim*11+i];
   angle=base-(((b-a)*p->Zaim)>>16)-a;q->Angle.x=(short)(angle+512);
@@ -491,7 +491,7 @@ void eng1_native_code_target_001c720(NStype *p)
   delta=wrap_delta_461a0(delta+512,effect->Angle.y);
   limit=12;if(p->NAStatus==4&&p->Aux3Index>=38)limit=0;
   if(delta>limit)delta=limit;if(delta< -limit)delta=-limit;g_6f188[index].tracking=1;
- }else{delta=wrap_delta_461a0((g_sine_table_5a848[(p->Zmove*2+256)&1023]<<7)>>16,effect->Angle.y);if(delta>4)delta=4;if(delta< -4)delta=-4;}
+ }else{delta=wrap_delta_461a0((g_243e0[(p->Zmove*2+256)&1023]<<7)>>16,effect->Angle.y);if(delta>4)delta=4;if(delta< -4)delta=-4;}
  effect->Angle.y-=delta;
  effect->XYZOffset.x=q->XYZOffset.x;effect->XYZOffset.y=q->XYZOffset.y;effect->XYZOffset.z=q->XYZOffset.z;
  q->Angle.x=effect->Angle.x-96;q->Angle.y=effect->Angle.y;q->Angle.z=effect->Angle.z+512;
@@ -650,7 +650,7 @@ long g_scene_effect_wait_6f4a4;
 long g_6f468;
 extern int release_actor(NStype *);
 extern void attach_actor(NStype *, int);
-extern int eng1_native_code_target_002a710(void *, NStype *);
+extern int box_overlaps_actor(void *, NStype *);
 extern void RemoveFxIdLinks_7f8e(int, NStype *);
 
 /* Native 1dd00: this callback uses ScaleZ, not Scale. */
@@ -897,7 +897,7 @@ void eng1_native_code_target_01e600(NStype *p)
     p->Angle.x = (short)((p->Angle.x + p->Xaim) & 0xfff);
     p->Angle.y = (short)((p->Angle.y + p->Yaim) & 0xfff);
     p->Angle.z = (short)((p->Angle.z + p->Zaim) & 0xfff);
-    hit = eng1_native_code_target_002a710((unsigned char *)g_collision_context + 0x88, p);
+    hit = box_overlaps_actor((unsigned char *)g_collision_context + 0x88, p);
     if (p->Ypos < 0x3d80000 && !hit) return;
     if (!hit) p->Ypos = 0x3d80000;
     else eng1_native_code_target_00266a0(p, 0, 0);

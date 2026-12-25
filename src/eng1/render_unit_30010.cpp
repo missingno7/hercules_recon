@@ -117,7 +117,7 @@ TitleObject *spawn_middle(int a0, int a1, int a2, unsigned short size);
 TitleObject *spawn_kind(int a0, int a1, int a2, unsigned short size);
 void append_chain(TitleObject *owner, TitleObject *child);
 void reset_frame_state(TitleObject *p);
-void eng1_interpret_word_stream(TitleObject *p);
+void interpret_word_stream(TitleObject *p);
 void remove_actor_variant(TitleObject *p);
 int title_195f0(TitleObj *o);
 int eng1_31dc0(char *obj, int *vec);
@@ -231,7 +231,7 @@ void eng1_30290(TitleObject *obj, unsigned short event)
             obj->unknown_064 = g_actor_pool_middle_types[kind & 0xfff].image_00;
             obj->unknown_02e = (kind & 0xfff) | 0x4000;
             reset_frame_state(obj);
-            eng1_interpret_word_stream(obj);
+            interpret_word_stream(obj);
         } else {
             remove_actor_variant(obj);
         }
@@ -244,7 +244,7 @@ void eng1_30380(TitleObject *obj, int kind)
     obj->unknown_064 = g_actor_pool_middle_types[kind & 0xfff].image_00;
     obj->unknown_02e = (kind & 0xfff) | 0x4000;
     reset_frame_state(obj);
-    eng1_interpret_word_stream(obj);
+    interpret_word_stream(obj);
 }
 
 /* Duplicate retained for proof; canonical provider: src/title/r17ad0.c. */

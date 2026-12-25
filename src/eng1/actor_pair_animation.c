@@ -35,7 +35,7 @@ extern unsigned char *g_collision_context;
 extern void *g_title_frame_main_pool;
 extern unsigned short g_eng1_config_word_pool_55478[96];
 void reset_frame_state(void *);
-int eng1_interpret_word_stream(void *);
+int interpret_word_stream(void *);
 int remove_actor_variant(void *);
 
 #define COLLISION ((PairActor *)g_collision_context)
@@ -70,7 +70,7 @@ void eng1_native_code_target_01a2b0(PairActor *p)
     p->w74=0;
     p->b22=2;
     reset_frame_state(p);
-    eng1_interpret_word_stream(p);
+    interpret_word_stream(p);
     p->d50|=0x20000;
     p->d54|=0x2005;
     p->b23=5;
@@ -86,7 +86,7 @@ void eng1_native_code_target_01a390(PairActor *p)
     if(index<0)index=0;
     if(index>9)index=9;
     p->w72=g_eng1_config_word_pool_55478[48+index];
-    if(eng1_interpret_word_stream(p)==1)eng1_native_code_target_001a280();
+    if(interpret_word_stream(p)==1)eng1_native_code_target_001a280();
 }
 
 /* Native ENG1 0x1a3e0: initialize the setup actor when its state is zero. */
@@ -138,11 +138,11 @@ extern unsigned char g_71ee0[];
 extern unsigned short g_eng1_weapon_angle_71fd0, g_eng1_weapon_trail_71fd2;
 extern unsigned short g_eng1_weapon_angles_71fe0[];
 extern long g_camera_z_offset_70d18;
-extern short g_sine_table_5a848[];
+extern short g_243e0[];
 extern unsigned short *g_actor_config_44;
 extern void *eng1_native_code_target_002aea0(void *, int, int);
 extern unsigned char eng1_native_code_target_002b5e0(void *, void *, unsigned char);
-extern int eng1_29f50(void *);
+extern int land_on_ground(void *);
 extern unsigned long dispatch_local_30010(long, long, long, unsigned short);
 extern int eng1_native_code_target_002aa30(void *, int, int);
 extern void eng1_30290(void *, unsigned short);
@@ -199,7 +199,7 @@ void eng1_native_code_target_019f50(PairActor *p)
 void eng1_native_code_target_01a0f0(PairActor *p)
 {
     PairActor *target = (PairActor *)p->d5c;
-    eng1_interpret_word_stream(p);
+    interpret_word_stream(p);
     p->w74 -= 0x80;
     if (!target)
         target = (PairActor *)eng1_native_code_target_002aea0(p, 0x30, 0x140);
@@ -210,7 +210,7 @@ void eng1_native_code_target_01a0f0(PairActor *p)
     else
         eng1_native_code_target_002b5e0(p, 0, 0x40);
     p->d5c = (unsigned long)target;
-    if (eng1_29f50(p))
+    if (land_on_ground(p))
         eng1_30290(p, 1);
     if (dispatch_local_30010(p->x, p->y, (long)p->z, 1))
         eng1_30290(p, 1);
@@ -259,7 +259,7 @@ void eng1_native_code_target_01a440(PairActor *p)
     p->d64 = g_eng1_config_word_pool_55478 + 60;
     p->b22 = 2;
     reset_frame_state(p);
-    eng1_interpret_word_stream(p);
+    interpret_word_stream(p);
     attach_entries(p, g_eng1_weapon_entries_55548);
     angle = g_eng1_rows_54c98[g_eng1_setup_word_6ef78].z_angle;
     g_eng1_weapon_trail_71fd2 = 0;
@@ -299,7 +299,7 @@ void eng1_native_code_target_01a5a0(PairActor *p)
     unsigned long x, y, z, phase;
     unsigned short old;
     long angle, increment, delta, rate, distance;
-    eng1_interpret_word_stream(p);
+    interpret_word_stream(p);
     entries = (WeaponEntry *)p->d5c;
     /* Native 1a5b1..1a5bd saves this pointer before the trail's callbacks. */
     read_entry = entries;
@@ -315,7 +315,7 @@ void eng1_native_code_target_01a5a0(PairActor *p)
             trail->w4a = p->w4a;
             trail->w74 = g_eng1_weapon_angle_71fd0;
             reset_frame_state(trail);
-            eng1_interpret_word_stream(trail);
+            interpret_word_stream(trail);
             sprite = trail->w34;
             write_entry = g_eng1_weapon_trails_55c18[g_eng1_weapon_trail_71fd2];
             trail->d5c = (unsigned long)write_entry;
@@ -337,7 +337,7 @@ void eng1_native_code_target_01a5a0(PairActor *p)
     y = (unsigned long)p->y >> 16;
     z = p->z >> 16;
     phase = g_engine_interface.context_004->tick_038 << 7;
-    increment = ((g_sine_table_5a848[(g_engine_interface.context_004->tick_038 & 0x3f) << 4] * 126L) >> 16) + 0xbc;
+    increment = ((g_243e0[(g_engine_interface.context_004->tick_038 & 0x3f) << 4] * 126L) >> 16) + 0xbc;
     for (i = 0; i < p->w36; ++i) {
         old = g_eng1_weapon_angles_71fe0[i];
         delta = g_eng1_weapon_angle_71fd0 - old;
@@ -357,12 +357,12 @@ void eng1_native_code_target_01a5a0(PairActor *p)
         entries[i].sprite = (unsigned short)sprite;
         if (++sprite > 20)
             sprite = 5;
-        entries[i].angle = delta / 2 + ((g_sine_table_5a848[phase & 0x3ff] * 36L) >> 16);
+        entries[i].angle = delta / 2 + ((g_243e0[phase & 0x3ff] * 36L) >> 16);
         phase += increment;
         set_weapon_bounds(i, x, y, z);
         angle = (long)((unsigned long)angle - (unsigned long)entries[i].angle);
-        y -= (g_sine_table_5a848[(angle - 0x100) & 0x3ff] * 2L) >> 12;
-        x += (g_sine_table_5a848[(angle - 0x200) & 0x3ff] * 2L) >> 12;
+        y -= (g_243e0[(angle - 0x100) & 0x3ff] * 2L) >> 12;
+        x += (g_243e0[(angle - 0x200) & 0x3ff] * 2L) >> 12;
     }
     for (i = 0; i < ((PairActor *)g_eng1_setup_pointer_72020)->w36; ++i) {
         PairActor *normal = NORMAL;
@@ -385,7 +385,7 @@ void eng1_native_code_target_01a950(PairActor *p)
     WeaponEntry *entries;
     unsigned int sprite;
     int i;
-    eng1_interpret_word_stream(p);
+    interpret_word_stream(p);
     entries = (WeaponEntry *)p->d5c;
     if (entries && (sprite = p->w34) != 0) {
         for (i = 0; i < p->w36; ++i)

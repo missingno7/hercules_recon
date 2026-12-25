@@ -1,10 +1,15 @@
 #include <stdio.h>
-#include "../src/shared/registry_allocation.c"
+#include "registry_allocation_view.h"
 
 unsigned short g_obj_action_group_count;
 PendingActionGroup *g_sprite_action_groups[8];
 unsigned short g_object_pool_value_14;
 HostAllocationCallback host_allocation_callback;
+
+void *title_0c450(void **slot, unsigned int bytes, unsigned int flags)
+{
+    return host_allocation_callback(slot, bytes, flags);
+}
 
 static PendingActionGroup groups[8];
 static unsigned int callback_calls;

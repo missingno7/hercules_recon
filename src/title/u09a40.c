@@ -113,7 +113,7 @@ volatile int g_2a244 = 0;
 /* Unreferenced original storage, size from the original layout.
    Hypothesis, not recovered source. */
 static unsigned char g_unused_2a248[0x8] = {0};
-void title_05a70(TitleObject *p);
+void RemoveFxLinksKeep_7cde(TitleObject *p);
 void release_actor(TitleObject *p);
 void unlink_12c(TitleObject *p);
 void title_0ca30(void);

@@ -25,7 +25,7 @@ typedef struct EntryLevelActor {
 extern unsigned short g_eng1_config_word_pool_55478[96];
 extern unsigned char g_level_entries_5e688[272];
 void reset_frame_state(void *);
-void eng1_interpret_word_stream(void *);
+void interpret_word_stream(void *);
 void attach_entries(void *, void *);
 
 typedef char entry_level_layout[(offsetof(EntryLevelActor, entry_count)==0x36 &&
@@ -42,7 +42,7 @@ void eng1_33e10(EntryLevelActor *p)
     p->image64 = g_eng1_config_word_pool_55478 + 60;
     p->category = 2;
     reset_frame_state(p);
-    eng1_interpret_word_stream(p);
+    interpret_word_stream(p);
     attach_entries(p, g_level_entries_5e688);
     p->unknown98 = p->entry_count;
     p->parameter = 6;

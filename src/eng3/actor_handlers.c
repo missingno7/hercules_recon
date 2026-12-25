@@ -39,7 +39,7 @@ struct Actor {
     const long *unknown_12c;
 };
 
-extern long eng3_1f7b0(unsigned short, unsigned short);
+extern long lookup_tangent_angle(unsigned short, unsigned short);
 
 long eng3_01050(long x1, long unused_y1, long z1, long x2, long unused_y2, long z2)
 {
@@ -59,7 +59,7 @@ long eng3_01050(long x1, long unused_y1, long z1, long x2, long unused_y2, long 
         dz = (x2 - x1) >> 16;
         quadrant += 2;
     }
-    angle = eng3_1f7b0((unsigned short)dx, (unsigned short)dz);
+    angle = lookup_tangent_angle((unsigned short)dx, (unsigned short)dz);
     switch (quadrant) {
     case 0:
         return 0xff - (angle / 90 >> 8);

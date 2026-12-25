@@ -68,7 +68,7 @@ typedef char moving_object_view_layout_verified[
 
 extern Actor *g_focus;
 extern void advance_object_motion(MovingObject *);
-extern int eng3_1eaf0(Actor *);
+extern int land_on_support(Actor *);
 
 int eng3_01460(Actor *p)
 {
@@ -110,7 +110,7 @@ int eng3_01460(Actor *p)
     }
 
     if ((*(signed char *)g_engine_interface.context_004 == 10 ||
-         *(signed char *)g_engine_interface.context_004 == 2) && eng3_1eaf0(p)) {
+         *(signed char *)g_engine_interface.context_004 == 2) && land_on_support(p)) {
         p->unknown_b8 >>= 1;
         p->unknown_c4 = p->unknown_c0;
         p->unknown_b0 = p->unknown_b4;
@@ -177,7 +177,7 @@ int eng3_01600(Actor *p)
         }
     }
     if ((*(signed char *)g_engine_interface.context_004 == 10 ||
-         *(signed char *)g_engine_interface.context_004 == 8) && eng3_1eaf0(p)) {
+         *(signed char *)g_engine_interface.context_004 == 8) && land_on_support(p)) {
         p->unknown_b8 >>= 1;
         p->unknown_c4 = p->unknown_c0;
         p->unknown_b0 = p->unknown_b4;

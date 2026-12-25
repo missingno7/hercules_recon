@@ -68,23 +68,23 @@ void eng1_24270(Actor *p)
         select_frame(p, 0x20);
     else
         p->state = 0;
-    eng1_interpret_signed_pairs(p);
+    interpret_signed_pairs(p);
     p->direction_x = 0xff;
     p->flags = 2;
     p->render_flags = 0x80080000;
     p->unknown_124 = 6;
     p->parameter = 0;
     p->hits = (char)g_engine_interface.context_004->unknown_000[0x0e] * 2 + 6;
-    eng1_native_code_target_002a290(p);
+    snap_to_ground(p);
 }
 
 void eng1_24320(Actor *p)
 {
-    eng1_interpret_signed_pairs(p);
+    interpret_signed_pairs(p);
     g_boss_state_6ffda = p->state;
     if (p->state == 8)
         p->z -= 0x40000;
-    if (!eng1_29c20(p)) {
+    if (!settle_on_support(p)) {
         p->x = p->saved_x;
         p->y = p->saved_y;
         p->z = p->saved_z;
@@ -109,7 +109,7 @@ void eng1_24320(Actor *p)
             return;
         }
     }
-    if (eng1_2a710(&g_collision_context->bounds, p))
+    if (box_overlaps_actor(&g_collision_context->bounds, p))
         eng1_native_code_target_00266a0(p, 3, 0);
     if ((*(Actor **)(void *)&g_actor_pipeline_storage_71440.dword_cells[0x5d8 / 4]) && (*(Actor **)(void *)&g_actor_pipeline_storage_71440.dword_cells[0x5d8 / 4])->child &&
         (*(Actor **)(void *)&g_actor_pipeline_storage_71440.dword_cells[0x5d8 / 4])->child->kind == (*(Actor **)(void *)&g_actor_pipeline_storage_71440.dword_cells[0x5d8 / 4])->unknown_108 &&
@@ -169,7 +169,7 @@ void eng1_244d0(Actor *p)
             select_frame(p, 0x17);
         else
             select_frame(p, 0x11);
-        p->motion_x.target = cosine_angle(eng3_1f7b0(m.x, m.y)) << 4;
+        p->motion_x.target = cosine_angle(lookup_tangent_angle(m.x, m.y)) << 4;
         return;
     }
 }
@@ -211,7 +211,7 @@ void eng1_24780(Actor *p)
     Offset2 offset;
     if (p->state) {
         p->angle += 0x40;
-        if (eng1_2bd20(p) & 1) {
+        if (contact_motion(p) & 1) {
             ((long *)(void *)&g_actor_pipeline_storage_71440.dword_cells[0x240 / 4])[++((long *)(void *)&g_actor_pipeline_storage_71440.dword_cells[0x240 / 4])[0]] = 0xffc00000;
             eng1_24980(p);
             remove_actor(p);
@@ -245,7 +245,7 @@ void eng1_24780(Actor *p)
         remove_actor(p);
         return;
     }
-    if (g_pipeline_word_6fec4 && eng1_2a710((Bounds *)(&g_actor_pipeline_storage_71440.byte_cells[0x0]), p)) {
+    if (g_pipeline_word_6fec4 && box_overlaps_actor((Bounds *)(&g_actor_pipeline_storage_71440.byte_cells[0x0]), p)) {
         eng1_24980(p);
         switch (g_boss_drop_count_6ffe4) {
         case 0:
@@ -264,7 +264,7 @@ void eng1_24780(Actor *p)
         ++g_boss_drop_count_6ffe4;
         remove_actor(p);
     }
-    if (eng1_2a710(&g_collision_context->bounds, p))
+    if (box_overlaps_actor(&g_collision_context->bounds, p))
         eng1_native_code_target_00266a0(p, 3, 0);
     if (eng1_native_code_target_002aa30(p, 0x100, 0x100))
         remove_actor(p);
@@ -312,7 +312,7 @@ void eng1_24b60(Actor *p)
     long step;
     p->angle = 0x400 - ((p->z >> 13) & 0x3ff);
     p->angle_72 = 0x400 - ((p->x >> 13) & 0x3ff);
-    result = eng1_2bd20(p);
+    result = contact_motion(p);
     if (result & 2) {
         remove_actor_variant(p);
         return;
@@ -416,7 +416,7 @@ void eng1_24f50(Actor *p)
     }
     p->y += 0x180000;
     p->saved_y += 0x180000;
-    if (eng1_2bd20(p) & 1) {
+    if (contact_motion(p) & 1) {
         if (p->motion_z.rate == 0)
             play_sound(0x4150, p);
         if (p->motion_z.rate == 0x4000)
@@ -429,7 +429,7 @@ void eng1_24f50(Actor *p)
     }
     p->y -= 0x180000;
     p->saved_y -= 0x180000;
-    if (eng1_2a710(&g_collision_context->bounds, p))
+    if (box_overlaps_actor(&g_collision_context->bounds, p))
         eng1_native_code_target_00266a0(p, 3, 0);
     if ((*(Actor **)(void *)&g_actor_pipeline_storage_71440.dword_cells[0x5d8 / 4]) && (*(Actor **)(void *)&g_actor_pipeline_storage_71440.dword_cells[0x5d8 / 4])->child &&
         (*(Actor **)(void *)&g_actor_pipeline_storage_71440.dword_cells[0x5d8 / 4])->child->kind == (*(Actor **)(void *)&g_actor_pipeline_storage_71440.dword_cells[0x5d8 / 4])->unknown_108 &&
@@ -437,7 +437,7 @@ void eng1_24f50(Actor *p)
         eng1_20000((*(Actor **)(void *)&g_actor_pipeline_storage_71440.dword_cells[0x5d8 / 4])->child);
         remove_actor((*(Actor **)(void *)&g_actor_pipeline_storage_71440.dword_cells[0x5d8 / 4])->child);
     }
-    if (p->z < -0x800000 || p->z > 0x1f00000 || eng1_2a9e0(p, 0x80))
+    if (p->z < -0x800000 || p->z > 0x1f00000 || eng1_native_code_target_002a9e0(p, 0x80))
         remove_actor_variant(p);
 }
 

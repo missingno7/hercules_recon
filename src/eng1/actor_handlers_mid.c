@@ -777,7 +777,7 @@ void eng1_native_code_target_023840(ClusterActor *p)
  * No original translation-unit identity or global capacity is asserted. */
 extern void finish_actor(ClusterActor *);
 extern void advance_frame(ClusterActor *);
-extern void eng1_interpret_signed_pairs(ClusterActor *);
+extern void interpret_signed_pairs(ClusterActor *);
 extern void eng1_21aa0(ClusterActor *);
 extern void *__cdecl spawn_at_group_300c0(long,long,long,unsigned short,unsigned short);
 extern void title_0c4e0(void);
@@ -886,7 +886,7 @@ void eng1_native_code_target_021320(ClusterActor *p)
 {
     long shake;
     --g_countdown;--g_cluster_tick_6fe30;
-    eng1_interpret_signed_pairs(p);
+    interpret_signed_pairs(p);
     p->render_flags=(p->render_flags&~0x30UL)|(p->direction&0x10);
     p->x=CLUSTER_POOL->x;
     switch(p->state) {
@@ -909,7 +909,7 @@ void eng1_native_code_target_0213c0(ClusterActor *p)
 void eng1_native_code_target_021400(ClusterActor *p)
 {
     int i;
-    eng1_interpret_signed_pairs(p);
+    interpret_signed_pairs(p);
     p->render_flags=(p->render_flags&~0x30UL)|(p->direction&0x10);
     p->x=CLUSTER_POOL->x;
     switch(p->state) {

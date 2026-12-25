@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stddef.h>
-#include "../src/shared/frame_state.c"
+#include "frame_state_view.h"
 typedef char layout[(offsetof(Actor,next_chain)==0x130 && offsetof(Actor,frames)==0x110)?1:-1];
 static unsigned checks,failures;
 #define CHECK(c) do { ++checks; if(!(c)) {++failures;printf("FAIL %d\n",__LINE__);} }while(0)

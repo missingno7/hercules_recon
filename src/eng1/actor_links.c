@@ -42,7 +42,7 @@ void finish_actor(ActorLinkView *actor)
 }
 
 /* Duplicate retained for proof; canonical provider: src/eng1/sound_od.c. */
-void remove_fx_links(ActorLinkView *owner)
+void RemoveFxLinksKeep_7cde(ActorLinkView *owner)
 {
     int i;
 

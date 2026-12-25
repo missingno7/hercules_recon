@@ -1,0 +1,1229 @@
+{
+ "schema": 1,
+ "profile": "reviewed-row-moves-v1",
+ "reason": "The end of the actor pools, the actor unit and the action groups are units that the modules share (src/shared/actor_pools.cpp, actor_unit.c, action_unit.c): TITLE 0x9770..0x991f, ENG1 0x282e0..0x2c02f and ENG3 0x1db80..0x1f82f are these files in order. Every function keeps its bytes, relocations and target addresses; only the source that provides it, its unit profile and the one name of each function and cell change.",
+ "moves": {
+  "title.unlink_12c": {
+   "from_source": "src/title/r097f0.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_unlink_12c",
+   "to_symbol": "_unlink_12c"
+  },
+  "title.unlink_0e4": {
+   "from_source": "src/title/r097f0.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_unlink_0e4",
+   "to_symbol": "_unlink_0e4"
+  },
+  "title.clear_command_high_bit": {
+   "from_source": "src/title/r097f0.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_clear_command_high_bit",
+   "to_symbol": "_clear_command_high_bit"
+  },
+  "eng1.clear_command_high_bit": {
+   "from_source": "src/shared/object_commands.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_clear_command_high_bit",
+   "to_symbol": "_clear_command_high_bit",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng3.clear_command_high_bit": {
+   "from_source": "src/shared/object_commands.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_clear_command_high_bit",
+   "to_symbol": "_clear_command_high_bit",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng1.advance_object_motion": {
+   "from_source": "src/shared/motion.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_advance_object_motion",
+   "to_symbol": "_advance_object_motion",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng3.advance_object_motion": {
+   "from_source": "src/shared/motion.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_advance_object_motion",
+   "to_symbol": "_advance_object_motion",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng1.measure_relative_vector": {
+   "from_source": "src/shared/relative.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_measure_relative_vector",
+   "to_symbol": "_measure_relative_vector",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.unlink_12c": {
+   "from_source": "src/title/pilot.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_unlink_12c",
+   "to_symbol": "_unlink_12c",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.unlink_0e4": {
+   "from_source": "src/title/pilot.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_unlink_0e4",
+   "to_symbol": "_unlink_0e4",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng3.unlink_12c": {
+   "from_source": "src/title/pilot.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_unlink_12c",
+   "to_symbol": "_unlink_12c",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.unlink_0e4": {
+   "from_source": "src/title/pilot.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_unlink_0e4",
+   "to_symbol": "_unlink_0e4",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.measure_relative_vector": {
+   "from_source": "src/shared/relative.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_measure_relative_vector",
+   "to_symbol": "_measure_relative_vector"
+  },
+  "eng1.advance_planar_motion": {
+   "from_source": "src/shared/motion.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_advance_planar_motion",
+   "to_symbol": "_advance_planar_motion",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng3.advance_planar_motion": {
+   "from_source": "src/shared/motion.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_advance_planar_motion",
+   "to_symbol": "_advance_planar_motion",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.advance_vertical_motion": {
+   "from_source": "src/shared/motion.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_advance_vertical_motion",
+   "to_symbol": "_advance_vertical_motion",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng1.remove_counted_value": {
+   "from_source": "src/shared/counted_list.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_remove_counted_value",
+   "to_symbol": "_remove_counted_value",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng3.remove_counted_value": {
+   "from_source": "src/shared/counted_list.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_remove_counted_value",
+   "to_symbol": "_remove_counted_value",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng1.bounds_overlap": {
+   "from_source": "src/shared/bounds.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_bounds_overlap",
+   "to_symbol": "_bounds_overlap",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.advance_target_motion": {
+   "from_source": "src/shared/motion.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_advance_target_motion",
+   "to_symbol": "_advance_target_motion",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.measure_absolute_vector": {
+   "from_source": "src/shared/relative.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_measure_absolute_vector",
+   "to_symbol": "_measure_absolute_vector",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.measure_xz_vector": {
+   "from_source": "src/shared/relative.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_measure_xz_vector",
+   "to_symbol": "_measure_xz_vector",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.planar_bounds_overlap": {
+   "from_source": "src/shared/bounds.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_planar_bounds_overlap",
+   "to_symbol": "_planar_bounds_overlap",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.apply_frame_motion_2d": {
+   "from_source": "src/shared/frame_motion.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_apply_frame_motion_2d",
+   "to_symbol": "_apply_frame_motion_2d",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.apply_frame_motion_3d": {
+   "from_source": "src/shared/frame_motion.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_apply_frame_motion_3d",
+   "to_symbol": "_apply_frame_motion_3d",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.reset_frame_state": {
+   "from_source": "src/shared/frame_state.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_reset_frame_state",
+   "to_symbol": "_reset_frame_state",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.advance_frame": {
+   "from_source": "src/shared/frame_state.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_advance_frame",
+   "to_symbol": "_advance_frame",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.restart_steps": {
+   "from_source": "src/shared/frame_state.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_restart_steps",
+   "to_symbol": "_restart_steps",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.select_frame": {
+   "from_source": "src/shared/frame_state.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_select_frame",
+   "to_symbol": "_select_frame",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.count_chain": {
+   "from_source": "src/shared/frame_state.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_count_chain",
+   "to_symbol": "_count_chain",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.append_chain": {
+   "from_source": "src/shared/frame_state.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_append_chain",
+   "to_symbol": "_append_chain",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng3.advance_frame": {
+   "from_source": "src/shared/frame_state.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_advance_frame",
+   "to_symbol": "_advance_frame",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.reset_frame_state": {
+   "from_source": "src/shared/frame_state.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_reset_frame_state",
+   "to_symbol": "_reset_frame_state",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.select_frame": {
+   "from_source": "src/shared/frame_state.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_select_frame",
+   "to_symbol": "_select_frame",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.append_chain": {
+   "from_source": "src/shared/frame_state.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_append_chain",
+   "to_symbol": "_append_chain",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng1.point_in_planar_bounds": {
+   "from_source": "src/eng1/planar_point.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_point_in_planar_bounds",
+   "to_symbol": "_point_in_planar_bounds",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng3.detach_attachment": {
+   "from_source": "src/shared/actor_detach_helpers.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_detach_attachment",
+   "to_symbol": "_detach_attachment",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.detach_child": {
+   "from_source": "src/shared/actor_detach_helpers.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_detach_child",
+   "to_symbol": "_detach_child",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.detach_buffer": {
+   "from_source": "src/shared/actor_detach_helpers.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_detach_buffer",
+   "to_symbol": "_detach_buffer",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng1.detach_attachment": {
+   "from_source": "src/shared/actor_detach_helpers.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_detach_attachment",
+   "to_symbol": "_detach_attachment",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.detach_child": {
+   "from_source": "src/shared/actor_detach_helpers.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_detach_child",
+   "to_symbol": "_detach_child",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.detach_buffer": {
+   "from_source": "src/shared/actor_detach_helpers.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_detach_buffer",
+   "to_symbol": "_detach_buffer",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.acquire_pending_action_group": {
+   "from_source": "src/shared/action_registry.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_acquire_pending_action_group",
+   "to_symbol": "_acquire_pending_action_group",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.release_pending_action": {
+   "from_source": "src/shared/action_registry.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_release_pending_action",
+   "to_symbol": "_release_pending_action",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.insert_scene": {
+   "from_source": "src/shared/macro_actor.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_insert_scene",
+   "to_symbol": "_insert_scene",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.hide_and_unlink": {
+   "from_source": "src/shared/macro_actor.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_hide_and_unlink",
+   "to_symbol": "_hide_and_unlink",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng3.shared_1e440": {
+   "from_source": "src/shared/macro_actor.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_insert_scene",
+   "to_symbol": "_insert_scene",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng1.reset_command_table": {
+   "from_source": "src/eng1/command_table.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_reset_command_table",
+   "to_symbol": "_reset_command_table",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.eng1_2a010": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_2a010",
+   "to_symbol": "_eng1_2a010",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.interpret_signed_pairs": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_eng1_interpret_signed_pairs",
+   "to_symbol": "_interpret_signed_pairs",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.interpret_word_stream": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_eng1_interpret_word_stream",
+   "to_symbol": "_interpret_word_stream",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.change_kind": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_change_kind",
+   "to_symbol": "_change_kind",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.create_command": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_create_command",
+   "to_symbol": "_create_command",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.find_tag": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_find_tag",
+   "to_symbol": "_find_tag",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.29b70": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_29b70",
+   "to_symbol": "_support_height_at",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.29da0": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_29da0",
+   "to_symbol": "_settle_on_ground",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.29e20": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_29e20",
+   "to_symbol": "_land_on_support",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.29f50": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_29f50",
+   "to_symbol": "_land_on_ground",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.2a220": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_2a220",
+   "to_symbol": "_actor_extent_2a220",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.native_code_target_002a290": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_native_code_target_002a290",
+   "to_symbol": "_snap_to_ground",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.2a330": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_2a330",
+   "to_symbol": "_surface_height_at",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.2a3d0": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_2a3d0",
+   "to_symbol": "_eng1_2a3d0",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.2a460": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_2a460",
+   "to_symbol": "_eng1_2a460",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.2a660": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_2a660",
+   "to_symbol": "_eng1_2a660",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng3.shared_1e830": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_29b70",
+   "to_symbol": "_support_height_at",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.shared_1ee40": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_2a220",
+   "to_symbol": "_actor_extent_2a220",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.shared_1eff0": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_2a660",
+   "to_symbol": "_eng1_2a660",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.eng3_1f0a0": {
+   "from_source": "src/eng3/actor_services_1e000.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng3_1f0a0",
+   "to_symbol": "_box_overlaps_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.eng3_1f130": {
+   "from_source": "src/eng3/actor_services_1e000.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_point_in_box_2a810",
+   "to_symbol": "_point_in_box_2a810",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.1eda0": {
+   "from_source": "src/eng3/actor_services_1e000.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng3_1eda0",
+   "to_symbol": "_actor_extent_1eda0",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.1ef50": {
+   "from_source": "src/eng3/actor_services_1e000.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng3_1ef50",
+   "to_symbol": "_surface_height_at",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.1f1a0": {
+   "from_source": "src/eng3/actor_services_1e000.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng3_1f1a0",
+   "to_symbol": "_actor_bounds_2a880",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.1f7b0": {
+   "from_source": "src/eng3/actor_services_1e000.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_eng3_1f7b0",
+   "to_symbol": "_lookup_tangent_angle",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng1.shared_2bf30": {
+   "from_source": "src/eng3/actor_services_1e000.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_eng3_1f7b0",
+   "to_symbol": "_lookup_tangent_angle",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "title.097f0": {
+   "from_source": "src/title/r097f0.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_detach_attachment",
+   "to_symbol": "_detach_attachment"
+  },
+  "title.09830": {
+   "from_source": "src/title/r097f0.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_detach_child",
+   "to_symbol": "_detach_child"
+  },
+  "title.09870": {
+   "from_source": "src/title/r097f0.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_detach_buffer",
+   "to_symbol": "_detach_buffer"
+  },
+  "title.098f0": {
+   "from_source": "src/title/r097f0.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_hide_and_unlink",
+   "to_symbol": "_hide_and_unlink"
+  },
+  "eng3.shared_1e510": {
+   "from_source": "src/title/r097f0.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_hide_and_unlink",
+   "to_symbol": "_hide_and_unlink",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng1.native_code_target_002a710": {
+   "from_source": "src/eng1/actor_spatial_predicates.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_native_code_target_002a710",
+   "to_symbol": "_box_overlaps_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.native_code_target_002aa30": {
+   "from_source": "src/eng1/actor_spatial_predicates.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_native_code_target_002aa30",
+   "to_symbol": "_eng1_native_code_target_002aa30",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.native_code_target_002a950": {
+   "from_source": "src/eng1/spatial_neighbor_helpers.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_native_code_target_002a950",
+   "to_symbol": "_eng1_native_code_target_002a950",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.native_code_target_002a9e0": {
+   "from_source": "src/eng1/spatial_neighbor_helpers.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_native_code_target_002a9e0",
+   "to_symbol": "_eng1_native_code_target_002a9e0",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.native_code_target_002aab0": {
+   "from_source": "src/eng1/spatial_neighbor_helpers.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_native_code_target_002aab0",
+   "to_symbol": "_eng1_native_code_target_002aab0",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.native_code_target_002ae50": {
+   "from_source": "src/eng1/spatial_neighbor_helpers.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_native_code_target_002ae50",
+   "to_symbol": "_eng1_native_code_target_002ae50",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.native_code_target_002ad70": {
+   "from_source": "src/eng1/actor_target_relative.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_native_code_target_002ad70",
+   "to_symbol": "_eng1_native_code_target_002ad70",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.native_code_target_002b5e0": {
+   "from_source": "src/eng1/target_actor_motion.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_eng1_native_code_target_002b5e0",
+   "to_symbol": "_eng1_native_code_target_002b5e0",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.lookup_cosine_phase": {
+   "from_source": "src/shared/angle_lookup.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_lookup_cosine_phase",
+   "to_symbol": "_lookup_cosine_phase",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.damped_contact_motion": {
+   "from_source": "src/eng1/contact_motion.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_damped_contact_motion",
+   "to_symbol": "_damped_contact_motion",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.contact_motion": {
+   "from_source": "src/eng1/contact_motion.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_contact_motion",
+   "to_symbol": "_contact_motion",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.rounded_sine_angle": {
+   "from_source": "src/shared/fixed_angle.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_rounded_sine_angle",
+   "to_symbol": "_rounded_sine_angle",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.cosine_angle": {
+   "from_source": "src/shared/fixed_angle.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_cosine_angle",
+   "to_symbol": "_cosine_angle",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.retire_pending_action_group": {
+   "from_source": "src/eng1/action_group_writers.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_retire_pending_action_group",
+   "to_symbol": "_retire_pending_action_group",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.append_normal_action": {
+   "from_source": "src/eng1/action_group_writers.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_append_normal_action",
+   "to_symbol": "_append_normal_action",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.append_kind_action": {
+   "from_source": "src/eng1/action_group_writers.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_append_kind_action",
+   "to_symbol": "_append_kind_action",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.point_in_box_2a810": {
+   "from_source": "src/shared/bounds.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_point_in_box_2a810",
+   "to_symbol": "_point_in_box_2a810",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.native_code_target_002b130": {
+   "from_source": "src/eng1/action_group_writers.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_eng1_native_code_target_002b130",
+   "to_symbol": "_eng1_native_code_target_002b130",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng3.shared_1f3c0": {
+   "from_source": "src/shared/action_registry.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_acquire_pending_action_group",
+   "to_symbol": "_acquire_pending_action_group"
+  },
+  "eng3.shared_1f4d0": {
+   "from_source": "src/shared/action_registry.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_release_pending_action",
+   "to_symbol": "_release_pending_action"
+  },
+  "eng3.1ea60": {
+   "from_source": "src/eng3/actor_services_1e000.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng3_1ea60",
+   "to_symbol": "_settle_on_ground",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.1eeb0": {
+   "from_source": "src/eng3/actor_services_1e000.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng3_1eeb0",
+   "to_symbol": "_snap_to_ground",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.eng3_1eaf0": {
+   "from_source": "src/eng3/actor_services_1e000.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng3_1eaf0",
+   "to_symbol": "_land_on_support",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng1.allocate_command": {
+   "from_source": "src/eng1/command_table.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_allocate_command",
+   "to_symbol": "_allocate_command",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.initialize_command_table": {
+   "from_source": "src/eng1/command_table.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_initialize_command_table",
+   "to_symbol": "_initialize_command_table",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.eng1_296e0": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_296e0",
+   "to_symbol": "_measure_support",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.eng1_29870": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_29870",
+   "to_symbol": "_measure_support_above",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.eng1_299d0": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_299d0",
+   "to_symbol": "_eng1_299d0",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.eng1_interpret_animation_triples": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_eng1_interpret_animation_triples",
+   "to_symbol": "_interpret_animation_triples",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.eng1_2a570": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_2a570",
+   "to_symbol": "_eng1_2a570",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.29c20": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_29c20",
+   "to_symbol": "_settle_on_support",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.dispatch_local_2a170": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_dispatch_local_2a170",
+   "to_symbol": "_dispatch_local_2a170",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng3.shared_1dbc0": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_eng1_interpret_signed_pairs",
+   "to_symbol": "_interpret_signed_pairs",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.shared_1e8e0": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng1_29c20",
+   "to_symbol": "_settle_on_support",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.shared_1ecf0": {
+   "from_source": "src/eng1/actor_unit_282e0.cpp",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_dispatch_local_2a170",
+   "to_symbol": "_dispatch_local_2a170",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.eng3_1ec20": {
+   "from_source": "src/eng3/actor_services_1e000.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng3_1ec20",
+   "to_symbol": "_land_on_ground",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.eng3_1e540": {
+   "from_source": "src/eng3/actor_services_1e000.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng3_1e540",
+   "to_symbol": "_measure_support",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.1e000": {
+   "from_source": "src/eng3/actor_services_1e000.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_eng3_1e000",
+   "to_symbol": "_interpret_word_stream",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.1f410": {
+   "from_source": "src/eng3/actor_services_1e000.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_eng3_1f410",
+   "to_symbol": "_append_middle_action",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.eng3_1e6d0": {
+   "from_source": "src/eng3/actor_services_1e000.c",
+   "to_source": "src/shared/actor_unit.c",
+   "from_symbol": "_eng3_1e6d0",
+   "to_symbol": "_measure_support_above",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng1.initialize_pending_action_groups": {
+   "from_source": "src/shared/registry_allocation.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_initialize_pending_action_groups",
+   "to_symbol": "_initialize_pending_action_groups",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng3.shared_1f360": {
+   "from_source": "src/shared/registry_allocation.c",
+   "to_source": "src/shared/action_unit.c",
+   "from_symbol": "_initialize_pending_action_groups",
+   "to_symbol": "_initialize_pending_action_groups",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "title.05a70": {
+   "from_source": "src/title/r04d80.c",
+   "to_source": "src/title/r04d80.c",
+   "from_symbol": "_title_05a70",
+   "to_symbol": "_RemoveFxLinksKeep_7cde"
+  },
+  "eng3.eng3_1b2e0": {
+   "from_source": "src/eng3/handlers_16240.cpp",
+   "to_source": "src/eng3/handlers_16240.cpp",
+   "from_symbol": "_eng3_1b2e0",
+   "to_symbol": "_grid_scan_20b50"
+  },
+  "eng3.eng3_1b4a0": {
+   "from_source": "src/eng3/handlers_16240.cpp",
+   "to_source": "src/eng3/handlers_16240.cpp",
+   "from_symbol": "_eng3_1b4a0",
+   "to_symbol": "_grid_query_20d30"
+  }
+ },
+ "created_sources": {
+  "src/shared/action_unit.c": "04abdb460090a463967317eb4955fe07bc0fb5f4c869808946b2d3d320e1971a",
+  "src/shared/actor_unit.c": "cdaf036e5caf4ffa99651e9354e21b392ce0b7cf543801d16c584c3f89f1f49a"
+ },
+ "removed_sources": {
+  "src/eng1/actor_unit_282e0.cpp": "d367aca182703108c5d09a2b36323e35a96006427f259852e63c18e902f0a38d",
+  "src/eng1/command_table.c": "dc8a551a0da569120f58d9b78e1207753183b45b3fd32c7d04943f063db391ae",
+  "src/shared/object_commands.c": "e92d4b8ebc642b566c93731208c059d94a049c6e1db8b4c0d3618876a376e4f2",
+  "src/shared/frame_state.c": "132e3f19b7f61030a70811999473e49b572891bf86e8c24de42199c0db7c9859",
+  "src/shared/frame_motion.c": "cedcf3f754f74ab81b87abe2e7f4248bef5bff8b293ef7d2441f2951d9169493",
+  "src/shared/macro_actor.c": "4cccbd311ea3db2662dce2dfd03faabc6fc04c0531aa64b6592331f8d53d82a4",
+  "src/shared/actor_detach_helpers.c": "dea6029c9173a2e2c73cdd181d742c1d62eb9ec301c688310105be8ab936c8c5",
+  "src/shared/bounds.c": "203ab5ed560c5f96bc75e4eac37203d436ebca49e2024bc013056c4165728533",
+  "src/eng1/planar_point.c": "3b3a4b0e4a1ebd7363763524a0ff4acf9ae7792b06bb9797fa54100c1c1dc010",
+  "src/eng1/actor_spatial_predicates.cpp": "aa24a31dedafbeda8673b65e2fded19780bcad78f13c926567b7dad67a851107",
+  "src/eng1/spatial_neighbor_helpers.cpp": "f1eea5cce5a630330cc9a391da6c9b85a064154b257a70d84d45a04a7a4be9e4",
+  "src/eng1/actor_bounds_2a880.c": "81d7415cfe7b20b9388cf906532e45628adde64b91faeffe48e813588664c44f",
+  "src/eng1/nearest_actor_2aea0.c": "7350af6d0e0060da2736d70007336046d7a98c9603f297d30041faa3fc81f05f",
+  "src/shared/relative.c": "781328d6449937f990b4f019ece6cdc49d94e43193c6498ce374072820733ffd",
+  "src/eng1/actor_target_relative.c": "57cb8e5289813303a22d53ec7554c6dcaab5d934462b4c0f9b6999515cc0973a",
+  "src/shared/registry_allocation.c": "4247c5ba086e67cebfd7dd73846632a2b747a681b53356ac7a70460654234a84",
+  "src/shared/action_registry.c": "0e1ff34abf157186687c4e50fdc67ec5407b9a99a1659caa15ff60b62573a009",
+  "src/eng1/action_group_writers.c": "77b277126bcda046c3b2c1721cd2b383074fea677c861910a6a958653204eaf8",
+  "src/shared/counted_list.c": "45df5c33ddb457bbdda71b45309d252b212ddc25c3a0d0bf457b35ba0a5fb481",
+  "src/shared/motion.c": "58b771d5770876b3f62b03b72805aa9e337b2f69b8f19e1497402981672385fa",
+  "src/eng1/target_actor_motion.c": "5c985107d934bc0a90069278e96716535287034c4dbaecdb83abdedb9f4c09b8",
+  "src/eng1/contact_motion.c": "384601e3f2bb4905f2cb12b8c03e708a6eac22cf0fd9dbdf63672c06a443deab",
+  "src/shared/fixed_angle.c": "37a1312b53ef67d840d93056398f3326374d8eff07fad0bae95e592e42f40fed",
+  "src/shared/angle_lookup.c": "2478d00d4890de6945e07f34ef944f06b4a1b619d0710df63531839e99fa0f2f",
+  "src/eng3/actor_services_1e000.c": "3c93982b2affa8df58d719dc02340548618a65c4e552ae510fc557419b41f991"
+ },
+ "link_plans": {
+  "config/title/link_plan.json": "efb7df30687813855cf63cba9869f54752a9f6eed260e359bdc36b01577e2129"
+ }
+}

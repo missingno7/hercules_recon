@@ -7,7 +7,7 @@
 #include "actor_control_state.h"
 
 extern Eng1InitialMotion2 g_eng1_initial_motion_05c3a0[6];
-extern void __cdecl eng1_native_code_target_002a290(Actor *actor);
+extern void __cdecl snap_to_ground(Actor *actor);
 
 void __cdecl eng1_native_code_target_02cc50(Actor *actor)
 {
@@ -40,6 +40,6 @@ void __cdecl eng1_native_code_target_02cc50(Actor *actor)
     view->step_index = 1L;             /* DWORD actor+0xf4 */
     view->active_step = (short)-1;     /* WORD actor+0x11e */
     view->action_callback_index = 0;    /* WORD actor+0x124 */
-    eng1_native_code_target_002a290(actor);
+    snap_to_ground(actor);
     view->render_flags |= 8UL;         /* DWORD read/modify/write actor+0x54 */
 }

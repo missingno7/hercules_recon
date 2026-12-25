@@ -123,18 +123,18 @@ extern int eng3_01600(Actor *);
 extern void eng3_08120(int, int, int);
 extern void play_sound(unsigned short, Actor *);
 extern void eng3_19200(void);
-extern unsigned short eng3_1b4a0(short, short, short, int);
+extern unsigned short grid_query_20d30(short, short, short, int);
 extern int eng3_1b920(Actor *, int);
 extern Actor *spawn_normal(long, long, long, int);
 extern void remove_actor(Actor *);
 extern Actor *spawn_middle(long, long, long, unsigned long);
 extern void remove_actor_variant(Actor *);
 extern Actor *spawn_kind(long, long, long, int);
-extern int eng3_1dbc0(Actor *);
+extern int interpret_signed_pairs(Actor *);
 extern void select_frame(Actor *, int);
-extern void eng3_1eeb0(Actor *);
+extern void snap_to_ground(Actor *);
 extern PendingActionGroup *acquire_pending_action_group(void);
-extern Actor *eng3_1f410(PendingActionGroup *, long, long, long, int, int);
+extern Actor *append_middle_action(PendingActionGroup *, long, long, long, int, int);
 extern void remove_counted_value(long *, long);
 extern void release_pending_action(PendingActionGroup *);
 extern void advance_planar_motion(Actor *);
@@ -297,7 +297,7 @@ void eng3_28f20(Actor *o)
 void eng3_29040(Actor *o)
 {
     if (o->unknown_dc && o->script == g_eng3_script_39f98)
-        eng3_1dbc0(o);
+        interpret_signed_pairs(o);
     if (o->unknown_9a) {
         if (o->unknown_98) {
             o->unknown_dc = random_limit(5);
@@ -343,7 +343,7 @@ void eng3_29140(Actor *o)
     if (group) {
         o->unknown_120 = group;
         for (i = 0; i < 0x200000; i += 0x200000) {
-            child = eng3_1f410(group, o->x - i, o->y, o->z, 0x402a, o->profile);
+            child = append_middle_action(group, o->x - i, o->y, o->z, 0x402a, o->profile);
             if (child) {
                 child->sprite = 7;
                 child->flags = 2;
@@ -406,9 +406,9 @@ void eng3_292f0(Actor *o)
                     e->state = 2;
             }
             if (e->z > 0)
-                t = eng3_1b4a0((short)(e->x >> 16), (short)(e->y >> 16), (short)(o->unknown_11e + (e->z >> 16)), o->profile);
+                t = grid_query_20d30((short)(e->x >> 16), (short)(e->y >> 16), (short)(o->unknown_11e + (e->z >> 16)), o->profile);
             else
-                t = eng3_1b4a0((short)(e->x >> 16), (short)(e->y >> 16), (short)((e->z >> 16) - o->unknown_11e), o->profile);
+                t = grid_query_20d30((short)(e->x >> 16), (short)(e->y >> 16), (short)((e->z >> 16) - o->unknown_11e), o->profile);
             if (t == 0x5e)
                 e->unknown_96 = 0;
             if (t == 0x5d)
@@ -474,7 +474,7 @@ void eng3_292f0(Actor *o)
                     return;
                 }
             }
-            eng3_1eeb0(e);
+            snap_to_ground(e);
             e->y -= 0x360000;
             advance_vertical_motion(e);
             advance_planar_motion(e);
@@ -506,7 +506,7 @@ void eng3_297d0(Actor *o)
         for (i = 0; i < o->unknown_dc; i++) {
 #if HERC_VC5
             /* ENG3+0x2983a/0x2984c: original positive-Z, then negative-Z draw order. */
-            child = eng3_1f410(group, o->x - (i << 23), 0xfe800000,
+            child = append_middle_action(group, o->x - (i << 23), 0xfe800000,
                                (random_limit(0x100) << 16) - (random_limit(0x100) << 16) + o->z,
                                0x402b, o->profile);
 #else
@@ -517,7 +517,7 @@ void eng3_297d0(Actor *o)
                 positive_z = random_limit(0x100);
                 negative_z = random_limit(0x100);
                 z = (positive_z << 16) - (negative_z << 16) + o->z;
-                child = eng3_1f410(group, o->x - (i << 23), 0xfe800000,
+                child = append_middle_action(group, o->x - (i << 23), 0xfe800000,
                                    z, 0x402b, o->profile);
             }
 #endif
@@ -801,7 +801,7 @@ void eng3_2a040(Actor *o)
     o->state = 8;
     o->sprite = 0xf;
     o->ticks = 1;
-    eng3_1eeb0(o);
+    snap_to_ground(o);
     o->step = 0x200;
     o->y += 0x200000;
 }
@@ -844,6 +844,6 @@ void eng3_2a180(Actor *o)
         o->sprite = 0x10;
     o->scale = 0x12c;
     o->ticks = 1;
-    eng3_1eeb0(o);
+    snap_to_ground(o);
     o->step = 0x200;
 }

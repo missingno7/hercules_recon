@@ -103,7 +103,7 @@ extern void remove_actor_variant(Actor *);
 extern void remove_actor(Actor *);
 extern int eng3_1b920(Actor *, unsigned short);
 extern PendingActionGroup *acquire_pending_action_group(void);
-extern Actor *eng3_1f410(PendingActionGroup *, long, long, long, int, int);
+extern Actor *append_middle_action(PendingActionGroup *, long, long, long, int, int);
 
 void eng3_0d280(Actor *o)
 {
@@ -274,7 +274,7 @@ void eng3_0d7d0(Actor *o)
     group = acquire_pending_action_group();
     if (!group) return;
     o->unknown_120 = (Actor *)group;
-    c = eng3_1f410(group, o->x, o->y, o->z, 0x402a, o->profile);
+    c = append_middle_action(group, o->x, o->y, o->z, 0x402a, o->profile);
     if (c) {
         c->sprite = 3;
         c->render_flags |= 0x10000040;
@@ -292,7 +292,7 @@ void eng3_0d7d0(Actor *o)
         c->ticks = 4;
         c->unknown_95 = 0;
     }
-    c = eng3_1f410(group, o->x, o->y - 0x400000, o->z, 0x402a, o->profile);
+    c = append_middle_action(group, o->x, o->y - 0x400000, o->z, 0x402a, o->profile);
     if (c) {
         c->render_flags |= 0x10000040;
         c->sprite = 3;
@@ -311,7 +311,7 @@ void eng3_0d7d0(Actor *o)
         c->unknown_95 = 0;
         attach_actor(c, 0x2002);
     }
-    c = eng3_1f410(group, o->x, o->y - 0x800000, o->z, 0x402a, o->profile);
+    c = append_middle_action(group, o->x, o->y - 0x800000, o->z, 0x402a, o->profile);
     if (c) {
         c->render_flags |= 0x10000040;
         c->sprite = 3;
@@ -330,7 +330,7 @@ void eng3_0d7d0(Actor *o)
         c->unknown_95 = 0;
         attach_actor(c, 0x2002);
     }
-    c = eng3_1f410(group, o->x, o->y - 0xc00000, o->z, 0x402a, o->profile);
+    c = append_middle_action(group, o->x, o->y - 0xc00000, o->z, 0x402a, o->profile);
     if (c) {
         c->render_flags |= 0x10000040;
         c->sprite = 3;

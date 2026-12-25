@@ -108,7 +108,7 @@ void __cdecl eng1_native_code_target_0019160(void)
         "typed unresolved native target 0x19160");
 }
 
-void __cdecl eng1_native_code_target_002a290(void *actor)
+void __cdecl snap_to_ground(void *actor)
 {
     ++post_handler_calls;
     post_handler_actor = actor;

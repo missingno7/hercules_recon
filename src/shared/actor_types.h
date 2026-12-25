@@ -4,7 +4,7 @@
  * USA v1.0 PlayStation disc still holds their PsyQ debug records (evidence/psx_ov10_sym_types_2026_11_25.h), and the
  * PC code uses the same offsets and widths. Not in those records: the first 0x1c bytes of NStype (taken from its two
  * shorter siblings) and the member names of the collision box. SVECTOR and VECTOR are the PsyQ names of the two vector
- * records. */
+ * records. Angle is an SVECTOR in the debug records; ENG1 0x28aa0 reads it as plain members. */
 
 typedef struct SVECTOR { short vx, vy, vz, pad; } SVECTOR;
 typedef struct VECTOR { long vx, vy, vz, pad; } VECTOR;
@@ -35,7 +35,7 @@ struct NStype {
     void *Shadow;                                               /* 05c */
     TStype *Extra;                                              /* 060 */
     void *Atable, *Tag, *SFX;                                   /* 064 */
-    SVECTOR Angle;                                              /* 070 */
+    short AngleX, AngleY, AngleZ, AnglePad;                     /* 070 */
     VECTOR Lvtr;                                                /* 078 */
     CollisionBox DefCol;                                        /* 088 */
     unsigned char Xdir, Ydir, Zdir, Boomshanka;                 /* 094 */
@@ -82,7 +82,7 @@ struct SPtype {
     void *Shadow;                                               /* 05c */
     TStype *Extra;                                              /* 060 */
     void *Atable, *Tag, *SFX;                                   /* 064 */
-    SVECTOR Angle;                                              /* 070 */
+    short AngleX, AngleY, AngleZ, AnglePad;                     /* 070 */
     VECTOR Lvtr;                                                /* 078 */
     CollisionBox DefCol;                                        /* 088 */
     unsigned char Xdir, Ydir, Zdir, Boomshanka;                 /* 094 */
@@ -116,7 +116,7 @@ struct TStype {
     void *Shadow;                                               /* 05c */
     TStype *Extra;                                              /* 060 */
     void *Atable, *Tag, *SFX;                                   /* 064 */
-    SVECTOR Angle;                                              /* 070 */
+    short AngleX, AngleY, AngleZ, AnglePad;                     /* 070 */
     VECTOR Lvtr;                                                /* 078 */
     CollisionBox DefCol;                                        /* 088 */
 };
@@ -168,5 +168,22 @@ typedef struct NasMetrics {
     unsigned short *SpecBits;
 } NasMetrics;
 typedef char NasMetrics_is_48[sizeof(NasMetrics) == 0x48 ? 1 : -1];
+
+/* ---- animation, motion and distance records ---- */
+
+typedef struct AnimT2 { short frame, delay; } AnimT2;
+typedef struct Anim3D { short frame, mval, delay; } Anim3D;
+typedef struct ExtAnim3D {                                      /* turning and morphing state of a 3D animation */
+    unsigned short id;
+    short mst, mend, dm;
+    short Ax, dAx, Ay, dAy, Az, dAz;
+} ExtAnim3D;
+typedef struct PathT1 { short x, y; } PathT1;
+typedef struct Path3D1 { short x, y, z; } Path3D1;
+typedef struct REL {                                            /* distance of two points and the octant it lies in */
+    short Dx, Dy, Dz;
+    unsigned short hypo, hypo3, dir;
+} REL;
+typedef struct SPListTab { short x, y, z, type, frame, val; } SPListTab;
 
 #endif

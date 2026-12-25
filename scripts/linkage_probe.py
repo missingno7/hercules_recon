@@ -17,7 +17,7 @@ from refinery_forms import function_text
 def main():
     tc=DEFAULT_TOOLCHAIN;identity=verify_toolchain(tc)
     root=ROOT/'work/linkage_probe';root.mkdir(parents=True,exist_ok=True)
-    baseline=ROOT/'src/shared/macro_actor.c'
+    baseline=ROOT/json.loads((ROOT/'config/research/macro_actor.json').read_text())['source']
     original=baseline.read_text()
     names=['unlink_12c','hide_and_unlink']
     text='/* Minimal natural link probe, reconstructed C only. */\n'

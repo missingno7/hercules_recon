@@ -435,7 +435,7 @@ typedef struct ActorResourceLinkRow {
 } TitleCell;
 extern TitleCell g_render_cells[256];
 extern signed char g_264f8[];
-extern short g_sine_table_5a848[];
+extern short g_243e0[];
 
 /* 0x4010 (TITLE 0x3100): emit the object's sprite parts (unrotated, unscaled) as textured quads into the
    ordering table. stream: dx, dy, header byte, then per part size byte, x, y and the next
@@ -549,7 +549,7 @@ void eng1_04010(unsigned char *stream, TitleObject *obj, unsigned char count)
 }
 
 /* 0x4330 (TITLE 0x3420): as 0x4010 with the part corners rotated by the object angle (+0x74, 1024 steps; sine table
-   g_sine_table_5a848, cos = entry + 0x100), 16.16 products. Origin: 2026-10-10 draft (src/title/behavioral/emitters.c). */
+   g_243e0, cos = entry + 0x100), 16.16 products. Origin: 2026-10-10 draft (src/title/behavioral/emitters.c). */
 void eng1_04330(unsigned char *stream, TitleObject *obj, unsigned char count)
 {
     unsigned long tex;
@@ -595,8 +595,8 @@ void eng1_04330(unsigned char *stream, TitleObject *obj, unsigned char count)
     clut = ((obj->unknown_01e + 0xe0) << 6) | 0x30;
     stream++;
     flag &= 0x80;
-    sin2 = g_sine_table_5a848[(short)obj->unknown_074 & 0x3ff] * 2;
-    cos2 = g_sine_table_5a848[((short)obj->unknown_074 + 0x100) & 0x3ff] * 2;
+    sin2 = g_243e0[(short)obj->unknown_074 & 0x3ff] * 2;
+    cos2 = g_243e0[((short)obj->unknown_074 + 0x100) & 0x3ff] * 2;
     attr = (flags & 3) << 5;
     bucket = &g_dispatch_frame_current_71ec4->ot[ENG1_OT_SIZE - 0x41 - obj->unknown_010];
     prim = g_frame_global_73484;
@@ -777,7 +777,7 @@ static __inline int sprite_scale(int delta, int scale)
 
 static __inline int sprite_sin2(int angle)
 {
-    return g_sine_table_5a848[angle & 0x3ff] * 2;
+    return g_243e0[angle & 0x3ff] * 2;
 }
 
 static __inline unsigned short sprite_uv(unsigned int u, unsigned int v)

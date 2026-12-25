@@ -1,6 +1,7 @@
-/* Actor pools: allocation, initialization and removal of the three actor kinds.
+/* Actor pools: allocation, initialization and removal of the three actor kinds, the command records of ENG1 and the
+ * animation interpreters.
  *
- * One unit of all three modules, in original order (TITLE 0x8900..0x976f, ENG1 0x26f70..0x282df, ENG3 0x1c8a0..0x1db7f);
+ * One unit of all three modules, in original order (TITLE 0x8900..0x97af, ENG1 0x26f70..0x2915f, ENG3 0x1c8a0..0x1e27f);
  * each module's link keeps the functions that module calls. ENG1 compiles it with /DHERCULES_ENGINE1, ENG3 with
  * /DHERCULES_ENGINE3, TITLE with neither.
  *
@@ -8,7 +9,11 @@
  * 0x2000); the function names say normal, middle and alternate. Type bit 0x8000 selects the high part of a pool. Slots are
  * free while Type is 0. The scans write the pool tables out at each use, as the original reads them again each time.
  *
- * C++: the operand order of the type table reads (0x8a50, 0x8ed0) comes out right only with the C++ compiler. */
+ * C++: the operand order of the type table reads (TITLE 0x8a50, 0x8ed0) and of the last statement of command -47 (ENG1 0x283e0,
+ * ENG3 0x1dbc0) comes out right only with the C++ compiler; the functions from the path steps on are C (actor_unit.c). The unit
+ * boundary lies between 0x283e0 and the first function that needs C (ENG3 0x1e6d0); the interpreters are kept together. */
+
+#include <stdlib.h>
 
 extern "C" {
 #include "engine_interface.h"
@@ -93,7 +98,6 @@ extern signed char g_special_frame_index;
 
 void clear_actor(NStype *actor);
 void hide_and_unlink(NStype *actor);
-void clear_command_high_bit(NStype *actor);
 void detach_attachment(NStype *actor);
 void detach_child(NStype *actor);
 void detach_buffer(NStype *actor);
@@ -104,6 +108,16 @@ void release_pending_action(void *group);
 #else
 void title_01dd0(...);
 #endif
+void advance_frame(NStype *actor);
+void select_frame(NStype *actor, int index);
+void spawn_actor_with_owner(NStype *actor, long x, long y, long z, short type);
+void title_17ad0(long x, long y, long z, short type, int map);
+void LinkedSoundFx_6da0(short sound, NStype *actor);
+void RemoveFxLinks_7ef6(NStype *actor);
+int wrapped_ratio(int from, int to, int steps);
+int random_limit(int limit);
+void *title_0c450(void **slot, unsigned long bytes, unsigned long flags);
+extern unsigned short *g_command_slot_storage_71320[20];
 
 /* ---- this unit ---- */
 
@@ -116,6 +130,7 @@ int remove_actor_variant(NStype *actor);
 TStype *allocate_alternate_actor(unsigned short type);
 void initialize_alternate_actor(TStype *actor);
 int release_actor(NStype *actor);
+void clear_command_high_bit(NStype *actor);
 
 /* ---- normal actors ---- */
 
@@ -792,7 +807,7 @@ void initialize_alternate_actor(TStype *actor)
         actor->Aindex = -1;
         actor->Frame = actor->SubFrame = actor->CurMap = 0;
         actor->Vec.vx = actor->Vec.vy = actor->Vec.vz = actor->Vec.pad = 0;
-        actor->Angle.vx = actor->Angle.vy = actor->Angle.vz = actor->Angle.pad = 0;
+        actor->AngleX = actor->AngleY = actor->AngleZ = actor->AnglePad = 0;
         actor->DefCol.min_x = actor->DefCol.min_y = actor->DefCol.min_z = 0;
         actor->DefCol.max_x = actor->DefCol.max_y = actor->DefCol.max_z = 0;
         actor->Scale = actor->ScaleY = actor->ScaleZ = 0x100;
@@ -896,5 +911,553 @@ void dispatch_resource_action(unsigned int action)
     else
         title_04b50(action & 0xff);
 }
+
+/* ---- command records (ENG1) ---- */
+
+#ifdef HERCULES_ENGINE1
+void reset_command_table(void)
+{
+    unsigned long index;
+    for (index = 0; index < 20; ++index)
+        g_command_slot_storage_71320[index] = 0;
+}
+
+int initialize_command_table(unsigned long bytes,
+                                     unsigned int opcode,
+                                     unsigned long count)
+{
+    int index;
+    unsigned short *command;
+
+    do {
+        for (index = 0; index < 20; ++index) {
+            if (!g_command_slot_storage_71320[index]) {
+                command = (unsigned short *)title_0c450(
+                    (void **)&g_command_slot_storage_71320[index], bytes, 0);
+                if (!command)
+                    return 0;
+                *command = (unsigned short)opcode;
+                break;
+            }
+        }
+        if (index == 20)
+            return 0;
+    } while (--count);
+    return 1;
+}
+
+unsigned short **allocate_command(unsigned int opcode)
+{
+    int index;
+
+    for (index = 0; index < 20; ++index) {
+        if (g_command_slot_storage_71320[index] &&
+            (unsigned int)g_command_slot_storage_71320[index][0] == opcode)
+            return &g_command_slot_storage_71320[index];
+    }
+    return 0;
+}
+#endif
+
+void clear_command_high_bit(NStype *p)
+{
+    if (!(p->Class & 0x10000000)) {
+        if (p->Extension) {
+            unsigned short *command = *(unsigned short **)p->Extension;
+            unsigned short code = *command;
+            if ((code & ~0x7f) == 0xb780)
+                *command = code & 0x7fff;
+        }
+    }
+}
+
+/* ---- animation interpreters: a negative entry is an instruction ---- */
+
+#define PAIR(p) (((AnimT2 *)(p)->Atable)[(p)->Aindex])
+#define WORD(p) (((short *)(p)->Atable)[(p)->Aindex])
+#define TRIPLE(p) (((Anim3D *)(p)->Atable)[(p)->Aindex])
+#define FRAMES(p) ((void **)(p)->Aux1Ptr)
+
+#ifdef ENGINE_MODULE
+int interpret_signed_pairs(NStype *p)
+{
+    AnimT2 *rec;
+    NStype *child;
+    long *position;
+    short op;
+    int result = 0;
+
+    if (--p->Aspeed < 0) {
+        do {
+            ++p->Aindex;
+            rec = &PAIR(p);
+            op = rec->frame;
+            if (op < 0)
+            switch (op) {
+            case -2:
+                p->Xdir = ~p->Xdir;
+                break;
+            case -3:
+                p->pCtrl ^= 0x10;
+                break;
+            case -5:
+                spawn_actor_with_owner(p, p->Xpos, p->Ypos, p->Zpos, rec->delay);
+                break;
+            case -31:
+                title_17ad0(p->Xpos, p->Ypos, p->Zpos, rec->delay, p->CurMap);
+                break;
+            case -6:
+                remove_actor(p);
+                op = 0;
+                break;
+            case -7:
+                remove_actor_preserving_resource(p);
+                op = 0;
+                break;
+            case -8:
+                mark_actor_resource_for_release(p);
+                break;
+            case -4:
+                advance_frame(p);
+            case -1:
+                p->Aindex = -1;
+                result = 1;
+                break;
+            case -10:
+                g_config_fn_34[p->Aux3Index].fink(p);
+                break;
+            case -11:
+                g_config_fn_34[rec->delay].fink(p);
+                break;
+            case -12:
+                select_frame(p, rec->delay);
+                result = 1;
+                break;
+            case -13:
+                if (p->Aux2Count > 0)
+                    p->Aux2Count = ~p->Aux2Count + 1;
+                p->Pspeed = 0;
+                break;
+            case -14:
+                if (p->Aux2Count < 0)
+                    p->Aux2Count = ~p->Aux2Count + 1;
+                p->Pspeed = 0;
+                break;
+            case -15:
+                p->Aux2Count = ~p->Aux2Count + 1;
+                p->Pspeed = 0;
+                break;
+            case -16:
+                p->Pindex = rec->delay;
+                break;
+            case -17:
+                p->Zmove = (unsigned char)rec->delay;
+                break;
+            case -18:
+                p->Dbase = (unsigned char)rec->delay;
+                break;
+            case -20:
+                p->pCtrl |= rec->delay;
+                break;
+            case -21:
+                p->pCtrl |= rec->delay << 16;
+                break;
+            case -22:
+                p->pCtrl &= ~rec->delay;
+                break;
+            case -23:
+                p->pCtrl &= ~(rec->delay << 16);
+                break;
+            case -24:
+                p->SubFrame = rec->delay;
+                break;
+            case -26:
+                if (p->Xdir)
+                    p->Xpos -= rec->delay << 16;
+                else
+                    p->Xpos += rec->delay << 16;
+                break;
+            case -27:
+                p->Ypos += rec->delay << 16;
+                break;
+            case -28:
+                p->Zpos += rec->delay << 16;
+                break;
+            case -29:
+                p->Class |= rec->delay;
+                break;
+            case -30:
+                p->Class &= ~rec->delay;
+                break;
+            case -32:
+                p->StepRate = rec->delay;
+                break;
+            case -39:
+                LinkedSoundFx_6da0(rec->delay, 0);
+                break;
+            case -40:
+                LinkedSoundFx_6da0(rec->delay, p);
+                break;
+            case -46:
+                RemoveFxLinks_7ef6(p);
+                break;
+            case -41:
+                p->NAStatus = rec->delay;
+                break;
+            case -43:
+                p->XvelActing = rec->delay << 8;
+                break;
+            case -44:
+                p->YvelActing = rec->delay << 8;
+                break;
+            case -45:
+                p->ZvelActing = rec->delay << 8;
+                break;
+            case -25:
+                position = (long *)p->Trigger;
+                if (position) {
+                    position = (long *)((char *)position + (long)g_kind_info[p->CurMap].triggers);
+                    p->Xpos = position[0];
+                    p->Ypos = position[1];
+                    p->Zpos = position[2];
+                }
+                break;
+            case -47:
+                child = (NStype *)p->Extra;
+                if (child) {
+                    p->pCtrl |= 0x800000;
+                    child->Frame = rec->delay;
+                    child->pCtrl = p->Xdir & 0x10 | child->pCtrl & ~0x10;
+                }
+                break;
+            case -48:
+                p->pCtrl &= ~0x800000;
+                break;
+            }
+        } while (op < 0);
+        p->Frame = op;
+        p->Aspeed = PAIR(p).delay;
+    }
+    return result;
+}
+
+int interpret_word_stream(NStype *p)
+{
+    short op;
+    int result = 0;
+
+    if (--p->Aspeed < 0) {
+        do {
+            ++p->Aindex;
+            op = WORD(p);
+            if (op < 0)
+            switch (op) {
+            case -2:
+                p->Xdir = ~p->Xdir;
+                break;
+            case -3:
+                p->pCtrl ^= 0x10;
+                break;
+            case -31:
+                ++p->Aindex;
+                title_17ad0(p->Xpos, p->Ypos, p->Zpos, WORD(p), p->CurMap);
+                break;
+            case -6:
+                remove_actor(p);
+                op = 0;
+                break;
+            case -7:
+                remove_actor_preserving_resource(p);
+                op = 0;
+                break;
+            case -8:
+                mark_actor_resource_for_release(p);
+                break;
+            case -1:
+                p->Aindex = 0;
+                result = 1;
+                break;
+            case -9:
+                ++p->Aindex;
+                p->Aspeed = WORD(p);
+                break;
+            case -10:
+                g_config_fn_34[p->Aux3Index].fink(p);
+                break;
+            case -13:
+                if (p->Aux2Count > 0)
+                    p->Aux2Count = ~p->Aux2Count + 1;
+                p->Pspeed = 0;
+                break;
+            case -14:
+                if (p->Aux2Count < 0)
+                    p->Aux2Count = ~p->Aux2Count + 1;
+                p->Pspeed = 0;
+                break;
+            case -15:
+                p->Aux2Count = ~p->Aux2Count + 1;
+                p->Pspeed = 0;
+                break;
+            case -16:
+                ++p->Aindex;
+                p->Pindex = WORD(p);
+                break;
+            case -17:
+                ++p->Aindex;
+                p->Zmove = (unsigned char)WORD(p);
+                break;
+            case -39:
+                ++p->Aindex;
+                LinkedSoundFx_6da0(WORD(p), 0);
+                break;
+            case -40:
+                ++p->Aindex;
+                LinkedSoundFx_6da0(WORD(p), p);
+                break;
+            case -46:
+                RemoveFxLinks_7ef6(p);
+                break;
+            case -41:
+                ++p->Aindex;
+                p->NAStatus = (unsigned char)WORD(p);
+                break;
+            case -18:
+                ++p->Aindex;
+                p->Dbase = (unsigned char)WORD(p);
+                break;
+            }
+        } while (op < 0);
+        p->Frame = op;
+        if (p->Aspeed < 0)
+            p->Aspeed = *(short *)p->Atable;
+    }
+    return result;
+}
+#endif
+
+#ifdef HERCULES_ENGINE1
+int interpret_animation_triples(NStype *p)
+{
+    ExtAnim3D *c;
+    long *position;
+    short op;
+    short ticks;
+    short target;
+    short dest;
+    int result = 0;
+
+    if (!p->Extension)
+        return 0;
+    c = *(ExtAnim3D **)p->Extension;
+    if (--p->Aspeed < 0) {
+        do {
+            ++p->Aindex;
+            op = TRIPLE(p).frame;
+            if (op < 0)
+            switch (op) {
+            case -2:
+                p->Xdir = ~p->Xdir;
+                break;
+            case -3:
+                p->pCtrl ^= 0x10;
+                break;
+            case -5:
+                spawn_actor_with_owner(p, p->Xpos, p->Ypos, p->Zpos, PAIR(p).delay);
+                break;
+            case -6:
+                remove_actor(p);
+                op = 0;
+                break;
+            case -7:
+                remove_actor_preserving_resource(p);
+                op = 0;
+                break;
+            case -8:
+                mark_actor_resource_for_release(p);
+                break;
+            case -4:
+                advance_frame(p);
+                p->Aindex = -1;
+                result = 1;
+                break;
+            case -10:
+                g_config_fn_34[p->Aux3Index].fink(p);
+                break;
+            case -11:
+                g_config_fn_34[TRIPLE(p).delay].fink(p);
+                break;
+            case -12:
+                select_frame(p, TRIPLE(p).delay);
+                result = 1;
+                break;
+            case -13:
+                if (p->Aux2Count > 0)
+                    p->Aux2Count = ~p->Aux2Count + 1;
+                p->Pspeed = 0;
+                break;
+            case -14:
+                if (p->Aux2Count < 0)
+                    p->Aux2Count = ~p->Aux2Count + 1;
+                p->Pspeed = 0;
+                break;
+            case -15:
+                p->Aux2Count = ~p->Aux2Count + 1;
+                p->Pspeed = 0;
+                break;
+            case -16:
+                p->Pindex = TRIPLE(p).delay;
+                break;
+            case -20:
+                p->pCtrl |= TRIPLE(p).delay;
+                break;
+            case -21:
+                p->pCtrl |= TRIPLE(p).delay << 16;
+                break;
+            case -22:
+                p->pCtrl &= ~TRIPLE(p).delay;
+                break;
+            case -23:
+                p->pCtrl &= ~(TRIPLE(p).delay << 16);
+                break;
+            case -24:
+                p->SubFrame = TRIPLE(p).delay;
+                c->mend = TRIPLE(p).mval;
+                break;
+            case -26:
+                if (p->Xdir)
+                    p->Xpos -= TRIPLE(p).delay << 16;
+                else
+                    p->Xpos += TRIPLE(p).delay << 16;
+                break;
+            case -27:
+                p->Ypos += TRIPLE(p).delay << 16;
+                break;
+            case -28:
+                p->Zpos += TRIPLE(p).delay << 16;
+                break;
+            case -29:
+                p->Class |= TRIPLE(p).delay;
+                break;
+            case -30:
+                p->Class &= ~TRIPLE(p).delay;
+                break;
+            case -32:
+                p->StepRate = TRIPLE(p).delay;
+                break;
+            case -33:
+                c->Ax = TRIPLE(p).mval;
+                c->dAx = wrapped_ratio(p->AngleX, c->Ax, TRIPLE(p).delay);
+                break;
+            case -34:
+                c->Ay = TRIPLE(p).mval;
+                c->dAy = wrapped_ratio(p->AngleY, c->Ay, TRIPLE(p).delay);
+                break;
+            case -35:
+                c->Az = TRIPLE(p).mval;
+                c->dAz = wrapped_ratio(p->AngleZ, c->Az, TRIPLE(p).delay);
+                break;
+            case -36:
+                c->Ax = (TRIPLE(p).mval + c->Ax) & 0x3ff;
+                c->dAx = wrapped_ratio(p->AngleX, c->Ax, TRIPLE(p).delay);
+                break;
+            case -37:
+                c->Ay = (TRIPLE(p).mval + c->Ay) & 0x3ff;
+                c->dAy = wrapped_ratio(p->AngleY, c->Ay, TRIPLE(p).delay);
+                break;
+            case -38:
+                c->Az = (TRIPLE(p).mval + c->Az) & 0x3ff;
+                c->dAz = wrapped_ratio(p->AngleZ, c->Az, TRIPLE(p).delay);
+                break;
+            case -39:
+                LinkedSoundFx_6da0(TRIPLE(p).delay, 0);
+                break;
+            case -40:
+                LinkedSoundFx_6da0(TRIPLE(p).delay, p);
+                break;
+            case -46:
+                RemoveFxLinks_7ef6(p);
+                break;
+            case -41:
+                p->NAStatus = TRIPLE(p).delay;
+                break;
+            case -43:
+                p->XvelActing = TRIPLE(p).delay << 8;
+                break;
+            case -44:
+                p->YvelActing = TRIPLE(p).delay << 8;
+                break;
+            case -45:
+                p->ZvelActing = TRIPLE(p).delay << 8;
+                break;
+            case -25:
+                position = (long *)p->Trigger;
+                if (position) {
+                    position = (long *)((char *)position + (long)g_kind_info[p->CurMap].triggers);
+                    p->Xpos = position[0];
+                    p->Ypos = position[1];
+                    p->Zpos = position[2];
+                }
+                break;
+            case -42:
+                p->Atable = FRAMES(p)[TRIPLE(p).mval];
+            case -1:
+                p->Aindex = -1;
+                result = 1;
+                break;
+            }
+        } while (op < 0);
+        p->Frame = op;
+        ticks = TRIPLE(p).delay;
+        if (ticks & 0x4000)
+            ticks = (ticks & 0x3fff) + random_limit(6);
+        p->Aspeed = ticks;
+        dest = c->mend;
+        target = TRIPLE(p).mval;
+        if (target < 0) {
+            c->mst = target;
+            dest = -target;
+        } else {
+            if (ticks < 1)
+                ticks = 1;
+            dest = (dest - target) / ticks;
+            p->StepRate = target;
+            c->mst = target;
+        }
+        c->dm = dest;
+    } else if (p->Aspeed) {
+        p->StepRate += c->dm;
+    } else if (c->mst >= 0) {
+        p->StepRate = c->mend;
+    }
+    if (c->dAx) {
+        if (abs(c->Ax - p->AngleX) < abs(c->dAx)) {
+            p->AngleX = c->Ax;
+            c->dAx = 0;
+        } else {
+            p->AngleX -= c->dAx;
+        }
+        p->AngleX &= 0x3ff;
+    }
+    if (c->dAy) {
+        if (abs(c->Ay - p->AngleY) < abs(c->dAy)) {
+            p->AngleY = c->Ay;
+            c->dAy = 0;
+        } else {
+            p->AngleY += c->dAy;
+        }
+        p->AngleY &= 0x3ff;
+    }
+    if (c->dAz) {
+        if (abs(c->Az - p->AngleZ) < abs(c->dAz)) {
+            p->AngleZ = c->Az;
+            c->dAz = 0;
+        } else {
+            p->AngleZ += c->dAz;
+        }
+        p->AngleZ &= 0x3ff;
+    }
+    return result;
+}
+#endif
 
 } /* extern "C" */

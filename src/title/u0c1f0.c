@@ -10,7 +10,7 @@
 
 TitleEngineInterface g_engine_interface;  /* copied in by PC_DLLEngineMain */
 
-void title_05a70(TitleObject *p);
+void RemoveFxLinksKeep_7cde(TitleObject *p);
 void release_actor(TitleObject *p);
 void unlink_12c(TitleObject *p);
 void title_0ca30(void);

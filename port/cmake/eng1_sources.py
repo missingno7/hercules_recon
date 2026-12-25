@@ -9,7 +9,7 @@ import sys
 
 GNU_DECLARATIONS = {
     "src/eng1/actor_handlers_high.c": (
-        ("extern int eng1_native_code_target_002a710(void *, void *);", "", 1),
+        ("extern int box_overlaps_actor(void *, void *);", "", 1),
         ("extern void remove_counted_value(ActorList *, Actor *);", "extern void remove_counted_value(long *, long);", 1),
         ("0x1e-0x0c", "0x1e - 0x0c", 2),
     ),
@@ -257,13 +257,6 @@ def main(root, output, mingw, l1_selection=None, probe_overlay=None, alternate_p
                 after = entry["after"]
                 count = entry.get("count", 1)
                 present = text.count(before)
-                if source == "src/eng1/actor_unit_282e0.cpp" and before == "g_actor_worklist_71b20":
-                    # The canonical spatial query now addresses the same
-                    # owner directly at dword offset 0x1b8 (byte 0x6e0).
-                    direct = "((long *)g_actor_pipeline_storage_71440.dword_cells + 0x1b8)"
-                    if present + text.count(direct) == count:
-                        text = text.replace(before, after)
-                        continue
                 if not present and after and text.count(after) == count:
                     continue
                 if present != count:

@@ -19,4 +19,4 @@ typedef char eng1_call_13990_program_at_64[
 extern Eng1Call13990Word g_eng1_config_word_prefix_53370[44];
 extern Eng1Call13990Word g_eng1_config_word_pool_533c8[282];
 extern void __cdecl reset_frame_state(Actor *actor);
-extern void __cdecl eng1_native_code_target_002a290(Actor *actor);
+extern void __cdecl snap_to_ground(Actor *actor);

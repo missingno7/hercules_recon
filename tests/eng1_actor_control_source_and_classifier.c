@@ -57,14 +57,14 @@ void __cdecl eng1_native_dep_002d440(Actor *actor)
     record_event('D');
 }
 
-void __cdecl eng1_native_code_target_002a290(Actor *actor)
+void __cdecl snap_to_ground(Actor *actor)
 {
     ++g_update_count;
     g_update_actor = actor;
     record_event('A');
 }
 
-unsigned long __cdecl eng1_interpret_signed_pairs(Actor *actor)
+unsigned long __cdecl interpret_signed_pairs(Actor *actor)
 {
     (void)actor;
     ++g_interpreter_count;

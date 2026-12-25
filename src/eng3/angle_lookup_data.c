@@ -78,7 +78,7 @@ short g_eng3_sine_38688[1024] = {
 
 /* Duplicated PC fixed tangent values; engine inverse-angle search uses
    signed dword comparisons over indices0..359. Original generator unknown. */
-long g_eng3_tangent_table_38e88[360] = {
+long g_tangent_quarter_degrees[360] = {
     0, 285, 571, 857, 1143, 1430, 1716, 2002, 2288, 2574, 2861, 3147,
     3434, 3721, 4008, 4295, 4582, 4870, 5157, 5445, 5733, 6021, 6310, 6599,
     6888, 7177, 7466, 7756, 8046, 8337, 8627, 8919, 9210, 9502, 9794, 10086,

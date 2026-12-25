@@ -48,12 +48,12 @@ extern void eng1_02920(ColorEffect *, int);
 extern int eng1_02500(ColorEffect *, Eng1HydraEffectDescriptor36 *);
 extern void set_scale_2c20(ColorEffect *, int);
 extern void eng1_02b30(ColorEffect *, int);
-extern short g_sine_table_5a848[];
+extern short g_243e0[];
 
 void eng1_native_code_target_001eb60(ColorEffect *p, long phase)
 {
     long width;
-    width = (long)((unsigned long)g_sine_table_5a848[((phase >> 2) + 256) & 1023] << 1);
+    width = (long)((unsigned long)g_243e0[((phase >> 2) + 256) & 1023] << 1);
     width *= (long)g_eng1_color_transition_state_6f4a8.previous_target;
     eng1_02920(p, width >> 16);
 }

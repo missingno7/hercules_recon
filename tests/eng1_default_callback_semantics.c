@@ -106,9 +106,9 @@ unsigned int __cdecl random_limit(int bound)
 }
 void __cdecl append_chain(void *resource, void *actor)
 { record_call(2, (u32)resource, (u32)actor, 0); }
-void __cdecl eng1_native_code_target_002a290(void *actor)
+void __cdecl snap_to_ground(void *actor)
 { record_call(6, (u32)actor, 0, 0); }
-void __cdecl eng1_interpret_signed_pairs(void *actor)
+void __cdecl interpret_signed_pairs(void *actor)
 { record_call(7, (u32)actor, 0, 0); }
 u32 __cdecl eng1_native_code_target_002a9e0(void *actor, u32 query)
 { record_call(8, (u32)actor, query, 0); return 0; }
@@ -120,11 +120,11 @@ void __cdecl eng1_native_code_target_001ab50(void)
 { record_call(11, 0, 0, 0); }
 void __cdecl eng1_30290(u32 action, u32 value)
 { record_call(12, action, value, 0); }
-int __cdecl eng1_29c20(void *actor)
+int __cdecl settle_on_support(void *actor)
 { record_call(13, (u32)actor, 0, 0); return 1; }
 u32 __cdecl eng1_native_code_target_002a170(u32 x, u32 y, u32 z, u32 step)
 { record_call(14, x, y, z ^ step); return 0; }
-int __cdecl eng1_native_code_target_002a710(void *area, void *actor)
+int __cdecl box_overlaps_actor(void *area, void *actor)
 { record_call(15, (u32)area, (u32)actor, 0); return 0; }
 int __cdecl eng1_native_code_target_002a880(void *actor, void *bounds, u32 kind)
 { record_call(16, (u32)actor, (u32)bounds, kind); return 0; }
@@ -136,7 +136,7 @@ int __cdecl eng1_native_code_target_002a810(u32 x, u32 y, u32 z, void *area)
 { record_call(19, x, y, z); call_args[call_count - 1][2] ^= (u32)area; return collision_result; }
 int __cdecl eng1_native_code_target_002aa30(void *actor, u32 width, u32 height)
 { record_call(20, (u32)actor, width, height); return area_result; }
-void __cdecl eng1_native_code_target_0028820(void *actor)
+void __cdecl interpret_word_stream(void *actor)
 { record_call(21, (u32)actor, 0, 0); }
 
 void __cdecl advance_frame(void *actor) { record_call(22, (u32)actor, 0, 0); }

@@ -18,7 +18,7 @@ class FixtureGeneratorTests(unittest.TestCase):
         self.assertEqual(fixture_gen.scalar_domain("unsigned long *"), None)
 
     def test_source_header_struct_layout_and_array_expression(self):
-        source = ROOT / "src/shared/bounds.c"
+        source = ROOT / "src/eng1/actor_effects_0ef10.c"
         context = fixture_gen._source_context(source, [])
         aliases = fixture_gen._typedef_aliases(list(context.values()))
         layouts = fixture_gen.parse_struct_layouts(list(context.values()), aliases)
