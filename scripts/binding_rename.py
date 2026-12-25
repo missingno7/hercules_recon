@@ -13,6 +13,12 @@ hash-pinned review in evidence/, everything that may differ, and nothing else:
                permutation within one row is allowed. The table declaration that names the label
                (tables[].symbol) follows the rename, and so do byte-table receipts in the gate's
                findings; a label named anywhere else in its binding is refused.
+               The record of a file-data owner (file-data-owner-v1) also names its owner object: owner.symbol
+               follows the key and nothing else changes, so address, extent, payload hash, owner source and
+               flags, native anchor and uses stay. The owner unit must be a changed source; it is compiled fresh
+               before and after, and the two complete objects may differ in the reviewed names only. Every
+               accepted record of the module that names the cell must be renamed by the same review, always from
+               the same owner, and afterwards the cell has one name and the name one cell.
       rebinds  {old: {"symbol": new, "from": {"row", "bindings_path", "bindings_sha256"}}}: the
                new record is the accepted owner record of `from.row` verbatim (without its
                references); the caller's uses keep offset and type, and each addend is re-expressed
@@ -370,6 +376,8 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
             elif _is_label(old) or _is_label(new):
                 raise ValueError('Compiler label names belong to local records only: %s -> %s' % (old, new))
             renamed[new] = copy.deepcopy(record)
+            if _is_file_data(record):
+                renamed[new] = _renamed_file_data(binding, record, old, new, changed_sources)
             changes[old] = (new, 0)
         for old, spec in item.get('storage_renames', {}).items():
             record = _renamed_storage(symbols.get(old), old, spec, changed_sources, created)
@@ -489,6 +497,10 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
                 record = copy.deepcopy(symbols[old])
             elif delta or old in item.get('rebinds', {}):
                 record = copy.deepcopy(symbols[old]) if _undo_rebind(record, symbols[old], delta) else None
+            elif _is_file_data(symbols[old]):   # a file-data owner: only owner.symbol followed the key
+                if record['owner'] != dict(symbols[old]['owner'], symbol=new):
+                    raise ValueError('File data rename changed an unreviewed owner field: ' + old)
+                record['owner'] = copy.deepcopy(symbols[old]['owner'])
             restored['symbols'][old] = record
         if restored != binding:
             raise ValueError('Derived binding differs from its parent beyond the reviewed names: ' + row_id)
@@ -503,6 +515,8 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
         _verify_storage_splits(plan, rows, bindings, documents, source_hashes or {}, owner_build, review_path)
     if any(item.get('storage_renames') for item in bindings.values()):
         _verify_storage_renames(plan, rows, bindings, documents, source_hashes or {}, owner_build, review_path)
+    if file_data_renames(review, documents):
+        _verify_file_data_renames(plan, rows, bindings, documents, source_hashes or {}, owner_build, review_path)
     return plan
 
 
@@ -525,6 +539,138 @@ def _canonical_owner_source(name, created=()):
             path.relative_to(ROOT.resolve()).as_posix() != name):
         raise ValueError('Only canonical src/ C/C++ owner sources and headers may be revised: ' + name)
     return path
+
+
+def _is_file_data(record):
+    from file_data_owner import PROFILE as FILE_DATA
+    return isinstance(record, dict) and record.get('data_profile') == FILE_DATA
+
+
+def file_data_renames(review, documents):
+    """[(row id, old, new)] of the reviewed renames whose record is a file-data owner."""
+    found = []
+    for row_id, item in sorted(review.get('bindings', {}).items()):
+        document = documents.get(item.get('bindings_path'), (None, {}))[1]
+        symbols = document.get('functions', {}).get(row_id, {}).get('symbols', {})
+        found += [(row_id, old, new) for old, new in item.get('renames', {}).items() if _is_file_data(symbols.get(old))]
+    return found
+
+
+def _renamed_file_data(binding, original, old, new, changed_sources):
+    """The same file-data record under its new name: key and owner.symbol move together, nothing else."""
+    from file_data_owner import owner_profile
+    owner_profile(original, old, ROOT)
+    if original['owner']['source'] not in changed_sources:
+        raise ValueError('The re-pin must change the owner unit of a renamed file-data object: ' + old)
+    rest = {key: value for key, value in binding.items() if key != 'symbols'}
+    others = [value for name, value in binding['symbols'].items() if name != old]
+    fields = {key: value for key, value in original.items() if key != 'owner'}
+    if any(_mentions(value, old) for value in (rest, others, fields)):
+        raise ValueError('A renamed file-data owner is also referenced by name elsewhere in its binding: ' + old)
+    record = copy.deepcopy(original)
+    record['owner']['symbol'] = new
+    owner_profile(record, new, ROOT)
+    return record
+
+
+def _file_data_inventory(plan, rows, renames, documents):
+    """Every accepted record of a renamed file-data cell is reviewed alike; one cell has one name.
+
+    Returns {(target, old): (new, rva, size, sha256, owner source, owner flags)}.
+    """
+    import match
+    cells, reviewed = {}, set()
+    for row_id, old, new in renames:
+        record = documents[plan.parents[row_id][0]][1]['functions'][row_id]['symbols'][old]
+        cell = (new, record['rva'], record['size'], record['sha256'], record['owner']['source'],
+                tuple(record['owner']['flags']))
+        if cells.setdefault((rows[row_id]['target'], old), cell) != cell:
+            raise ValueError('A renamed file-data object has another name, address, extent, payload or owner in ' +
+                             row_id)
+        reviewed.add((row_id, old))
+    places, names = {}, {}
+    for (target, old), (new, rva, *_) in cells.items():
+        if names.setdefault((target, new), rva) != rva or places.setdefault((target, rva), new) != new:
+            raise ValueError('Reviewed file-data renames collide at ' + new)
+    for row in rows.values():
+        if (row.get('target'), plan.definitions.get(row['id'], row.get('symbol'))) in names:
+            raise ValueError('A renamed file-data object takes the name of a function: ' + row['id'])
+    cache = {path: doc for path, (_, doc) in documents.items()}
+    for row in match.accepted_rows(rows.values()):
+        target, row_id = row['target'], row['id']
+        if not any(target == t for t, _ in cells):
+            continue
+        if row['status'] != RELOCATED:
+            continue
+        path = row['proof']['bindings_path']
+        if path not in cache:
+            cache[path] = load_json((ROOT / path).read_bytes())
+        parent = cache[path]['functions'][row_id]
+        for old in [o for t, o in cells if t == target and (row_id, o) not in reviewed]:
+            if _mentions(parent, old):
+                raise ValueError('An accepted row also uses the renamed file data and is not reviewed: ' + row_id)
+        final = plan.manifests[path][1]['functions'][row_id] if row_id in plan.parents else parent
+        for name, record in final.get('symbols', {}).items():
+            rva, size = record.get('rva'), record.get('size')
+            for new in {name, (record.get('owner') or {}).get('symbol')}:
+                if (target, new) in names and names[target, new] != rva:
+                    raise ValueError('New file-data name already bound at another address: %s in %s' % (new, row_id))
+            if places.get((target, rva), name) != name:
+                raise ValueError('A renamed file-data object keeps another name: %s in %s' % (name, row_id))
+            if (target, name) in names:
+                cell = next(c for (t, _), c in cells.items() if t == target and c[0] == name)
+                owner = record.get('owner') or {}
+                if (size, record.get('sha256'), owner.get('source'), tuple(owner.get('flags', ()))) != cell[2:]:
+                    raise ValueError('New file-data name has another extent, payload or owner: %s in %s' %
+                                     (name, row_id))
+    return cells
+
+
+def _owner_unit(path, names=None):
+    """The complete content of one data-only object with the reviewed names applied, without its source path."""
+    from coff import COFF
+    coff, names = COFF(path), names or {}
+    named = lambda entry, key: dict(entry, **{key: names.get(entry[key], entry[key])})
+    return dict(symbols=[named(s, 'name') for s in coff.symbols.values() if s['storage'] != 103],   # not .file
+                sections=[dict(s, relocations=[named(r, 'symbol') for r in s['relocations']]) for s in coff.sections])
+
+
+def _verify_file_data_renames(plan, rows, bindings, documents, hashes, owner_build, review_path):
+    """Fresh owner objects of both sides: equal in everything but the reviewed names, with the pinned payload."""
+    from repin import storage_rename_identity
+    renames = file_data_renames(dict(bindings=bindings), documents)
+    cells = _file_data_inventory(plan, rows, renames, documents)
+    if owner_build is None:
+        raise ValueError('Reviewed file-data renames require fresh before and after owner builds')
+    units = {}
+    for (target, old), (new, _, _, _, source, flags) in cells.items():
+        units.setdefault((target, source, flags), {})[old] = new
+    built = {}
+    for (target, source, flags), names in sorted(units.items()):
+        sides = []
+        for side in (0, 1):
+            obj, context = owner_build(side, source, flags)
+            if source not in hashes or context.get(source) != hashes[source][side]:
+                raise ValueError('File data owner build does not use its reviewed source hash: ' + source)
+            sides.append((obj, context))
+        if _owner_unit(sides[0][0], names) != _owner_unit(sides[1][0]):
+            raise ValueError('A file-data rename changes more than the name in its owner object: ' + source)
+        built[target, source, flags] = sides
+    for row_id, old, new in renames:
+        path = plan.parents[row_id][0]
+        parent, descendant = documents[path][1], plan.manifests[path][1]
+        records = parent['functions'][row_id]['symbols'][old], descendant['functions'][row_id]['symbols'][new]
+        owner = records[0]['owner']
+        (before, old_context), (after, new_context) = built[rows[row_id]['target'], owner['source'], tuple(owner['flags'])]
+        identities = [storage_rename_identity(obj, record) for obj, record in zip((before, after), records)]
+        if identities[0] != identities[1]:
+            raise ValueError('File data rename changes complete COFF identity: %s -> %s' % (old, new))
+        _check_old_context(parent, old_context)
+        _pin_owner_context(plan, path, descendant, hashes, new_context)
+        plan.storage_renames.setdefault(row_id, {})[old] = (new, *identities, old_context, new_context)
+    for path in {plan.parents[row_id][0] for row_id, _, _ in renames}:
+        canonical_keys(plan.manifests[path][1]['evidence_files'])
+        _check_owner_undo(plan, documents, path, plan.owner_pins.get(path, {}), review_path)
 
 
 ALIAS_FIELDS = ('source_alias', 'alias_profile')
@@ -1173,6 +1319,10 @@ def expected_findings(result, changes, compiled_sha256=None, provenance=None):
             new, delta = moved(changes[receipt['symbol']], receipt['addend'])
             receipt.update(symbol=new, addend=receipt['addend'] + delta)
         receipt.pop('evidence', None)
+    # The receipt of a file-data owner names the cell; its address, extent, anchor and payload hash must stay.
+    for receipt in result.get('data_checks', []):
+        if _is_file_data(dict(data_profile=receipt.get('profile'))) and receipt['symbol'] in changes:
+            receipt['symbol'] = changes[receipt['symbol']][0]
     # Byte-table receipts name their table label; a reviewed label rename is the only change they may show.
     for receipt in result.get('byte_table_checks', []):
         if isinstance(receipt, dict) and _is_label(receipt.get('symbol')) and receipt['symbol'] in changes:

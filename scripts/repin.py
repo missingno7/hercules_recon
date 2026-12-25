@@ -244,9 +244,11 @@ def binding_renames(state, plan, changed, additions=None, *, candidates=None, di
     hashes = {name: (item['before_sha256'], item['candidate_sha256']) for name, item in plan['sources'].items()}
     hashes.update((name, (None, item['candidate_sha256'])) for name, item in plan.get('created_sources', {}).items())
     hashes.update((name, (before, None)) for name, before in plan.get('removed_sources', {}).items())
-    args = (state, review, binding_rename.parent_documents(review), plan['binding_review']['path'],
+    parents = binding_rename.parent_documents(review)
+    args = (state, review, parents, plan['binding_review']['path'],
             sha(raw), changed, hashes, addition_keys(additions or {}))
-    if not any(item.get('storage_renames') or item.get('storage_splits') for item in review.get('bindings', {}).values()):
+    if not (any(item.get('storage_renames') or item.get('storage_splits') for item in review.get('bindings', {}).values())
+            or binding_rename.file_data_renames(review, parents)):
         return binding_rename.derive(*args)
     if candidates is None or directory is None:
         raise ValueError('Storage rename review requires the pinned candidate sources')
@@ -297,13 +299,19 @@ class OwnerBuilds:
 
 
 def storage_rename_identity(path, record, sidecar=None):
-    """The accepted bss representation and its complete COFF identity, independent of symbol name."""
+    """The accepted bss or file-data representation and its complete COFF identity, independent of symbol name."""
+    import file_data_owner
     from zero_storage import verify_common, verify_zero_section
     from zero_section_member import PROFILE as ZERO_MEMBER, verify_object
     symbol, size = record['owner']['symbol'], record['size']
     identity = owner_identity(path, symbol)
     try:
-        if record.get('owner_storage') == ZERO_MEMBER:
+        if record.get('data_profile') == file_data_owner.PROFILE:
+            file_data_owner.verify_owner_object(path, symbol, size)
+            section = identity['section']
+            if not section['relocations'] and section['sha256'] != record['sha256']:
+                raise ValueError('compiled payload differs from the pinned payload hash')
+        elif record.get('owner_storage') == ZERO_MEMBER:
             verify_object((path, sidecar) if sidecar is not None else None, symbol, record)
         elif record.get('owner_storage') == 'zero-section-v1':
             verify_zero_section(path, symbol, size)

@@ -15,12 +15,14 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import binding_rename
 import match
 import repin
 import unit_refresh
 from coff import COFF
+from test_file_data_owner import owner_file
 
 T = 'assets/pc/HERCULES/ENG1.DLL'
 OWNER_SOURCE = b'int owner[8];' + bytes([10])
@@ -1036,15 +1038,17 @@ class OwnerRevisionDeriveTests(unittest.TestCase):
         self.refuses('must declare', lambda r: r.pop('owner_revisions'))
 
 
-class OwnerRevisionApplyTests(unittest.TestCase):
-    """repin.apply() with a reviewed owner revision: the pins move, the fresh gate re-verifies every accepted row."""
+class OwnerApplyCase(unittest.TestCase):
+    """repin.apply() over the synthetic tree of FIXTURE."""
+
+    FIXTURE = OwnerFixture
 
     def setUp(self):
         base = Path(__file__).resolve().parents[1] / 'work'
         base.mkdir(exist_ok=True)
         self.tmp = tempfile.TemporaryDirectory(dir=base)
         self.root = Path(self.tmp.name).resolve()
-        self.fx = OwnerFixture(self.root)
+        self.fx = self.FIXTURE(self.root)
         (self.root / 'recovery.json').write_text(json.dumps(self.fx.state, indent=2) + '\n')
         import promote
         self.patches = [patch.object(repin, 'ROOT', self.root), patch.object(binding_rename, 'ROOT', self.root),
@@ -1071,6 +1075,10 @@ class OwnerRevisionApplyTests(unittest.TestCase):
         plan_path.write_text(json.dumps(plan))
         with patch.object(match, 'verify_rows', after_gate or self.fx.verify):
             return repin.apply(plan_path, before, self.root, self.root / 'work/repin')
+
+
+class OwnerRevisionApplyTests(OwnerApplyCase):
+    """repin.apply() with a reviewed owner revision: the pins move, the fresh gate re-verifies every accepted row."""
 
     def test_owner_revision_reissues_the_users_and_reverifies_everything(self):
         receipt = self.run_apply(self.fx.plan(self.fx.review()))
@@ -1228,6 +1236,259 @@ class OwnerRevisionApplyTests(unittest.TestCase):
             self.run_apply(self.fx.plan(self.fx.review()), after_gate=parent_reader)
         self.assertEqual((self.root / 'recovery.json').read_bytes(), before)
         self.assertEqual((self.root / 'src/pipe.c').read_bytes(), OwnerFixture.PIPE_BEFORE)
+
+
+class FileDataFixture(OwnerFixture):
+    """The three users of src/pipe.c bind the file-data owner _pipe, which the re-pin renames to _renamed."""
+
+    PIPE_BEFORE = b'long pipe[2] = {1, 2};\n'
+    PIPE_AFTER = b'long renamed[2] = {1, 2};\n'
+    PAYLOAD = struct.pack('<2i', 1, 2)
+    NATIVE = {('m.p1', 1): 0x6004, ('m.p2', 1): 0x6004, ('m.p3', 1): 0x6004, ('m.p4', 1): 0x1000}
+    USERS = ('m.p1', 'm.p2', 'm.p3')
+
+    def __init__(self, root):
+        super().__init__(root)
+        self.owner_objects[sha(self.PIPE_BEFORE)] = self.owner_object('before', '_pipe')
+        self.owner_objects[sha(self.PIPE_AFTER)] = self.owner_object('after', '_renamed')
+        self.sources = {'src/pipe.c': (self.PIPE_BEFORE, self.PIPE_AFTER)}
+        for row_id in self.USERS:
+            name = row_id.split('.')[1]
+            old = self.source(name)
+            new = old.replace(b'g_pipe', b'renamed')
+            self.write('work/cand/%s.c' % name, new)
+            self.sources['src/%s.c' % name] = old, new
+            for source, symbol in ((old, '_pipe'), (new, '_renamed')):
+                self.objects[sha(source)] = write_coff(root / 'objects' / (sha(source)[:8] + '.obj'),
+                                                       [('_' + name, b'\xa1\x04\0\0\0\xc3' + b'\x90' * 10,
+                                                         [(1, symbol, 6)])], [(symbol, 0)])
+
+    def owner_object(self, name, symbol, payload=PAYLOAD, **options):
+        path = self.root / ('objects/owner_%s.obj' % name)
+        options.setdefault('symbols', [(symbol, 0, 2, 0, 2)])
+        owner_file(path, payload, **options)
+        return path
+
+    @classmethod
+    def owner(cls):
+        return dict(kind='data', data_profile='file-data-owner-v1', rva=0x6000, size=8, sha256=sha(cls.PAYLOAD),
+                    owner=dict(source='src/pipe.c', flags=['/O2'], symbol='_pipe'),
+                    file_data=dict(extent_claim='minimum', anchor=dict(rva=0x3100, size=6, operand=1, sha256='a' * 64)),
+                    evidence=['synthetic'], references=[dict(offset=1, type=6, addend=4)])
+
+    def verify(self, rows, **options):
+        results, statistics = super().verify(rows, **options)
+        by_id = {row['id']: row for row in rows}
+        for result in results:
+            symbols = match.reference_inputs(result['bindings_path'], by_id[result['id']])[0]['symbols']
+            checks = [dict(profile=r['data_profile'], symbol=n, rva=r['rva'], bytes=r['size'])
+                      for n, r in symbols.items() if 'data_profile' in r]
+            if checks:
+                result['data_checks'] = checks
+        return results, statistics
+
+    def reseal(self):
+        """Write both manifests again; the ledger proofs follow."""
+        for path, document in (('evidence/pipe_a.json', self.doc_a), ('evidence/pipe_b.json', self.doc_b)):
+            self.write_json(path, document)
+            for row in self.state['functions']:
+                if row['proof']['bindings_path'] == path:
+                    row['proof'].update(binding_rename.proof_fields(document, row['id']))
+
+    def record(self, row_id):
+        document = self.doc_b if row_id == 'm.p3' else self.doc_a
+        return document['functions'][row_id]['symbols']['_pipe']
+
+    def rename_review(self, mutate=None):
+        self.write('src/pipe.c', self.sources['src/pipe.c'][0])
+        review = json.loads((self.root / self.review()['path']).read_bytes())
+        review['reason'] = 'The table is the cell the other module calls renamed.'
+        review['bindings'] = {row_id: dict(pin, renames={'_pipe': '_renamed'})
+                              for row_id, pin in review['owner_revisions']['src/pipe.c']['rows'].items()}
+        if mutate:
+            mutate(review)
+        self.write_json('evidence/pipe_review.json', review)
+        return dict(path='evidence/pipe_review.json', sha256=sha((self.root / 'evidence/pipe_review.json').read_bytes()))
+
+    def rename_plan(self, mutate=None):
+        plan = self.plan(self.rename_review(mutate))
+        plan['sources'] = {source: dict(candidate='work/cand/' + source.split('/')[1], before_sha256=sha(before),
+                                        candidate_sha256=sha(after))
+                           for source, (before, after) in self.sources.items()}
+        return plan
+
+
+class FileDataRenameTests(unittest.TestCase):
+    """A file-data owner takes a new name: owner.symbol and every record that names it, and nothing else."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name).resolve()
+        self.fx = FileDataFixture(self.root)
+        self.scope = patch.object(binding_rename, 'ROOT', self.root)
+        self.scope.start()
+
+    def tearDown(self):
+        self.scope.stop()
+        self.tmp.cleanup()
+
+    def derive(self, mutate=None, *, build=True, without=None):
+        item = self.fx.rename_review(mutate)
+        review = json.loads((self.root / item['path']).read_bytes())
+        hashes = {name: (sha(before), sha(after)) for name, (before, after) in self.fx.sources.items()
+                  if name != without}
+
+        def owner_build(side, source, flags, *, debug=False):
+            self.assertEqual(source, 'src/pipe.c')
+            digest = hashes[source][side]
+            return self.fx.owner_objects[digest], {source: digest}
+        return binding_rename.derive(self.fx.state, review, binding_rename.parent_documents(review), item['path'],
+                                     item['sha256'], set(hashes), hashes, owner_build=owner_build if build else None)
+
+    def refuses(self, pattern, mutate=None, **options):
+        with self.assertRaisesRegex(ValueError, pattern):
+            self.derive(mutate, **options)
+
+    def test_the_key_and_the_owner_name_move_together_and_nothing_else(self):
+        plan = self.derive()
+        for row_id in self.fx.USERS:
+            self.assertEqual(plan.rows[row_id], {'_pipe': ('_renamed', 0)})
+            document = plan.manifests[plan.parents[row_id][0]][1]
+            expected = copy.deepcopy(self.fx.record(row_id))
+            expected['owner']['symbol'] = '_renamed'
+            self.assertEqual(document['functions'][row_id]['symbols'], {'_renamed': expected})
+            self.assertEqual(document['evidence_files']['src/pipe.c'], sha(FileDataFixture.PIPE_AFTER))
+            new, before, after, old_pins, new_pins = plan.storage_renames[row_id]['_pipe']
+            self.assertEqual((new, before), ('_renamed', after))
+            self.assertEqual((old_pins, new_pins), ({'src/pipe.c': sha(FileDataFixture.PIPE_BEFORE)},
+                                                    {'src/pipe.c': sha(FileDataFixture.PIPE_AFTER)}))
+        self.assertEqual(plan.manifests['evidence/pipe_a.json'][1]['functions']['m.p4'],
+                         self.fx.doc_a['functions']['m.p4'])
+
+    def test_the_owner_objects_are_always_compiled(self):
+        self.refuses('require fresh before and after owner builds', build=False)
+
+    def test_a_review_can_name_nothing_but_the_new_name(self):
+        for value in (dict(symbol='_renamed', rva=0x6008), ['_renamed'], '_pipe', '$L12', 'two words'):
+            with self.subTest(value):
+                self.refuses('Invalid reviewed rename|Compiler label names', lambda r: r['bindings']['m.p1'].update(
+                    renames={'_pipe': value}))
+
+    def test_users_that_disagree_about_the_cell_are_refused(self):
+        other = dict(rva=0x6008, size=4, sha256='b' * 64)
+        for field, value in other.items():
+            with self.subTest(field):
+                record = self.fx.record('m.p3')
+                saved, record[field] = record[field], value
+                self.fx.reseal()
+                self.refuses('another name, address, extent, payload or owner in m.p3')
+                record[field] = saved
+        self.fx.record('m.p3')['owner']['flags'] = ['/O2', '/Gy']
+        self.fx.reseal()
+        self.refuses('another name, address, extent, payload or owner in m.p3')
+
+    def test_a_second_owner_of_the_name_is_refused(self):
+        self.fx.write('src/second.c', FileDataFixture.PIPE_BEFORE)
+        self.fx.sources['src/second.c'] = FileDataFixture.PIPE_BEFORE, FileDataFixture.PIPE_AFTER
+        self.fx.record('m.p3')['owner']['source'] = 'src/second.c'
+        self.fx.doc_b['evidence_files']['src/second.c'] = sha(FileDataFixture.PIPE_BEFORE)
+        self.fx.reseal()
+        self.refuses('another name, address, extent, payload or owner in m.p3',
+                     lambda r: r['owner_revisions']['src/pipe.c']['rows'].pop('m.p3'))
+
+    def test_the_new_owner_object_must_be_the_old_one_under_the_new_name(self):
+        after = sha(FileDataFixture.PIPE_AFTER)
+        one, two, three = (struct.pack('<i', n) for n in (1, 2, 3))
+        tampers = {
+            'another payload': dict(symbol='_renamed', payload=one + three),
+            'a longer extent': dict(symbol='_renamed', payload=one + two + three),
+            'a shorter extent': dict(symbol='_renamed', payload=one),
+            'read-only section': dict(symbol='_renamed', flags=0x40400040),
+            'the old name stays': dict(symbol='_pipe'),
+            'a third name': dict(symbol='_other'),
+            'both names': dict(symbol='', symbols=[('_renamed', 0, 2, 0, 2), ('_pipe', 0, 2, 0, 2)]),
+            'a second object before it': dict(symbol='', payload=three + one + two,
+                                              symbols=[('_front', 0, 2, 0, 2), ('_renamed', 4, 2, 0, 2)]),
+            'a static object': dict(symbol='', symbols=[('_renamed', 0, 2, 0, 3)]),
+        }
+        for label, options in tampers.items():
+            with self.subTest(label):
+                self.fx.owner_objects[after] = self.fx.owner_object('tampered', **options)
+                self.refuses('changes more than the name in its owner object')
+
+    def test_the_payload_must_be_the_pinned_original_payload(self):
+        payload = struct.pack('<2i', 1, 3)     # both sides agree with each other, but not with the original
+        self.fx.owner_objects[sha(FileDataFixture.PIPE_BEFORE)] = self.fx.owner_object('b2', '_pipe', payload)
+        self.fx.owner_objects[sha(FileDataFixture.PIPE_AFTER)] = self.fx.owner_object('a2', '_renamed', payload)
+        self.refuses('differs from the pinned payload hash')
+
+    def test_an_owner_that_defines_another_extent_than_its_record_is_refused(self):
+        payload = FileDataFixture.PAYLOAD + b'\0' * 4
+        self.fx.owner_objects[sha(FileDataFixture.PIPE_BEFORE)] = self.fx.owner_object('b2', '_pipe', payload)
+        self.fx.owner_objects[sha(FileDataFixture.PIPE_AFTER)] = self.fx.owner_object('a2', '_renamed', payload)
+        self.refuses('Storage rename owner _pipe')
+
+    def test_a_partial_review_is_refused(self):
+        self.refuses('also uses the renamed file data and is not reviewed: m.p3',
+                     lambda r: r['bindings'].pop('m.p3'))
+        self.refuses('One old name maps to two new names in one module: _pipe',
+                     lambda r: r['bindings']['m.p3'].update(renames={'_pipe': '_third'}))
+
+    def test_a_user_that_names_the_cell_in_another_record_is_not_skipped(self):
+        self.fx.doc_a['functions']['m.p4']['symbols']['_helper']['identity'] = dict(host='_pipe')
+        self.fx.reseal()
+        self.refuses('also uses the renamed file data and is not reviewed: m.p4')
+        del self.fx.doc_a['functions']['m.p4']['symbols']['_helper']['identity']
+        self.fx.doc_a['functions']['m.p1']['tables'] = [dict(symbol='_pipe')]
+        self.fx.reseal()
+        self.refuses('also referenced by name elsewhere in its binding')
+
+    def test_the_new_name_belongs_to_one_cell_and_the_cell_has_one_name(self):
+        symbols = self.fx.doc_a['functions']['m.p4']['symbols']
+        plain = dict(kind='data', rva=0x6000, size=8, evidence=['x'], references=[])
+        cases = (('_renamed', dict(plain, rva=0x7000), 'already bound at another address: _renamed in m.p4'),
+                 ('_renamed', plain, 'another extent, payload or owner: _renamed in m.p4'),
+                 ('_elsewhere', plain, 'keeps another name: _elsewhere in m.p4'))
+        for name, record, message in cases:
+            with self.subTest(message):
+                symbols[name] = record
+                self.fx.reseal()
+                self.refuses(message)
+                del symbols[name]
+        self.fx.reseal()
+        next(r for r in self.fx.state['functions'] if r['id'] == 'm.p4')['symbol'] = '_renamed'
+        self.refuses('takes the name of a function: m.p4')
+
+    def test_the_owner_unit_must_be_a_changed_source(self):
+        self.refuses('must change the owner unit', lambda r: r.pop('owner_revisions'), without='src/pipe.c')
+
+
+class FileDataRenameApplyTests(OwnerApplyCase):
+    """repin.apply() of the same rename: the fresh gate sees the new name and otherwise the old findings."""
+
+    FIXTURE = FileDataFixture
+
+    def apply(self, mutate=None):
+        def compile_owner(source, flags):
+            return self.fx.owner_objects[sha(source.read_bytes())], ['cl']
+        with patch.object(match, 'compile_source', compile_owner):
+            return self.run_apply(self.fx.rename_plan(mutate))
+
+    def test_a_renamed_file_data_owner_passes_the_full_gate(self):
+        receipt = self.apply()
+        self.assertEqual(len(receipt['preserved']), 4)
+        for row_id in FileDataFixture.USERS:
+            self.assertEqual(receipt['binding_renames']['rows'][row_id], {'_pipe': ['_renamed', 0]})
+            fresh = next(r for r in receipt['results'] if r['id'] == row_id)
+            self.assertEqual([c['symbol'] for c in fresh['data_checks']], ['_renamed'])
+        self.assertEqual((self.root / 'src/pipe.c').read_bytes(), FileDataFixture.PIPE_AFTER)
+
+    def test_a_partial_review_changes_nothing(self):
+        state = (self.root / 'recovery.json').read_bytes()
+        with self.assertRaisesRegex(ValueError, 'not reviewed: m.p3'):
+            self.apply(lambda r: r['bindings'].pop('m.p3'))
+        self.assertEqual((self.root / 'recovery.json').read_bytes(), state)
+        self.assertEqual((self.root / 'src/pipe.c').read_bytes(), FileDataFixture.PIPE_BEFORE)
 
 
 class HeaderFixture(OwnerFixture):
