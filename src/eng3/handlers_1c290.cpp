@@ -149,7 +149,7 @@ typedef struct KindInfo {
     long unknown;
 } KindInfo;
 
-/* 12-byte per-layer visible range (g_eng3_ranges_4078c, track_unit_20010.cpp). */
+/* 12-byte per-layer visible range (g_level_game_ranges_word_now, track_unit_20010.cpp). */
 typedef struct Eng3Range {
     long tick;
     long first;
@@ -161,30 +161,30 @@ extern KindInfo g_kind_info[];
 extern Actor *g_focus;
 extern Actor *g_title_frame_main_pool;
 extern Actor *g_eng3_actor_431d4;
-extern Eng3Range *g_eng3_ranges_4078c;
-extern unsigned short g_eng3_water_level_410e0;
+extern Eng3Range *g_level_game_ranges_word_now;
+extern unsigned short g_game_water_level;
 extern short g_eng3_height_40640;
-extern signed char g_special_frame_index;
+extern signed char g_special_frame_index_value;
 extern signed char g_eng3_bounds_id_40639;
 /* Existing scalar view used by 0x16c40: the section-image bridge binds it to
  * g_camera_y_70ca4 (+4), not another allocation. See CAMERA.md. Keeping
  * this used declaration also preserves the two original declaration groups. */
 extern long g_camera_y_70ca4;
-extern long g_eng3_camera_z_405e8;
-extern long g_eng3_center_y_40620;
+extern long g_engine_camera_z_0;
+extern long g_game_center_y_value;
 extern int g_eng3_3fb9c;
 extern void (**g_config_fn_34)(Actor *);
-extern signed char g_eng3_camera_flags_4063a;
-extern signed char g_eng3_iterations_x_40635;
-extern long g_eng3_view_angle_40614;
+extern signed char g_engine_camera_flags_value;
+extern signed char iterations_x_state;
+extern long g_view_angle_cur;
 
 static __inline long range_first(int layer)
 {
     long v;
 
-    if (g_eng3_ranges_4078c[layer].tick != g_engine_interface.context_004->tick)
+    if (g_level_game_ranges_word_now[layer].tick != g_engine_interface.context_004->tick)
         return -1;
-    v = g_eng3_ranges_4078c[layer].first;
+    v = g_level_game_ranges_word_now[layer].first;
     if (v < 0)
         v = 0;
     return v << 7;
@@ -194,9 +194,9 @@ static __inline long range_end(int layer)
 {
     long v;
 
-    if (g_eng3_ranges_4078c[layer].tick != g_engine_interface.context_004->tick)
+    if (g_level_game_ranges_word_now[layer].tick != g_engine_interface.context_004->tick)
         return -1;
-    v = g_eng3_ranges_4078c[layer].end;
+    v = g_level_game_ranges_word_now[layer].end;
     if (v < 0)
         v = 0;
     return v << 7;
@@ -216,11 +216,11 @@ typedef struct Eng3LevelFile {
     unsigned long arg_10;
     unsigned long arg_14;
 } Eng3LevelFile;
-extern Eng3LevelFile g_eng3_files_38528[];
-extern unsigned short g_eng3_40bc6;
-extern long g_eng3_camera_x_405e0;
-extern signed char g_eng3_spread_4063b;
-extern short g_eng3_41380[];
+extern Eng3LevelFile eng1_descriptor_rows_5a690[];
+extern unsigned short g_engine_engine_eng3_word;
+extern long g_camera_x_70ca0;
+extern signed char g_spread_now;
+extern short g_eng3_word[];
 extern short g_eng3_40f20[];
 extern Actor *g_pipeline_actor_7200c;
 extern void eng3_1c290(void);
@@ -232,14 +232,14 @@ typedef struct ForestRecord {
     long x, y, z;
     unsigned short flags, state, kind, unused;
 } ForestRecord;
-extern long g_eng3_40610;
-extern long g_eng3_40648;
-extern long g_eng3_center_x_4061c;
+extern long g_game_eng3_cur;
+extern long g_game_eng3_value;
+extern long g_center_x_now;
 extern long g_camera_focal_70ce4;
-extern unsigned char g_eng3_iterations_y_40636;
+extern unsigned char g_the_iterations_y_cur;
 extern unsigned char g_eng3_iterations_z_40637;
-extern short g_eng3_adjust_y_40642;
-extern long g_eng3_step_tolerance_431e0;
+extern short g_adjust_y_word;
+extern long g_step_tolerance_word;
 typedef struct StartPosition {
     unsigned short x, y;
     unsigned char z, layer;
@@ -301,8 +301,8 @@ void eng3_1c430(void)
     ForestRecord *record;
     int i;
     unsigned short type;
-    for (group = 0; group < g_eng3_40bc6; group++) {
-        if (g_eng3_ranges_4078c[group].tick != g_engine_interface.context_004->tick)
+    for (group = 0; group < g_engine_engine_eng3_word; group++) {
+        if (g_level_game_ranges_word_now[group].tick != g_engine_interface.context_004->tick)
             continue;
         lo = range_first(group);
         if (lo == -1)
@@ -336,20 +336,20 @@ void eng3_1c5c0(void)
 {
     short total = 0;
     int i, count;
-    if (g_eng3_41380[0]) {
-        for (i = 0; i < g_eng3_41380[0];)
-            total += g_eng3_41380[++i];
+    if (g_eng3_word[0]) {
+        for (i = 0; i < g_eng3_word[0];)
+            total += g_eng3_word[++i];
         total = total / i;
     }
-    short d = g_eng3_40648 - total;
+    short d = g_game_eng3_value - total;
     if (d) {
         if ((d <= 0x10) & (d >= -0x10)) {
             if (d < 0)
-                g_eng3_40648 += (d & 1) - (d >> 1);
+                g_game_eng3_value += (d & 1) - (d >> 1);
             else
-                g_eng3_40648 -= (d >> 1) + (d & 1);
+                g_game_eng3_value -= (d >> 1) + (d & 1);
         } else
-            g_eng3_40648 -= d >> 3;
+            g_game_eng3_value -= d >> 3;
     }
     count = 0;
     total = 0;
@@ -359,7 +359,7 @@ void eng3_1c5c0(void)
     }
     if (count)
         total = total / count;
-    d = g_eng3_40610 - total;
+    d = g_game_eng3_cur - total;
     if (d) {
         if (d > 0x7ff)
             d = 0x1000 - d;
@@ -367,11 +367,11 @@ void eng3_1c5c0(void)
             d += 0x1000;
         if ((d <= 0x10) & (d >= -0x10)) {
             if (d < 0)
-                g_eng3_40610 += (d & 1) - (d >> 1);
+                g_game_eng3_cur += (d & 1) - (d >> 1);
             else
-                g_eng3_40610 -= (d >> 1) + (d & 1);
+                g_game_eng3_cur -= (d >> 1) + (d & 1);
         } else
-            g_eng3_40610 -= d >> 4;
+            g_game_eng3_cur -= d >> 4;
     }
 }
 
@@ -379,46 +379,46 @@ void eng3_1c720(void)
 {
     StartPosition *pos, *positions;
     Actor *a = g_title_frame_main_pool;
-    positions = (StartPosition *)g_eng3_files_38528[g_engine_interface.context_004->level].subs_0c;
+    positions = (StartPosition *)eng1_descriptor_rows_5a690[g_engine_interface.context_004->level].subs_0c;
     pos = &positions[g_engine_interface.context_004->sublevel];
     a->x = pos->x << 16;
     a->y = pos->y << 16;
     a->z = pos->z << 23;
-    g_eng3_camera_x_405e0 = pos->x;
+    g_camera_x_70ca0 = pos->x;
     g_camera_y_70ca4 = pos->y;
-    g_eng3_camera_z_405e8 = pos->z << 7;
-    g_special_frame_index = pos->layer;
+    g_engine_camera_z_0 = pos->z << 7;
+    g_special_frame_index_value = pos->layer;
     g_focus->profile = pos->layer;
     g_eng3_height_40640 = 0x140;
     g_camera_focal_70ce4 = 0x140;
-    g_eng3_adjust_y_40642 = -0x40;
-    g_eng3_center_x_4061c = 0xa0;
-    g_eng3_center_y_40620 = -0x100;
-    g_eng3_iterations_x_40635 = 2;
-    g_eng3_iterations_y_40636 = 2;
+    g_adjust_y_word = -0x40;
+    g_center_x_now = 0xa0;
+    g_game_center_y_value = -0x100;
+    iterations_x_state = 2;
+    g_the_iterations_y_cur = 2;
     g_eng3_iterations_z_40637 = 1;
-    g_eng3_view_angle_40614 = 0;
+    g_view_angle_cur = 0;
     if (g_engine_interface.context_004->level != 2)
-        g_eng3_center_y_40620 = 0xe8;
+        g_game_center_y_value = 0xe8;
     if (g_engine_interface.context_004->level == 10) {
-        g_eng3_center_y_40620 = 0xc4;
-        g_eng3_spread_4063b = 0xe;
-        g_eng3_iterations_y_40636 = 1;
-        g_eng3_water_level_410e0 = 0x258;
-        g_eng3_step_tolerance_431e0 = 2;
+        g_game_center_y_value = 0xc4;
+        g_spread_now = 0xe;
+        g_the_iterations_y_cur = 1;
+        g_game_water_level = 0x258;
+        g_step_tolerance_word = 2;
     }
     if (g_engine_interface.context_004->level == 8) {
-        g_eng3_spread_4063b = 0x10;
+        g_spread_now = 0x10;
         g_focus->z = 0x400000;
-        g_eng3_step_tolerance_431e0 = 0x10;
-        g_eng3_water_level_410e0 = 0x258;
+        g_step_tolerance_word = 0x10;
+        g_game_water_level = 0x258;
     }
     if (g_engine_interface.context_004->level == 2) {
-        g_eng3_spread_4063b = 0x18;
-        g_eng3_water_level_410e0 = 0x1e1;
-        g_eng3_step_tolerance_431e0 = 8;
+        g_spread_now = 0x18;
+        g_game_water_level = 0x1e1;
+        g_step_tolerance_word = 8;
     }
     g_eng3_bounds_id_40639 = g_eng3_3fb9c;
-    g_eng3_camera_flags_4063a = 0x2a;
+    g_engine_camera_flags_value = 0x2a;
 }
 }

@@ -8,11 +8,11 @@ EngineInterface g_engine_interface;
 u8 *g_resource_root;
 u8 g_root_count_70ed0, g_root_count_70ed1, g_root_count_70ed2, g_root_count_70ed3;
 u8 g_packed_byte_70cf0, g_packed_byte_70cf1, g_packed_byte_70cf2;
-u8 g_special_frame_index, g_mode_table_value_70d00, g_active_row_70d01;
+u8 g_special_frame_index_value, g_mode_table_value_70d00, g_active_row_70d01;
 u16 g_selected_width_70d12;
 s16 g_element_width_70d14;
 u8 *g_header_pointer_70d28, *g_header_pointer_70d2c, *g_header_pointer_70d30;
-u8 *g_header_pointer_70d34, *g_header_pointer_70d38, *g_header_pointer_70d3c;
+u8 *g_header_pointer_70d34, *g_engine_header_pointer_cell, *g_header_pointer_70d3c;
 u8 *g_header_pointer_70d40, *g_header_pointer_70d44, *g_header_pointer_70d4c;
 u8 *g_header_pointer_70d50, *g_header_pointer_70d54, *g_header_pointer_70d58;
 u8 *g_header_pointer_70d6c, *g_header_pointer_70d48;
@@ -58,7 +58,7 @@ int main(int argc, char **argv)
 
     memset(&g_engine_interface, 0, sizeof(g_engine_interface));
     g_engine_interface.context_004 = (ResourceCallbackContext *)source_context;
-    g_resource_root = source_blob; g_special_frame_index = 0;
+    g_resource_root = source_blob; g_special_frame_index_value = 0;
     g_mode_lookup_5df0b[0] = *cell(0x5df0b);
 
     *(void **)(cell(0x70f20) + 4) = native_context;
@@ -99,7 +99,7 @@ int main(int argc, char **argv)
     check_ptr("header pointer 70d50", 0x70d50, g_header_pointer_70d50);
     check_ptr("header pointer 70d44", 0x70d44, g_header_pointer_70d44);
     check_ptr("header pointer 70d2c", 0x70d2c, g_header_pointer_70d2c);
-    check_ptr("header pointer 70d38", 0x70d38, g_header_pointer_70d38);
+    check_ptr("header pointer 70d38", 0x70d38, g_engine_header_pointer_cell);
     check_ptr("header pointer 70d3c", 0x70d3c, g_header_pointer_70d3c);
     check_ptr("header pointer 70d4c", 0x70d4c, g_header_pointer_70d4c);
     check_ptr("header pointer 70d40", 0x70d40, g_header_pointer_70d40);

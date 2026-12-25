@@ -23,7 +23,7 @@ extern Eng1PayloadLinkRow g_actor_link_rows[256];
 extern signed char g_actor_link_map[16];
 extern Eng1Byte g_actor_group_sequence_5e138[172];
 extern void *g_frame_owner_72870;
-extern Eng1Word g_frame_upload_coordinates_734a0[32];
+extern Eng1Word g_game_frame_upload_coordinates_var[32];
 extern int g_29d94;
 extern int g_29d90;
 extern Eng1Byte g_frame_decode_scratch_6e660[0x400];

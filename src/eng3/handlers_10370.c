@@ -109,7 +109,7 @@ extern Eng3Game *g_title_object_normal_callbacks;
 extern Eng3Host *g_pool_alternate_dispatch;
 extern EngineInterfaceView g_engine_interface;
 #define g_eng3_table_407b4 (*(short **)((char *)&g_engine_interface + 0x14))
-extern short g_eng3_mode_41cb4;
+extern short g_mode;
 extern int g_eng3_3fb20;
 extern unsigned char g_eng3_script_35be8[];
 extern unsigned int eng3_01010(unsigned int);
@@ -260,14 +260,14 @@ void eng3_10590(Actor *o)
                     if (within_radius_1140((const int *)position, (const int *)focus, 0x40)) {
                         g_focus->unknown_116 = 0x27;
                         g_focus->unknown_110 = o;
-                        if (g_eng3_mode_41cb4 != 5)
+                        if (g_mode != 5)
                             eng3_19200();
                     }
                 } else if (d[2] > -0x40 && d[2] < 0x40 && d[0] > -0x60 && d[0] < 0x60
                            && d[1] > -0x50 && d[1] < 0x50) {
                     g_focus->unknown_116 = 0x26;
                     g_focus->unknown_110 = o;
-                    if (g_eng3_mode_41cb4 != 5)
+                    if (g_mode != 5)
                         eng3_19200();
                     if (g_eng3_3fb20) {
                         created = spawn_kind(o->x - 0x400000, o->y, o->z, 0x2016);
@@ -430,7 +430,7 @@ void eng3_10df0(Actor *o)
                 if (c->unknown_97 == 0 && d[2] > -0x10 && d[2] < 0x10 && d[0] > -0x10 && d[0] < 0x20) {
                     g_focus->unknown_110 = o;
                     g_focus->unknown_116 = 0x22;
-                    if (g_eng3_mode_41cb4 != 5)
+                    if (g_mode != 5)
                         eng3_19200();
                     c->unknown_97 = 1;
                     ((Actor *)c->unknown_dc)->unknown_e0 = 1;
@@ -608,7 +608,7 @@ void eng3_11470(Actor *o)
     if (eng1_2a660(o, g_focus)) {
         g_focus->unknown_110 = o;
         g_focus->unknown_116 = 0x2a;
-        if (g_eng3_mode_41cb4 != 5)
+        if (g_mode != 5)
             eng3_19200();
     }
     interpret_signed_pairs(o);
@@ -644,7 +644,7 @@ void eng3_11630(Actor *o)
     if (eng1_2a660(o, g_focus)) {
         g_focus->unknown_110 = o;
         g_focus->unknown_116 = 0x2a;
-        if (g_eng3_mode_41cb4 != 5)
+        if (g_mode != 5)
             eng3_19200();
     }
     interpret_signed_pairs(o);
@@ -784,7 +784,7 @@ void eng3_11a80(Actor *o)
             && g_focus->x > c->x - 0x80000 && g_focus->x < c->x + 0x80000) {
             g_focus->unknown_110 = o;
             g_focus->unknown_116 = 0x2c;
-            if (g_eng3_mode_41cb4 != 5)
+            if (g_mode != 5)
                 eng3_19200();
         }
     }

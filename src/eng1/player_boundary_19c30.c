@@ -10,11 +10,11 @@ typedef struct BoundaryHeader {
 } BoundaryHeader;
 extern void *g_title_frame_main_pool;
 extern short g_camera_flags_70d10;
-extern signed char g_special_frame_index;
+extern signed char g_special_frame_index_value;
 extern unsigned char *g_root_group_rows_70d5c[];
 extern short g_rebuilt_row_offsets_70e0c[];
 #define BOUNDARY_ACTOR() ((BoundaryActor *)g_title_frame_main_pool)
-#define BOUNDARY_HEADER() ((BoundaryHeader *)(void *)g_root_group_rows_70d5c[(int)g_special_frame_index])
+#define BOUNDARY_HEADER() ((BoundaryHeader *)(void *)g_root_group_rows_70d5c[(int)g_special_frame_index_value])
 
 void eng1_19c30(void)
 {

@@ -1,4 +1,4 @@
-/* TITLE resource slots: one 20-byte record per loadable title file. The table g_26110 is
+/* TITLE resource slots: one 20-byte record per loadable title file. The table g_actor_resources is
    initialized data of the 0x17cb0 unit (paths and entry counts); +0x0c holds the loaded data
    (released through title_0c330) and +0x10/+0x12 the load state. */
 #ifndef TITLE_SLOTS_H
@@ -14,6 +14,6 @@ typedef struct TitleRecord {
     unsigned short state_12;
 } TitleRecord;
 
-extern TitleRecord g_26110[18];
+extern TitleRecord g_actor_resources[18];
 
 #endif

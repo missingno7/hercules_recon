@@ -199,7 +199,7 @@ typedef struct PanelFrame {         /* ENG1 display buffer: ordering table slot 
 extern EngineInterfaceView g_engine_interface;
 extern PanelFrame *g_title_draw_buffer;
 extern PanelPacket *g_2df40;
-extern unsigned long g_frame_global_73488;
+extern unsigned long g_73488;
 
 typedef struct PanelState {          /* 0x70820, 0x1c bytes */
     unsigned short value_00;
@@ -503,7 +503,7 @@ void dispatch_local_33620(int x, int y, int u, int v, int w, int h, int mode)
     s->v0 = v;
     s->w = w;
     s->h = h;
-    *(unsigned long *)&s->r0 = g_frame_global_73488;
+    *(unsigned long *)&s->r0 = g_73488;
     s->code = 0x64;
     if (mode == 4) {
         s->code = 0x66;

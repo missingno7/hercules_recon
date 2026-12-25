@@ -9,7 +9,7 @@ int __cdecl game_state_60f9(void);
 EngineInterface g_engine_interface;
 ActorResource g_actor_resources[81];
 short g_control_threshold;
-unsigned long g_control_forwarded_value;
+unsigned long g_engine_paths;
 unsigned long g_control_global_71ec0;
 
 enum {
@@ -59,7 +59,7 @@ static void reset_case(unsigned char selector)
     g_engine_interface.context_004 = &context_storage;
     context_storage.unknown_000[3] = selector;
     g_control_threshold = 0;
-    g_control_forwarded_value = 0x13579bdfUL;
+    g_engine_paths = 0x13579bdfUL;
     g_control_global_71ec0 = 0x2468ace0UL;
 }
 
@@ -104,7 +104,7 @@ void __cdecl host_two_argument(void *first, unsigned long second)
 {
     record(EV_TWOARG);
     CHECK(*(const char *)first == '\0');
-    CHECK(second == g_control_forwarded_value);
+    CHECK(second == g_engine_paths);
 }
 
 void __cdecl host_free_allocation(void *allocation)
@@ -121,7 +121,7 @@ void __cdecl host_two_argument_update(void *first, unsigned long second)
 {
     record(EV_UPDATE);
     CHECK(*(const char *)first == '\0');
-    CHECK(second == g_control_forwarded_value);
+    CHECK(second == g_engine_paths);
 }
 
 EngineNoArgCallback __cdecl host_register_callback_a(EngineNoArgCallback callback)

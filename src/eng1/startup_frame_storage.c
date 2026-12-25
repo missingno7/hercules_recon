@@ -17,6 +17,6 @@ unsigned char g_frame_transition_flag_5ce48 = 0xffU;
  * tail of .data; DWORD access and single-cell extents are established. Their
  * linked-list pointees and original aggregate/source ownership are not.
  */
-unsigned long g_frame_owner_list_73490;
+unsigned long g_frame_owner_list_state;
 unsigned long g_frame_resource_list_734e4;
 unsigned long g_frame_actor_list_734f8;

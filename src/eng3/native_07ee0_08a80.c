@@ -22,7 +22,7 @@ typedef struct Eng3CellPair {
     unsigned short first;
     unsigned short second;
 } Eng3CellPair;
-Eng3CellPair *g_eng3_cells_40584;
+Eng3CellPair *g_cur_cells_var;
 #include "map_hud_storage.h"
 extern Eng3Map g_eng3_map_40650;
 long g_eng3_resource_scan_index_3fa34;
@@ -37,7 +37,7 @@ extern void title_04f00(int index);
 extern void title_0c330(void *value);
 extern void *title_0c450(void **address, unsigned long bytes, unsigned long flags);
 
-extern ActorResource g_26110[10];
+extern ActorResource g_actor_resources[10];
 extern void __cdecl eng3_07d10(void *owner, int offset);
 extern int title_04b70(int resource_id, int async_mode);
 
@@ -55,16 +55,16 @@ void __cdecl eng3_082d0(void)
 {
     int index;
 
-    if (g_eng3_cells_40584 != 0)
-        title_0c330(g_eng3_cells_40584);
+    if (g_cur_cells_var != 0)
+        title_0c330(g_cur_cells_var);
 
     if (g_eng3_map_40650.count_18a != 0)
-        title_0c450((void **)&g_eng3_cells_40584,
+        title_0c450((void **)&g_cur_cells_var,
                     (unsigned long)(g_eng3_map_40650.count_18a * 4), 0);
 
     for (index = 0; index < g_eng3_map_40650.count_18a; ++index) {
-        g_eng3_cells_40584[index].first = 0;
-        g_eng3_cells_40584[index].second = 0;
+        g_cur_cells_var[index].first = 0;
+        g_cur_cells_var[index].second = 0;
     }
 }
 
@@ -90,7 +90,7 @@ void __cdecl eng3_08540(void)
         g_eng3_resource_scan_index_3fa34++;
         if (g_eng3_resource_scan_index_3fa34 >= 10)
             g_eng3_resource_scan_index_3fa34 = 1;
-        if (g_26110[g_eng3_resource_scan_index_3fa34].residency_state == 1) {
+        if (g_actor_resources[g_eng3_resource_scan_index_3fa34].residency_state == 1) {
             title_04b70(g_eng3_resource_scan_index_3fa34, 1);
             return;
         }
@@ -102,12 +102,12 @@ void __cdecl eng3_085a0(void)
     int index;
 
     for (index = 1; index < 10; ++index) {
-        int state = g_26110[index].residency_state;
+        int state = g_actor_resources[index].residency_state;
         if (state == 4)
             title_04f00(index);
         if (state == 7) {
             title_04f00(index);
-            g_26110[index].residency_state = 6;
+            g_actor_resources[index].residency_state = 6;
         }
     }
 }
@@ -121,7 +121,7 @@ void __cdecl eng3_089e0(const unsigned char *keep_first,
     for (index = 0; index < 10; ++index) {
         unsigned char value;
 
-        if (g_26110[index].residency_state == 0)
+        if (g_actor_resources[index].residency_state == 0)
             continue;
         if (keep_first != 0) {
             const unsigned char *entry = keep_first;

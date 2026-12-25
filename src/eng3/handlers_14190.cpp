@@ -111,7 +111,7 @@ extern EngineInterfaceView g_engine_interface;
 extern KindInfo g_kind_info[];
 extern Actor *g_focus;
 extern Actor *g_eng3_actor_431d4;
-extern TrailPoint g_eng3_trail_41d60[];
+extern TrailPoint g_trail_value[];
 extern TrailPoint *g_eng3_trail_cursor_37b60;
 /* Reuse the exact canonical frame_program_37ca0.c typedef; checked by the lane generator.
  * Signed opcode/operand word pairs, not serialized byte storage. */
@@ -136,22 +136,22 @@ extern unsigned char g_eng3_image_375f0[];
 extern unsigned char g_eng3_image_37618[];
 extern unsigned char g_eng3_image_37678[];
 #include "effect_descriptor.h"
-extern unsigned short g_eng3_water_level_410e0;
-extern short g_eng3_40dc4;
-extern long g_eng3_40ee4;
+extern unsigned short g_game_water_level;
+extern short g_eng3_word_40dc4;
+extern long g_level_cur_eng3_value;
 extern int g_eng3_3fad8;
 extern int g_eng3_3fae4;
 extern int g_eng3_3fae8;
 extern int g_eng3_3faec;
 extern int g_eng3_3fb20;
-extern short g_eng3_41c72;
-extern int g_eng3_41cb0;
-extern int g_eng3_41d50;
+extern short g_cur_eng3_state;
+extern int g_cur_eng3;
+extern int g_the_eng3_cell;
 
 extern unsigned int eng3_01010(unsigned int);
 extern int eng3_01460(Actor *);
 extern int eng3_01600(Actor *);
-extern void eng3_078f0(Actor *, void *);
+extern void eng1_02500(Actor *, void *);
 extern void play_sound(unsigned short, Actor *);
 extern long grid_scan_20b50(long, long, long, int);
 extern int eng3_1b920(Actor *, int);
@@ -377,13 +377,13 @@ void eng3_146d0(Actor *o)
         g_eng3_trail_cursor_37b60->unknown_0e = 0;
         g_eng3_trail_cursor_37b60++;
     }
-    g_eng3_trail_cursor_37b60 = g_eng3_trail_41d60;
+    g_eng3_trail_cursor_37b60 = g_trail_value;
 }
 
 void eng3_14760(Actor *o)
 {
     if (o->unknown_116 >= 5) {
-        g_eng3_trail_cursor_37b60 = g_eng3_trail_41d60;
+        g_eng3_trail_cursor_37b60 = g_trail_value;
         o->unknown_116 = 0;
     }
     g_eng3_trail_cursor_37b60->x = g_focus->x;
@@ -392,10 +392,10 @@ void eng3_14760(Actor *o)
     g_eng3_trail_cursor_37b60->profile = g_focus->profile;
     g_eng3_trail_cursor_37b60++;
     o->unknown_116++;
-    o->x = g_eng3_trail_41d60[0].x;
-    o->y = g_eng3_trail_41d60[0].y;
-    o->z = g_eng3_trail_41d60[0].z;
-    o->profile = g_eng3_trail_41d60[o->unknown_116].profile;
+    o->x = g_trail_value[0].x;
+    o->y = g_trail_value[0].y;
+    o->z = g_trail_value[0].z;
+    o->profile = g_trail_value[o->unknown_116].profile;
 }
 
 /* 0x14820, in address order (ledger row of setup_flags_14820). */
@@ -438,9 +438,9 @@ void eng3_14850(Actor *o)
         o->speed = p->speed - 0xff;
         o->step = 0x40;
     }
-    if (g_eng3_water_level_410e0) {
+    if (g_game_water_level) {
         if (h > 0x1000000) {
-            d = ((g_eng3_water_level_410e0 + 0x20) << 16) - o->y;
+            d = ((g_game_water_level + 0x20) << 16) - o->y;
             if (d < 0)
                 d = 0;
             if (d < 0x1000000) {
@@ -451,22 +451,22 @@ void eng3_14850(Actor *o)
                 o->step = 0x40;
             }
         }
-        if (o->y > g_eng3_water_level_410e0 << 16) {
+        if (o->y > g_game_water_level << 16) {
             o->speed = p->speed + 0xff;
-            o->step = g_eng3_40dc4;
-            o->unknown_3c += g_eng3_40ee4 + 0x20;
+            o->step = g_eng3_word_40dc4;
+            o->unknown_3c += g_level_cur_eng3_value + 0x20;
             o->render_flags |= 1;
             o->z = p->z - 0x40000;
-            d = (p->y >> 16) - g_eng3_water_level_410e0;
+            d = (p->y >> 16) - g_game_water_level;
             if (d > 0) {
                 p->unknown_26 = d;
                 o->render_flags |= 0x50000;
                 p->render_flags |= 0x30000;
                 o->unknown_26 = p->unknown_26 - 1;
-                o->y = (g_eng3_water_level_410e0 + o->unknown_26) << 16;
+                o->y = (g_game_water_level + o->unknown_26) << 16;
                 return;
             }
-            o->y = g_eng3_water_level_410e0 << 16;
+            o->y = g_game_water_level << 16;
             return;
         }
         o->unknown_4a = 0;
@@ -736,7 +736,7 @@ void eng3_153b0(Actor *o)
     g_eng3_effect_37b68.x = o->unknown_12c[0] >> 16;
     g_eng3_effect_37b68.y = o->unknown_12c[1] >> 16;
     g_eng3_effect_37b68.z = o->unknown_12c[2] >> 16;
-    eng3_078f0(o, o->image);
+    eng1_02500(o, o->image);
 }
 
 /* 0x15410, in address order (ledger row of copy_vec_adjust_15410). */
@@ -904,7 +904,7 @@ void eng3_15680(Actor *o)
     }
     if (o->unknown_dc == 6 && (o->state & 8) && eng1_2a660(o, g_focus)) {
         g_engine_interface.context_004->unknown_0c++;
-        g_eng3_41c72 = 1;
+        g_cur_eng3_state = 1;
         play_sound(0x603d, g_focus);
         o->state = 2;
     }
@@ -916,57 +916,57 @@ void eng3_15680(Actor *o)
         o->state = 2;
     }
     if (o->unknown_dc == 8 && (o->state & 8) && eng1_2a660(o, g_focus)) {
-        g_eng3_41cb0 = 0;
-        g_eng3_41d50 = 1;
+        g_cur_eng3 = 0;
+        g_the_eng3_cell = 1;
         g_engine_interface.context_004->unknown_1c |= 1;
         play_sound(0x603c, g_focus);
         o->state = 2;
     }
     if (o->unknown_dc == 9 && (o->state & 8) && eng1_2a660(o, g_focus)) {
-        g_eng3_41cb0 = 1;
-        g_eng3_41d50 = 1;
+        g_cur_eng3 = 1;
+        g_the_eng3_cell = 1;
         g_engine_interface.context_004->unknown_1c |= 2;
         play_sound(0x603c, g_focus);
         o->state = 2;
     }
     if (o->unknown_dc == 10 && (o->state & 8) && eng1_2a660(o, g_focus)) {
-        g_eng3_41cb0 = 2;
-        g_eng3_41d50 = 1;
+        g_cur_eng3 = 2;
+        g_the_eng3_cell = 1;
         g_engine_interface.context_004->unknown_1c |= 4;
         play_sound(0x603c, g_focus);
         o->state = 2;
     }
     if (o->unknown_dc == 11 && (o->state & 8) && eng1_2a660(o, g_focus)) {
-        g_eng3_41cb0 = 3;
+        g_cur_eng3 = 3;
         play_sound(0x603c, g_focus);
-        g_eng3_41d50 = 1;
+        g_the_eng3_cell = 1;
         g_engine_interface.context_004->unknown_1c |= 8;
         o->state = 2;
     }
     if (o->unknown_dc == 12 && (o->state & 8) && eng1_2a660(o, g_focus)) {
-        g_eng3_41cb0 = 4;
+        g_cur_eng3 = 4;
         play_sound(0x603c, g_focus);
-        g_eng3_41d50 = 1;
+        g_the_eng3_cell = 1;
         g_engine_interface.context_004->unknown_1c |= 0x10;
         o->state = 2;
     }
     if (o->unknown_dc == 13 && (o->state & 8) && eng1_2a660(o, g_focus)) {
-        g_eng3_41cb0 = 5;
+        g_cur_eng3 = 5;
         play_sound(0x603c, g_focus);
-        g_eng3_41d50 = 1;
+        g_the_eng3_cell = 1;
         g_engine_interface.context_004->unknown_1c |= 0x20;
         o->state = 2;
     }
     if (o->unknown_dc == 14 && (o->state & 8) && eng1_2a660(o, g_focus)) {
-        g_eng3_41cb0 = 6;
-        g_eng3_41d50 = 1;
+        g_cur_eng3 = 6;
+        g_the_eng3_cell = 1;
         g_engine_interface.context_004->unknown_1c |= 0x40;
         play_sound(0x603c, g_focus);
         o->state = 2;
     }
     if (o->unknown_dc == 15 && (o->state & 8) && eng1_2a660(o, g_focus)) {
-        g_eng3_41cb0 = 7;
-        g_eng3_41d50 = 1;
+        g_cur_eng3 = 7;
+        g_the_eng3_cell = 1;
         g_engine_interface.context_004->unknown_1c |= 0x80;
         play_sound(0x603c, g_focus);
         o->state = 2;
@@ -1065,7 +1065,7 @@ void eng3_15f30(Actor *o)
             }
             if (o->image == g_eng3_image_37618) {
                 g_eng3_3fad8 = 1;
-                g_eng3_41c72 = 1;
+                g_cur_eng3_state = 1;
                 g_engine_interface.context_004->unknown_0c++;
                 play_sound(0x603d, g_focus);
                 o->state = 2;

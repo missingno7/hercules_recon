@@ -20,7 +20,7 @@ extern eng1_u8 g_packed_byte_70cf2;
 extern eng1_u32 g_frame_global_70cf4;
 extern eng1_u32 g_frame_global_70cf8;
 extern eng1_u8 g_frame_global_70cfc;
-extern eng1_u32 g_frame_global_73488;
+extern eng1_u32 g_73488;
 extern eng1_u8 *g_dispatch_frame_base_71ec8;
 extern eng1_u32 g_mesh_colors_6f4e8[512];
 extern void __cdecl title_0c960(eng1_u32 frame_value);
@@ -197,7 +197,7 @@ void __cdecl eng1_color_grid_update_5a60(int base_red,
 
 void __cdecl eng1_color_profile_5dc0(int level)
 {
-    g_frame_global_73488 = 0x2c000000UL +
+    g_73488 = 0x2c000000UL +
                            (eng1_u32)level * 0x00010101UL;
     eng1_color_grid_update_5a60(0, 0, 0, 128, 128, 128);
 }

@@ -7,7 +7,7 @@ EngineInterface g_engine_interface;
 u8 g_packed_byte_70cf0;
 u8 g_packed_byte_70cf1;
 u8 g_packed_byte_70cf2;
-signed char g_special_frame_index;
+signed char g_special_frame_index_value;
 u8 g_mode_table_value_70d00;
 signed char g_active_row_70d01;
 short g_selected_width_70d12;
@@ -16,7 +16,7 @@ u8 *g_header_pointer_70d28;
 u8 *g_header_pointer_70d2c;
 u8 *g_header_pointer_70d30;
 u8 *g_header_pointer_70d34;
-u8 *g_header_pointer_70d38;
+u8 *g_engine_header_pointer_cell;
 u8 *g_header_pointer_70d3c;
 u8 *g_header_pointer_70d40;
 u8 *g_header_pointer_70d44;
@@ -79,7 +79,7 @@ int main(void)
     context.unknown_000[0] = 1;
     g_engine_interface.context_004 = &context;
     g_resource_root = blob;
-    g_special_frame_index = 0;
+    g_special_frame_index_value = 0;
     g_active_row_70d01 = 0;
     g_mode_lookup_5df0b[28] = 0xa5;
 
@@ -122,7 +122,7 @@ int main(void)
     check("root cursor and descriptor bytes use their distinct offsets",
           g_header_pointer_70d34 == blob + 0x48 &&
           g_header_pointer_70d2c == blob + 0x4c &&
-          g_header_pointer_70d38 == blob + 0x5c &&
+          g_engine_header_pointer_cell == blob + 0x5c &&
           g_header_pointer_70d3c == blob + 0x6c &&
           g_header_pointer_70d4c == blob + 0x80 &&
           g_header_pointer_70d40 == blob + 0x84 &&
@@ -149,7 +149,7 @@ int main(void)
     *(s16 *)(row_block + 2) = 1;
     *(s16 *)(row_block + 4) = 3;
     *(s16 *)(row_block + 6) = 4;
-    g_special_frame_index = 1;
+    g_special_frame_index_value = 1;
     g_active_row_70d01 = 2;
     g_allocated_row_slots_71e40[10] = row_block;
     g_resource_root = 0;

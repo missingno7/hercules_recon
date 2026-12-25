@@ -26,23 +26,23 @@ typedef struct Eng3LevelConfig {
 
 extern Eng3InterfacePrefix g_engine_interface;
 extern Eng3LevelConfig g_eng3_levels_39870[12];
-extern unsigned char *g_eng3_prims_405c4;
+extern unsigned char *g_prims_word;
 extern unsigned char *g_2df40;
 extern unsigned char *g_title_draw_buffer;
-extern unsigned char *g_eng3_frame_4144c;
+extern unsigned char *g_dispatch_frame_base_71ec8;
 /* 0xaaa0 reads red with a masked dword load and green and blue as separate
  * bytes, as its ENG1 twin 0x5a60 does. */
 typedef struct Eng1Rgb {
     unsigned char r, g, b, cd;
 } Eng1Rgb;
-extern Eng1Rgb g_eng3_40628;
-extern unsigned char g_eng3_40629;
-extern unsigned char g_eng3_4062a;
-extern unsigned long g_eng3_4062c;
-extern unsigned long g_eng3_431d0;
-extern long g_eng3_colour_40630;
+extern Eng1Rgb g_engine_eng3;
+extern unsigned char g_engine_eng3_value;
+extern unsigned char g_cur_eng3_now;
+extern unsigned long g_level_eng3_state;
+extern unsigned long g_level_eng3_value;
+extern long g_colour_now;
 extern unsigned char g_eng3_ambient_40634;
-extern short g_eng3_3fa44;
+extern short g_frame_word_6ee84;
 extern unsigned long g_eng3_colors_41460[8][64];
 
 extern void title_0c690(void *, unsigned long);
@@ -72,28 +72,28 @@ void eng1_color_grid_update_5a60(int r0, int g0, int b0, int rr, int rg, int rb)
     unsigned long c;
     int i;
 
-    rr = ((unsigned int)rr << 1) * g_eng3_3fa44;
-    rg = ((unsigned int)rg << 1) * g_eng3_3fa44;
-    rb = ((unsigned int)rb << 1) * g_eng3_3fa44;
+    rr = ((unsigned int)rr << 1) * g_frame_word_6ee84;
+    rg = ((unsigned int)rg << 1) * g_frame_word_6ee84;
+    rb = ((unsigned int)rb << 1) * g_frame_word_6ee84;
     /* The original masks the two higher rates before packing. Work in
        unsigned bits for the shifts, including when a rate is negative. */
-    g_eng3_4062c = (rr >> 8) + (rg & ~0xffu) + ((rb & ~0xffu) << 8);
-    r = ((rr * g_eng3_40628.r) >> 15) + r0;
+    g_level_eng3_state = (rr >> 8) + (rg & ~0xffu) + ((rb & ~0xffu) << 8);
+    r = ((rr * g_engine_eng3.r) >> 15) + r0;
     if (r > 0xff)
         r = 0xff;
-    g = ((rg * g_eng3_40629) >> 15) + g0;
+    g = ((rg * g_engine_eng3_value) >> 15) + g0;
     if (g > 0xff)
         g = 0xff;
-    b = ((rb * g_eng3_4062a) >> 15) + b0;
+    b = ((rb * g_cur_eng3_now) >> 15) + b0;
     if (b > 0xff)
         b = 0xff;
     g_eng3_ambient_40634 = (r + g + b) / 3;
     g = (unsigned int)g << 8;
     b = (unsigned int)b << 16;
     c = r + g + b;
-    if (c == g_eng3_colour_40630)
+    if (c == g_colour_now)
         return;
-    g_eng3_colour_40630 = c;
+    g_colour_now = c;
     ab = 0;
     ag = 0;
     ar = 0;
@@ -121,7 +121,7 @@ void eng1_color_grid_update_5a60(int r0, int g0, int b0, int rr, int rg, int rb)
         ag += rg;
         ab += rb;
     }
-    eng3_0ad60(g_eng3_3fa44);
+    eng3_0ad60(g_frame_word_6ee84);
 }
 
 /* ENG3 0xad60: write the level clear color to both 0x2088-byte frame buffers. */
@@ -131,18 +131,18 @@ void eng3_0ad60(int unused_level)
     int red, green, blue;
 
     (void)unused_level;
-    color = g_eng3_431d0;
+    color = g_level_eng3_value;
     red = color & 0xff;
     green = (color >> 8) & 0xff;
-    blue = ((unsigned char *)&g_eng3_431d0)[2];
+    blue = ((unsigned char *)&g_level_eng3_value)[2];
     red = eng3_color_clamp(red);
     green = eng3_color_clamp(green);
     blue = eng3_color_clamp(blue);
 
-    g_eng3_frame_4144c[0x19] = (unsigned char)red;
-    g_eng3_frame_4144c[0x1a] = (unsigned char)green;
-    g_eng3_frame_4144c[0x1b] = (unsigned char)blue;
-    g_eng3_frame_4144c[0x20a1] = (unsigned char)red;
-    g_eng3_frame_4144c[0x20a2] = (unsigned char)green;
-    g_eng3_frame_4144c[0x20a3] = (unsigned char)blue;
+    g_dispatch_frame_base_71ec8[0x19] = (unsigned char)red;
+    g_dispatch_frame_base_71ec8[0x1a] = (unsigned char)green;
+    g_dispatch_frame_base_71ec8[0x1b] = (unsigned char)blue;
+    g_dispatch_frame_base_71ec8[0x20a1] = (unsigned char)red;
+    g_dispatch_frame_base_71ec8[0x20a2] = (unsigned char)green;
+    g_dispatch_frame_base_71ec8[0x20a3] = (unsigned char)blue;
 }

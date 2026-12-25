@@ -21,7 +21,7 @@ u8 g_frame_setup_callback_58a60[64] = {
 };
 
 signed char g_root_count_70ed0;
-signed char g_special_frame_index;
+signed char g_special_frame_index_value;
 signed char g_active_row_70d01;
 short g_selected_width_70d12;
 signed char g_group_flag_70ecf;
@@ -32,7 +32,7 @@ u8 *g_resource_root;
 
 extern u32 g_frame_file_size_70d20;
 extern u8 g_frame_transition_flag_5ce48;
-extern unsigned long g_frame_owner_list_73490;
+extern unsigned long g_frame_owner_list_state;
 extern unsigned long g_frame_resource_list_734e4;
 extern unsigned long g_frame_actor_list_734f8;
 
@@ -244,7 +244,7 @@ int main(void)
     g_mock_clock = 200UL;
 
     CHECK(g_frame_file_size_70d20 == 0UL);
-    CHECK(g_frame_owner_list_73490 == 0UL);
+    CHECK(g_frame_owner_list_state == 0UL);
     CHECK(g_frame_resource_list_734e4 == 0UL);
     CHECK(g_frame_actor_list_734f8 == 0UL);
     CHECK(g_frame_transition_flag_5ce48 == 0xffU);
@@ -309,7 +309,7 @@ int main(void)
     g_engine_interface.context_004 = &g_test_context;
     g_root_count_70ed0 = 1;
     g_group_flag_70ecf = 2;
-    g_special_frame_index = 0;
+    g_special_frame_index_value = 0;
     g_active_row_70d01 = 1;
     g_selected_width_70d12 = 500;
     g_camera_x_70ca0 = 40L * 64L;
@@ -352,14 +352,14 @@ int main(void)
     reset_call_counts();
     put_s16(g_group_rows + 10, 40);
     g_selected_width_70d12 = 50;
-    g_special_frame_index = 0;
+    g_special_frame_index_value = 0;
     g_frame_transition_flag_5ce48 = 0;
     dispatch_local_1f870(0);
     CHECK(g_select_calls == 2);
     CHECK(g_selected_groups[0] == 1 && g_selected_groups[1] == 0);
     CHECK(g_resize_calls == 1 && g_last_resize_row == 0 && g_last_resize_mode == 1);
     CHECK(g_frame_transition_flag_5ce48 == 1);
-    CHECK(g_special_frame_index == 0);
+    CHECK(g_special_frame_index_value == 0);
 
     reset_call_counts();
     g_group_flag_70ecf = 1;

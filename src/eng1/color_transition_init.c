@@ -135,7 +135,7 @@ void eng1_native_code_target_01ed30(ColorEffect *p)
  * cursor and ordering-table owner used by the existing renderer clients. */
 extern long g_camera_x_70ca0;
 extern unsigned long g_frame_global_70cf4;
-extern unsigned short g_frame_global_73480;
+extern unsigned short g_frame_global_state;
 extern unsigned char *g_2df40;
 extern unsigned char *g_title_draw_buffer;
 extern ColorEffect *g_2dfa0;
@@ -173,7 +173,7 @@ void eng1_native_code_target_001efe0(long x)
     *(short *)(void *)(packet + 18) = 204;
     packet[12] = (unsigned char)(100 - (g_camera_x_70ca0 - x) / 8);
     packet[13] = 0;
-    *(unsigned short *)(void *)(packet + 14) = g_frame_global_73480;
+    *(unsigned short *)(void *)(packet + 14) = g_frame_global_state;
     *(unsigned long *)(void *)(packet + 4) = g_frame_global_70cf4;
     packet[7] = 100;
     *(unsigned long *)(void *)packet = *(unsigned long *)(void *)(g_title_draw_buffer + 0x8c);

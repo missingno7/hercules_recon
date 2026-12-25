@@ -18,7 +18,7 @@ typedef char draw_commands_require_32bit_ulong[(sizeof(u32) == 4) ? 1 : -1];
 
 extern u8 g_cold_start_state_bytes_70820[0x1c];
 extern u32 g_2df40;
-extern u32 g_frame_global_73488;
+extern u32 g_73488;
 extern u8 *g_title_draw_buffer;
 
 static u16 read_u16(const u8 *bytes)

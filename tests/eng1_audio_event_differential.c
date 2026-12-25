@@ -46,12 +46,12 @@ extern unsigned long g_fx_row_value_6eea4;
 extern unsigned short g_fx_bank_word_6eeac;
 extern unsigned short g_fx_sample_word_6eeae;
 extern long g_fx_x_721b8;
-extern long g_fx_target_left_721bc;
-extern long g_fx_target_right_721c0;
-extern long g_fx_y_721c4;
+extern long g_level_fx_target_left_value;
+extern long g_fx_target_right_state;
+extern long g_cur_fx_y_2;
 extern long g_fx_focus_721c8;
 extern long g_fx_square_left_721cc;
-extern long g_fx_square_right_721d0;
+extern long g_fx_square_right_now;
 extern long g_fx_smooth_left_6eeb0;
 extern long g_fx_smooth_right_6eeb4;
 extern long g_fx_volume_left_6eeb8;
@@ -266,12 +266,12 @@ static void reset_source_scratch(unsigned long seed)
     g_fx_volume_scale_6eed8 = 0;
     g_fx_channel_6eee0 = 0;
     g_fx_x_721b8 = 0;
-    g_fx_target_left_721bc = 0;
-    g_fx_target_right_721c0 = 0;
-    g_fx_y_721c4 = 0;
+    g_level_fx_target_left_value = 0;
+    g_fx_target_right_state = 0;
+    g_cur_fx_y_2 = 0;
     g_fx_focus_721c8 = 0;
     g_fx_square_left_721cc = 0;
-    g_fx_square_right_721d0 = 0;
+    g_fx_square_right_now = 0;
     g_fx_smooth_left_6eeb0 = 0;
     g_fx_smooth_right_6eeb4 = 0;
     g_fx_volume_left_6eeb8 = 0;
@@ -356,12 +356,12 @@ static void capture_source(Observation *observation, FxActorView *actor,
     observation->volume_scale = g_fx_volume_scale_6eed8;
     observation->channel = g_fx_channel_6eee0;
     observation->x = g_fx_x_721b8;
-    observation->pan_left = g_fx_target_left_721bc;
-    observation->pan_right = g_fx_target_right_721c0;
-    observation->y = g_fx_y_721c4;
+    observation->pan_left = g_level_fx_target_left_value;
+    observation->pan_right = g_fx_target_right_state;
+    observation->y = g_cur_fx_y_2;
     observation->focus = g_fx_focus_721c8;
     observation->square_left = g_fx_square_left_721cc;
-    observation->square_right = g_fx_square_right_721d0;
+    observation->square_right = g_fx_square_right_now;
     observation->smooth_left = g_fx_smooth_left_6eeb0;
     observation->smooth_right = g_fx_smooth_right_6eeb4;
     observation->volume_left = g_fx_volume_left_6eeb8;
@@ -376,7 +376,7 @@ static void capture_source(Observation *observation, FxActorView *actor,
     observation->start_zero_b = g_start_zero_b;
     observation->start_left = g_start_left;
     observation->start_right = g_start_right;
-    memcpy(observation->channel_row, &g_engine_fx_records[channel_index],
+    memcpy(observation->channel_row, &g_engine_fx_records_cur[channel_index],
            sizeof(observation->channel_row));
 }
 
@@ -460,7 +460,7 @@ static void run_case(EngineInterface *native_interface,
     printf("RETURN native %s\n", case_name);
     capture_native(&native_observation, &actor, 5UL);
 
-    memset(g_engine_fx_records, 0, sizeof(g_engine_fx_records));
+    memset(g_engine_fx_records_cur, 0, sizeof(g_engine_fx_records_cur));
     prepare_case(context, effect, &actor);
     reset_source_scratch(seed);
     reset_callbacks(channel_result);
@@ -509,7 +509,7 @@ int main(int argc, char **argv)
     save_native(&saved);
     native_interface = (EngineInterface *)(void *)native_cell(0x70f20UL);
     g_source_interface_saved = g_engine_interface;
-    memcpy(g_source_rows_saved, g_engine_fx_records,
+    memcpy(g_source_rows_saved, g_engine_fx_records_cur,
            sizeof(g_source_rows_saved));
     write32(0x71098UL, (unsigned long)spy_open);
     write32(0x710a0UL, (unsigned long)spy_close);
@@ -521,7 +521,7 @@ int main(int argc, char **argv)
     g_engine_interface.opaque_334[21] = (unsigned long)spy_start;
 
     memset(&context, 0, sizeof(context));
-    memset(g_engine_fx_records, 0, sizeof(g_engine_fx_records));
+    memset(g_engine_fx_records_cur, 0, sizeof(g_engine_fx_records_cur));
     g_engine_interface.context_004 = &context;
 
     run_case(native_interface, &context, 0x4049U, 5,
@@ -547,7 +547,7 @@ int main(int argc, char **argv)
 restore_state:
     restore_native(&saved);
     g_engine_interface = g_source_interface_saved;
-    memcpy(g_engine_fx_records, g_source_rows_saved,
+    memcpy(g_engine_fx_records_cur, g_source_rows_saved,
            sizeof(g_source_rows_saved));
     if (g_native_exception)
         exit_code = 1;

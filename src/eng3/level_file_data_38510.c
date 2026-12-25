@@ -30,7 +30,7 @@ extern ExtendedLevelSound g_eng3_level_sound_38440;
 PackedVersion g_eng3_version_38510 = { "i1.4" };
 PackedVersion g_eng3_version_38518 = { "i1.a" };
 long g_eng3_unknown_38520 = 320;
-LevelFiles g_eng3_files_38528[12] = {
+LevelFiles eng1_descriptor_rows_5a690[12] = {
     { 0, 0, 0, 0, 0, 0 },
     { 0, 0, 0, 0, 0, 0 },
     { "O:\\GAUNTLET\\", 1220136, 0, g_eng3_starts_382c8, g_eng3_resource_ids_382b8, &g_eng3_level_sound_382c0 },

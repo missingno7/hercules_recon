@@ -285,7 +285,7 @@ if fx_source.exists() or fx_evidence.exists():
  fx_before=fx_evidence.read_bytes();fx_proof=json.loads(fx_before)
  provider=fx_proof['canonical_provider'];fx_sha=digest(fx_source.read_bytes())
  assert provider['source']=='src/shared/engine_fx_storage.c' and fx_sha==provider['source_sha256']
- assert provider['symbol']=='_g_engine_fx_records' and provider['bytes']==1536
+ assert provider['symbol']=='_g_engine_fx_records_cur' and provider['bytes']==1536
  assert provider['rows']==24 and provider['stride']==64 and provider['bss_flags']=='0xc0400080'
  for header in fx_proof['actual_headers']:
   assert digest(Path(header['path']).read_bytes())==header['sha256']
@@ -300,10 +300,10 @@ if fx_source.exists() or fx_evidence.exists():
    assert digest(native.read_rva(int(span['rva'],0),span['bytes']))==span['sha256']
  obj,command=compile_source(fx_source,['/O2']);c=COFF(obj)
  public={s['name']:s for s in c.symbols.values() if s['storage']==2}
- assert set(public)=={'_g_engine_fx_records'} and public['_g_engine_fx_records']['section']>0
+ assert set(public)=={'_g_engine_fx_records_cur'} and public['_g_engine_fx_records_cur']['section']>0
  assert not any(s['type']&0x20 and s['section']>0 for s in c.symbols.values())
  assert not any(s['relocations'] for s in c.sections)
- symbol=public['_g_engine_fx_records'];sec=c.sections[symbol['section']-1]
+ symbol=public['_g_engine_fx_records_cur'];sec=c.sections[symbol['section']-1]
  assert symbol['value']==0 and sec['name']=='.bss' and sec['size']==1536 and sec['flags']==0xc0400080 and not sec['data']
  assert not any(s['size'] for s in c.sections if s['name'] not in ('.drectve','.bss'))
  assert digest(fx_source.read_bytes())==fx_sha and fx_evidence.read_bytes()==fx_before

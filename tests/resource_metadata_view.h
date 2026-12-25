@@ -3,7 +3,7 @@
 #define RESOURCE_METADATA_VIEW_H
 #include "../src/shared/resource_record.h"
 
-extern ActorResource g_26110[];
+extern ActorResource g_actor_resources[];
 extern int title_04d80(unsigned long resource_id, int metadata_index);
 
 void *resource_metadata_pointer(unsigned long resource_id, int metadata_index);

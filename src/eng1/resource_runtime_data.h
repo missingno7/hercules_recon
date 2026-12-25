@@ -76,7 +76,7 @@ extern const char g_provider_bad_id_format[];
 extern unsigned char g_packed_byte_70cf0;
 extern unsigned char g_packed_byte_70cf1;
 extern unsigned char g_packed_byte_70cf2;
-extern signed char g_special_frame_index;
+extern signed char g_special_frame_index_value;
 extern unsigned char g_mode_table_value_70d00;
 extern signed char g_active_row_70d01;
 extern short g_selected_width_70d12;
@@ -86,7 +86,7 @@ extern unsigned char *g_header_pointer_70d28;
 extern unsigned char *g_header_pointer_70d2c;
 extern unsigned char *g_header_pointer_70d30;
 extern unsigned char *g_header_pointer_70d34;
-extern unsigned char *g_header_pointer_70d38;
+extern unsigned char *g_engine_header_pointer_cell;
 extern unsigned char *g_header_pointer_70d3c;
 extern unsigned char *g_header_pointer_70d40;
 extern unsigned char *g_header_pointer_70d44;
@@ -117,7 +117,7 @@ extern unsigned char *g_resource_root;
 extern unsigned char *g_allocated_row_slots_71e40[32];
 
 /* Source-level names for independently observed references to shared cells. */
-#define g_special_kind g_special_frame_index
+#define g_special_kind g_special_frame_index_value
 
 /* All names below denote subobjects of the single 70d5c allocation. */
 #define g_root_group_rows_70d5c (g_resource_rebind_state_70d5c.fields.root_group_rows)

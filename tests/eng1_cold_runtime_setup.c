@@ -179,12 +179,12 @@ static int test_engine_init(void)
     g_engine_interface.opaque_174[3] = (unsigned long)mark_end;
     g_engine_interface.opaque_334[20] = (unsigned long)mark_stop;
     for (i = 0; i < 24; ++i) {
-        memset(&g_engine_fx_records[i], 0x5a, sizeof(g_engine_fx_records[i]));
-        g_engine_fx_records[i].active_03c = 0;
+        memset(&g_engine_fx_records_cur[i], 0x5a, sizeof(g_engine_fx_records_cur[i]));
+        g_engine_fx_records_cur[i].active_03c = 0;
     }
-    g_engine_fx_records[1].active_03c = 1;
-    g_engine_fx_records[7].active_03c = 2;
-    g_engine_fx_records[23].active_03c = 3;
+    g_engine_fx_records_cur[1].active_03c = 1;
+    g_engine_fx_records_cur[7].active_03c = 2;
+    g_engine_fx_records_cur[23].active_03c = 3;
     g_order_count = 0;
     g_stopped_count = 0;
     g_debug_message_seen[0] = 0;
@@ -201,14 +201,14 @@ static int test_engine_init(void)
     CHECK(g_stopped_channels[0] == 1 && g_stopped_channels[1] == 7 &&
           g_stopped_channels[2] == 23);
     for (i = 0; i < 24; ++i) {
-        CHECK(*(unsigned short *)(void *)&g_engine_fx_records[i].unknown_00c[0]
+        CHECK(*(unsigned short *)(void *)&g_engine_fx_records_cur[i].unknown_00c[0]
               == 0x00ff);
-        CHECK(*(unsigned short *)(void *)&g_engine_fx_records[i].unknown_00c[2]
+        CHECK(*(unsigned short *)(void *)&g_engine_fx_records_cur[i].unknown_00c[2]
               == 0);
-        CHECK(g_engine_fx_records[i].unknown_030 == 0);
-        CHECK(g_engine_fx_records[i].effect_id_008 == 0x5a5a);
+        CHECK(g_engine_fx_records_cur[i].unknown_030 == 0);
+        CHECK(g_engine_fx_records_cur[i].effect_id_008 == 0x5a5a);
     }
-    CHECK(g_engine_fx_records[1].active_03c == 1);
+    CHECK(g_engine_fx_records_cur[1].active_03c == 1);
     result = 0;
     return result;
 }

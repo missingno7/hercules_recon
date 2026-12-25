@@ -200,7 +200,7 @@ extern short g_camera_adjust_x_70d02, g_camera_adjust_y_70d04;
 extern long g_camera_x_70ca0, g_camera_y_70ca4, g_camera_z_70ca8;
 extern long g_camera_center_x_70cdc, g_camera_center_y_70ce0, g_camera_focal_70ce4;
 extern unsigned char g_camera_iterations_70cfd;
-extern unsigned char g_special_frame_index;
+extern unsigned char g_special_frame_index_value;
 extern short g_camera_depth_low_70d0c, g_camera_depth_high_70d0e;
 extern unsigned short g_camera_flags_70d10;
 extern long g_camera_z_base_70d1c;
@@ -965,7 +965,7 @@ void eng1_374c0(void)
     g_camera_x_70ca0 = start->x;
     g_camera_y_70ca4 = start->y;
     g_camera_z_70ca8 = 0;
-    g_special_frame_index = 0;
+    g_special_frame_index_value = 0;
     g_camera_adjust_x_70d02 = 0x3c;
     g_camera_adjust_y_70d04 = -0x40;
     g_camera_center_x_70cdc = 0xa0;

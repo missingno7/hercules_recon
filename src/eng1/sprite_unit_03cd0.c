@@ -105,7 +105,7 @@ struct TitleObject {
 };
 
 #endif
-/* TITLE resource slots: one 20-byte record per loadable title file. The table g_26110 is
+/* TITLE resource slots: one 20-byte record per loadable title file. The table g_actor_resources is
    initialized data of the 0x17cb0 unit (paths and entry counts); +0x0c holds the loaded data
    (released through title_0c330) and +0x10/+0x12 the load state. */
 #ifndef TITLE_SLOTS_H
@@ -121,7 +121,7 @@ typedef struct TitleRecord {
     unsigned short state_12;
 } TitleRecord;
 
-extern TitleRecord g_26110[18];
+extern TitleRecord g_actor_resources[18];
 
 #endif
 /* ENG1 display buffer: the PSX DRAWENV/DISPENV pair as in TITLE (title_gpu.h), but the ordering table
@@ -183,13 +183,13 @@ typedef struct TitlePrim {
 extern TitlePrim *g_2df40;
 
 unsigned long make_colour(TitleObject *obj);
-void eng1_04010(unsigned char *stream, TitleObject *obj, unsigned char count);
-void eng1_04330(unsigned char *stream, TitleObject *obj, unsigned char count);
-void eng1_04650(unsigned char *stream, TitleObject *obj, unsigned char count, int sx, int sy);
-void eng1_048b0(unsigned char *stream, TitleObject *obj, unsigned char count, int sx, int sy);
+void title_03100(unsigned char *stream, TitleObject *obj, unsigned char count);
+void title_03420(unsigned char *stream, TitleObject *obj, unsigned char count);
+void title_03740(unsigned char *stream, TitleObject *obj, unsigned char count, int sx, int sy);
+void title_039b0(unsigned char *stream, TitleObject *obj, unsigned char count, int sx, int sy);
 
 extern int g_display_draw_flag;
-extern void (*g_frame_callbacks_4d6f8[8])();
+extern void (*g_220d0[8])();
 
 extern int g_camera_focal_70ce4;
 void eng1_05370(TitleObject *p, int count, int stride);
@@ -199,7 +199,7 @@ void eng1_058e0(TitleObject *p, unsigned long *ot);
 void eng1_059f0(TitleObject *p, unsigned long *ot);
 void title_02cc0(TitleObject *p);
 void title_02dc0(TitleObject *p);
-void eng1_03f60(unsigned char *stream, TitleObject *p, unsigned char count);
+void title_03050(unsigned char *stream, TitleObject *p, unsigned char count);
 unsigned short title_03da0(unsigned char *q, int n, int m);
 void title_17f50(unsigned char *stream, TitleObject *p, unsigned char count);
 int title_184c0(TitleObject *p, unsigned char *box, int pass);
@@ -215,14 +215,14 @@ extern TitleRect g_4d810;
 extern unsigned short g_frame_seed_words_4d818[32];
 extern unsigned char g_frame_setup_result_734ec;
 extern char *g_frame_owner_70c80;
-unsigned char dispatch_local_056c0(char *p, int b, int c, int d);
-unsigned char dispatch_local_05660(unsigned short key, unsigned int f);
-void dispatch_local_05780(int a, int v, int b);
+unsigned char title_04710(char *p, int b, int c, int d);
+unsigned char title_046b0(unsigned short key, unsigned int f);
+void title_047d0(int a, int v, int b);
 void release_actor_resource_state(TitleObject *p);
 struct TitleTabEntry *release_actor_token(TitleObject *c);
 static int g_6ee7c;
 extern int g_frame_owner_72870;
-extern unsigned short g_frame_upload_coordinates_734a0[0x20];
+extern unsigned short g_game_frame_upload_coordinates_var[0x20];
 void title_0c890(void *p, int n);
 
 extern TitleRect g_220f0[2];
@@ -231,7 +231,7 @@ extern unsigned short g_713a0;
 extern unsigned short g_713a8;
 extern unsigned short g_713b6;
 extern void *g_72860;
-extern TitleObject *g_frame_owner_list_73490;
+extern TitleObject *g_frame_owner_list_state;
 extern void *g_73494;
 extern void *g_734e0;
 extern TitleObject *g_frame_resource_list_734e4;
@@ -301,12 +301,12 @@ void title_02dc0(TitleObject *p)
     unsigned int key;
     unsigned char *q;
 
-    n = g_26110[p->unknown_022].count_04;
+    n = g_actor_resources[p->unknown_022].count_04;
     if (p->unknown_034 > n)
         return;
     if (p->unknown_010 <= 0)
         return;
-    base = g_26110[p->unknown_022].table_0c + n * 4 + 8;
+    base = g_actor_resources[p->unknown_022].table_0c + n * 4 + 8;
     frame = ((long *)base)[(short)p->unknown_034];
     if (frame == 0)
         return;
@@ -332,7 +332,7 @@ void title_02dc0(TitleObject *p)
     s += 4;
     stream = s;
     if (p->unknown_046 == 0xffff) {
-        use = &((struct SprtFRAME *)g_26110[p->unknown_022].table_0c)[(short)p->unknown_034];
+        use = &((struct SprtFRAME *)g_actor_resources[p->unknown_022].table_0c)[(short)p->unknown_034];
         if (use->Count == 0) {
             src = (unsigned long *)(base + 4) + *(unsigned short *)base;
             ((unsigned long *)g_engine_interface.data_010)[0] = src[0];
@@ -360,13 +360,13 @@ void title_02dc0(TitleObject *p)
             off = p->unknown_01d * 2;
             key = (p->unknown_022 << 8) + p->unknown_01d;
         }
-        p->unknown_01e = dispatch_local_05660(key, frame);
+        p->unknown_01e = title_046b0(key, frame);
         if (p->unknown_01e & 0x80) {
             p->unknown_01e &= 0x7f;
             pals = (unsigned char *)((unsigned long *)(base + 4) + *(unsigned short *)base + 2);
             slot = *(unsigned short *)(pals + off);
             q = base + slot;
-            dispatch_local_05780((int)(q + 4), p->unknown_01e, *(unsigned short *)q);
+            title_047d0((int)(q + 4), p->unknown_01e, *(unsigned short *)q);
         }
         p->unknown_01d = (unsigned char)pal;
     }
@@ -378,9 +378,9 @@ void title_02dc0(TitleObject *p)
         HERC_SCENE_SPRITE(p, stream, count, flags, 1, 1)
 #endif
         if (p->unknown_023 == 0)
-            eng1_03f60(stream, p, count);
+            title_03050(stream, p, count);
         else
-            g_frame_callbacks_4d6f8[p->unknown_023](stream, p, count);
+            g_220d0[p->unknown_023](stream, p, count);
 #if defined(HERCULES_SCENE_NOTIFICATIONS) && (!defined(_MSC_VER) || _MSC_VER > 1100)
         HERC_SCENE_SPRITE(p, stream, count, flags, 1, 0)
 #endif
@@ -401,7 +401,7 @@ void title_02dc0(TitleObject *p)
 
 
 /* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
-void eng1_03f60(int a1, TitleObject *p, int a3)
+void title_03050(int a1, TitleObject *p, int a3)
 {
     long v1;
     long v2;
@@ -417,15 +417,15 @@ void eng1_03f60(int a1, TitleObject *p, int a3)
         v2 = (long)p->unknown_03c * half / d;
     if ((v2 | v1) == 0x100) {
         if (p->unknown_074 != 0)
-            eng1_04330(a1, p, a3);
+            title_03420(a1, p, a3);
         else
-            eng1_04010(a1, p, a3);
+            title_03100(a1, p, a3);
         return;
     }
     if (p->unknown_074 != 0)
-        eng1_048b0(a1, p, a3, v1, v2);
+        title_039b0(a1, p, a3, v1, v2);
     else
-        eng1_04650(a1, p, a3, v1, v2);
+        title_03740(a1, p, a3, v1, v2);
 }
 
 typedef struct ActorResourceLinkRow {
@@ -440,7 +440,7 @@ extern short g_243e0[];
 /* 0x4010 (TITLE 0x3100): emit the object's sprite parts (unrotated, unscaled) as textured quads into the
    ordering table. stream: dx, dy, header byte, then per part size byte, x, y and the next
    header byte (bit 7: the part continues in the same cell). */
-void eng1_04010(unsigned char *stream, TitleObject *obj, unsigned char count)
+void title_03100(unsigned char *stream, TitleObject *obj, unsigned char count)
 {
     unsigned long tex;
     unsigned long flags;
@@ -550,7 +550,7 @@ void eng1_04010(unsigned char *stream, TitleObject *obj, unsigned char count)
 
 /* 0x4330 (TITLE 0x3420): as 0x4010 with the part corners rotated by the object angle (+0x74, 1024 steps; sine table
    g_243e0, cos = entry + 0x100), 16.16 products. Origin: 2026-10-10 draft (src/title/behavioral/emitters.c). */
-void eng1_04330(unsigned char *stream, TitleObject *obj, unsigned char count)
+void title_03420(unsigned char *stream, TitleObject *obj, unsigned char count)
 {
     unsigned long tex;
     unsigned long flags;
@@ -657,7 +657,7 @@ void eng1_04330(unsigned char *stream, TitleObject *obj, unsigned char count)
 }
 
 /* 0x4650 (TITLE 0x3740): as 0x4010 with the part offsets and sizes scaled by sx/sy (8.8 fixed point). Origin: lane tA. */
-void eng1_04650(unsigned char *stream, TitleObject *obj, unsigned char count, int sx, int sy)
+void title_03740(unsigned char *stream, TitleObject *obj, unsigned char count, int sx, int sy)
 {
     unsigned long tex;
     unsigned long flags;
@@ -792,7 +792,7 @@ static __inline unsigned long sprite_xy(int x, int y)
 
 /* 0x48b0 scales both corners in 8.8 before rotation. Keep the two
    negated sine products for reuse. The quadrant is read again after linking. */
-void eng1_048b0(unsigned char *stream, TitleObject *obj, unsigned char count, int sx, int sy)
+void title_039b0(unsigned char *stream, TitleObject *obj, unsigned char count, int sx, int sy)
 {
     unsigned long tex;
     unsigned long flags;
@@ -906,7 +906,7 @@ void eng1_048b0(unsigned char *stream, TitleObject *obj, unsigned char count, in
 }
 
 /* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
-void eng1_04c10(unsigned char *stream, TitleObject *obj, unsigned long count)
+void title_03d10(unsigned char *stream, TitleObject *obj, unsigned long count)
 {
     unsigned long edx; unsigned long eax; unsigned long esi;
     obj->unknown_010 = obj->unknown_03e;
@@ -918,15 +918,15 @@ void eng1_04c10(unsigned char *stream, TitleObject *obj, unsigned long count)
     esi = eax | edx;
     if (esi == 0x100) {
         if (obj->unknown_074 != 0) {
-            eng1_04330(stream, obj, (unsigned char)count);
+            title_03420(stream, obj, (unsigned char)count);
         } else {
-            eng1_04010(stream, obj, count);
+            title_03100(stream, obj, count);
         }
     } else {
         if (obj->unknown_074 != 0) {
-            eng1_048b0(stream, obj, count, edx, eax);
+            title_039b0(stream, obj, count, edx, eax);
         } else {
-            eng1_04650(stream, obj, count, edx, eax);
+            title_03740(stream, obj, count, edx, eax);
         }
     }
 }
@@ -980,7 +980,7 @@ unsigned short title_03da0(unsigned char *q, int n, int m)
                 if (i < cnt) {
                 next:
                     pos = i;
-                    k = g_frame_upload_coordinates_734a0[i];
+                    k = g_game_frame_upload_coordinates_var[i];
                     mask = g_render_cells[k].live_mask;
                     if (mask != 15) {
                         if (quad == 0)
@@ -1075,7 +1075,7 @@ unsigned short title_03da0(unsigned char *q, int n, int m)
                 cnt = 0;
             }
             k = g_actor_group_sequence_5e138[cur];
-            g_frame_upload_coordinates_734a0[cnt] = g_actor_group_sequence_5e138[cur];
+            g_game_frame_upload_coordinates_var[cnt] = g_actor_group_sequence_5e138[cur];
             pos = cnt++;
             g_render_cells[k].live_mask = bits;
         found:
@@ -1140,10 +1140,10 @@ void title_041d0(void)
     if (g_6ee7c == 0)
         return;
     a = g_frame_owner_72870;
-    x = g_frame_upload_coordinates_734a0[0];
+    x = g_game_frame_upload_coordinates_var[0];
     hi = x / 16;
     lo = x & 15;
-    p = g_frame_upload_coordinates_734a0;
+    p = g_game_frame_upload_coordinates_var;
     rect.w = 0x10;
     do {
         rect.x = (hi + 0x30) << 4;
@@ -1184,11 +1184,11 @@ void release_actor_resource_state(TitleObject *p)
 
     if (p->unknown_044 == 0xffff)
         return;
-    state = g_26110[p->unknown_044].state_10;
+    state = g_actor_resources[p->unknown_044].state_10;
     k = p->unknown_046;
     if (k != 0xffff) {
         last = 0;
-        t = (struct SprtFRAME *)g_26110[p->unknown_044].table_0c;
+        t = (struct SprtFRAME *)g_actor_resources[p->unknown_044].table_0c;
         if (t) {
             t += (short)p->unknown_040;
             if (--t->Count == 0)
@@ -1208,7 +1208,7 @@ void release_actor_resource_state(TitleObject *p)
     k = p->unknown_048;
     if (k != 0xffff) {
         last = 0;
-        t = (struct SprtFRAME *)g_26110[p->unknown_044].table_0c;
+        t = (struct SprtFRAME *)g_actor_resources[p->unknown_044].table_0c;
         if (t) {
             t += (short)p->unknown_042;
             if (--t->Count == 0)
@@ -1248,11 +1248,11 @@ void title_0c690(void *p, int n);
 void title_0c890(void *p, int n);
 
 /* 0x5370 (TITLE 0x4470, plus the ENG1 streaming branch): link the live objects of one pool (count records of stride bytes, walked from the
-   last) into the per-frame lists: 0x800 objects onto g_frame_actor_list_734f8, 0x10000000 objects onto g_frame_owner_list_73490,
+   last) into the per-frame lists: 0x800 objects onto g_frame_actor_list_734f8, 0x10000000 objects onto g_frame_owner_list_state,
    the rest (once their slot data is resident) onto the draw list g_frame_resource_list_734e4, an attached
    0x800000 partner first or after it by its 0x4000000 flag; hidden objects are released. */
 extern TitleObject *g_frame_resource_list_734e4;
-extern TitleObject *g_frame_owner_list_73490;
+extern TitleObject *g_frame_owner_list_state;
 extern TitleObject *g_frame_actor_list_734f8;
 int title_04d80(int idx, int arg2);
 
@@ -1277,13 +1277,13 @@ void eng1_05370(TitleObject *p, int count, int stride)
                     g_frame_actor_list_734f8 = p;
                 } else if (f & 0x10000000) {
                     p->unknown_044 = p->unknown_022;
-                    p->unknown_068 = g_frame_owner_list_73490;
-                    g_frame_owner_list_73490 = p;
+                    p->unknown_068 = g_frame_owner_list_state;
+                    g_frame_owner_list_state = p;
                 } else {
                     slot = p->unknown_022;
                     title_04410(p);
                     if (slot != 0) {
-                        state = g_26110[slot].state_10;
+                        state = g_actor_resources[slot].state_10;
                         if (state == 3 || title_04d80(p->unknown_022, p->unknown_034) != 0) {
                             if (f & 0x800000) {
                                 q = p->unknown_060;
@@ -1367,7 +1367,7 @@ void dispatch_local_05600(void)
 
 /* 0x5660 (TITLE 0x46b0) */
 /* Duplicate retained for proof; canonical provider: src/title/u046b0.c. */
-unsigned char dispatch_local_05660(unsigned short key, unsigned int f)
+unsigned char title_046b0(unsigned short key, unsigned int f)
 {
     unsigned int flag = ((f & 0x80) | 2) >> 1;
     struct TitleTabEntry *p;
@@ -1389,12 +1389,12 @@ unsigned char dispatch_local_05660(unsigned short key, unsigned int f)
 }
 
 /* Duplicate retained for proof; canonical provider: src/title/u046b0.c. */
-unsigned char dispatch_local_056c0(char *p, int b, int c, int d)
+unsigned char title_04710(char *p, int b, int c, int d)
 {
-    unsigned int v = dispatch_local_05660(b, d);
+    unsigned int v = title_046b0(b, d);
     if ((v & 0x80) == 0x80) {
         v &= 0x7f;
-        dispatch_local_05780((int)p, v, c);
+        title_047d0((int)p, v, c);
     }
     return v;
 }
@@ -1410,7 +1410,7 @@ void title_04760(void)
         p->a_00 = 0;
         p++;
     } while (--i != 0);
-    g_frame_setup_result_734ec = dispatch_local_056c0((char *)g_frame_seed_words_4d818, 0x7641, 0x20, 5);
+    g_frame_setup_result_734ec = title_04710((char *)g_frame_seed_words_4d818, 0x7641, 0x20, 5);
 }
 
 /* 0x5750 (TITLE 0x47a0) */
@@ -1429,7 +1429,7 @@ struct TitleTabEntry *release_actor_token(TitleObject *c)
 
 /* 0x5780 (TITLE 0x47d0) */
 /* Duplicate retained for proof; canonical provider: src/title/u046b0.c. */
-void dispatch_local_05780(unsigned short *src, int row, int n)
+void title_047d0(unsigned short *src, int row, int n)
 {
     unsigned short *dst;
     int i;
@@ -1480,7 +1480,7 @@ void eng1_05820(unsigned short *src, int row, int n)
 
 /* 0x58b0 (TITLE 0x4870) */
 /* Duplicate retained for proof; canonical providers: src/eng1/frame_commands.c, src/title/u046b0.c. */
-void dispatch_local_058b0(void)
+void title_04870(void)
 {
     if (g_frame_global_73498) {
         title_0c890(&g_4d810, g_frame_owner_7348c);
@@ -1563,7 +1563,7 @@ extern short g_eng3_3fa40;
 extern short g_dispatch_word_6ee80;
 extern int g_dispatch_setting_4d858;
 #ifdef HERCULES_ENG3
-extern unsigned char g_eng3_4254c;
+extern unsigned char g_level_eng3_data;
 #endif
 extern signed char g_dispatch_key_7286c;
 typedef struct Eng1Rgb {
@@ -1685,7 +1685,7 @@ void eng1_05c70(unsigned short *a, unsigned short *b, int row, int n, unsigned c
 void eng1_color_fade_step_5d50(void)
 {
 #ifdef HERCULES_ENG3
-    signed char *key = (signed char *)&g_eng3_4254c;
+    signed char *key = (signed char *)&g_level_eng3_data;
     short *limit = &g_eng3_3fa40;
 #else
     signed char *key = &g_dispatch_key_7286c;

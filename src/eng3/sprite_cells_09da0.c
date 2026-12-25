@@ -14,7 +14,7 @@ extern int g_29d90, g_29d94;
 extern signed char g_264f0[4];
 extern signed char g_264f8[];
 extern unsigned char g_26508[0x70];
-extern unsigned char g_29590[0x400];
+extern unsigned char g_frame_decode_scratch_6e660[0x400];
 extern unsigned short g_cell_uploads[0x20];
 extern int g_sprite_upload_staging;
 extern void title_0c6d0(int);
@@ -170,7 +170,7 @@ unsigned short title_03da0(const unsigned char *q, unsigned int n, int m)
             w = (c & 3) * 2 + 2;
             rows = (c & 12) * 2 + 8;
             dst = (unsigned short *)(g_sprite_upload_staging + ((((slot & 2) + pos * 4) << 4) + (slot & 1) << 4));
-            buf = g_29590;
+            buf = g_frame_decode_scratch_6e660;
             s = src;
             for (;;) {
                 b = *s++;
@@ -180,7 +180,7 @@ unsigned short title_03da0(const unsigned char *q, unsigned int n, int m)
                 }
                 if (b == 2)
                     break;
-                if (buf + (unsigned char)b > g_29590 + sizeof(g_29590)) {
+                if (buf + (unsigned char)b > g_frame_decode_scratch_6e660 + sizeof(g_frame_decode_scratch_6e660)) {
                     if (cur > 0x53)
                         cur = 0;
                     g_29d90 = cur;
@@ -190,7 +190,7 @@ unsigned short title_03da0(const unsigned char *q, unsigned int n, int m)
                 memset(buf, *s++, (unsigned char)b);
                 buf += (unsigned char)b;
             }
-            p = (unsigned short *)g_29590;
+            p = (unsigned short *)g_frame_decode_scratch_6e660;
             do {
                 for (i = 0; i < w * 2; i++)
                     *dst++ = *p++;

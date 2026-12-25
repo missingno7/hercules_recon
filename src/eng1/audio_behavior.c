@@ -47,7 +47,7 @@ typedef char fx_row_view_is_64[(sizeof(FxRowView) == 0x40) ? 1 : -1];
 typedef char fx_ulong_is_4[(sizeof(unsigned long) == 4) ? 1 : -1];
 typedef char fx_pointer_is_4[(sizeof(void *) == 4) ? 1 : -1];
 
-#define g_fx_rows_view ((FxRowView *)(void *)g_engine_fx_records)
+#define g_fx_rows_view ((FxRowView *)(void *)g_engine_fx_records_cur)
 extern void __cdecl title_0c6f0(void);
 extern void __cdecl title_0c700(void);
 
@@ -57,12 +57,12 @@ extern short __cdecl dispatch_engine_2cb80(unsigned short bank, unsigned short s
 
 /* Native ENG1 zero-fill scratch cells, with minimum widths from reviewed loads/stores. */
 long g_fx_x_721b8;
-long g_fx_target_left_721bc;
-long g_fx_target_right_721c0;
-long g_fx_y_721c4;
+long g_level_fx_target_left_value;
+long g_fx_target_right_state;
+long g_cur_fx_y_2;
 long g_fx_focus_721c8;
 long g_fx_square_left_721cc;
-long g_fx_square_right_721d0;
+long g_fx_square_right_now;
 unsigned long g_fx_effect_index_6ee88;
 unsigned long g_fx_bank_value_6ee90;
 unsigned long g_fx_sample_value_6ee94;
@@ -95,45 +95,45 @@ unsigned long g_setup_previous_mute_6ee98;
 #define FX_UPDATE_SPATIAL_STATE() do { \
     g_fx_x_721b8 = (long)g_fx_owner_6eed0->spatial_x_00c - 160; \
     if (g_fx_x_721b8 > -20 && g_fx_x_721b8 < 20) { \
-        g_fx_target_left_721bc = 0; \
-        g_fx_target_right_721c0 = 0; \
+        g_level_fx_target_left_value = 0; \
+        g_fx_target_right_state = 0; \
     } else { \
-        if (g_fx_x_721b8 > -20) g_fx_target_left_721bc = g_fx_x_721b8 * 2 - 40; \
-        else g_fx_target_left_721bc = -20 - g_fx_x_721b8; \
-        if (g_fx_x_721b8 > 20) g_fx_target_right_721c0 = g_fx_x_721b8 - 20; \
-        else g_fx_target_right_721c0 = (-20 - g_fx_x_721b8) * 2; \
+        if (g_fx_x_721b8 > -20) g_level_fx_target_left_value = g_fx_x_721b8 * 2 - 40; \
+        else g_level_fx_target_left_value = -20 - g_fx_x_721b8; \
+        if (g_fx_x_721b8 > 20) g_fx_target_right_state = g_fx_x_721b8 - 20; \
+        else g_fx_target_right_state = (-20 - g_fx_x_721b8) * 2; \
     } \
-    FX_CLAMP_640(g_fx_target_left_721bc); \
-    FX_CLAMP_640(g_fx_target_right_721c0); \
-    g_fx_target_left_721bc = 127 - g_fx_target_left_721bc / 5; \
-    g_fx_target_right_721c0 = 127 - g_fx_target_right_721c0 / 5; \
-    FX_CLAMP_127(g_fx_target_left_721bc); \
-    FX_CLAMP_127(g_fx_target_right_721c0); \
-    g_fx_y_721c4 = (long)g_fx_owner_6eed0->spatial_y_010 * 2 - 320; \
-    if ((g_fx_full_effect_id_6eed4 & 0x1000) != 0) g_fx_y_721c4 <<= 1; \
-    if ((g_fx_full_effect_id_6eed4 & 0x2000) != 0) g_fx_y_721c4 >>= 1; \
-    g_fx_focus_721c8 = 0x800 - g_fx_y_721c4; \
+    FX_CLAMP_640(g_level_fx_target_left_value); \
+    FX_CLAMP_640(g_fx_target_right_state); \
+    g_level_fx_target_left_value = 127 - g_level_fx_target_left_value / 5; \
+    g_fx_target_right_state = 127 - g_fx_target_right_state / 5; \
+    FX_CLAMP_127(g_level_fx_target_left_value); \
+    FX_CLAMP_127(g_fx_target_right_state); \
+    g_cur_fx_y_2 = (long)g_fx_owner_6eed0->spatial_y_010 * 2 - 320; \
+    if ((g_fx_full_effect_id_6eed4 & 0x1000) != 0) g_cur_fx_y_2 <<= 1; \
+    if ((g_fx_full_effect_id_6eed4 & 0x2000) != 0) g_cur_fx_y_2 >>= 1; \
+    g_fx_focus_721c8 = 0x800 - g_cur_fx_y_2; \
     if (g_fx_focus_721c8 < 0) g_fx_focus_721c8 = 0; \
     if (g_fx_focus_721c8 > 0x800) g_fx_focus_721c8 = 0x800; \
-    g_fx_target_left_721bc = (g_fx_target_left_721bc * g_fx_focus_721c8) >> 11; \
-    g_fx_target_right_721c0 = (g_fx_target_right_721c0 * g_fx_focus_721c8) >> 11; \
+    g_level_fx_target_left_value = (g_level_fx_target_left_value * g_fx_focus_721c8) >> 11; \
+    g_fx_target_right_state = (g_fx_target_right_state * g_fx_focus_721c8) >> 11; \
     if ((g_fx_full_effect_id_6eed4 & 0x4000) != 0) { \
-        g_fx_smooth_left_6eeb0 = g_fx_target_left_721bc; \
-        g_fx_smooth_right_6eeb4 = g_fx_target_right_721c0; \
+        g_fx_smooth_left_6eeb0 = g_level_fx_target_left_value; \
+        g_fx_smooth_right_6eeb4 = g_fx_target_right_state; \
     } else { \
-        g_fx_smooth_left_6eeb0 += (g_fx_target_left_721bc - g_fx_smooth_left_6eeb0) >> 1; \
-        g_fx_smooth_right_6eeb4 += (g_fx_target_right_721c0 - g_fx_smooth_right_6eeb4) >> 1; \
+        g_fx_smooth_left_6eeb0 += (g_level_fx_target_left_value - g_fx_smooth_left_6eeb0) >> 1; \
+        g_fx_smooth_right_6eeb4 += (g_fx_target_right_state - g_fx_smooth_right_6eeb4) >> 1; \
     } \
     if (g_engine_interface.context_004->unknown_000[4] != 0) { \
         g_fx_smooth_left_6eeb0 = 0; \
         g_fx_smooth_right_6eeb4 = 0; \
     } \
     g_fx_square_left_721cc = g_fx_volume_scale_6eed8 * g_fx_smooth_left_6eeb0; \
-    g_fx_square_right_721d0 = g_fx_volume_scale_6eed8 * g_fx_smooth_right_6eeb4; \
+    g_fx_square_right_now = g_fx_volume_scale_6eed8 * g_fx_smooth_right_6eeb4; \
     g_fx_square_left_721cc *= g_fx_square_left_721cc; \
-    g_fx_square_right_721d0 *= g_fx_square_right_721d0; \
+    g_fx_square_right_now *= g_fx_square_right_now; \
     g_fx_volume_left_6eeb8 = g_fx_square_left_721cc / 0x4000 * 129 / 128; \
-    g_fx_volume_right_6eebc = g_fx_square_right_721d0 / 0x4000 * 129 / 128; \
+    g_fx_volume_right_6eebc = g_fx_square_right_now / 0x4000 * 129 / 128; \
 } while (0)
 
 #define FX_SPECIAL_SOURCE_GUARD(source_value, done_label) do { \
@@ -145,34 +145,34 @@ unsigned long g_setup_previous_mute_6ee98;
 #define FX_CALCULATE_PAN(source, effect_flags, left_state, right_state, scale_value, volume_left_state, volume_right_state, context_value) do { \
     g_fx_x_721b8 = (long)(source)->spatial_x_00c - 160; \
     if (g_fx_x_721b8 > -20 && g_fx_x_721b8 < 20) { \
-        g_fx_target_left_721bc = 0; \
-        g_fx_target_right_721c0 = 0; \
+        g_level_fx_target_left_value = 0; \
+        g_fx_target_right_state = 0; \
     } else { \
-        if (g_fx_x_721b8 > -20) g_fx_target_left_721bc = g_fx_x_721b8 * 2 - 40; \
-        else g_fx_target_left_721bc = -20 - g_fx_x_721b8; \
-        if (g_fx_x_721b8 > 20) g_fx_target_right_721c0 = g_fx_x_721b8 - 20; \
-        else g_fx_target_right_721c0 = (-20 - g_fx_x_721b8) * 2; \
+        if (g_fx_x_721b8 > -20) g_level_fx_target_left_value = g_fx_x_721b8 * 2 - 40; \
+        else g_level_fx_target_left_value = -20 - g_fx_x_721b8; \
+        if (g_fx_x_721b8 > 20) g_fx_target_right_state = g_fx_x_721b8 - 20; \
+        else g_fx_target_right_state = (-20 - g_fx_x_721b8) * 2; \
     } \
-    FX_CLAMP_640(g_fx_target_left_721bc); \
-    FX_CLAMP_640(g_fx_target_right_721c0); \
-    g_fx_target_left_721bc = 127 - g_fx_target_left_721bc / 5; \
-    g_fx_target_right_721c0 = 127 - g_fx_target_right_721c0 / 5; \
-    FX_CLAMP_127(g_fx_target_left_721bc); \
-    FX_CLAMP_127(g_fx_target_right_721c0); \
-    g_fx_y_721c4 = (long)(source)->spatial_y_010 * 2 - 320; \
-    if ((effect_flags) & 0x1000) g_fx_y_721c4 <<= 1; \
-    if ((effect_flags) & 0x2000) g_fx_y_721c4 >>= 1; \
-    g_fx_focus_721c8 = 0x800 - g_fx_y_721c4; \
+    FX_CLAMP_640(g_level_fx_target_left_value); \
+    FX_CLAMP_640(g_fx_target_right_state); \
+    g_level_fx_target_left_value = 127 - g_level_fx_target_left_value / 5; \
+    g_fx_target_right_state = 127 - g_fx_target_right_state / 5; \
+    FX_CLAMP_127(g_level_fx_target_left_value); \
+    FX_CLAMP_127(g_fx_target_right_state); \
+    g_cur_fx_y_2 = (long)(source)->spatial_y_010 * 2 - 320; \
+    if ((effect_flags) & 0x1000) g_cur_fx_y_2 <<= 1; \
+    if ((effect_flags) & 0x2000) g_cur_fx_y_2 >>= 1; \
+    g_fx_focus_721c8 = 0x800 - g_cur_fx_y_2; \
     if (g_fx_focus_721c8 < 0) g_fx_focus_721c8 = 0; \
     if (g_fx_focus_721c8 > 0x800) g_fx_focus_721c8 = 0x800; \
-    g_fx_target_left_721bc = (g_fx_target_left_721bc * g_fx_focus_721c8) >> 11; \
-    g_fx_target_right_721c0 = (g_fx_target_right_721c0 * g_fx_focus_721c8) >> 11; \
+    g_level_fx_target_left_value = (g_level_fx_target_left_value * g_fx_focus_721c8) >> 11; \
+    g_fx_target_right_state = (g_fx_target_right_state * g_fx_focus_721c8) >> 11; \
     if ((effect_flags) & 0x4000) { \
-        (left_state) = g_fx_target_left_721bc; \
-        (right_state) = g_fx_target_right_721c0; \
+        (left_state) = g_level_fx_target_left_value; \
+        (right_state) = g_fx_target_right_state; \
     } else { \
-        (left_state) += (g_fx_target_left_721bc - (left_state)) >> 1; \
-        (right_state) += (g_fx_target_right_721c0 - (right_state)) >> 1; \
+        (left_state) += (g_level_fx_target_left_value - (left_state)) >> 1; \
+        (right_state) += (g_fx_target_right_state - (right_state)) >> 1; \
     } \
     if ((context_value)->unknown_000[4] != 0) { \
         (left_state) = 0; \
@@ -180,10 +180,10 @@ unsigned long g_setup_previous_mute_6ee98;
     } \
     g_fx_square_left_721cc = (long)(scale_value) * (left_state); \
     g_fx_square_left_721cc *= g_fx_square_left_721cc; \
-    g_fx_square_right_721d0 = (long)(scale_value) * (right_state); \
-    g_fx_square_right_721d0 *= g_fx_square_right_721d0; \
+    g_fx_square_right_now = (long)(scale_value) * (right_state); \
+    g_fx_square_right_now *= g_fx_square_right_now; \
     (volume_left_state) = g_fx_square_left_721cc / 0x4000 * 129 / 128; \
-    (volume_right_state) = g_fx_square_right_721d0 / 0x4000 * 129 / 128; \
+    (volume_right_state) = g_fx_square_right_now / 0x4000 * 129 / 128; \
 } while (0)
 
 /* The sole75e3 implementation is sound_od.c:LinkedSoundFxAt_75e3.
@@ -232,7 +232,7 @@ typedef char fx_tick_row_view_is_64[(sizeof(FxTickRowView) == 0x40) ? 1 : -1];
 typedef char fx_tick_ulong_is_4[(sizeof(unsigned long) == 4) ? 1 : -1];
 typedef char fx_tick_pointer_is_4[(sizeof(void *) == 4) ? 1 : -1];
 
-#define g_engine_fx_records_tick ((FxTickRowView *)(void *)g_engine_fx_records)
+#define g_engine_fx_records_tick ((FxTickRowView *)(void *)g_engine_fx_records_cur)
 extern void __cdecl dispatch_engine_2caf0(void);
 extern void __cdecl dispatch_engine_2ca60(signed char *status);
 extern void __cdecl dispatch_engine_2ca70(int channel, unsigned long *info);
@@ -242,12 +242,12 @@ extern void __cdecl dispatch_engine_2cab0(short left, short right);
 extern void __cdecl dispatch_engine_2caa0(void);
 
 extern long g_fx_x_721b8;
-extern long g_fx_target_left_721bc;
-extern long g_fx_target_right_721c0;
-extern long g_fx_y_721c4;
+extern long g_level_fx_target_left_value;
+extern long g_fx_target_right_state;
+extern long g_cur_fx_y_2;
 extern long g_fx_focus_721c8;
 extern long g_fx_square_left_721cc;
-extern long g_fx_square_right_721d0;
+extern long g_fx_square_right_now;
 extern unsigned long g_setup_restore_latch_6ee8c;
 extern unsigned long g_setup_previous_mute_6ee98;
 

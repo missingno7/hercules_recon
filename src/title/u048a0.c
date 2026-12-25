@@ -51,22 +51,22 @@ void title_048a0(const unsigned char *a, const unsigned char *b)
     title_04fe0();
     title_04a10(a, b);
     if (g_sprite_view.shape_count_22)
-        g_26110[0].state_10 = 3;
+        g_actor_resources[0].state_10 = 3;
     for (j = 1; j < 18; j++) {
-        p = (unsigned short *)g_26110[j].table_0c;
-        if (p != 0 && g_26110[j].state_10 == 3) {
-            for (i = 0; i <= g_26110[j].count_04; i++) {
+        p = (unsigned short *)g_actor_resources[j].table_0c;
+        if (p != 0 && g_actor_resources[j].state_10 == 3) {
+            for (i = 0; i <= g_actor_resources[j].count_04; i++) {
                 p[0] = 0;
                 p[1] = 0;
                 p += 2;
             }
-            for (i = 1; i <= g_26110[j].count_04; i++) {
-                d = (long *)g_26110[j].table_0c + g_26110[j].count_04 + 2;
+            for (i = 1; i <= g_actor_resources[j].count_04; i++) {
+                d = (long *)g_actor_resources[j].table_0c + g_actor_resources[j].count_04 + 2;
                 if (d[i] & 0x40) {
                     s = (unsigned char *)d + (d[i] >> 8);
                     n = *s++;
                     if (n != 0) {
-                        e = (unsigned short *)g_26110[j].table_0c + i * 2;
+                        e = (unsigned short *)g_actor_resources[j].table_0c + i * 2;
                         e[0] = 0x40;
                         q = s + (signed char)*s * 6 + 5;
                         src = d + *(unsigned short *)d + 1;
@@ -106,9 +106,9 @@ void title_04a40(const unsigned char *s, int x)
     if (c == 0xff)
         return;
     do {
-        if (c == (unsigned int)x && g_26110[c].table_0c == 0) {
+        if (c == (unsigned int)x && g_actor_resources[c].table_0c == 0) {
             title_04b70(c, 0);
-            g_26110[c].state_12 = 2;
+            g_actor_resources[c].state_12 = 2;
         }
         c = *s++;
     } while (c != 0xff);
@@ -132,7 +132,7 @@ void title_04aa0(void)
         g_29da0++;
         if (g_29da0 >= 18)
             g_29da0 = 1;
-        if (g_26110[g_29da0].state_10 == 1) {
+        if (g_actor_resources[g_29da0].state_10 == 1) {
             title_04b70(g_29da0, 1);
             return;
         }
@@ -144,12 +144,12 @@ void title_04b00(void)
 {
     int i;
     for (i = 1; i < 18; i++) {
-        int s = g_26110[i].state_10;
+        int s = g_actor_resources[i].state_10;
         if (s == 4)
             title_04f00(i);
         if (s == 7) {
             title_04f00(i);
-            g_26110[i].state_10 = 6;
+            g_actor_resources[i].state_10 = 6;
         }
     }
 }
@@ -157,8 +157,8 @@ void title_04b00(void)
 /* f_4b50 */
 void title_04b50(int idx)
 {
-    if (g_26110[idx].state_10 == 0)
-        g_26110[idx].state_10 = 1;
+    if (g_actor_resources[idx].state_10 == 0)
+        g_actor_resources[idx].state_10 = 1;
 }
 
 
@@ -194,10 +194,10 @@ int title_04b70(int idx, int flag)
     if (g_engine_interface.context_004->blocked_0df != 0) {
         return 0;
     }
-    if (g_26110[idx].state_10 == 3) {
+    if (g_actor_resources[idx].state_10 == 3) {
         return 0;
     }
-    g_title_frame_loading_slot = &g_26110[idx];
+    g_title_frame_loading_slot = &g_actor_resources[idx];
     size = g_title_frame_loading_slot->count_04 * 4 + 4;
     pos = g_title_frame_loading_slot->unknown_08;
     if (pos == 0) {
@@ -205,20 +205,20 @@ int title_04b70(int idx, int flag)
         g_title_frame_loading_slot->unknown_08 = pos;
     }
     end = (unsigned long)pos + size;
-    p = (unsigned short *)title_0c450(&g_26110[idx].table_0c, (end & ~0x7ff) + 0x1000, 0x20);
+    p = (unsigned short *)title_0c450(&g_actor_resources[idx].table_0c, (end & ~0x7ff) + 0x1000, 0x20);
     if (p == 0) {
         title_1d770(0);
-        p = (unsigned short *)title_0c450(&g_26110[idx].table_0c, (end & ~0x7ff) + 0x1000, 0x20);
+        p = (unsigned short *)title_0c450(&g_actor_resources[idx].table_0c, (end & ~0x7ff) + 0x1000, 0x20);
     }
     if (p != 0) {
         for (i = 0; i < g_title_frame_loading_slot->count_04 + 1; i++) {
             p[i * 2] = 0;
             p[i * 2 + 1] = 0;
         }
-        g_26110[idx].state_10 = 2;
+        g_actor_resources[idx].state_10 = 2;
         g_29d98 = end;
         g_22148 = idx;
-        g_26110[idx].state_12 = 1;
+        g_actor_resources[idx].state_12 = 1;
         g_29d9c = g_engine_interface.context_004->tick_038;
         if (flag != 0) {
             g_engine_interface.context_004->load_complete = title_04e40;
@@ -234,7 +234,7 @@ int title_04b70(int idx, int flag)
         return 0;
     }
     if (flag == 0) {
-        g_26110[idx].state_10 = 0;
+        g_actor_resources[idx].state_10 = 0;
     }
     return 1;
 }
@@ -268,14 +268,14 @@ int title_04dd0(int idx, int start);
 
 int title_04d80(int idx, int arg2)
 {
-    unsigned int st = g_26110[idx].state_10;
+    unsigned int st = g_actor_resources[idx].state_10;
 
     if (st == 2) {
         return title_04dd0(idx, arg2);
     }
     if (st == 0) {
         title_04b50(idx);
-        g_26110[idx].state_12 = 3;
+        g_actor_resources[idx].state_12 = 3;
     }
     return 0;
 }
@@ -289,9 +289,9 @@ int title_04dd0(int idx, int start)
 
     if (loaded < 0x1000)
         return 0;
-    p = (int *)g_26110[idx].table_0c + 2 + g_26110[idx].count_04;
+    p = (int *)g_actor_resources[idx].table_0c + 2 + g_actor_resources[idx].count_04;
     for (;;) {
-        if (start >= g_26110[idx].count_04)
+        if (start >= g_actor_resources[idx].count_04)
             return 0;
         v = p[++start] >> 8;
         if (v != 0)
@@ -305,8 +305,8 @@ int title_04dd0(int idx, int start)
 void title_04e40(void)
 {
     int i = g_22148;
-    if (g_26110[i].state_10 == 2) {
-        g_26110[i].state_10 = 3;
+    if (g_actor_resources[i].state_10 == 2) {
+        g_actor_resources[i].state_10 = 3;
     }
 }
 void title_04ea0(int a);
@@ -315,7 +315,7 @@ void title_04f00(int a);
 void title_04e60(void)
 {
     title_04ea0(g_22148);
-    if (g_26110[g_22148].state_10 == 4) {
+    if (g_actor_resources[g_22148].state_10 == 4) {
         title_04f00(g_22148);
         title_04b50(g_22148);
     }
@@ -327,18 +327,18 @@ void title_0c2d0(void);
 
 void title_04ea0(int idx)
 {
-    switch (g_26110[idx].state_10) {
+    switch (g_actor_resources[idx].state_10) {
     case 1:
-        g_26110[idx].state_10 = 4;
+        g_actor_resources[idx].state_10 = 4;
         break;
     case 2:
         g_engine_interface.context_004->load_complete = 0;
         g_engine_interface.context_004->load_failed = 0;
         title_0c2d0();
-        g_26110[idx].state_10 = 4;
+        g_actor_resources[idx].state_10 = 4;
         break;
     case 3:
-        g_26110[idx].state_10 = 4;
+        g_actor_resources[idx].state_10 = 4;
         break;
     }
 }
@@ -349,12 +349,12 @@ int title_0c330(int a);
 
 void title_04f00(int idx)
 {
-    if (g_26110[idx].table_0c != 0) {
-        title_0c330((int)g_26110[idx].table_0c);
-        g_26110[idx].table_0c = 0;
+    if (g_actor_resources[idx].table_0c != 0) {
+        title_0c330((int)g_actor_resources[idx].table_0c);
+        g_actor_resources[idx].table_0c = 0;
     }
-    g_26110[idx].state_10 = 0;
-    g_26110[idx].state_12 = 0;
+    g_actor_resources[idx].state_10 = 0;
+    g_actor_resources[idx].state_12 = 0;
 }
 
 /* ---- f_4f40 ---- */
@@ -368,7 +368,7 @@ void title_04f40(const unsigned char *a, const unsigned char *b)
     const unsigned char *p;
 
     for (i = 0; i < 18; i++) {
-        if (g_26110[i].state_10 != 0) {
+        if (g_actor_resources[i].state_10 != 0) {
             if (a != 0) {
                 c = *a;
                 p = a + 1;

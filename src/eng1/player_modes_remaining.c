@@ -432,11 +432,11 @@ void __cdecl eng1_19d70(void)
     actor->y += actor->velocity_y;
 
     if ((long)MODE_ACTOR()->y > (long)((unsigned long)*(unsigned short *)
-            (g_root_group_rows_70d5c[(int)(signed char)g_special_frame_index] + 6) << 22)) {
+            (g_root_group_rows_70d5c[(int)(signed char)g_special_frame_index_value] + 6) << 22)) {
         if (eng1_sim_state_72108 != 0x16)
             eng1_170c0();
         MODE_ACTOR()->y = (unsigned long)*(unsigned short *)
-            (g_root_group_rows_70d5c[(int)(signed char)g_special_frame_index] + 6) << 22;
+            (g_root_group_rows_70d5c[(int)(signed char)g_special_frame_index_value] + 6) << 22;
         MODE_ACTOR()->velocity_y = 0x80000;
         return;
     }

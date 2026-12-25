@@ -259,7 +259,7 @@ extern void *title_0c450(void **, unsigned long, unsigned long);
 extern long g_camera_x_70ca0;
 extern long g_camera_center_x_70cdc;
 extern Actor *g_frame_global_734f4;
-extern signed char g_special_frame_index;
+extern signed char g_special_frame_index_value;
 extern void place_normal_actor(ForestRecord *, int);
 extern void place_middle_actor(ForestRecord *, int);
 extern void place_alternate_actor(ForestRecord *, int);

@@ -244,7 +244,7 @@ void title_054f0(unsigned short id, TitleObject *owner)
     if ((id & 0x4000) && owner != 0 && owner->unknown_068 == 0) {
         /* Recovered control flow (owner ruling 2026-10-20): the matched unoptimized ENG1 (0x6da0) and ENG3 (0xbc47) copies of this function (src/eng1/sound_od.c)
            have this test with the same exit on both sides; its original content, if any, is not recoverable. */
-        if (g_26110[owner->unknown_022].state_10 == 3)
+        if (g_actor_resources[owner->unknown_022].state_10 == 3)
             goto done;
         goto done;
     }

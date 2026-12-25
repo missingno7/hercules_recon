@@ -3,7 +3,7 @@
  * Bytes 112..171 are not read here; they follow the order in all three
  * modules (TITLE g_26508) and are kept with it. One array or two is not decidable.
  * Original values and order are retained; no sprite-pool capacity is asserted. */
-unsigned char g_eng3_cell_slot_order_39ad0[172] = {
+unsigned char g_actor_group_sequence_5e138[172] = {
     0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16,
     0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26,
     0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36,

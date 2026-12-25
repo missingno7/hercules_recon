@@ -41,8 +41,8 @@ extern long g_actor_worklist_716c0[];
 void RemoveFxLinksKeep_7cde(NStype *);
 
 #ifdef HERCULES_ENGINE3
-extern long g_eng3_step_tolerance_431e0;
-#define STEP_TOLERANCE g_eng3_step_tolerance_431e0
+extern long g_step_tolerance_word;
+#define STEP_TOLERANCE g_step_tolerance_word
 #else
 #define STEP_TOLERANCE 8
 #endif

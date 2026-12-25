@@ -148,7 +148,7 @@ static void prepare_state(void)
     write16(row_block + 2, 4U);
     write16(row_block + 4, 4U);
 
-    g_special_frame_index = 0;
+    g_special_frame_index_value = 0;
     g_active_row_70d01 = 0;
     g_group_count_70ece = 2;
     g_element_width_70d14 = 4;

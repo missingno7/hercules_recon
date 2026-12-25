@@ -9,7 +9,7 @@ struct TitleObj;
 typedef signed long Eng1ScriptDword;
 
 extern void __cdecl eng1_native_code_target_003f60(unsigned char *, struct TitleObject *, unsigned char);
-extern void __cdecl eng1_04010(unsigned char *, struct TitleObject *, unsigned char);
+extern void __cdecl title_03100(unsigned char *, struct TitleObject *, unsigned char);
 extern void __cdecl eng1_native_code_target_0303d0(void *);
 extern void __cdecl title_17bf0(struct TitleObject *);
 extern void __cdecl title_17cb0(struct TitleObj *);
@@ -38,7 +38,7 @@ typedef char eng1_script_prefix_dword_is_32bit[
 
 Eng1FrameDispatchPrefix g_frame_callbacks_4d6f8_prefix = {
     eng1_native_code_target_003f60,
-    eng1_04010,
+    title_03100,
     eng1_native_code_target_0303d0,
     title_17bf0,
     title_17cb0,

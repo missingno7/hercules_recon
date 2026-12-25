@@ -54,7 +54,7 @@ unsigned long g_object_alternate_kinds;
 FixtureAltCallbackRecord *g_pool_alternate_dispatch;
 long g_busy, g_countdown;
 EngineInterface g_engine_interface;
-FxSoundRecordView g_engine_fx_records[24];
+FxSoundRecordView g_engine_fx_records_cur[24];
 
 static union { unsigned long align; unsigned char bytes[0x94 * 2]; } shared_pool;
 static union { unsigned long align; unsigned char bytes[0x134]; } shared_actor;

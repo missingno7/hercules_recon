@@ -19,7 +19,7 @@ extern u8 *g_dispatch_frame_base_71ec8;
 extern u8 *g_header_pointer_70d44;
 extern u32 g_frame_global_70cf8, g_2df40;
 extern u8 *g_title_draw_buffer;
-extern u16 g_frame_global_73480;
+extern u16 g_frame_global_state;
 
 long g_camera_x_70ca0;
 long g_camera_y_70ca4;
@@ -234,7 +234,7 @@ static void run_paired_42320_zero_height_case(Native42320 native,
     g_2df40 = (u32)(unsigned long)(source_output + 0x10);
     g_frame_global_70cf8 = 0x12345678UL;
     g_frame_word_6ee84 = 0x8001U;
-    g_frame_global_73480 = 0x1357U;
+    g_frame_global_state = 0x1357U;
     g_frame_global_734f0.r = 0x11U;
     g_frame_global_734f0.g = 0x22U;
     g_frame_global_734f0.b = 0x33U;

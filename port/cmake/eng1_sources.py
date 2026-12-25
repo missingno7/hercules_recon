@@ -18,10 +18,10 @@ GNU_DECLARATIONS = {
          "                                           long z, unsigned short kind);", "", 1),
     ),
     "src/eng1/sprite_unit_03cd0.c": (
-        ("void eng1_03f60(unsigned char *stream, TitleObject *p, unsigned char count);",
-         "void eng1_03f60(int a1, TitleObject *p, int a3);", 1),
-        ("void dispatch_local_05780(int a, int v, int b);",
-         "void dispatch_local_05780(unsigned short *src, int row, int n);", 1),
+        ("void title_03050(unsigned char *stream, TitleObject *p, unsigned char count);",
+         "void title_03050(int a1, TitleObject *p, int a3);", 1),
+        ("void title_047d0(int a, int v, int b);",
+         "void title_047d0(unsigned short *src, int row, int n);", 1),
     ),
 }
 

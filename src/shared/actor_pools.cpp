@@ -87,8 +87,8 @@ TriggerWorld g_kind_info[20] = {0};
 
 /* The map that is drawn as one special frame: a cell of its own in the engines, a member of TITLE's sprite view. */
 #ifdef ENGINE_MODULE
-extern signed char g_special_frame_index;
-#define SPECIAL_FRAME_MAP g_special_frame_index
+extern signed char g_special_frame_index_value;
+#define SPECIAL_FRAME_MAP g_special_frame_index_value
 #else
 #include "../title/title_sprite_view.h"
 #define SPECIAL_FRAME_MAP g_sprite_view.layer_23

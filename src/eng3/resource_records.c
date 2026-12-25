@@ -2,7 +2,7 @@
 
 /* The ENG3 loader walks ten mutable records. The path cells are ordinary
  * string references and the lengths are present before the loader runs. */
-ActorResource g_26110[10] = {
+ActorResource g_actor_resources[10] = {
     { "", 0, 0, 0UL, 0, 0, 0 },
     { "P:\\SRC3\\HERO\\HERCULES", 323, 0, 237238UL, 0, 0, 0 },
     { "P:\\SRC3\\HERO\\XTRA_DB1", 135, 0, 17630UL, 0, 0, 0 },

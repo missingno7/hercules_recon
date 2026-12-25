@@ -12,8 +12,8 @@ extern u8 g_frame_global_73498;
 extern u8 g_frame_config_5df08[];
 
 extern int g_29d94;
-extern u16 g_frame_upload_coordinates_734a0[];
-extern u8 *g_header_pointer_70d38;
+extern u16 g_game_frame_upload_coordinates_var[];
+extern u8 *g_engine_header_pointer_cell;
 extern u8 g_root_count_70ed1;
 
 /* This wrapper is a separate ENG1 callable (RVA 0x2c7f0): it forwards the
@@ -53,7 +53,7 @@ static const u16 g_palette_upload_rectangle[4] = {
     0x0300, 0x00e0, 0x0100, 0x0020
 };
 
-void __cdecl dispatch_local_058b0(void)
+void __cdecl title_04870(void)
 {
     if (g_frame_global_73498 != 0) {
         title_0c890(g_palette_upload_rectangle,
@@ -70,7 +70,7 @@ void __cdecl dispatch_local_02cb0(void)
     int signed_count;
 
     signed_count = (int)(s8)g_root_count_70ed1;
-    entry = g_header_pointer_70d38;
+    entry = g_engine_header_pointer_cell;
     index = 0;
     if (signed_count <= 0)
         return;
@@ -132,8 +132,8 @@ void __cdecl title_041d0(void)
         return;
 
     pixels = (u8 *)g_frame_owner_72870;
-    coordinate_cursor = g_frame_upload_coordinates_734a0 + 1;
-    coordinate = g_frame_upload_coordinates_734a0[0];
+    coordinate_cursor = g_game_frame_upload_coordinates_var + 1;
+    coordinate = g_game_frame_upload_coordinates_var[0];
 
     for (;;) {
         u16 rectangle[4];

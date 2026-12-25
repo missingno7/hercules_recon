@@ -1,1 +1,1 @@
-unsigned short g_frame_global_73480;
+unsigned short g_frame_global_state;

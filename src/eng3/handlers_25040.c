@@ -138,10 +138,10 @@ extern Actor *g_focus;
 extern Eng3Game *g_title_object_normal_callbacks;
 extern Eng3Middle *g_middle_dispatch;
 extern Eng3Host *g_pool_alternate_dispatch;
-extern short g_eng3_mode_41cb4;
+extern short g_mode;
 extern FrameBuffer *g_title_draw_buffer;
 extern unsigned char *g_2df40;
-extern unsigned long g_eng3_color_43168;
+extern unsigned long g_73488;
 extern long g_demo_index;
 typedef struct HudCells {
     unsigned short cell[2];
@@ -150,7 +150,7 @@ typedef struct HudCells {
     unsigned short unknown_0a;
 } HudCells;
 
-extern HudCells g_eng3_hud_40110;
+extern HudCells g_hud_state;
 extern unsigned char g_eng3_hud_cells_396e8[][2];
 extern Rect16 g_eng3_rect_39868;
 extern char *g_eng3_panel_file_3529c;
@@ -186,7 +186,7 @@ extern unsigned short dispatch_engine_2c7c0(int x, int y);
 extern void title_0c890(Rect16 *rect, void *pixels);
 extern void dispatch_engine_2c980(void *p, unsigned long a, unsigned long b, unsigned long c, unsigned long d);
 
-void eng3_25620(int x, int y, int u, int v, int w, int h, int mode);
+void dispatch_local_33620(int x, int y, int u, int v, int w, int h, int mode);
 
 int eng3_25040(int a, int b, int c)
 {
@@ -197,11 +197,11 @@ void eng3_25060(void)
 {
     void *pixels;
 
-    g_eng3_hud_40110.cached[0] = 0xffff;
-    g_eng3_hud_40110.cached[1] = 0xffff;
+    g_hud_state.cached[0] = 0xffff;
+    g_hud_state.cached[1] = 0xffff;
     pixels = 0;
-    g_eng3_hud_40110.cell[0] = 0;
-    g_eng3_hud_40110.cell[1] = 0;
+    g_hud_state.cell[0] = 0;
+    g_hud_state.cell[1] = 0;
     title_0c450(&pixels, 0x21000, 0);
     title_0c3f0("", g_eng3_panel_file_3529c, pixels, 0x21000);
     title_0c890(&g_eng3_rect_39868, pixels);
@@ -226,8 +226,8 @@ void eng3_250f0(void)
 
     if (g_engine_interface.context->mode == 3) {
         seconds = (g_demo_index + 30) / 60;
-        eng3_25620(0x18, 0x20, 0xf0, seconds / 10 * 16 + 0x28, 16, 16, 3);
-        eng3_25620(0x25, 0x20, 0xf0, seconds % 10 * 16 + 0x28, 16, 16, 3);
+        dispatch_local_33620(0x18, 0x20, 0xf0, seconds / 10 * 16 + 0x28, 16, 16, 3);
+        dispatch_local_33620(0x25, 0x20, 0xf0, seconds % 10 * 16 + 0x28, 16, 16, 3);
         if (--g_demo_index < 0)
             g_engine_interface.context->next_state = 0x13;
     }
@@ -247,16 +247,16 @@ void eng3_250f0(void)
     }
     rect.w = 12;
     rect.h = 24;
-    if (g_eng3_hud_40110.cell[0] != g_eng3_hud_40110.cached[0]) {
-        g_eng3_hud_40110.cached[0] = g_eng3_hud_40110.cell[0];
-        rect.x = g_eng3_hud_cells_396e8[g_eng3_hud_40110.cell[0]][0] * 12;
-        rect.y = g_eng3_hud_cells_396e8[g_eng3_hud_40110.cell[0]][1] * 24 + 0x238;
+    if (g_hud_state.cell[0] != g_hud_state.cached[0]) {
+        g_hud_state.cached[0] = g_hud_state.cell[0];
+        rect.x = g_eng3_hud_cells_396e8[g_hud_state.cell[0]][0] * 12;
+        rect.y = g_eng3_hud_cells_396e8[g_hud_state.cell[0]][1] * 24 + 0x238;
         dispatch_local_2c60(&rect, 0, 0x238);
     }
-    if (g_eng3_hud_40110.cell[1] != g_eng3_hud_40110.cached[1]) {
-        g_eng3_hud_40110.cached[1] = g_eng3_hud_40110.cell[1];
-        rect.x = g_eng3_hud_cells_396e8[g_eng3_hud_40110.cell[1]][0] * 12;
-        rect.y = g_eng3_hud_cells_396e8[g_eng3_hud_40110.cell[1]][1] * 24 + 0x238;
+    if (g_hud_state.cell[1] != g_hud_state.cached[1]) {
+        g_hud_state.cached[1] = g_hud_state.cell[1];
+        rect.x = g_eng3_hud_cells_396e8[g_hud_state.cell[1]][0] * 12;
+        rect.y = g_eng3_hud_cells_396e8[g_hud_state.cell[1]][1] * 24 + 0x238;
         dispatch_local_2c60(&rect, 0xc, 0x238);
     }
     length = g_engine_interface.context->bar_length * 134 / 256;
@@ -269,36 +269,36 @@ void eng3_250f0(void)
         value = 0;
     else if (value > length - 1)
         value = length - 1;
-    if (g_eng3_hud_40110.gauge) {
-        gauge = 0x12 - ((g_eng3_hud_40110.gauge + 8) * 18 >> 8);
-        eng3_25620(0x117, gauge + 0xb9, 0xc8, gauge, 0x18, 0x12 - gauge, 1);
+    if (g_hud_state.gauge) {
+        gauge = 0x12 - ((g_hud_state.gauge + 8) * 18 >> 8);
+        dispatch_local_33620(0x117, gauge + 0xb9, 0xc8, gauge, 0x18, 0x12 - gauge, 1);
     }
-    eng3_25620(0xec, 0xb8, 0x88, 0, 0x40, 0x1f, 0);
-    eng3_25620(length + 0x41, 0xc7, 0xc8, 0x50, 0x24, 0x10, 0);
-    eng3_25620(0x10, 0xb8, 0, 0, 0x50, 0x25, 0);
-    eng3_25620(0x60, 0xd4, 0xc0, 0x20, 0x10, 5, 0);
-    eng3_25620(0x2b, 0xbb, 0, 0x38, 0x18, 0x18, 2);
-    eng3_25620(0x103, 0xbb, 0x18, 0x38, 0x18, 0x18, 2);
+    dispatch_local_33620(0xec, 0xb8, 0x88, 0, 0x40, 0x1f, 0);
+    dispatch_local_33620(length + 0x41, 0xc7, 0xc8, 0x50, 0x24, 0x10, 0);
+    dispatch_local_33620(0x10, 0xb8, 0, 0, 0x50, 0x25, 0);
+    dispatch_local_33620(0x60, 0xd4, 0xc0, 0x20, 0x10, 5, 0);
+    dispatch_local_33620(0x2b, 0xbb, 0, 0x38, 0x18, 0x18, 2);
+    dispatch_local_33620(0x103, 0xbb, 0x18, 0x38, 0x18, 0x18, 2);
     span = length - 12;
     count = span / 64;
     for (i = 0; i < count; i++)
-        eng3_25620(0x5c + i * 64, 0xca, 0x18, 0x28, 0x40, 0xd, 0);
-    eng3_25620(0x5c + i * 64, 0xca, 0x18, 0x28, span & 0x3f, 0xd, 0);
+        dispatch_local_33620(0x5c + i * 64, 0xca, 0x18, 0x28, 0x40, 0xd, 0);
+    dispatch_local_33620(0x5c + i * 64, 0xca, 0x18, 0x28, span & 0x3f, 0xd, 0);
     remainder = value % 24;
     for (i = 0; i < value / 24; i++)
-        eng3_25620(0x52 + i * 24, 0xcd, 0, 0x28, 0x18, 6, 1);
-    eng3_25620(0x52 + i * 24, 0xcd, 0, 0x28, remainder, 6, 1);
+        dispatch_local_33620(0x52 + i * 24, 0xcd, 0, 0x28, 0x18, 6, 1);
+    dispatch_local_33620(0x52 + i * 24, 0xcd, 0, 0x28, remainder, 6, 1);
     extra = length / 24 - value / 24;
     if (extra == 0) {
-        eng3_25620(0x52 + value, 0xcd, remainder, 0x30, length - value, 6, 1);
+        dispatch_local_33620(0x52 + value, 0xcd, remainder, 0x30, length - value, 6, 1);
     } else {
-        eng3_25620(0x52 + value, 0xcd, remainder, 0x30, 24 - remainder, 6, 1);
+        dispatch_local_33620(0x52 + value, 0xcd, remainder, 0x30, 24 - remainder, 6, 1);
         base = (value / 24 + 1) * 24;
         for (i = 0; i < extra - 1; i++)
-            eng3_25620(0x52 + base + i * 24, 0xcd, 0, 0x30, 0x18, 6, 1);
+            dispatch_local_33620(0x52 + base + i * 24, 0xcd, 0, 0x30, 0x18, 6, 1);
         rest = length - base - i * 24;
         if (rest > 0)
-            eng3_25620(0x52 + base + i * 24, 0xcd, 0, 0x30, rest, 6, 1);
+            dispatch_local_33620(0x52 + base + i * 24, 0xcd, 0, 0x30, rest, 6, 1);
     }
     dispatch_local_1f40();
     dispatch_engine_2c980(g_2df40, 0, 0, 0x180, 0);
@@ -307,7 +307,7 @@ void eng3_250f0(void)
     g_2df40 += 0xc;
 }
 
-void eng3_25620(int x, int y, int u, int v, int w, int h, int mode)
+void dispatch_local_33620(int x, int y, int u, int v, int w, int h, int mode)
 {
     Sprite *p;
 
@@ -319,7 +319,7 @@ void eng3_25620(int x, int y, int u, int v, int w, int h, int mode)
     p->v0 = v;
     p->w = w;
     p->h = h;
-    *(unsigned long *)&p->r0 = g_eng3_color_43168;
+    *(unsigned long *)&p->r0 = g_73488;
     p->code = 0x64;
     if (mode == 4)
         p->code = 0x66;
@@ -550,7 +550,7 @@ void eng3_25d80(Actor *o)
     if (eng1_2a660(o, g_focus)) {
         g_focus->unknown_110 = o;
         g_focus->unknown_116 = 0x30;
-        if (g_eng3_mode_41cb4 != 5)
+        if (g_mode != 5)
             eng3_19200();
     }
     if (eng3_1b920(o, 0x100))
@@ -814,7 +814,7 @@ void eng3_26770(Actor *o)
     if (d[2] > -0x20 && d[2] < 0x20 && d[0] > -0x20 && d[0] < 0x20 && d[1] - 0x20 != 0 && d[1] < 0x20) {
         g_focus->unknown_116 = 0x31;
         g_focus->unknown_110 = o;
-        if (g_eng3_mode_41cb4 != 5)
+        if (g_mode != 5)
             eng3_19200();
     }
     if (o->state & 4) {

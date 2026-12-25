@@ -46,7 +46,7 @@ typedef struct Snapshot {
 extern u8 g_cold_start_state_bytes_70820[0x1c];
 extern u8 *g_title_draw_buffer;
 extern u32 g_2df40;
-extern u32 g_frame_global_73488;
+extern u32 g_73488;
 extern int g_context_sequence_phase;
 extern void __cdecl dispatch_local_2c60(const u16 *, u32, u32);
 extern void __cdecl dispatch_local_1f40(void);
@@ -251,7 +251,7 @@ static void reset_case(int native, int phase, u8 text_state, u8 flags,
             (ResourceCallbackContext *)(void *)g_context;
         g_title_draw_buffer = g_frame;
         g_2df40 = (u32)(unsigned long)g_output;
-        g_frame_global_73488 = 0xa1b2c3d4UL;
+        g_73488 = 0xa1b2c3d4UL;
         g_context_sequence_phase = phase;
         set_candidate_callbacks();
     }

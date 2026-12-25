@@ -203,7 +203,7 @@ extern unsigned char g_eng1_setup_word_72012;
 /* Camera X/center X come from the canonical storage header. Unused copied
  * camera declarations are omitted; this unit reads only adjust Y below. */
 extern short g_camera_adjust_y_70d04;
-extern unsigned char g_special_frame_index;
+extern unsigned char g_special_frame_index_value;
 extern long g_eng1_setup_dword_6ef88;
 extern short g_eng1_setup_word_6ef8c;
 extern short g_eng1_setup_word_6ef90;
@@ -1672,8 +1672,8 @@ short g_platform_directions_686c0[4] = {
 };
 extern FrameBuffer *g_title_draw_buffer;
 extern unsigned char *g_2df40;
-extern unsigned short g_frame_global_73480;
-extern unsigned long g_frame_global_73488;
+extern unsigned short g_frame_global_state;
+extern unsigned long g_73488;
 #include "actor_control_state.h"
 extern short g_platform_sound_70004;
 
@@ -1855,8 +1855,8 @@ void eng1_3c980(int x, int y, int w, int h, int u, int v, int layer)
     s->h = h;
     s->u0 = u;
     s->v0 = v;
-    s->clut = g_frame_global_73480;
-    *(unsigned long *)&s->r0 = g_frame_global_73488;
+    s->clut = g_frame_global_state;
+    *(unsigned long *)&s->r0 = g_73488;
     eng1_2ca50(s);
     s->tag = g_title_draw_buffer->ot[layer + 1];
     g_title_draw_buffer->ot[layer + 1] = (unsigned long)s;

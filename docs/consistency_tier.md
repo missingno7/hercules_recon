@@ -245,7 +245,7 @@ See [the Round 4 comparison](../work/velocity_q/fixCON/cv4/round4/COMPARISON.md)
     `Status` at +0x10;
   - a typo, `TTRAIN training` against native `TTRAIN raining`;
   - nine EXE strings declared as oversized arrays;
-  - shared units whose data differs per module (`_g_26110`).
+  - shared units whose data differs per module (`_g_actor_resources`).
 
 ## Why pending rows fail (2026-11-26)
 

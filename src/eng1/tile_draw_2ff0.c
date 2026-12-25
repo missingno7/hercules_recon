@@ -100,7 +100,7 @@ void __cdecl eng1_tile_draw_2ff0(const long *position)
                     count++;
                 } while (count <= 20 && tile + run == next);
                 p->color = color;
-                p->clut = g_frame_global_73480;
+                p->clut = g_frame_global_state;
                 bits = tile;
                 page = (bits >> 8) & 1;
                 u = bits & 0xf8;

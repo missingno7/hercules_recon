@@ -19,16 +19,16 @@ typedef struct Eng3LevelConfig {
 
 extern Eng3InterfacePrefix g_engine_interface;
 extern Eng3LevelConfig g_eng3_levels_39870[12];
-extern unsigned char *g_eng3_prims_405c4;
+extern unsigned char *g_prims_word;
 extern unsigned char *g_2df40;
 extern unsigned char *g_title_draw_buffer;
-extern unsigned char *g_eng3_frame_4144c;
-extern unsigned long g_eng3_40628;
-extern unsigned long g_eng3_4062c;
-extern unsigned long g_eng3_431d0;
-extern long g_eng3_colour_40630;
+extern unsigned char *g_dispatch_frame_base_71ec8;
+extern unsigned long g_engine_eng3;
+extern unsigned long g_level_eng3_state;
+extern unsigned long g_level_eng3_value;
+extern long g_colour_now;
 extern unsigned char g_eng3_ambient_40634;
-extern short g_eng3_3fa44;
+extern short g_frame_word_6ee84;
 extern unsigned long g_eng3_colors_41460[512];
 
 extern void title_0c690(void *, unsigned long);
@@ -41,13 +41,13 @@ void eng3_0a700(void)
     unsigned long primitive_count;
 
     title_0c690((void *)(g_title_draw_buffer + 0x88), 0x800);
-    if (g_title_draw_buffer == g_eng3_frame_4144c) {
+    if (g_title_draw_buffer == g_dispatch_frame_base_71ec8) {
         primitive_count =
             g_eng3_levels_39870[(int)g_engine_interface.context->level]
                 .primitive_count;
-        g_2df40 = g_eng3_prims_405c4 + primitive_count * 40;
+        g_2df40 = g_prims_word + primitive_count * 40;
     } else {
-        g_2df40 = g_eng3_prims_405c4;
+        g_2df40 = g_prims_word;
     }
 }
 

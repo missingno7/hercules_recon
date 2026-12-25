@@ -3,6 +3,6 @@
 
 /* ENG1.DLL RVA 0x73480: measured mutable two-byte zero-fill owner.
  * The adjacent gap and 0x73484 primitive cursor have separate ownership. */
-extern unsigned short g_frame_global_73480;
+extern unsigned short g_frame_global_state;
 
 #endif

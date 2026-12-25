@@ -269,7 +269,7 @@
     {
       "evidence": "evidence/own6_eng1_owners/ownership.json",
       "rva": "0x5cee0",
-      "symbol": "_g_26110",
+      "symbol": "_g_actor_resources",
       "size": 1620,
       "source": "src/shared/resource_data.c",
       "c_type": "ActorResource[81]",
@@ -294,7 +294,7 @@
     {
       "evidence": "work/campaign_s/b1/data.json",
       "rva": "0x6e660",
-      "symbol": "_g_29590"
+      "symbol": "_g_frame_decode_scratch_6e660"
     },
     {
       "evidence": "work/campaign_s/b1/data.json",
@@ -580,16 +580,6 @@
       "evidence": "work/campaign_s/b1/data.json",
       "rva": "0x72874",
       "symbol": "_g_72874"
-    },
-    {
-      "evidence": "evidence/own6_eng1_owners/ownership.json",
-      "rva": "0x5cee0",
-      "symbol": "_g_actor_resources",
-      "size": 1620,
-      "source": "src/shared/resource_data.c",
-      "c_type": "ActorResource[81]",
-      "extent_kind": "complete operational81-record prefix, exact original allocation end unproved",
-      "complete_original_owner": false
     },
     {
       "evidence": "work/campaign_s/b1/data.json",
@@ -1579,7 +1569,7 @@
       "symbol": "_g_engine_interface"
     },
     {
-      "evidence": "work/campaign_s/b1/data.json",
+      "evidence": "work/campaign_s/b1/data.json; evidence/e3up_235_sound_resource_state_2026_12_02.json",
       "rva": "0x4d968",
       "symbol": "_g_engine_paths"
     },
@@ -1616,7 +1606,7 @@
     {
       "evidence": "work/campaign_s/b1/data.json",
       "rva": "0x73480",
-      "symbol": "_g_frame_global_73480"
+      "symbol": "_g_frame_global_state"
     },
     {
       "evidence": "work/campaign_s/b1/data.json",
@@ -2500,11 +2490,6 @@
       "symbol": "_g_control_argument_prefix"
     },
     {
-      "evidence": "evidence/e3up_235_sound_resource_state_2026_12_02.json",
-      "rva": "0x4d968",
-      "symbol": "_g_control_forwarded_value"
-    },
-    {
       "evidence": "evidence/actor_continuation_region.json",
       "rva": "0x6fde0",
       "symbol": "_g_effect_phase"
@@ -2827,17 +2812,17 @@
     {
       "evidence": "evidence/e3up_235_sound_resource_state_2026_12_02.json",
       "rva": "0x721d0",
-      "symbol": "_g_fx_square_right_721d0"
+      "symbol": "_g_fx_square_right_now"
     },
     {
       "evidence": "evidence/e3up_235_sound_resource_state_2026_12_02.json",
       "rva": "0x721bc",
-      "symbol": "_g_fx_target_left_721bc"
+      "symbol": "_g_level_fx_target_left_value"
     },
     {
       "evidence": "evidence/e3up_235_sound_resource_state_2026_12_02.json",
       "rva": "0x721c0",
-      "symbol": "_g_fx_target_right_721c0"
+      "symbol": "_g_fx_target_right_state"
     },
     {
       "evidence": "evidence/e3up_235_sound_resource_state_2026_12_02.json",
@@ -2847,7 +2832,7 @@
     {
       "evidence": "evidence/e3up_235_sound_resource_state_2026_12_02.json",
       "rva": "0x721c4",
-      "symbol": "_g_fx_y_721c4"
+      "symbol": "_g_cur_fx_y_2"
     },
     {
       "evidence": "evidence/resource_rebind_region.json; evidence/velocity_j_solKEY_review_2026_10_31.json",
@@ -2882,7 +2867,7 @@
     {
       "evidence": "evidence/resource_rebind_region.json",
       "rva": "0x70d38",
-      "symbol": "_g_header_pointer_70d38"
+      "symbol": "_g_engine_header_pointer_cell"
     },
     {
       "evidence": "evidence/resource_rebind_region.json; evidence/velocity_j_solKEY_review_2026_10_31.json",
@@ -3097,7 +3082,7 @@
     {
       "evidence": "evidence/engine_fx_storage_adoption_2026_10_11.json; evidence/e3up_235_sound_resource_state_2026_12_02.json",
       "rva": "0x721e0",
-      "symbol": "_g_engine_fx_records"
+      "symbol": "_g_engine_fx_records_cur"
     },
     {
       "evidence": "src/eng1/entry.c: native initialized DWORD and original entry at 0x2c180",
@@ -3636,7 +3621,7 @@
       "evidence": "recovery.json eng1.shared_04ca0 link_symbols; original shared counter definition in src/title/u02b70.c"
     },
     {
-      "symbol": "_g_special_frame_index",
+      "symbol": "_g_special_frame_index_value",
       "rva": "0x70cfe",
       "evidence": "recovery.json:eng1.19d70 link_symbols; recovery.json:eng1.remove_actor link_symbols; recovery.json:eng1.19c30 link_symbols; recovery.json:eng1.19d30 link_symbols"
     },
@@ -3694,6 +3679,24 @@
       "symbol": "_g_title_draw_buffer",
       "rva": "0x71ec4",
       "evidence": "recovery.json:eng1.02a10 link_symbols; recovery.json:eng1.02a80 link_symbols; recovery.json:eng1.dispatch_local_2c60 link_symbols; recovery.json:eng1.dispatch_local_33620 link_symbols"
+    },
+    {
+      "evidence": "evidence/eng1_data_evidence_manifest.json, there under the former name g_frame_global_73488; the address is unchanged",
+      "rva": "0x73488",
+      "symbol": "_g_73488",
+      "size": 4
+    },
+    {
+      "evidence": "evidence/eng1_data_evidence_manifest.json, there under the former name g_frame_owner_list_73490; the address is unchanged",
+      "rva": "0x73490",
+      "symbol": "_g_frame_owner_list_state",
+      "size": 4
+    },
+    {
+      "evidence": "evidence/eng1_data_evidence_manifest.json, there under the former name g_frame_upload_coordinates_734a0; the address is unchanged",
+      "rva": "0x734a0",
+      "symbol": "_g_game_frame_upload_coordinates_var",
+      "size": 64
     }
   ],
   "embedded_data_spans": [

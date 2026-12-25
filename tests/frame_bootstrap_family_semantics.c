@@ -368,7 +368,7 @@ static void __cdecl observe_dispatch_engine_2c980(void *pointer, u32 a, u32 b, u
         g_dispatch_frame_base_71ec8 = frame_b;
 }
 
-void __cdecl dispatch_local_058b0(void)
+void __cdecl title_04870(void)
 {
     ++setup_calls_058b0;
     record(630);

@@ -459,7 +459,7 @@ typedef struct TitleVertex {
 } TitleVertex;
 
 extern FrameBuffer *g_title_draw_buffer;
-extern TitleRecord g_26110[];
+extern TitleRecord g_actor_resources[];
 extern int g_camera_focal_70ce4;
 extern TitleObj *g_2dfa0;
 extern TitleTile *g_2df40;
@@ -483,7 +483,7 @@ void title_17cb0(TitleObj *obj)
     unsigned short *e;
 
     flags = obj->flags_054;
-    if (g_26110[obj->b_022].type_10 != 3) {
+    if (g_actor_resources[obj->b_022].type_10 != 3) {
         if (title_04d80(obj->b_022, obj->w_034) == 0) {
             return;
         }
@@ -539,7 +539,7 @@ void title_17cb0(TitleObj *obj)
                 title_19470((char *)&g_2dfa0->w_0c, (int *)span);
             }
             id = span->id_00c;
-            e = (unsigned short *)g_26110[g_2dfa0->b_022].table_0c + (short)(id * 2);
+            e = (unsigned short *)g_actor_resources[g_2dfa0->b_022].table_0c + (short)(id * 2);
             if (e[0] != 0) {
                 g_2dfa0->w_034 = id;
                 g_2dfa0->flags_054 = (obj->flags_054 & 0xffff0000) | span->flags_00e;
@@ -898,7 +898,7 @@ int extent_producer_30e40(TitleObj *o, short *out, int mode)
     if (o->b_022 == 0) {
         return profile_extent_31ec0(o, out, mode);
     }
-    if (o->w_034 > g_26110[o->b_022].count_04) {
+    if (o->w_034 > g_actor_resources[o->b_022].count_04) {
         return 0;
     }
     p = resource_metadata_pointer(o->b_022, o->w_034);
@@ -961,7 +961,7 @@ int title_18600(TitleObj *o, struct title_pos *pos)
 
     pos->y = 0;
     pos->x = 0;
-    if (o->w_034 > g_26110[o->b_022].count_04) {
+    if (o->w_034 > g_actor_resources[o->b_022].count_04) {
         return 0;
     }
     p = resource_metadata_pointer(o->b_022, o->w_034);
@@ -987,12 +987,12 @@ unsigned char *resource_metadata_pointer(int index, int key)
     if (key == 0) {
         return 0;
     }
-    if (g_26110[index].type_10 != 3) {
+    if (g_actor_resources[index].type_10 != 3) {
         if (title_04d80(index, key) == 0) {
             return 0;
         }
     }
-    rec = &g_26110[index];
+    rec = &g_actor_resources[index];
     entries = (int *)(rec->table_0c + rec->count_04 * 4 + 8);
     value = entries[(short)key];
     if (value == 0) {
@@ -1003,7 +1003,7 @@ unsigned char *resource_metadata_pointer(int index, int key)
 
 #ifdef HERCULES_ENGINE1
 extern unsigned char g_frame_setup_result_734ec;
-void eng1_03f60(unsigned char *stream, TitleObj *p, unsigned char count);
+void title_03050(unsigned char *stream, TitleObj *p, unsigned char count);
 
 void eng1_310e0(unsigned char *stream, TitleObj *p, unsigned char count)
 {
@@ -1017,16 +1017,16 @@ void eng1_310e0(unsigned char *stream, TitleObj *p, unsigned char count)
         pal = p->b_01e;
         p->w_04a = 0x80 - (0x80 - a) * (0x80 - a) / 128;
         p->flags_054 = (flags & ~2) | 1;
-        eng1_03f60(stream, p, count);
+        title_03050(stream, p, count);
         p->w_04a = a * a / 128;
         p->b_01e = g_frame_setup_result_734ec;
         p->flags_054 = (flags & ~1) | 2;
-        eng1_03f60(stream, p, count);
+        title_03050(stream, p, count);
         p->b_01e = pal;
         p->w_04a = a;
         p->flags_054 = flags;
     } else {
-        eng1_03f60(stream, p, count);
+        title_03050(stream, p, count);
     }
 }
 
@@ -1110,7 +1110,7 @@ extern short g_eng3_lane_columns_40744[];
 extern unsigned short (*g_eng3_cell_flags_4067c)[2];  /* special, light (1b564, 23ba3) */
 extern int *g_eng3_shades_40678;
 extern int g_eng3_ambient_40634;
-extern long g_eng3_colour_40630;
+extern long g_colour_now;
 extern unsigned long g_eng3_colors_41460[512];
 
 unsigned long make_colour(TitleObj *p)
@@ -1175,7 +1175,7 @@ unsigned long make_colour(TitleObj *p)
         }
         c = g_eng3_colors_41460[(w & 7) * 64 + v];
     } else {
-        c = g_eng3_colour_40630;
+        c = g_colour_now;
     }
     n = p->w_04a;
     if (n != 0x80) {
@@ -2213,7 +2213,7 @@ void eng1_32aa0(TitleObj *o, int *vals, int count)
 }
 #else
 
-typedef struct Eng3Cell {             /* 16-byte track cell (g_eng3_cells_40540[layer][column]) */
+typedef struct Eng3Cell {             /* 16-byte track cell (g_cells_0[layer][column]) */
     long x;
     long z;
     short angle_08;
@@ -2232,8 +2232,8 @@ typedef struct Eng3Range {            /* 12-byte per-layer visible column range 
     long end;
 } Eng3Range;
 
-extern Eng3Range *g_eng3_ranges_4078c;
-extern Eng3Cell *g_eng3_cells_40540[];
+extern Eng3Range *g_level_game_ranges_word_now;
+extern Eng3Cell *g_cells_0[];
 extern Eng3View g_eng3_view_405a0;
 extern short g_eng3_height_40640;
 extern TitleMatrix g_eng3_matrix_394d8;
@@ -2250,7 +2250,7 @@ int title_195f0(TitleObj *o)
     Eng3Range *range;
 
     col = (short)(o->pos_000.x >> 16) >> 7;
-    range = &g_eng3_ranges_4078c[o->w_038];
+    range = &g_level_game_ranges_word_now[o->w_038];
     if (col < range->first) {
         return -1;
     }
@@ -2271,7 +2271,7 @@ void title_19680(TitleObj *o)
     Eng3Range *range;
     int x;
 
-    range = &g_eng3_ranges_4078c[o->w_038];
+    range = &g_level_game_ranges_word_now[o->w_038];
     x = (short)(o->pos_000.x >> 16);
     if (x >> 7 >= range->end) {
         o->w_10 = 0;
@@ -2314,7 +2314,7 @@ int title_196c0(TitleObj *o)
         col = 0;
     }
     layer = o->w_038;
-    cell = &g_eng3_cells_40540[layer][col];
+    cell = &g_cells_0[layer][col];
     o->w_02c = 0;
     yaw = g_eng3_view_405a0.yaw;
     start = cell->start;
@@ -2344,7 +2344,7 @@ int title_196c0(TitleObj *o)
         v[2] = (short)((o->pos_000.x >> 16) - start * 128);
     } else {
         r = -(cell->angle_0a + yaw);
-        pivot = &g_eng3_cells_40540[layer][start];
+        pivot = &g_cells_0[layer][start];
         dx = (pivot->x - g_eng3_view_405a0.x) >> 6;
         dz = (pivot->z - g_eng3_view_405a0.z) >> 6;
         z = dz * ((short *)g_engine_interface.data_014)[yaw & 0xfff];

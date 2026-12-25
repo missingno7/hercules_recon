@@ -1,7 +1,7 @@
 #include "../src/title/title_slots.h"
 #include <stdio.h>
 
-TitleRecord g_26110[18];
+TitleRecord g_actor_resources[18];
 void resource_destroy(int index);
 
 static unsigned long watched_index;
@@ -22,7 +22,7 @@ static void expect(int condition)
 
 void title_0c330(int encoded_buffer)
 {
-    TitleRecord *resource = &g_26110[watched_index];
+    TitleRecord *resource = &g_actor_resources[watched_index];
     ++callback_count;
     callback_argument = (void *)(unsigned long)(unsigned int)encoded_buffer;
     callback_reference_before = resource->table_0c;
@@ -39,7 +39,7 @@ static void set_record(unsigned long index, unsigned char *buffer,
                        unsigned short state, unsigned short unknown)
 {
     static char path[] = "DUMMY_RESOURCE_PATH";
-    TitleRecord *resource = &g_26110[index];
+    TitleRecord *resource = &g_actor_resources[index];
     resource->path_00 = path;
     resource->count_04 = 0x1234U;
     resource->unknown_06 = 0x5678U;
@@ -51,7 +51,7 @@ static void set_record(unsigned long index, unsigned char *buffer,
 
 static void expect_preserved(unsigned long index)
 {
-    TitleRecord *resource = &g_26110[index];
+    TitleRecord *resource = &g_actor_resources[index];
     expect(resource->path_00 != 0);
     expect(resource->count_04 == 0x1234U);
     expect(resource->unknown_06 == 0x5678U);
@@ -71,9 +71,9 @@ int main(void)
     expect(callback_reference_before == &buffers[1]);
     expect(callback_state_before == 4U);
     expect(callback_unknown_before == 0xa4a4U);
-    expect(g_26110[watched_index].table_0c == 0);
-    expect(g_26110[watched_index].state_10 == 0);
-    expect(g_26110[watched_index].state_12 == 0);
+    expect(g_actor_resources[watched_index].table_0c == 0);
+    expect(g_actor_resources[watched_index].state_10 == 0);
+    expect(g_actor_resources[watched_index].state_12 == 0);
     expect_preserved(watched_index);
 
     watched_index = 7;
@@ -84,9 +84,9 @@ int main(void)
     expect(callback_reference_before == &buffers[2]);
     expect(callback_state_before == 7U);
     expect(callback_unknown_before == 0xb7b7U);
-    expect(g_26110[watched_index].table_0c == 0);
-    expect(g_26110[watched_index].state_10 == 0);
-    expect(g_26110[watched_index].state_12 == 0);
+    expect(g_actor_resources[watched_index].table_0c == 0);
+    expect(g_actor_resources[watched_index].state_10 == 0);
+    expect(g_actor_resources[watched_index].state_12 == 0);
     expect_preserved(watched_index);
 
     watched_index = 9;
@@ -94,9 +94,9 @@ int main(void)
     calls_before = callback_count;
     resource_destroy(watched_index);
     expect(callback_count == calls_before);
-    expect(g_26110[watched_index].table_0c == 0);
-    expect(g_26110[watched_index].state_10 == 0);
-    expect(g_26110[watched_index].state_12 == 0);
+    expect(g_actor_resources[watched_index].table_0c == 0);
+    expect(g_actor_resources[watched_index].state_10 == 0);
+    expect(g_actor_resources[watched_index].state_12 == 0);
     expect_preserved(watched_index);
 
     printf("checks=%d failures=%d\n", checks, failures);

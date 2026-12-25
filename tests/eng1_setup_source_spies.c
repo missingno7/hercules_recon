@@ -18,7 +18,7 @@ ENG1ActorPipelineStorage71440 g_actor_pipeline_storage_71440;
 void *g_title_frame_main_pool;
 void *g_2df4c;
 unsigned char *g_collision_context;
-signed char g_special_frame_index;
+signed char g_special_frame_index_value;
 unsigned long g_resource_transition_ticks_6efb0;
 unsigned long eng1_sim_state_72104, eng1_sim_state_72174;
 unsigned long eng1_sim_state_72110, eng1_sim_state_72170;
@@ -225,7 +225,7 @@ static void reset_fixture(void)
     g_title_frame_main_pool = normal_actor;
     g_2df4c = middle_pool;
     g_collision_context = 0;
-    g_special_frame_index = 0;
+    g_special_frame_index_value = 0;
     eng1_sim_state_72104 = 0;
     eng1_sim_state_72174 = 0;
     eng1_sim_state_72110 = 0;

@@ -57,8 +57,8 @@ unsigned char g_frame_global_73498;
 Eng1ProfileRow28 eng1_profile_rows_5df08[12];
 #define g_frame_config_5df08 (*(unsigned char (*)[sizeof(eng1_profile_rows_5df08)])eng1_profile_rows_5df08)
 unsigned long g_frame_upload_pending_6ee7c;
-unsigned short g_frame_upload_coordinates_734a0[32];
-unsigned char *g_header_pointer_70d38;
+unsigned short g_game_frame_upload_coordinates_var[32];
+unsigned char *g_engine_header_pointer_cell;
 unsigned char g_root_count_70ed1;
 static ResourceCallbackContext g_candidate_context;
 static ResourceCallbackContext g_oracle_context;
@@ -424,7 +424,7 @@ static void run_058b0_case(const char *case_name, unsigned char dirty)
     g_active_side = 0;
     ((Eng1Command)((unsigned char *)g_oracle + ORACLE_058B0))();
     g_active_side = 1;
-    dispatch_local_058b0();
+    title_04870();
     compare_spies(case_name);
     check(g_spy[0].upload_count == (dirty != 0 ? 1UL : 0UL),
           case_name, "native upload count differs from dirty state");
@@ -494,7 +494,7 @@ static void configure_descriptor_table(unsigned char count,
     *(unsigned char *)((unsigned char *)g_oracle + 0x70ed1) = count;
     *(unsigned char **)((unsigned char *)g_oracle + 0x70f24) =
         (unsigned char *)&g_oracle_context;
-    g_header_pointer_70d38 = g_source_table;
+    g_engine_header_pointer_cell = g_source_table;
     g_root_count_70ed1 = count;
     g_candidate_context.tick_038 = tick;
     g_oracle_context.tick_038 = tick;
@@ -567,7 +567,7 @@ static void run_050d0_case(const char *case_name,
     fill_bytes(g_native_updates, sizeof(g_native_updates), 0x51);
     fill_bytes(g_source_updates, sizeof(g_source_updates), 0x51);
     for (index = 0; index < count; ++index) {
-        g_frame_upload_coordinates_734a0[index] = coordinates[index];
+        g_game_frame_upload_coordinates_var[index] = coordinates[index];
         *(unsigned short *)((unsigned char *)g_oracle + 0x734a0 +
                             index * 2UL) = coordinates[index];
     }
@@ -600,7 +600,7 @@ static void run_050d0_case(const char *case_name,
     for (index = 0; index < count; ++index)
         check(*(unsigned short *)((unsigned char *)g_oracle + 0x734a0 +
                                   index * 2UL) ==
-              g_frame_upload_coordinates_734a0[index],
+              g_game_frame_upload_coordinates_var[index],
               case_name, "native coordinate input changed");
     if (g_failures == failures_before)
         printf("PASS %s\n", case_name);

@@ -33,7 +33,7 @@ extern void __cdecl eng1_color_fade_step_5d50(void);
 extern void __cdecl eng1_color_profile_5dc0(int);
 extern void __cdecl eng1_frame_color_write_5e00(int);
 extern void __cdecl title_0c960(eng1_u32);
-extern eng1_u32 g_mesh_colors_6f4e8[512],g_frame_global_70cf8,g_frame_global_73488;
+extern eng1_u32 g_mesh_colors_6f4e8[512],g_frame_global_70cf8,g_73488;
 extern eng1_u8 g_frame_global_70cfc;
 
 EngineInterface g_engine_interface;
@@ -94,7 +94,7 @@ static void __cdecl observer(eng1_u32 value)
         p->step=side?g_dispatch_key_7286c:*cell(0x7286c);
         p->current=side?g_frame_global_70cf4:*(eng1_u32 *)cell(0x70cf4);
         p->scaled=side?g_frame_global_70cf8:*(eng1_u32 *)cell(0x70cf8);
-        p->packet=side?g_frame_global_73488:*(eng1_u32 *)cell(0x73488);
+        p->packet=side?g_73488:*(eng1_u32 *)cell(0x73488);
         p->average=side?g_frame_global_70cfc:*cell(0x70cfc);
         p->lut_hash=hash_bytes(side?(void *)g_mesh_colors_6f4e8:(void *)cell(0x6f4e8),2048);
         p->frame_hash=hash_bytes(side?source_frame:native_frame,sizeof source_frame);
@@ -204,7 +204,7 @@ static void bind_fixture(const Snapshot *p)
     g_frame_global_734f0.b=p->frame_rgb[2];*cell(0x734f2)=p->frame_rgb[2];
     g_frame_global_70cf4=p->current;*(eng1_u32 *)cell(0x70cf4)=p->current;
     g_frame_global_70cf8=p->scaled;*(eng1_u32 *)cell(0x70cf8)=p->scaled;
-    g_frame_global_73488=p->packet;*(eng1_u32 *)cell(0x73488)=p->packet;
+    g_73488=p->packet;*(eng1_u32 *)cell(0x73488)=p->packet;
     g_frame_global_70cfc=p->average;*cell(0x70cfc)=p->average;
     memcpy(g_mesh_colors_6f4e8,p->lut,sizeof p->lut);memcpy(cell(0x6f4e8),p->lut,sizeof p->lut);
     memcpy(source_frame,p->frame,sizeof p->frame);memcpy(native_frame,p->frame,sizeof p->frame);
@@ -227,7 +227,7 @@ static void capture(int n)
     }else{
         p->word=g_frame_word_6ee84;p->step=g_dispatch_key_7286c;
         p->current=g_frame_global_70cf4;p->scaled=g_frame_global_70cf8;
-        p->packet=g_frame_global_73488;p->average=g_frame_global_70cfc;
+        p->packet=g_73488;p->average=g_frame_global_70cfc;
         memcpy(p->lut,g_mesh_colors_6f4e8,sizeof p->lut);memcpy(p->frame,source_frame,sizeof p->frame);
         memcpy(p->current_frame,source_current_frame,sizeof p->current_frame);
     }

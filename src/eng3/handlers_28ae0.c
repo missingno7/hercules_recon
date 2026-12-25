@@ -112,9 +112,9 @@ extern Eng3Game *g_title_object_normal_callbacks;
 extern Eng3Host *g_pool_alternate_dispatch;
 extern EngineInterfaceView g_engine_interface;
 #define g_eng3_table_407b4 (*(short **)((char *)&g_engine_interface + 0x14))
-extern short g_eng3_mode_41cb4;
+extern short g_mode;
 extern int g_eng3_3fb20;
-extern long g_eng3_405fc;
+extern long g_engine_eng3_word;
 extern unsigned char g_eng3_script_39f98[];
 extern unsigned int eng3_01010(unsigned int);
 extern void vec_diff_fixed_1420(const int *, const int *, short *);
@@ -162,7 +162,7 @@ void eng3_28ae0(Actor *o)
         o->sprite = 0;
         g_focus->unknown_110 = o;
         g_focus->unknown_116 = 0x32;
-        if (g_eng3_mode_41cb4 != 5)
+        if (g_mode != 5)
             eng3_19200();
     }
     if (o->state & 2) {
@@ -419,7 +419,7 @@ void eng3_292f0(Actor *o)
                 d[1] > -b.size_y && d[1] < b.size_y) {
                 g_focus->unknown_116 = 0x26;
                 g_focus->unknown_110 = o;
-                if (g_eng3_mode_41cb4 != 5)
+                if (g_mode != 5)
                     eng3_19200();
                 if (g_eng3_3fb20) {
                     child = spawn_kind(o->x - 0x400000, o->y, o->z, 0x2016);
@@ -594,17 +594,17 @@ void eng3_29a10(Actor *o)
     Box b;
 
     group = o->unknown_120;
-    if (g_eng3_mode_41cb4 != 6) {
+    if (g_mode != 6) {
         if (o->unknown_11e-- > 0) {
             for (j = 0; j < 3; j++) {
-                g_eng3_405fc = o->unknown_e0;
+                g_engine_eng3_word = o->unknown_e0;
                 o->unknown_e0 += 0x20000;
                 if (o->unknown_e0 > 0x80000)
                     o->unknown_e0 = -0x80000;
             }
         }
     } else {
-        g_eng3_405fc = 0;
+        g_engine_eng3_word = 0;
     }
     if (group) {
         for (i = 0; i < group->count;) {
@@ -702,7 +702,7 @@ void eng3_29a10(Actor *o)
                     d[1] > -b.size_y && d[1] < b.size_y) {
                     g_focus->unknown_116 = 0x34;
                     g_focus->unknown_110 = o;
-                    if (g_eng3_mode_41cb4 != 5)
+                    if (g_mode != 5)
                         eng3_19200();
                 }
             }
@@ -820,7 +820,7 @@ void eng3_2a090(Actor *o)
         if (o->ticks) {
             g_focus->unknown_110 = o;
             g_focus->unknown_116 = 0x35;
-            if (g_eng3_mode_41cb4 != 5)
+            if (g_mode != 5)
                 eng3_19200();
             o->ticks = 0;
         }

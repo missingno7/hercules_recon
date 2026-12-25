@@ -8,7 +8,7 @@
 EngineInterface g_engine_interface;
 ResourceKindInfo g_kind_info[1];
 unsigned char *g_root_group_rows_70d5c[4];
-signed char g_root_count_70ed0,g_special_frame_index;
+signed char g_root_count_70ed0,g_special_frame_index_value;
 unsigned long g_actor_spatial_types,g_frame_global_734f4;
 unsigned short g_pipeline_word_713ae;
 long g_camera_x_70ca0,g_camera_center_x_70cdc;
@@ -98,7 +98,7 @@ static void reset(void)
     g_kind_info[0].owner=0;g_kind_info[0].count=0;
     g_root_group_rows_70d5c[0]=source_block+64;g_root_count_70ed0=1;
     g_actor_spatial_types=(unsigned long)test_types;g_pipeline_word_713ae=0;
-    g_special_frame_index=0;g_camera_x_70ca0=0;g_camera_center_x_70cdc=0;
+    g_special_frame_index_value=0;g_camera_x_70ca0=0;g_camera_center_x_70cdc=0;
     g_frame_global_734f4=1;g_pipeline_actor_7200c=0;
     alloc_calls=0;alloc_bytes=alloc_flags=0;alloc_fail=alloc_mutate=0;native_mode=0;
     callback_count=callback_mutate=0;incomplete_rva=0;
@@ -205,7 +205,7 @@ static void walk_tests(void)
     eng1_call_26480();check(callback_count==0,"frame-current actor equality suppresses0400 flagged record");++cases;
     r->flags=0;r->x=30L*65536;g_camera_x_70ca0=130;g_camera_center_x_70cdc=0;g_frame_global_734f4=1;
     eng1_call_26480();check(callback_count==1,"camera delta moves interior record into spawn window");++cases;
-    reset();g_special_frame_index=-1;
+    reset();g_special_frame_index_value=-1;
     if(setjmp(incomplete_jump)==0){eng1_call_26480();check(0,"unsupported signed category traps");}
     else check(incomplete_rva==0x6fee8&&callback_count==0,"negative category fails before unproved owner read");++cases;
 }

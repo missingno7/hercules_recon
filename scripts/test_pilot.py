@@ -332,7 +332,7 @@ def resource_readiness_fixture(source, output):
     unsigned short state_10;
     unsigned short state_12;
 } TitleRecord;
-extern TitleRecord g_26110[81];
+extern TitleRecord g_actor_resources[81];
 '''
     engine = ROOT / 'src/title/title_engine.h'
     projected = output / 'r04d80_resource_readiness.c'

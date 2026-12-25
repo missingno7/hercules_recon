@@ -152,7 +152,7 @@ typedef struct TitleRecord {
     unsigned short state_10;
     unsigned short state_12;
 } TitleRecord;
-extern TitleRecord g_26110[18];
+extern TitleRecord g_actor_resources[18];
 extern int g_29f98;
 extern char g_29128[];
 extern char *g_screen_files[];
@@ -499,7 +499,7 @@ void title_0a450(TitleProc *self)
         return;
     case 1:
         title_0c140();
-        if (g_26110[2].state_10 != 3 && title_04d80(2, 3) == 0) {
+        if (g_actor_resources[2].state_10 != 3 && title_04d80(2, 3) == 0) {
             self->state_04 = 1;
             self->delay_08 = 1;
             return;
@@ -516,7 +516,7 @@ void title_0a450(TitleProc *self)
         if (g_29f98 == 0 && g_2a1b8 < 0x80)
             g_2a1b8 += 8;
         g_2a21c->unknown_04a = g_2a1b8;
-        if (g_26110[2].state_10 != 3 && title_04d80(2, 0xa5) == 0) {
+        if (g_actor_resources[2].state_10 != 3 && title_04d80(2, 0xa5) == 0) {
             self->state_04 = 2;
             self->delay_08 = 1;
             return;

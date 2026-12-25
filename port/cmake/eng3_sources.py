@@ -71,11 +71,10 @@ def main(root, output, probe_overlay=None):
  * The body and slot wrappers are the shared rows in recovery.json. */
 int g_257e8 = 1;
 TitleEngineInterface g_engine_interface;
-void eng3_1abb0(void);
+void title_05fb0(void);
 int title_0c390(int a, int b);
 void title_0ca00(void);
 #define title_0c1f0 PC_DLLEngineMain
-#define title_05fb0 eng3_1abb0
 """
     build_entry = output / "eng3_entry.c"
     output.mkdir(parents=True, exist_ok=True)

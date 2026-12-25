@@ -79,7 +79,7 @@ unsigned char title_04710(char *p, int b, int c, int d);
 unsigned char title_046b0(unsigned short key, unsigned int f);
 void title_047d0(int a, int v, int b);
 void title_042d0(TitleObject *p);
-struct TitleTabEntry *title_047a0(TitleObject *c);
+struct TitleTabEntry *release_actor_token(TitleObject *c);
 /* Shared renderer counter; engine startup and sprite_cells_09da0 use it too. */
 extern int g_29d94;
 int g_sprite_upload_staging;
@@ -239,12 +239,12 @@ void title_02dc0(TitleObject *p)
     unsigned int key;
     unsigned char *q;
 
-    n = g_26110[p->unknown_022].count_04;
+    n = g_actor_resources[p->unknown_022].count_04;
     if (p->unknown_034 > n)
         return;
     if (p->unknown_010 <= 0)
         return;
-    base = g_26110[p->unknown_022].table_0c + n * 4 + 8;
+    base = g_actor_resources[p->unknown_022].table_0c + n * 4 + 8;
     frame = ((long *)base)[(short)p->unknown_034];
     if (frame == 0)
         return;
@@ -270,7 +270,7 @@ void title_02dc0(TitleObject *p)
     s += 4;
     stream = s;
     if (p->unknown_046 == 0xffff) {
-        use = &((struct SprtFRAME *)g_26110[p->unknown_022].table_0c)[(short)p->unknown_034];
+        use = &((struct SprtFRAME *)g_actor_resources[p->unknown_022].table_0c)[(short)p->unknown_034];
         if (use->Count == 0) {
             src = (unsigned long *)(base + 4) + *(unsigned short *)base;
             ((unsigned long *)g_engine_interface.data_010)[0] = src[0];
@@ -290,7 +290,7 @@ void title_02dc0(TitleObject *p)
     else
         pal = frame & 0x1f;
     if (p->unknown_01d != pal) {
-        title_047a0(p);
+        release_actor_token(p);
         if (p->unknown_01d == 0xff) {
             off = pal * 2;
             key = (p->unknown_022 << 8) + pal;
@@ -855,7 +855,7 @@ extern unsigned char g_26508[0x70];
 /* Shared decoder storage is inside the object-zero region in TITLE and both
    engines. Keep external linkage for the engine users. The bound at 0x3da0
    only supports 0x400 bytes. Storage at 29990..29d8f remains unidentified. */
-unsigned char g_29590[0x400] = {0};
+unsigned char g_frame_decode_scratch_6e660[0x400] = {0};
 #ifndef HERCULES_ENGINE3
 /* Unreferenced original storage, size from the original layout.
    Hypothesis, not recovered source. */
@@ -1015,7 +1015,7 @@ unsigned short title_03da0(unsigned char *q, int n, int m)
             w = (c & 3) * 2 + 2;
             rows = (c & 12) * 2 + 8;
             dst = (unsigned short *)(g_sprite_upload_staging + ((((slot & 2) + pos * 4) << 4) + (slot & 1) << 4));
-            buf = g_29590;
+            buf = g_frame_decode_scratch_6e660;
             s = src;
             for (;;) {
                 b = *s++;
@@ -1025,7 +1025,7 @@ unsigned short title_03da0(unsigned char *q, int n, int m)
                 }
                 if (b == 2)
                     break;
-                if (buf + (unsigned char)b > g_29590 + sizeof(g_29590)) {
+                if (buf + (unsigned char)b > g_frame_decode_scratch_6e660 + sizeof(g_frame_decode_scratch_6e660)) {
                     if (cur > 0x53)
                         cur = 0;
                     g_29d90 = cur;
@@ -1035,7 +1035,7 @@ unsigned short title_03da0(unsigned char *q, int n, int m)
                 memset(buf, *s++, (unsigned char)b);
                 buf += (unsigned char)b;
             }
-            p = (unsigned short *)g_29590;
+            p = (unsigned short *)g_frame_decode_scratch_6e660;
             do {
                 for (i = 0; i < w * 2; i++)
                     *dst++ = *p++;
@@ -1108,11 +1108,11 @@ void title_042d0(TitleObject *p)
 
     if (p->unknown_044 == 0xffff)
         return;
-    state = g_26110[p->unknown_044].state_10;
+    state = g_actor_resources[p->unknown_044].state_10;
     k = p->unknown_046;
     if (k != 0xffff) {
         last = 0;
-        t = (struct SprtFRAME *)g_26110[p->unknown_044].table_0c;
+        t = (struct SprtFRAME *)g_actor_resources[p->unknown_044].table_0c;
         if (t) {
             t += (short)p->unknown_040;
             if (--t->Count == 0)
@@ -1132,7 +1132,7 @@ void title_042d0(TitleObject *p)
     k = p->unknown_048;
     if (k != 0xffff) {
         last = 0;
-        t = (struct SprtFRAME *)g_26110[p->unknown_044].table_0c;
+        t = (struct SprtFRAME *)g_actor_resources[p->unknown_044].table_0c;
         if (t) {
             t += (short)p->unknown_042;
             if (--t->Count == 0)
@@ -1158,7 +1158,7 @@ void title_04410(TitleObject *p)
     if (p->unknown_044 == p->unknown_022 && p->unknown_040 == p->unknown_034 && p->unknown_042 == p->unknown_036)
         return;
     if (p->unknown_044 != p->unknown_022)
-        title_047a0(p);
+        release_actor_token(p);
     title_042d0(p);
     p->unknown_042 = p->unknown_036;
     p->unknown_040 = p->unknown_034;
@@ -1200,7 +1200,7 @@ void title_04470(TitleObject *p, int count, int stride)
                 } else {
                     slot = p->unknown_022;
                     title_04410(p);
-                    if (slot != 0 && (g_26110[slot].state_10 == 3 || title_04d80(p->unknown_022, p->unknown_034) != 0)) {
+                    if (slot != 0 && (g_actor_resources[slot].state_10 == 3 || title_04d80(p->unknown_022, p->unknown_034) != 0)) {
                         if (f & 0x800000) {
                             q = p->unknown_060;
                             if (q != 0) {
@@ -1243,12 +1243,12 @@ void clear_actor(TitleObject *p)
     if (f & 0x10000800)
         return;
     title_042d0(p);
-    title_047a0(p);
+    release_actor_token(p);
     if (f & 0x800000) {
         TitleObject *q = p->unknown_060;
         if (q) {
             clear_actor(q);
-            title_047a0(q);
+            release_actor_token(q);
         }
     }
 }

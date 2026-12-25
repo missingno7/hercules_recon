@@ -73,7 +73,7 @@ extern unsigned char g_engine_interface[];
 #define g_eng3_table_407b4 (*(short **)((char *)&g_engine_interface + 0x14))
 extern Actor *g_title_frame_main_pool;
 extern Actor *g_eng3_actor_431d4;
-extern short g_eng3_mode_41cb4;
+extern short g_mode;
 extern unsigned char g_eng3_script_39f98[];
 extern unsigned char g_eng3_script_39fc0[];
 extern unsigned int eng3_01010(unsigned int);
@@ -155,7 +155,7 @@ void eng3_26c60(Actor *o)
     if (eng1_2a660(o, g_focus)) {
         g_focus->unknown_110 = o;
         g_focus->unknown_116 = 4;
-        if (g_eng3_mode_41cb4 != 5)
+        if (g_mode != 5)
             eng3_19200();
     }
     snap_to_ground(o);
@@ -196,7 +196,7 @@ void eng3_26de0(Actor *o)
     if (eng1_2a660(o, g_focus)) {
         g_focus->unknown_110 = o;
         g_focus->unknown_116 = 4;
-        if (g_eng3_mode_41cb4 != 5)
+        if (g_mode != 5)
             eng3_19200();
     }
     interpret_signed_pairs(o);
@@ -275,7 +275,7 @@ void eng3_26fe0(Actor *o)
     if (eng1_2a660(o, g_focus)) {
         g_focus->unknown_110 = o;
         g_focus->unknown_116 = 0x2f;
-        if (g_eng3_mode_41cb4 != 5)
+        if (g_mode != 5)
             eng3_19200();
         if (o->unknown_98) {
             play_sound(0x6282, o);
@@ -640,7 +640,7 @@ void eng3_27b50(Actor *o)
     if (box_overlaps_actor(g_focus->unknown_88, o)) {
         g_focus->unknown_110 = o;
         g_focus->unknown_116 = 0x33;
-        if (g_eng3_mode_41cb4 != 5)
+        if (g_mode != 5)
             eng3_19200();
     }
     if (eng3_1b920(o, 0x100))
@@ -862,7 +862,7 @@ void eng3_284f0(Actor *o)
         return;
     g_focus->x = (o->x >> 23) * 0x800000;
     g_focus->unknown_126 = 1;
-    if (g_eng3_mode_41cb4 == 6)
+    if (g_mode == 6)
         return;
     for (i = 0; i < 0x18; i++) {
         child = spawn_normal(g_focus->x + ((eng3_01010(4) - eng3_01010(4)) << 16),
@@ -960,7 +960,7 @@ void eng3_28840(Actor *o)
     if (box_overlaps_actor(g_focus->unknown_88, o)) {
         g_focus->unknown_110 = o;
         g_focus->unknown_116 = 2;
-        if (g_eng3_mode_41cb4 != 5)
+        if (g_mode != 5)
             eng3_19200();
     }
     if (eng3_1b920(o, 0x100))
@@ -986,7 +986,7 @@ void eng3_289a0(Actor *o)
     if (d[2] > -0x40 && d[2] < 0x40 && d[0] > -0x30 && d[0] < 0x30 && d[1] - 0x1e != 0 && d[1] < 0x1e) {
         g_focus->unknown_110 = o;
         g_focus->unknown_116 = 0x2e;
-        if (g_eng3_mode_41cb4 != 5)
+        if (g_mode != 5)
             eng3_19200();
     }
     if (o->phase == 7)

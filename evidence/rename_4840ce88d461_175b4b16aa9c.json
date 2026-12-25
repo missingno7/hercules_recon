@@ -1,0 +1,71 @@
+{
+  "evidence_files": {
+    "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+    "evidence/g_26110_bindings_2026_10_26.json": "41d0e12420a75ba9fa18a7711c49c08aeb13bb25f1803d2a88d8e518f77c9e6c",
+    "src/shared/resource_provider.c": "d8142c93456a3a6db8f52c9ac23061f928730a10a548da312ad7598ff77a63ce",
+    "src/title/u02b70.c": "9548226ed646e0e1a6076028ecb2f395e8ad1a268649f4d98907e009f7cbf6f8",
+    "evidence/velocity_y_bind_eng1_shared_03410_bindings.json": "4840ce88d461b3eb7d9d0a4237a29267e1dbb88e0347d4695d95178b84dd78db",
+    "evidence/y_o_n1_label_review_2026_12_25.json": "175b4b16aa9c8418479ac60ea16d801445ba324b63eff3bda31794284661252f"
+  },
+  "function_identities": {
+    "eng1.resource_provider": {
+      "ledger_status": "CODEGEN_SIMILAR",
+      "origin": "recovery.json#functions.eng1.resource_provider; the CODEGEN_SIMILAR ledger row is the independent identity source, not derived from the pending caller",
+      "rva": 13632,
+      "size": 528,
+      "source": "src/shared/resource_provider.c",
+      "source_sha256": "d8142c93456a3a6db8f52c9ac23061f928730a10a548da312ad7598ff77a63ce",
+      "symbol": "_title_04b70",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+    }
+  },
+  "functions": {
+    "eng1.shared_03410": {
+      "symbols": {
+        "_title_04b70": {
+          "evidence": [
+            "function_identities:eng1.resource_provider"
+          ],
+          "kind": "function",
+          "references": [
+            {
+              "addend": 0,
+              "offset": 57,
+              "type": 20
+            }
+          ],
+          "rva": 13632,
+          "size": 528
+        },
+        "_g_actor_resources": {
+          "evidence": [
+            "evidence/g_26110_review_2026_10_26.json#module_storage.ENG1.DLL",
+            "evidence/g_26110_review_2026_10_26.json#module_storage.ENG1.DLL",
+            "evidence/resource_data_source.json#rows",
+            "evidence/fx_graph_controls_2026_10_11.json#resource_binding"
+          ],
+          "kind": "data",
+          "references": [
+            {
+              "addend": 12,
+              "offset": 45,
+              "type": 6
+            },
+            {
+              "addend": 18,
+              "offset": 67,
+              "type": 6
+            }
+          ],
+          "rva": 380640,
+          "sha256": "4ba542e0c2ac3b325b4ac9a1a9e68699cfd9ec288b80b17abe6885509bdcd4be",
+          "size": 1620
+        }
+      }
+    }
+  },
+  "schema": 1,
+  "scope": "Focused references binding for eng1.shared_03410: symbol records copied from accepted bindings or issued from unique accepted/masked-equal ledger rows; 0 opaque indirect transfer site(s) claim instruction identity only. No acceptance claim.",
+  "binding_rename_review": "evidence/y_o_n1_label_review_2026_12_25.json"
+}

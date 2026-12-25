@@ -33,7 +33,7 @@ struct Actor {
     long *unknown_120;                      /* count-prefixed list of linked actors */
 };
 
-/* 16-byte track cell: g_eng3_cells_40540[layer][row] and the rebuilt g_eng3_track_40794. */
+/* 16-byte track cell: g_cells_0[layer][row] and the rebuilt g_engine_track_now. */
 typedef struct Eng3Cell {
     long x;
     long z;
@@ -58,7 +58,7 @@ typedef struct Eng3Layer {
     short placements;  /* 1c074 count, 1c0b8 signed displacement from this word. */
 } Eng3Layer;
 
-/* 12-byte per-layer visible range (g_eng3_ranges_4078c). */
+/* 12-byte per-layer visible range (g_level_game_ranges_word_now). */
 typedef struct Eng3Range {
     long tick;
     long first;
@@ -236,15 +236,15 @@ extern Eng3LevelInfo g_eng3_levels_39870[];
 extern long g_eng3_unknown_3fb88;
 extern long g_eng3_unknown_3fb8c;
 extern long g_eng3_unknown_38520;
-extern Eng3Cell *g_eng3_cells_40540[];
+extern Eng3Cell *g_cells_0[];
 extern Eng3View g_eng3_view_405a0;
-extern long g_eng3_camera_x_405e0;
+extern long g_camera_x_70ca0;
 extern long g_camera_y_70ca4;
-extern long g_eng3_view_column_405ec;
-extern long g_eng3_view_angle_40614;
-extern signed char g_special_frame_index;
-extern signed char g_eng3_spread_4063b;
-extern signed char g_eng3_spread_4063c;
+extern long g_level_view_column_state;
+extern long g_view_angle_cur;
+extern signed char g_special_frame_index_value;
+extern signed char g_spread_now;
+extern signed char g_engine_spread_value;
 extern short g_eng3_height_40640;
 extern void (*g_eng3_after_draw_4064c)(void);
 extern unsigned char *g_eng3_uvs_40658;
@@ -254,8 +254,8 @@ extern unsigned short (*g_eng3_cell_flags_4067c)[2];  /* special, light (1b564, 
 extern long *g_eng3_lanes_40684[];
 extern short g_eng3_lane_rows_40704[];
 extern short g_eng3_lane_columns_40744[];
-extern Eng3Range *g_eng3_ranges_4078c;
-extern Eng3Cell *g_eng3_track_40794;
+extern Eng3Range *g_level_game_ranges_word_now;
+extern Eng3Cell *g_engine_track_now;
 extern ActionRecord12 *g_title_object_normal_callbacks;
 extern ActionRecord8 *g_middle_dispatch;
 extern ActionRecord8 *g_pool_alternate_dispatch;
@@ -308,24 +308,24 @@ extern unsigned short g_eng3_damp_x_399f0[];
 extern unsigned short g_eng3_damp_y_39a18[];
 extern unsigned short g_eng3_damp_z_39a40[];
 extern long g_eng3_angle_3fc78;
-extern long g_eng3_unknown_40580;
-extern long g_eng3_camera_z_405e8;
+extern long g_eng3_object_40580;
+extern long g_engine_camera_z_0;
 extern long g_eng3_view_row_405f0;
 extern long g_eng3_view_depth_405f4;
-extern long g_eng3_offset_x_405f8;
-extern long g_eng3_405fc;
-extern long g_eng3_offset_z_40600;
-extern long g_eng3_prior_x_40604;
-extern long g_eng3_prior_y_40608;
-extern long g_eng3_center_x_4061c;
-extern long g_eng3_center_y_40620;
+extern long g_eng3_k_405f8;
+extern long g_engine_eng3_word;
+extern long g_eng3_index_40600;
+extern long g_eng3_index_40604;
+extern long g_eng3_index_40608;
+extern long g_center_x_now;
+extern long g_game_center_y_value;
 extern long g_camera_focal_70ce4;
-extern signed char g_eng3_iterations_x_40635;
-extern signed char g_eng3_iterations_y_40636;
+extern signed char iterations_x_state;
+extern signed char g_the_iterations_y_cur;
 extern signed char g_eng3_iterations_z_40637;
 extern signed char g_eng3_bounds_id_40639;
-extern unsigned char g_eng3_camera_flags_4063a;
-extern short g_eng3_adjust_y_40642;
+extern unsigned char g_engine_camera_flags_value;
+extern short g_adjust_y_word;
 extern short g_eng3_adjust_z_40644;
 
 extern void title_0cb10(long a, long b);
@@ -365,27 +365,27 @@ void eng3_20190(void)
     *(Eng3Matrix *)g_engine_interface.scratch = g_eng3_identity_39490;
     *(Eng3Matrix *)(g_engine_interface.scratch + 0x20) = g_eng3_identity_39490;
     visit.view = g_eng3_view_405a0;
-    spread = g_eng3_spread_4063b + g_eng3_spread_4063c;
+    spread = g_spread_now + g_engine_spread_value;
     visit.tick = g_engine_interface.context->tick << 8 >> 8;
     visit.limit = g_eng3_levels_39870[g_engine_interface.context->level].limit;
     visit.shift = g_eng3_levels_39870[g_engine_interface.context->level].shift;
     visit.mode = g_eng3_levels_39870[g_engine_interface.context->level].mode;
-    switch ((g_eng3_view_angle_40614 >> 8) & 0xf) {
+    switch ((g_view_angle_cur >> 8) & 0xf) {
     case 0: case 1: case 2:
     case 13: case 14: case 15:
-        visit.start = g_eng3_view_column_405ec - 1;
+        visit.start = g_level_view_column_state - 1;
         break;
     case 5: case 6: case 7: case 8: case 9: case 10:
-        visit.start = g_eng3_view_column_405ec - spread + 4;
+        visit.start = g_level_view_column_state - spread + 4;
         break;
     case 3: case 4:
     case 11: case 12:
-        visit.start = g_eng3_view_column_405ec - spread / 2 + 4;
+        visit.start = g_level_view_column_state - spread / 2 + 4;
         break;
     }
-    entries = relative_list(&g_eng3_layers_40674[g_special_frame_index].entries);
-    eng3_204c0(&visit, entries, g_special_frame_index, visit.start, spread, 0);
-    list = relative_list(&g_eng3_layers_40674[g_special_frame_index].neighbours);
+    entries = relative_list(&g_eng3_layers_40674[g_special_frame_index_value].entries);
+    eng3_204c0(&visit, entries, g_special_frame_index_value, visit.start, spread, 0);
+    list = relative_list(&g_eng3_layers_40674[g_special_frame_index_value].neighbours);
     while ((k = *list++) != 0xff) {
         w = g_eng3_layers_40674[k].XposLink;
         entries = relative_list(&g_eng3_layers_40674[k].entries);
@@ -397,7 +397,7 @@ void eng3_20190(void)
                 eng3_204c0(&visit, entries, k, 0, v, 0);
         }
     }
-    layer = &g_eng3_layers_40674[g_special_frame_index];
+    layer = &g_eng3_layers_40674[g_special_frame_index_value];
     link = layer->MapLink;
     if (link != 0x7f) {
         width = layer->XposLink;
@@ -407,7 +407,7 @@ void eng3_20190(void)
         }
         list = relative_list(&g_eng3_layers_40674[link].neighbours);
         while ((k = *list++) != 0xff) {
-            if (k == g_special_frame_index)
+            if (k == g_special_frame_index_value)
                 continue;
             w = g_eng3_layers_40674[k].XposLink;
             entries = relative_list(&g_eng3_layers_40674[k].entries);
@@ -445,26 +445,26 @@ void eng3_204c0(Eng3Visit *visit, unsigned char *entries, int layer, int start, 
     long value;
     long *base;
 
-    if (g_special_frame_index != layer && force == 0 && start > g_eng3_layers_40674[layer].depth)
+    if (g_special_frame_index_value != layer && force == 0 && start > g_eng3_layers_40674[layer].depth)
         return;
     visit->layer = layer;
     n = *(p = entries);
     entries = p + 1;
-    g_eng3_ranges_4078c[layer].first = start;
+    g_level_game_ranges_word_now[layer].first = start;
     end = start + count;
-    g_eng3_ranges_4078c[layer].end = end;
+    g_level_game_ranges_word_now[layer].end = end;
     for (visit->row = start; visit->row < end; visit->row++) {
         p = entries;
         rows = g_eng3_lane_rows_40704[*p];
         columns = g_eng3_lane_columns_40744[*p];
-        visit->cell = g_eng3_cells_40540[layer] + visit->row;
+        visit->cell = g_cells_0[layer] + visit->row;
         offset = columns * visit->row;
         for (i = 0; i < n; i++) {
             lane = *p++;
             lateral = *(signed char *)p++;
             if ((unsigned long)visit->row >= (unsigned long)rows)
                 continue;
-            g_eng3_ranges_4078c[layer].tick = g_engine_interface.context->tick;
+            g_level_game_ranges_word_now[layer].tick = g_engine_interface.context->tick;
             visit->lateral = lateral << 5;
             visit->lane = lane;
             visit->curve = visit->cell->curve;
@@ -937,7 +937,7 @@ int eng3_21200(Eng3Visit *visit)
     m = (Eng3Matrix *)(g_engine_interface.scratch + 0x20);
     a = -cell->angle_0a;
     a -= visit->view.yaw;
-    cells = g_eng3_cells_40540[visit->layer];
+    cells = g_cells_0[visit->layer];
     pivot = &cells[cell->start];
     x = (pivot->x - visit->view.x) >> 6;
     z = (pivot->z - visit->view.z) >> 6;
@@ -1277,16 +1277,16 @@ void eng3_22070(void)
     long top;
     long cosine;
 
-    x = g_eng3_camera_x_405e0;
+    x = g_camera_x_70ca0;
     y = g_camera_y_70ca4;
-    layer = g_special_frame_index;
-    g_eng3_unknown_40580 = -0x8a;
+    layer = g_special_frame_index_value;
+    g_eng3_object_40580 = -0x8a;
     row = x >> 7;
     grid_y = g_camera_y_70ca4 >> 7;
     if (row < 0)
         row = 0;
-    base = -g_eng3_cells_40540[layer][row].angle_08;
-    cell = &g_eng3_cells_40540[layer][row + 1];
+    base = -g_cells_0[layer][row].angle_08;
+    cell = &g_cells_0[layer][row + 1];
     first = -cell->angle_08;
     angle = base + (((first - base) << 20 >> 20) * (x & 0x7f) >> 7);
     px = cell->x;
@@ -1299,16 +1299,16 @@ void eng3_22070(void)
         pz += g_engine_interface.sine[first & 0xfff] * column;
     }
     cosine = angle - 0x400;
-    dx = g_eng3_offset_x_405f8 >> 10;
-    dz = g_eng3_offset_z_40600 >> 10;
-    px += g_engine_interface.sine[angle & 0xfff] * g_eng3_camera_z_405e8;
+    dx = g_eng3_k_405f8 >> 10;
+    dz = g_eng3_index_40600 >> 10;
+    px += g_engine_interface.sine[angle & 0xfff] * g_engine_camera_z_0;
     pz += ((g_engine_interface.sine[cosine & 0xfff] * dx + g_engine_interface.sine[angle & 0xfff] * dz) >> 6) + g_engine_interface.sine[angle & 0xfff] * (x & 0x7f);
     px += g_engine_interface.sine[cosine & 0xfff] * (x & 0x7f);
-    pz += g_engine_interface.sine[(angle + 0x400) & 0xfff] * g_eng3_camera_z_405e8;
+    pz += g_engine_interface.sine[(angle + 0x400) & 0xfff] * g_engine_camera_z_0;
     px += ((-g_engine_interface.sine[cosine & 0xfff] * dz + g_engine_interface.sine[angle & 0xfff] * dx) >> 6);
     g_eng3_view_405a0.x = px;
     g_eng3_view_405a0.z = pz;
-    g_eng3_view_405a0.y = top + (g_eng3_405fc >> 16);
+    g_eng3_view_405a0.y = top + (g_engine_eng3_word >> 16);
     column = (angle << 20 >> 20) - (g_eng3_angle_3fc78 << 20 >> 20);
     if (column < 0)
         column = -column;
@@ -1316,12 +1316,12 @@ void eng3_22070(void)
         ;
     g_eng3_angle_3fc78 = angle;
     g_eng3_view_405a0.pitch = 0;
-    g_eng3_view_405a0.yaw = angle + g_eng3_view_angle_40614;
+    g_eng3_view_405a0.yaw = angle + g_view_angle_cur;
     g_eng3_view_405a0.unknown_14 = 0;
     g_eng3_view_405a0.unknown_18 = row;
     g_eng3_view_405a0.unknown_1c = grid_y;
-    g_eng3_view_405a0.column = ((g_eng3_camera_z_405e8 + 0x40) >> 7) + 6;
-    title_0cb10(g_eng3_center_x_4061c, g_eng3_center_y_40620 - 0x8a);
+    g_eng3_view_405a0.column = ((g_engine_camera_z_0 + 0x40) >> 7) + 6;
+    title_0cb10(g_center_x_now, g_game_center_y_value - 0x8a);
     title_0cb30(g_camera_focal_70ce4);
 }
 
@@ -1344,18 +1344,18 @@ void eng3_222c0(void)
     unsigned short h;
 
     bounded = 0;
-    g_eng3_prior_x_40604 = g_eng3_camera_x_405e0;
-    g_eng3_prior_y_40608 = g_camera_y_70ca4;
-    if (g_eng3_camera_flags_4063a & 0x20) {
-        bounded = eng3_1b650(bounds, g_eng3_bounds_id_40639, 0x1a, g_eng3_camera_x_405e0);
-        g_eng3_spread_4063c = (signed char)bounds[5];
+    g_eng3_index_40604 = g_camera_x_70ca0;
+    g_eng3_index_40608 = g_camera_y_70ca4;
+    if (g_engine_camera_flags_value & 0x20) {
+        bounded = eng3_1b650(bounds, g_eng3_bounds_id_40639, 0x1a, g_camera_x_70ca0);
+        g_engine_spread_value = (signed char)bounds[5];
     } else {
-        g_eng3_spread_4063c = 0;
+        g_engine_spread_value = 0;
     }
-    for (count = g_eng3_iterations_x_40635; count > 0; count--) {
-        if (g_eng3_camera_flags_4063a & 2) {
-            distance = ((short)(g_eng3_actor_431d4->x >> 16) - g_eng3_camera_x_405e0 + g_eng3_center_x_4061c) * 2 - 0x140;
-            if (g_eng3_camera_flags_4063a & 1)
+    for (count = iterations_x_state; count > 0; count--) {
+        if (g_engine_camera_flags_value & 2) {
+            distance = ((short)(g_eng3_actor_431d4->x >> 16) - g_camera_x_70ca0 + g_center_x_now) * 2 - 0x140;
+            if (g_engine_camera_flags_value & 1)
                 distance = distance << 19 >> 19;
             distance -= half_width(g_eng3_height_40640);
             delta = distance;
@@ -1364,26 +1364,26 @@ void eng3_222c0(void)
             for (p = g_eng3_damp_x_399f0; *p++ < (unsigned short)distance;)
                 ;
             step = p - g_eng3_damp_x_399f0 - 1;
-            if (g_eng3_camera_flags_4063a & 1) {
+            if (g_engine_camera_flags_value & 1) {
                 if (delta > 0)
-                    g_eng3_camera_x_405e0 += step;
+                    g_camera_x_70ca0 += step;
                 else
-                    g_eng3_camera_x_405e0 -= step;
-                g_eng3_camera_x_405e0 = ((g_eng3_camera_x_405e0 - 0x100) & 0x1fff) + 0x100;
+                    g_camera_x_70ca0 -= step;
+                g_camera_x_70ca0 = ((g_camera_x_70ca0 - 0x100) & 0x1fff) + 0x100;
             } else if (step != 0) {
                 if (delta > 0)
-                    g_eng3_camera_x_405e0 += step;
+                    g_camera_x_70ca0 += step;
                 else
-                    g_eng3_camera_x_405e0 -= step;
+                    g_camera_x_70ca0 -= step;
             }
         } else {
-            g_eng3_camera_x_405e0 = (g_eng3_actor_431d4->x >> 16) - half_width(g_eng3_height_40640);
+            g_camera_x_70ca0 = (g_eng3_actor_431d4->x >> 16) - half_width(g_eng3_height_40640);
         }
     }
-    for (count = g_eng3_iterations_y_40636; count > 0; count--) {
-        adj = g_eng3_adjust_y_40642;
-        if (g_eng3_camera_flags_4063a & 4) {
-            distance = adj + ((short)(g_eng3_actor_431d4->y >> 16) - g_camera_y_70ca4 + g_eng3_center_y_40620) * 2 - 0x168;
+    for (count = g_the_iterations_y_cur; count > 0; count--) {
+        adj = g_adjust_y_word;
+        if (g_engine_camera_flags_value & 4) {
+            distance = adj + ((short)(g_eng3_actor_431d4->y >> 16) - g_camera_y_70ca4 + g_game_center_y_value) * 2 - 0x168;
             delta = distance;
             if (distance < 0)
                 distance = -distance;
@@ -1400,8 +1400,8 @@ void eng3_222c0(void)
             g_camera_y_70ca4 = (g_eng3_actor_431d4->y >> 16) + adj;
         }
     }
-    h = grid_scan_20b50(g_eng3_camera_x_405e0 - ((g_engine_interface.context->level == 8) << 7),
-        g_camera_y_70ca4 - 0x14, (short)g_eng3_camera_z_405e8, g_special_frame_index) >> 16;
+    h = grid_scan_20b50(g_camera_x_70ca0 - ((g_engine_interface.context->level == 8) << 7),
+        g_camera_y_70ca4 - 0x14, (short)g_engine_camera_z_0, g_special_frame_index_value) >> 16;
     if (h != 0x7fff)
         g_camera_y_70ca4 -= h;
     z = (short)(g_eng3_actor_431d4->z >> 16);
@@ -1413,8 +1413,8 @@ void eng3_222c0(void)
     }
     for (count = g_eng3_iterations_z_40637; count > 0; count--) {
         adj = g_eng3_adjust_z_40644;
-        if (g_eng3_camera_flags_4063a & 8) {
-            distance = adj + (z - g_eng3_camera_z_405e8) * 2;
+        if (g_engine_camera_flags_value & 8) {
+            distance = adj + (z - g_engine_camera_z_0) * 2;
             delta = distance;
             if (distance < 0)
                 distance = -distance;
@@ -1423,17 +1423,17 @@ void eng3_222c0(void)
             step = p - g_eng3_damp_z_39a40 - 1;
             if (step != 0) {
                 if (delta > 0)
-                    g_eng3_camera_z_405e8 += step;
+                    g_engine_camera_z_0 += step;
                 else
-                    g_eng3_camera_z_405e8 -= step;
+                    g_engine_camera_z_0 -= step;
             }
         } else {
-            g_eng3_camera_z_405e8 = z;
+            g_engine_camera_z_0 = z;
         }
     }
-    g_eng3_view_column_405ec = g_eng3_camera_x_405e0 >> 7;
+    g_level_view_column_state = g_camera_x_70ca0 >> 7;
     g_eng3_view_row_405f0 = g_camera_y_70ca4 >> 7;
-    g_eng3_view_depth_405f4 = g_eng3_camera_z_405e8 >> 7;
+    g_eng3_view_depth_405f4 = g_engine_camera_z_0 >> 7;
 }
 
 short eng3_22620(Actor *actor, int layer)
@@ -1447,30 +1447,30 @@ short eng3_22620(Actor *actor, int layer)
     actor->x -= dx << 16;
     actor->origin_x -= dx << 16;
     if (actor == g_eng3_actor_431d4) {
-        g_eng3_camera_x_405e0 += (short)(actor->x >> 16) - old;
-        g_special_frame_index = layer;
+        g_camera_x_70ca0 += (short)(actor->x >> 16) - old;
+        g_special_frame_index_value = layer;
     }
     return 0;
 }
 
 void eng3_22690(int index, long x, long z, long angle, int pivot, int curve)
 {
-    g_eng3_track_40794[index].x = x & 0xfffff000;
-    g_eng3_track_40794[index].z = z & 0xfffff000;
-    g_eng3_track_40794[index].angle_08 = -angle | 0x8000;
-    g_eng3_track_40794[index].angle_0a = -angle;
-    g_eng3_track_40794[index].start = pivot;
-    g_eng3_track_40794[index].curve = curve;
+    g_engine_track_now[index].x = x & 0xfffff000;
+    g_engine_track_now[index].z = z & 0xfffff000;
+    g_engine_track_now[index].angle_08 = -angle | 0x8000;
+    g_engine_track_now[index].angle_0a = -angle;
+    g_engine_track_now[index].start = pivot;
+    g_engine_track_now[index].curve = curve;
 }
 
 void eng3_22710(int index, long x, long z, long angle, int pivot, int curve)
 {
-    g_eng3_track_40794[index].x = x & 0xfffff000;
-    g_eng3_track_40794[index].z = z & 0xfffff000;
-    g_eng3_track_40794[index].angle_08 = -angle | 0x8000;
-    g_eng3_track_40794[index].angle_0a = g_eng3_track_40794[pivot - 1].angle_08;
-    g_eng3_track_40794[index].start = pivot;
-    g_eng3_track_40794[index].curve = curve;
+    g_engine_track_now[index].x = x & 0xfffff000;
+    g_engine_track_now[index].z = z & 0xfffff000;
+    g_engine_track_now[index].angle_08 = -angle | 0x8000;
+    g_engine_track_now[index].angle_0a = g_engine_track_now[pivot - 1].angle_08;
+    g_engine_track_now[index].start = pivot;
+    g_engine_track_now[index].curve = curve;
 }
 
 void eng3_22790(void)
@@ -1494,18 +1494,18 @@ void eng3_22790(void)
     short *ep;
     Eng3Cell *cell;
 
-    if (g_eng3_ranges_4078c != 0) {
-        title_0c330(g_eng3_ranges_4078c);
+    if (g_level_game_ranges_word_now != 0) {
+        title_0c330(g_level_game_ranges_word_now);
     }
-    title_0c450((void **)&g_eng3_ranges_4078c, g_eng3_map_40650.layer_count_186 * sizeof(Eng3Range), 0);
+    title_0c450((void **)&g_level_game_ranges_word_now, g_eng3_map_40650.layer_count_186 * sizeof(Eng3Range), 0);
     for (layer = 0; layer < g_eng3_map_40650.layer_count_186; layer++) {
         ep = &g_eng3_layers_40674[layer].entries;
         rows = g_eng3_lane_rows_40704[((unsigned char *)ep + *ep)[1]];
-        if (g_eng3_cells_40540[layer] != 0) {
-            title_0c330(g_eng3_cells_40540[layer]);
+        if (g_cells_0[layer] != 0) {
+            title_0c330(g_cells_0[layer]);
         }
-        g_eng3_track_40794 = (Eng3Cell *)title_0c450((void **)&g_eng3_cells_40540[layer], rows * 16, 0);
-        g_eng3_ranges_4078c[layer].tick = -1;
+        g_engine_track_now = (Eng3Cell *)title_0c450((void **)&g_cells_0[layer], rows * 16, 0);
+        g_level_game_ranges_word_now[layer].tick = -1;
         shape = (signed char *)relative_list(&g_eng3_layers_40674[layer].shape);
         link = g_eng3_layers_40674[layer].MapLink;
         if (link == 0x7f) {
@@ -1514,7 +1514,7 @@ void eng3_22790(void)
             eng3_22690(0, x, z, 0, 0, 0);
             angle = 0;
         } else {
-            cell = &g_eng3_cells_40540[link][g_eng3_layers_40674[layer].XposLink];
+            cell = &g_cells_0[link][g_eng3_layers_40674[layer].XposLink];
             angle = -cell->angle_08;
             x = cell->x;
             z = cell->z;

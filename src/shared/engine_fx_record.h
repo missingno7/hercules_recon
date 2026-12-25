@@ -18,5 +18,5 @@ typedef char fx_sound_record_is_0x40[(sizeof(FxSoundRecordView) == 0x40) ? 1 : -
 typedef char fx_sound_id_is_at_0x08[(offsetof(FxSoundRecordView, effect_id_008) == 8) ? 1 : -1];
 typedef char fx_sound_active_is_at_0x3c[(offsetof(FxSoundRecordView, active_03c) == 0x3c) ? 1 : -1];
 
-extern FxSoundRecordView g_engine_fx_records[24];
+extern FxSoundRecordView g_engine_fx_records_cur[24];
 #endif

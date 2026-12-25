@@ -99,12 +99,12 @@ void __cdecl resource_rebuild_blob(void)
     field++;
     g_header_pointer_70d34 = (u8 *)field;
     g_header_pointer_70d2c = (u8 *)&field[count_2 - 1];
-    g_header_pointer_70d38 = (u8 *)&field[count_2 + count_3];
+    g_engine_header_pointer_cell = (u8 *)&field[count_2 + count_3];
     g_header_pointer_70d3c = (u8 *)&field[count_2 + count_3 + count_4];
     g_header_pointer_70d4c = (u8 *)&field[count_2 + count_3 + count_4 + count_5];
     g_header_pointer_70d40 = (u8 *)&field[count_2 + count_3 + count_4 + count_5 + count_1];
     g_mode_table_value_70d00 = g_mode_lookup_5df0b[(s8)g_engine_interface.context_004->unknown_000[0] * 28];
-    resource_select_group((int)g_special_frame_index);
+    resource_select_group((int)g_special_frame_index_value);
 }
 
 void __cdecl resource_select_group(int selector)
@@ -152,7 +152,7 @@ void __cdecl resource_rebuild_group_rows(void)
     s16 width;
     s16 offset;
 
-    block = (u16 *)g_allocated_row_slots_71e40[g_special_frame_index * 8 + g_active_row_70d01];
+    block = (u16 *)g_allocated_row_slots_71e40[g_special_frame_index_value * 8 + g_active_row_70d01];
     base = *block;
     count = g_group_count_70ece;
     step = (count + 2) & ~1;

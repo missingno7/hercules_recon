@@ -98,7 +98,7 @@ void __cdecl title_05fb0(void)
             if (g_engine_interface.context_004->unknown_000[4] == 0)
                 dispatch_local_02cb0();
             title_041d0();
-            dispatch_local_058b0();
+            title_04870();
             title_0c6b0(g_title_draw_buffer + 0x88);
             dispatch_local_0666b();
             dispatch_engine_2ca40(g_engine_interface.context_004->unknown_034);

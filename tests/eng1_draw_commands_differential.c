@@ -25,7 +25,7 @@ typedef struct CallbackEvent {
 
 extern u8 g_cold_start_state_bytes_70820[0x1c];
 extern u32 g_2df40;
-extern u32 g_frame_global_73488;
+extern u32 g_73488;
 extern u8 *g_title_draw_buffer;
 extern void __cdecl dispatch_local_33420(s32, s32, s32, s32, s32, s32, s32);
 extern void __cdecl dispatch_local_33620(s32, s32, s32, s32, s32, s32, s32);
@@ -197,7 +197,7 @@ static void reset_fixture(u32 initial_head)
     *(u32 *)(void *)(g_frame + 0x1374) = initial_head;
     g_title_draw_buffer = g_frame;
     g_2df40 = (u32)(unsigned long)g_output;
-    g_frame_global_73488 = 0xa1b2c3d4UL;
+    g_73488 = 0xa1b2c3d4UL;
     g_pack_calls = 0;
     g_packet_calls = 0;
     g_flag_calls = 0;

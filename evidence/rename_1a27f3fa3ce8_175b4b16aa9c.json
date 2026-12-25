@@ -1,0 +1,408 @@
+{
+  "evidence_files": {
+    "assets/pc/HERCULES/ENG3.DLL": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+    "evidence/anchor_bd6766542317_b0c44110f2f1.json": "be99b3403349c5c12e2c883376a89e1a5c705c4c4f2f1df0b182daebe890aff0",
+    "evidence/bind6_bindings_2026_10_27.json": "29c0bbc99eab2aa460e6d4457a758d71cccd4403ecddeb5019ce853a8a4bc249",
+    "evidence/eng3_focus_review_2026_10_26.json": "64750b15ca6107a24e911002188a4033cc9bd4c67695a864a1f6ed325cf8fc6b",
+    "evidence/q13_early_bindings_2026_11_26.json": "f9a0528a171355ea3c9b6b16e61362f7a08e4cedeb15cca9aba1e438ce97e504",
+    "evidence/rename_2e9b532a15e5_3735c90bde24.json": "07f5bff6e026e7eeeb63021f0ad27a3cb4d52eccc26c45532c616ef82071e482",
+    "evidence/rename_44f59d1b870a_3735c90bde24.json": "5451bdeaceb8695df2e4c25f075aa7606b22982225252fbf6c71273908c307f8",
+    "evidence/rename_de3e83745a1e_3735c90bde24.json": "a0ba26e5388f2dde9ebe0d9b49bb6288d1f6c49a7b92ccbb9de62751b589f6af",
+    "evidence/source_layout_2026_10_25/context_9d3222369d7d_cbf2b6df6980.json": "6fddd0b4428105eed29dd1e89ac082a2ab876eac71071700d5c38fffeb643489",
+    "evidence/source_layout_2026_10_25/engine_helper_bindings_2026_10_24.json": "a62e588602283702a3a952e4f26b07d29b18357afbb7461dfe7d8eb0aedac45c",
+    "evidence/velocity_y_bind_reference_review.json": "7b275a464bcf3ddfc89dbbae53025c3a99e8ae7591a955f914e3e4a92a7aee46",
+    "src/eng3/eng3_focus_storage.c": "24fb7cff3ae2002e361865b720b076e46c874a7dbbfb6f09ac2cbff0d4fd89dc",
+    "src/eng3/frame_programs_355b0.c": "a996acf7cad474a1e4c923b1c188e2b489ebd75cbe28dbbeaddba2ed9161afca",
+    "src/eng3/handlers_121c0.c": "4955a9437b20abeb87d83ab676cc63bca11e630e04522cac2fe3e9cef607f569",
+    "src/eng3/kind_info_storage.c": "c8883c91962b6ae07020662a6994653f17ec586857b35574a981c1e92c8cd1f9",
+    "src/shared/frame_state.c": "132e3f19b7f61030a70811999473e49b572891bf86e8c24de42199c0db7c9859",
+    "evidence/velocity_y_bind_eng3_eng3_130e0_bindings.json": "10fcb4010bb41b4ba34f7b4398d3627a0717ccc1252d45f7dd3ffda031a276db",
+    "evidence/y_o_units3_2_label_review_2026_12_25.json": "ea9548277d3aa0fdf0013aa79bb71ba8b2330bdcdf306e108adc38b970e3b1ce",
+    "evidence/rename_10fcb4010bb4_ea9548277d3a.json": "1a27f3fa3ce8aeae6d6fc3cf66890b21835439f52c561782c33f8929ac37ca3f",
+    "evidence/y_o_n1_label_review_2026_12_25.json": "175b4b16aa9c8418479ac60ea16d801445ba324b63eff3bda31794284661252f"
+  },
+  "function_identities": {
+    "eng3.od_0bc47": {
+      "accepted_eng1_identity": "evidence/owner_alias_references_2026_10_25.json#helpers._play_sound",
+      "eng1_twin_segment": {
+        "callers": [
+          "0x2317",
+          "0x2340",
+          "0x236f",
+          "0x2399",
+          "0x8809",
+          "0x8939"
+        ],
+        "end": "0x75e3",
+        "eng3_twin": "0xbc47",
+        "epilogue": "mov esp,ebp;pop ebp;ret",
+        "identity": "LinkedSoundFx(id, owner) with file-scope pending row",
+        "incoming": [
+          "call"
+        ],
+        "padding_after": 0,
+        "rva": "0x6da0",
+        "size": 2115,
+        "symbol": "_LinkedSoundFx_6da0",
+        "tables": [],
+        "title_optimized_copy": "title_054f0"
+      },
+      "eng3_native_segment": {
+        "callers": [
+          "0x2120",
+          "0x21c7",
+          "0x2458",
+          "0x2bf9",
+          "0x2cfa",
+          "0x306e"
+        ],
+        "end": "0xc48a",
+        "eng1_twin": "0x6da0",
+        "epilogue": "mov esp,ebp;pop ebp;ret",
+        "identity": "LinkedSoundFx(id, owner) with file-scope pending row",
+        "incoming": [
+          "call"
+        ],
+        "padding_after": 0,
+        "rva": "0xbc47",
+        "size": 2115,
+        "symbol": "_LinkedSoundFx_6da0",
+        "tables": [],
+        "title_optimized_copy": "title_054f0"
+      },
+      "historical_source": {
+        "path": "src/eng1/sound_od.c",
+        "scope": "Immutable historical source provenance of the independently identified native callee; not a live compiler input of the caller proof.",
+        "sha256": "9be4699d27752738cbd674afc822987479a1531410783cf22be8016c1a93c9eb",
+        "snapshot": "evidence/repin_snapshots/9be4699d27752738cbd674afc822987479a1531410783cf22be8016c1a93c9eb.txt"
+      },
+      "identity_method": "independent native function entry plus reviewed cross-module twin and accepted ENG1 _play_sound identity",
+      "ledger_status": "CODEGEN_SIMILAR",
+      "rva": 48199,
+      "size": 2115,
+      "source_entry": "LinkedSoundFx_6da0",
+      "symbol": "_play_sound",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7"
+    },
+    "eng3.select_frame": {
+      "fresh_own_masked_sha256": "917b682e51b774b82e968a1ae690c864e90200f4e5a4476a50708f8ee1ea28af",
+      "fresh_own_shape_equal": true,
+      "origin": "Pre-promotion recovery own function record eng3.select_frame; no caller implied symbols",
+      "prior_evidence_sha256": "e32673a0dba90ba88100ae6a448263b6018e4f2d9ef7c424984732c9c6371175",
+      "prior_proof_scope": "complete relocation-free function COFF contribution",
+      "prior_source_sha256": "132e3f19b7f61030a70811999473e49b572891bf86e8c24de42199c0db7c9859",
+      "rva": 123616,
+      "size": 48,
+      "source": "src/shared/frame_state.c",
+      "source_sha256": "132e3f19b7f61030a70811999473e49b572891bf86e8c24de42199c0db7c9859",
+      "symbol": "_select_frame",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7"
+    },
+    "eng3.vec_diff_fixed_1420": {
+      "historical_source": {
+        "path": "src/eng3/actor_handlers.c",
+        "scope": "Immutable historical source provenance of the independently identified native callee; not a live compiler input of the caller proof.",
+        "sha256": "3e6f6f7bb3ccd1b266d1b50d73013537207d9964ab3409115bfae3a7dd000257",
+        "snapshot": "evidence/repin_snapshots/3e6f6f7bb3ccd1b266d1b50d73013537207d9964ab3409115bfae3a7dd000257.txt"
+      },
+      "identity_basis": [
+        "evidence/eng3_focus_review_2026_10_26.json#function_identity_reviews._vec_diff_fixed_1420"
+      ],
+      "ledger_proof_scope": "complete relocation-free function COFF contribution",
+      "ledger_status": "FUNCTION_MATCH",
+      "rva": 5152,
+      "size": 64,
+      "symbol": "_vec_diff_fixed_1420",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7"
+    }
+  },
+  "functions": {
+    "eng3.eng3_130e0": {
+      "symbols": {
+        "_eng3_01010": {
+          "evidence": [
+            "evidence/eng3_initializer_rng_review_2026_10_26.json#provider",
+            "evidence/eng3_initializer_rng_review_2026_10_26.json#abi_witness",
+            "evidence/eng3_rng_provider_2026_10_25.json#native_abi_witness"
+          ],
+          "kind": "function",
+          "references": [
+            {
+              "addend": 0,
+              "offset": 183,
+              "type": 20
+            },
+            {
+              "addend": 0,
+              "offset": 516,
+              "type": 20
+            }
+          ],
+          "rva": 4112,
+          "size": 64
+        },
+        "_eng3_1b920": {
+          "evidence": [
+            "evidence/engine_helper_matching_2026_10_24.json#callee_identities.eng3.1b920",
+            "evidence/matching_third_review_2026_10_25.json"
+          ],
+          "kind": "function",
+          "references": [
+            {
+              "addend": 0,
+              "offset": 559,
+              "type": 20
+            }
+          ],
+          "rva": 112928,
+          "size": 160
+        },
+        "_g_eng3_script_355b0": {
+          "evidence": [
+            "evidence/velocity_y_bind_reference_review.json#symbols.ENG3.DLL:_g_eng3_script_355b0"
+          ],
+          "kind": "data",
+          "references": [
+            {
+              "addend": 0,
+              "offset": 479,
+              "type": 6
+            }
+          ],
+          "rva": 218544,
+          "sha256": "e78aef6514d919a9e850b5aeba34474d78e9dbf84490a93fba58839976c47c27",
+          "size": 28
+        },
+        "_g_focus": {
+          "evidence": [
+            "evidence/eng3_focus_review_2026_10_26.json#focus_cell"
+          ],
+          "identity": {
+            "operand": 1,
+            "rva": 23360,
+            "sha256": "6048839605a1a032866a0e0c1a53e2060c7487dcd46cc3e42dca078c5695fd43",
+            "size": 6
+          },
+          "kind": "bss",
+          "owner": {
+            "flags": [
+              "/O2"
+            ],
+            "source": "src/eng3/eng3_focus_storage.c",
+            "symbol": "_g_focus"
+          },
+          "references": [
+            {
+              "addend": 0,
+              "offset": 2,
+              "type": 6
+            }
+          ],
+          "rva": 269652,
+          "size": 4
+        },
+        "_g_kind_info": {
+          "access_profile": "loader-zero-indexed-v1",
+          "anchor_profile": "loader-zero-paired-v1",
+          "evidence": [
+            "evidence/bindK3_review_2026_10_31.json#eng3_kind_info"
+          ],
+          "identity": {
+            "addend": 4,
+            "rva": 115125,
+            "sha256": "a5697269686124f4b975ebe571a3a49629792bd53e87a20768912d4a2a6955c4",
+            "size": 8
+          },
+          "kind": "bss",
+          "loader_zero_indexed": {
+            "accesses": [
+              {
+                "addend": 0,
+                "encoding": {
+                  "address_size": 4,
+                  "base": null,
+                  "disp_offset": 3,
+                  "disp_size": 4,
+                  "index": "edx",
+                  "instruction": "8b3cd500000000",
+                  "mnemonic": "mov",
+                  "modrm": 60,
+                  "operand": 1,
+                  "scale": 8,
+                  "sib": 213,
+                  "width": 4
+                },
+                "offset": 55,
+                "profile": "loader-zero-indexed-v1",
+                "width": 4
+              }
+            ],
+            "extent_claim": "minimum"
+          },
+          "owner": {
+            "flags": [
+              "/O2"
+            ],
+            "source": "src/eng3/kind_info_storage.c",
+            "symbol": "_g_kind_info"
+          },
+          "references": [
+            {
+              "addend": 0,
+              "offset": 55,
+              "type": 6
+            }
+          ],
+          "rva": 261072,
+          "size": 8
+        },
+        "_play_sound": {
+          "evidence": [
+            "function_identities:eng3.od_0bc47"
+          ],
+          "kind": "function",
+          "references": [
+            {
+              "addend": 0,
+              "offset": 534,
+              "type": 20
+            }
+          ],
+          "rva": 48199,
+          "size": 2115
+        },
+        "_remove_actor": {
+          "evidence": [
+            "evidence/engine_helper_matching_2026_10_24.json#callee_identities.eng3.remove_actor"
+          ],
+          "kind": "function",
+          "references": [
+            {
+              "addend": 0,
+              "offset": 572,
+              "type": 20
+            }
+          ],
+          "rva": 117648,
+          "size": 432
+        },
+        "_select_frame": {
+          "evidence": [
+            "function_identities:eng3.select_frame"
+          ],
+          "kind": "function",
+          "references": [
+            {
+              "addend": 0,
+              "offset": 101,
+              "type": 20
+            },
+            {
+              "addend": 0,
+              "offset": 212,
+              "type": 20
+            },
+            {
+              "addend": 0,
+              "offset": 238,
+              "type": 20
+            },
+            {
+              "addend": 0,
+              "offset": 272,
+              "type": 20
+            },
+            {
+              "addend": 0,
+              "offset": 350,
+              "type": 20
+            },
+            {
+              "addend": 0,
+              "offset": 399,
+              "type": 20
+            },
+            {
+              "addend": 0,
+              "offset": 545,
+              "type": 20
+            }
+          ],
+          "rva": 123616,
+          "size": 48
+        },
+        "_vec_diff_fixed_1420": {
+          "evidence": [
+            "function_identities:eng3.vec_diff_fixed_1420"
+          ],
+          "kind": "function",
+          "references": [
+            {
+              "addend": 0,
+              "offset": 24,
+              "type": 20
+            }
+          ],
+          "rva": 5152,
+          "size": 64
+        },
+        "_snap_to_ground": {
+          "evidence": [
+            "evidence/engine_helper_matching_2026_10_24.json#callee_identities.eng3.1eeb0"
+          ],
+          "kind": "function",
+          "references": [
+            {
+              "addend": 0,
+              "offset": 33,
+              "type": 20
+            }
+          ],
+          "rva": 126640,
+          "size": 160
+        },
+        "_interpret_signed_pairs": {
+          "evidence": [
+            "evidence/engine_helper_matching_2026_10_24.json#callee_identities.eng3.shared_1dbc0"
+          ],
+          "kind": "function",
+          "references": [
+            {
+              "addend": 0,
+              "offset": 137,
+              "type": 20
+            },
+            {
+              "addend": 0,
+              "offset": 169,
+              "type": 20
+            },
+            {
+              "addend": 0,
+              "offset": 290,
+              "type": 20
+            },
+            {
+              "addend": 0,
+              "offset": 430,
+              "type": 20
+            },
+            {
+              "addend": 0,
+              "offset": 468,
+              "type": 20
+            }
+          ],
+          "rva": 121792,
+          "size": 1088
+        }
+      }
+    }
+  },
+  "schema": 1,
+  "scope": "Focused references binding for eng3.eng3_130e0: symbol records copied from accepted bindings or issued from unique accepted/masked-equal ledger rows; 0 opaque indirect transfer site(s) claim instruction identity only. No acceptance claim.",
+  "binding_rename_review": "evidence/y_o_n1_label_review_2026_12_25.json"
+}

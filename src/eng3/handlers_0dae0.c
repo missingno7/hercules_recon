@@ -82,9 +82,9 @@ extern Eng3Hooks8 *g_middle_dispatch;
 extern Eng3Hooks8 *g_pool_alternate_dispatch;
 extern Actor *g_focus;
 extern Actor *g_pipeline_actor_7200c;
-extern short g_eng3_mode_41cb4;
+extern short g_mode;
 extern long g_eng3_3fadc;
-extern long g_eng3_405fc;
+extern long g_engine_eng3_word;
 typedef struct KindInfo { unsigned char *owner; long count; } KindInfo;
 extern KindInfo g_kind_info[];
 typedef struct RelativeMeasure {
@@ -147,13 +147,13 @@ void eng3_0d3d0(int count)
 #if HERC_VC5
     /* ENG3+0d3d0 native order is plus then minus at 0xd3e0/0xd3ef. */
     if (count)
-        g_eng3_405fc = (random_limit(6) << 16) - (random_limit(6) << 16);
+        g_engine_eng3_word = (random_limit(6) << 16) - (random_limit(6) << 16);
 #else
     if (count) {
         unsigned int positive, negative;
         positive = random_limit(6);
         negative = random_limit(6);
-        g_eng3_405fc = (positive << 16) - (negative << 16);
+        g_engine_eng3_word = (positive << 16) - (negative << 16);
     }
 #endif
     g_eng3_3fadc--;
@@ -211,7 +211,7 @@ void eng3_0d410(Actor *o)
             && d.distance > -0x80 && d.distance < 0x80 && d.y > -0xc0 && d.y < 0xc0) {
             g_focus->unknown_116 = 0x21;
             g_focus->unknown_110 = o;
-            if (g_eng3_mode_41cb4 != 5) eng3_19200();
+            if (g_mode != 5) eng3_19200();
         }
         if (o->x < g_focus->x - 0x400000) {
             remove_actor_variant(o->unknown_110);
@@ -245,7 +245,7 @@ void eng3_0d410(Actor *o)
             && d.distance > -0x80 && d.distance < 0x80 && d.y > -0xc0 && d.y < 0xc0) {
             g_focus->unknown_116 = 0x21;
             g_focus->unknown_110 = o;
-            if (g_eng3_mode_41cb4 != 5) eng3_19200();
+            if (g_mode != 5) eng3_19200();
         }
         if (eng3_1b920(o, 0x100)) {
             remove_actor_variant(o->unknown_110);

@@ -73,7 +73,7 @@ typedef struct KindAction {
 extern Actor *g_focus;
 extern KindAction *g_middle_dispatch;
 extern Eng3Host *g_pool_alternate_dispatch;
-extern short g_eng3_mode_41cb4;
+extern short g_mode;
 #define g_eng3_table_407b4 (*(short **)((char *)&g_engine_interface + 0x14))
 extern void vec_diff_fixed_1420(const int *, const int *, short *);
 extern void play_sound(unsigned short, Actor *);
@@ -140,7 +140,7 @@ void eng3_dc20(Actor *o)
                     && d[1] > -0x20 && d[1] < 0x18) {
                     g_focus->unknown_116 = 2;
                     g_focus->unknown_110 = o;
-                    if (g_eng3_mode_41cb4 != 5)
+                    if (g_mode != 5)
                         eng3_19200();
                 }
                 if (c->unknown_9a && !landed) {

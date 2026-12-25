@@ -97,7 +97,7 @@ extern unsigned long eng1_sim_state_72104, eng1_sim_state_72174;
 #define g_eng1_setup_dword_72104 eng1_sim_state_72104
 #define g_eng1_setup_dword_72174 eng1_sim_state_72174
 #include "resource_runtime_data.h"
-#define g_eng1_setup_byte_70cfe g_special_frame_index
+#define g_eng1_setup_byte_70cfe g_special_frame_index_value
 extern unsigned long g_resource_transition_ticks_6efb0;
 extern unsigned long eng1_sim_state_72110, eng1_sim_state_72170;
 extern unsigned short eng1_sim_state_72108, eng1_sim_state_6feb4;

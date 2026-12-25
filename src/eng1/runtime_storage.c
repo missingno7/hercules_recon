@@ -7,7 +7,7 @@ int g_context_sequence_phase;
 int g_context_sequence_index;
 unsigned short *g_context_sequence_words;
 
-char *g_control_forwarded_value = "\\TITLE\\ENGINE\\TITLE";
+char *g_engine_paths = "\\TITLE\\ENGINE\\TITLE";
 unsigned char g_control_argument_prefix[12];
 
 long g_busy;

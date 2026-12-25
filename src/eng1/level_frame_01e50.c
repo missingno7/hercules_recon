@@ -196,7 +196,7 @@ extern FrameRecord *g_2df40;
 extern void dispatch_local_2c9b0(FrameRecord *record, Rect16 *rect, int x, int y);
 extern signed char g_root_count_70ed1;
 extern signed char g_root_count_70ed2;
-extern u8 *g_header_pointer_70d38;
+extern u8 *g_engine_header_pointer_cell;
 extern u8 *g_header_pointer_70d3c;
 typedef struct ScrollPos {
     u8 u;
@@ -706,7 +706,7 @@ void dispatch_local_02cb0(void)
     int period;
     Rect16 r;
 
-    entry = (long *)g_header_pointer_70d38;
+    entry = (long *)g_engine_header_pointer_cell;
     for (i = 0; i < g_root_count_70ed1; i++) {
         p = (u16 *)((u8 *)entry + *entry);
         entry++;

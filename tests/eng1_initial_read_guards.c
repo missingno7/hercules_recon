@@ -20,7 +20,7 @@ short g_actor_token_references[32][2];
 void *g_frame_owner_7348c;
 unsigned char g_frame_global_73498, g_frame_setup_result_734ec;
 unsigned short g_frame_seed_words_4d818[32];
-void __cdecl dispatch_local_05780(const unsigned short *,unsigned long,unsigned long);
+void __cdecl title_047d0(const unsigned short *,unsigned long,unsigned long);
 
 static int reject(const void *base,unsigned long index,unsigned long stride,
                   unsigned long width,unsigned long expected)
@@ -101,20 +101,20 @@ int main(void)
     for (i=0;i<32UL*256UL;i++) destination[i]=0xaaaa;
     g_frame_owner_7348c=destination;g_frame_global_73498=0;
     reported=0;
-    if (!setjmp(escape)) { dispatch_local_05780(palette,0,256); return 18; }
+    if (!setjmp(escape)) { title_047d0(palette,0,256); return 18; }
     if (reported!=0x5ebd0 || g_frame_global_73498) return 19;
     for (i=0;i<32UL*256UL;i++) if (destination[i]!=0xaaaa) return 20;
-    if (!setjmp(escape)) { dispatch_local_05780(palette,0,0xffffffffUL); return 21; }
+    if (!setjmp(escape)) { title_047d0(palette,0,0xffffffffUL); return 21; }
     if (reported!=0x5ebd0 || destination[0]!=0xaaaa) return 22;
     if (setjmp(escape)) return 23;
-    dispatch_local_05780(palette,0,16);
+    title_047d0(palette,0,16);
     if (destination[0]!=0 || destination[15]!=(unsigned short)(palette[15]|0x8000U) ||
         destination[16]!=0 || destination[31]!=destination[15] || !g_frame_global_73498) return 24;
     for (i=0;i<256;i++) dynamic_palette[i]=(unsigned short)(i+3);
-    dispatch_local_05780(dynamic_palette,1,256);
+    title_047d0(dynamic_palette,1,256);
     for (i=0;i<256;i++) if (destination[256+i]!=dynamic_palette[i]) return 25;
-    dispatch_local_05780((const unsigned short *)&g_eng1_unreadable_initialized_identity_04fec0,2,0);
-    dispatch_local_05780((const unsigned short *)&g_eng1_unreadable_initialized_identity_04fec0,2,1);
+    title_047d0((const unsigned short *)&g_eng1_unreadable_initialized_identity_04fec0,2,0);
+    title_047d0((const unsigned short *)&g_eng1_unreadable_initialized_identity_04fec0,2,1);
     eng1_guard_initial_mask(&g_eng1_custom_mask_palette_05ebb8.columns,3,"initial mask");
     reported=0;
     if (!setjmp(escape)) { eng1_guard_initial_mask(&g_eng1_custom_mask_palette_05ebb8.columns,4,"continued mask"); return 26; }

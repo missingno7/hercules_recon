@@ -51,7 +51,7 @@ void RemoveFxLinksKeep_7cde(ActorLinkView *owner)
 
     title_0c6f0();
     for (i = 0; i < 24; ++i) {
-        FxSoundRecordView *row = &g_engine_fx_records[i];
+        FxSoundRecordView *row = &g_engine_fx_records_cur[i];
 
         if (row->unknown_030 == (unsigned long)owner) {
             if ((row->unknown_034 & 0x00008000UL) == 0) {

@@ -47,7 +47,7 @@ typedef char sidecar_flags_offset[(unsigned long)&(((Sidecar *)0)->flags) == 0x0
 typedef char sidecar_word_offset[(unsigned long)&(((Sidecar *)0)->field_00e) == 0x0e ? 1 : -1];
 
 extern KindInfo g_kind_info[];
-extern signed char g_special_frame_index;
+extern signed char g_special_frame_index_value;
 extern int remove_actor_variant(Actor *);
 extern int release_actor(Actor *);
 extern void clear_actor(Actor *);
@@ -72,8 +72,8 @@ enum {
 };
 
 KindInfo g_kind_info[8];
-signed char g_special_frame_index;
-#define g_special_kind g_special_frame_index
+signed char g_special_frame_index_value;
+#define g_special_kind g_special_frame_index_value
 static int events[32];
 static int event_count;
 static int checks;

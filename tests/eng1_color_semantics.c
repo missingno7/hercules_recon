@@ -121,7 +121,7 @@ int main(void)
     CHECK(g_mesh_colors_6f4e8[0] == 0);
     CHECK(g_frame_global_70cf8 == 0);
     CHECK(g_frame_global_70cfc == 0);
-    CHECK(g_frame_global_73488 == 0);
+    CHECK(g_73488 == 0);
     g_frame_word_6ee84 = 100;
     g_packed_byte_70cf0 = 64;
     g_packed_byte_70cf1 = 128;
@@ -164,7 +164,7 @@ int main(void)
     CHECK(g_dispatch_frame_base_71ec8[0x19] == 0x77);
 
     eng1_color_profile_5dc0(0x15);
-    CHECK(g_frame_global_73488 == 0x2c151515UL);
+    CHECK(g_73488 == 0x2c151515UL);
     CHECK(g_frame_global_70cf4 == 0x00966432UL);
     CHECK(g_frame_global_70cfc == 100);
     CHECK(table_hash() == 0x7ebb55d5UL);

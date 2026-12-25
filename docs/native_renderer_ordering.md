@@ -401,7 +401,7 @@ Related evidence: [renderer_contract/indexed_blend.md](../renderer_contract/inde
 <a id="o20"></a>
 ### O20 — REQUIRED: HUD status panel slot and intra-panel reverse order
 
-Sources: ENG3 `eng3_250f0` RVA `0x250f0`, [src/eng3/handlers_25040.c:205](../src/eng3/handlers_25040.c#L205); ENG3 `eng3_25620` RVA `0x25620`, [src/eng3/handlers_25040.c:304](../src/eng3/handlers_25040.c#L304); ENG1 `dispatch_local_33620` RVA `0x33620`, [src/eng1/draw_commands.c:79](../src/eng1/draw_commands.c#L79).
+Sources: ENG3 `eng3_250f0` RVA `0x250f0`, [src/eng3/handlers_25040.c:205](../src/eng3/handlers_25040.c#L205); ENG3 `dispatch_local_33620` RVA `0x25620`, [src/eng3/handlers_25040.c:304](../src/eng3/handlers_25040.c#L304); ENG1 `dispatch_local_33620` RVA `0x33620`, [src/eng1/draw_commands.c:79](../src/eng1/draw_commands.c#L79).
 
 **Mechanism.** ENG3 panel sprites and final E1 use frame+0x2070 = ot[0x7fa]. ENG1 uses frame+0x1374 = ot[0x4bb]. Call order builds borders/fills/caps; prepend reverses consumption. Mode 4 is blended. Depth-4 actors can share these same buckets.
 

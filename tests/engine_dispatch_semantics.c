@@ -252,7 +252,7 @@ void __cdecl dispatch_local_050d0(void)
     g_engine_interface.context_004->unknown_034 = 0xdeadbeefUL;
 }
 
-MOCK0(dispatch_local_058b0, 0x058b0)
+MOCK0(title_04870, 0x058b0)
 
 void __cdecl title_0c6b0(void *value)
 {

@@ -8,8 +8,8 @@ unsigned char g_frame_global_73498;
 extern unsigned char g_frame_setup_result_734ec;
 
 void __cdecl dispatch_local_05710(void);
-unsigned char __cdecl dispatch_local_05660(unsigned long, unsigned long);
-void __cdecl dispatch_local_05780(const unsigned short *, unsigned long,
+unsigned char __cdecl title_046b0(unsigned long, unsigned long);
+void __cdecl title_047d0(const unsigned short *, unsigned long,
                                   unsigned long);
 
 static int fail(const char *message)
@@ -68,14 +68,14 @@ int main(void)
     /* A duplicate key increments the existing count and does not rewrite the
      * selected 512-byte slot. */
     frame_words[0] = 0x55aaU;
-    if (dispatch_local_05660(0x7641UL, 5UL) != 0 ||
+    if (title_046b0(0x7641UL, 5UL) != 0 ||
         g_actor_token_references[0][0] != 2 || frame_words[0] != 0x55aaU)
         return fail("duplicate-key path differs");
 
     /* At count zero, native code clears word zero and runs 256 self-copies of
      * words one through 256, including the next row's first word. */
     g_frame_global_73498 = 0;
-    dispatch_local_05780(full_words, 1UL, 0UL);
+    title_047d0(full_words, 1UL, 0UL);
     if (frame_words[256] != 0 || frame_words[257] != 0xaaaaU ||
         frame_words[511] != 0xaaaaU || frame_words[512] != 0xaaaaU ||
         g_frame_global_73498 != 1)
@@ -84,7 +84,7 @@ int main(void)
     /* 0x2500 is the second 0x56c0 caller and passes a full 256-word count. */
     for (i = 0; i < 256UL; ++i)
         full_words[i] = (unsigned short)((i * 37UL) ^ 0x6000UL);
-    dispatch_local_05780(full_words, 2UL, 256UL);
+    title_047d0(full_words, 2UL, 256UL);
     for (i = 0; i < 256UL; ++i) {
         if (frame_words[512UL + i] != full_words[i])
             return fail("256-count raw-copy branch differs");

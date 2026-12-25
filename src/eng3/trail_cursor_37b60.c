@@ -6,5 +6,5 @@ typedef struct TrailPoint {
     unsigned short profile;
     short unknown_0e;
 } TrailPoint;
-extern TrailPoint g_eng3_trail_41d60[];
-TrailPoint *g_eng3_trail_cursor_37b60 = g_eng3_trail_41d60;
+extern TrailPoint g_trail_value[];
+TrailPoint *g_eng3_trail_cursor_37b60 = g_trail_value;

@@ -8,7 +8,7 @@ typedef unsigned long u32;
 typedef long s32;
 typedef void (__cdecl *Native2ff0)(const u32 *);
 
-extern unsigned short g_frame_global_73480;
+extern unsigned short g_frame_global_state;
 extern void __cdecl eng1_tile_draw_2ff0(const u32 *coordinates);
 u8 *g_header_pointer_70d44;
 u32 g_frame_global_70cf8;
@@ -197,7 +197,7 @@ static void run_case(Native2ff0 native, const char *label,
     g_frame_global_70cf8 = 0x12345678UL;
     g_2df40 = (u32)(unsigned long)(source_output + OUTPUT_START);
     g_title_draw_buffer = source_frame;
-    g_frame_global_73480 = texture_word;
+    g_frame_global_state = texture_word;
 
     native(coordinates);
     eng1_tile_draw_2ff0(coordinates);

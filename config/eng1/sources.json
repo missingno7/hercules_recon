@@ -3100,7 +3100,7 @@
     },
     {
       "rva": "0x58b0",
-      "symbol": "_dispatch_local_058b0",
+      "symbol": "_title_04870",
       "source": "src/eng1/frame_commands.c",
       "implementation_status": "behaviorally_validated_limited",
       "contract": "Native field/callback reconstruction; bounded differential fixtures pending.",
@@ -3930,7 +3930,7 @@
     },
     {
       "rva": "0x5660",
-      "symbol": "_dispatch_local_05660",
+      "symbol": "_title_046b0",
       "source": "src/title/u046b0.c",
       "implementation_status": "reconstructed",
       "evidence": "recovery.json eng1.shared_05660; shared_function_projections selects its canonical donor body and recorded link_symbols. Existing ledger status CODEGEN_SIMILAR is unchanged; this metadata selects a runtime provider and grants no matching acceptance.",
@@ -3939,7 +3939,7 @@
     },
     {
       "rva": "0x56c0",
-      "symbol": "_dispatch_local_056c0",
+      "symbol": "_title_04710",
       "source": "src/title/u046b0.c",
       "implementation_status": "reconstructed",
       "evidence": "recovery.json eng1.shared_056c0; shared_function_projections selects its canonical donor body and recorded link_symbols. Existing ledger status FUNCTION_MATCH_RELOCATED is unchanged; this metadata selects a runtime provider and grants no matching acceptance.",
@@ -3957,7 +3957,7 @@
     },
     {
       "rva": "0x5780",
-      "symbol": "_dispatch_local_05780",
+      "symbol": "_title_047d0",
       "source": "src/title/u046b0.c",
       "implementation_status": "reconstructed",
       "evidence": "recovery.json eng1.shared_05780; shared_function_projections selects its canonical donor body and recorded link_symbols. Existing ledger status CODEGEN_SIMILAR is unchanged; this metadata selects a runtime provider and grants no matching acceptance.",
@@ -5809,7 +5809,7 @@
     {
       "rva": "0x4c10",
       "source": "src/title/u02b70.c",
-      "symbol": "_eng1_04c10",
+      "symbol": "_title_03d10",
       "ledger_id": "eng1.shared_04c10",
       "evidence": "recovery.json eng1.shared_04c10; shared_function_projections selects its canonical donor body and recorded link_symbols. Existing ledger status CODEGEN_SIMILAR is unchanged; this metadata selects a runtime provider and grants no matching acceptance."
     },
@@ -5900,8 +5900,8 @@
     ],
     "src/eng1/sprite_unit_03cd0.c": [
       {
-        "before": "extern TitleRecord g_26110[18];\n",
-        "after": "#include \"../shared/resource_record.h\"\nextern ActorResource g_actor_resources[81];\ntypedef char title_resource_stride[(sizeof(TitleRecord) == sizeof(ActorResource)) ? 1 : -1];\n#define g_26110 ((TitleRecord *)(void *)g_actor_resources)\n",
+        "before": "extern TitleRecord g_actor_resources[18];\n",
+        "after": "#include \"../shared/resource_record.h\"\nextern ActorResource g_actor_resources[81];\ntypedef char title_resource_stride[(sizeof(TitleRecord) == sizeof(ActorResource)) ? 1 : -1];\n#define g_actor_resources ((TitleRecord *)(void *)g_actor_resources)\n",
         "count": 1,
         "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
       },
@@ -6189,10 +6189,10 @@
     ],
     "src/eng1/frame_commands.c": [
       {
-        "before": "extern u8 g_frame_config_5df08[];\n\nextern int g_29d94;\nextern u16 g_frame_upload_coordinates_734a0[];\nextern u8 *g_header_pointer_70d38;\nextern u8 g_root_count_70ed1;\n\n/* This wrapper is a separate ENG1 callable (RVA 0x2c7f0): it forwards the\n * rectangle/data pair to copied interface slot +0x204. Its provider remains\n * an explicit dependency of this candidate. */\nextern void __cdecl title_0c890(const void *, const void *);\n\n#include \"data_views.h\"\n",
-        "after": "#if !defined(g_frame_config_5df08)\nextern u8 g_frame_config_5df08[];\n#endif\n\nextern int g_29d94;\nextern u16 g_frame_upload_coordinates_734a0[];\nextern u8 *g_header_pointer_70d38;\nextern u8 g_root_count_70ed1;\n\n/* This wrapper is a separate ENG1 callable (RVA 0x2c7f0): it forwards the\n * rectangle/data pair to copied interface slot +0x204. Its provider remains\n * an explicit dependency of this candidate. */\nextern void __cdecl title_0c890(const void *, const void *);\n\n#ifdef g_frame_config_5df08\n#undef g_frame_config_5df08\n#endif\n#include \"data_views.h\"\n",
+        "before": "extern u8 g_frame_config_5df08[];\n\nextern int g_29d94;\nextern u16 g_game_frame_upload_coordinates_var[];\nextern u8 *g_engine_header_pointer_cell;\nextern u8 g_root_count_70ed1;\n\n/* This wrapper is a separate ENG1 callable (RVA 0x2c7f0): it forwards the\n * rectangle/data pair to copied interface slot +0x204. Its provider remains\n * an explicit dependency of this candidate. */\nextern void __cdecl title_0c890(const void *, const void *);\n\n#include \"data_views.h\"\n",
+        "after": "#if !defined(g_frame_config_5df08)\nextern u8 g_frame_config_5df08[];\n#endif\n\nextern int g_29d94;\nextern u16 g_game_frame_upload_coordinates_var[];\nextern u8 *g_engine_header_pointer_cell;\nextern u8 g_root_count_70ed1;\n\n/* This wrapper is a separate ENG1 callable (RVA 0x2c7f0): it forwards the\n * rectangle/data pair to copied interface slot +0x204. Its provider remains\n * an explicit dependency of this candidate. */\nextern void __cdecl title_0c890(const void *, const void *);\n\n#ifdef g_frame_config_5df08\n#undef g_frame_config_5df08\n#endif\n#include \"data_views.h\"\n",
         "count": 1,
-        "reason": "Avoid a global symbol-alias macro colliding with the local typed data_views.h owner declaration; preserve the accepted dispatch_local_058b0 contribution and its same profile-row read."
+        "reason": "Avoid a global symbol-alias macro colliding with the local typed data_views.h owner declaration; preserve the accepted title_04870 contribution and its same profile-row read."
       }
     ],
     "src/shared/actor_unit.c": [
@@ -6253,8 +6253,8 @@
     ],
     "src/shared/render_unit.cpp": [
       {
-        "before": "extern TitleRecord g_26110[];\n",
-        "after": "extern TitleRecord g_actor_resources[81];\n#define g_26110 g_actor_resources\n",
+        "before": "extern TitleRecord g_actor_resources[];\n",
+        "after": "extern TitleRecord g_actor_resources[81];\n",
         "count": 1,
         "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
       },
@@ -6477,7 +6477,7 @@
       "limits": "Consumer physical ABI, not source/TU identity."
     },
     "g_special_kind": {
-      "provider": "g_special_frame_index",
+      "provider": "g_special_frame_index_value",
       "original_rva": "0x70cfe",
       "confidence": "measured_PC_identity",
       "evidence": "evidence/eng1_runtime_color.json",
@@ -6574,7 +6574,7 @@
       "evidence": "evidence/eng1_macro_reuse.json",
       "limits": "Physical 32-bit view; no original source/TU or new exact-match acceptance."
     },
-    "g_frame_callbacks_4d6f8": {
+    "g_220d0": {
       "provider": "g_frame_callbacks_4d6f8_prefix",
       "original_rva": "0x4d6f8",
       "confidence": "measured_initialized_prefix",
@@ -7764,7 +7764,7 @@
       "limits": "Same original ENG1 function entry at RVA 0x34210. This is name closure only; it does not claim original source spelling, source file/TU, semantic completeness, or any acceptance promotion."
     },
     "eng1_native_code_target_004c10": {
-      "provider": "eng1_04c10",
+      "provider": "title_03d10",
       "original_rva": "0x4c10",
       "evidence": "evidence/d1_frame_callback_abi_round2_2026_12_01.json",
       "confidence": "verified_same_PC_entry_identity",
@@ -8113,7 +8113,7 @@
         "reason": "Retain one existing real provider; omitted body becomes its typed declaration in derived source. The recorded provider elsewhere is kept; lane x2 region copy omitted (2026-10-20)."
       },
       {
-        "function": "dispatch_local_058b0",
+        "function": "title_04870",
         "provider": "src/eng1/frame_commands.c",
         "reason": "Retain one existing real provider; omitted body becomes its typed declaration in derived source. The recorded provider elsewhere is kept; lane x2 region copy omitted (2026-10-20)."
       },
@@ -8350,9 +8350,9 @@
         },
         {
           "id": "eng1.shared_04c10",
-          "provider": "eng1_04c10",
+          "provider": "title_03d10",
           "omit_source": "src/eng1/sprite_unit_03cd0.c",
-          "omit_function": "eng1_04c10"
+          "omit_function": "title_03d10"
         },
         {
           "id": "eng1.shared_04ca0",
@@ -8380,25 +8380,9 @@
         }
       ],
       "code_bindings": {
-        "title_03050": {
-          "provider": "eng1_03f60",
-          "rva": "0x3f60"
-        },
         "title_03da0": {
           "provider": "title_03da0",
           "rva": "0x4ca0"
-        },
-        "title_046b0": {
-          "provider": "dispatch_local_05660",
-          "rva": "0x5660"
-        },
-        "title_047a0": {
-          "provider": "release_actor_token",
-          "rva": "0x5750"
-        },
-        "title_047d0": {
-          "provider": "dispatch_local_05780",
-          "rva": "0x5780"
         },
         "title_17f50": {
           "provider": "title_17f50",
@@ -8407,22 +8391,6 @@
         "title_184c0": {
           "provider": "title_184c0",
           "rva": "0x30d00"
-        },
-        "title_03100": {
-          "provider": "eng1_04010",
-          "rva": "0x4010"
-        },
-        "title_03420": {
-          "provider": "eng1_04330",
-          "rva": "0x4330"
-        },
-        "title_03740": {
-          "provider": "eng1_04650",
-          "rva": "0x4650"
-        },
-        "title_039b0": {
-          "provider": "eng1_048b0",
-          "rva": "0x48b0"
         },
         "title_041d0": {
           "provider": "title_041d0",
@@ -8445,7 +8413,7 @@
       "types": [
         "TitleCell"
       ],
-      "declarations": "extern TitleCell g_render_cells[256];\nextern signed char g_264f8[];\nextern signed char g_264f0[4];\nextern unsigned char g_26508[0x70];\nextern unsigned char g_29590[0x400];\nvoid title_0c6d0(int);\nvoid title_041d0(void);\nint title_04b70(int, int);\n",
+      "declarations": "extern TitleCell g_render_cells[256];\nextern signed char g_264f8[];\nextern signed char g_264f0[4];\nextern unsigned char g_26508[0x70];\nextern unsigned char g_frame_decode_scratch_6e660[0x400];\nvoid title_0c6d0(int);\nvoid title_041d0(void);\nint title_04b70(int, int);\n",
       "context_edits": [
         {
           "before": "void title_047d0(int a, int v, int b);",
@@ -8473,15 +8441,15 @@
       "functions": [
         {
           "id": "eng1.shared_05660",
-          "provider": "dispatch_local_05660",
+          "provider": "title_046b0",
           "omit_source": "src/eng1/sprite_unit_03cd0.c",
-          "omit_function": "dispatch_local_05660"
+          "omit_function": "title_046b0"
         },
         {
           "id": "eng1.shared_056c0",
           "provider": "title_04710",
           "omit_source": "src/eng1/sprite_unit_03cd0.c",
-          "omit_function": "dispatch_local_056c0"
+          "omit_function": "title_04710"
         },
         {
           "id": "eng1.shared_05710",
@@ -8491,20 +8459,12 @@
         },
         {
           "id": "eng1.shared_05780",
-          "provider": "dispatch_local_05780",
+          "provider": "title_047d0",
           "omit_source": "src/eng1/sprite_unit_03cd0.c",
-          "omit_function": "dispatch_local_05780"
+          "omit_function": "title_047d0"
         }
       ],
       "code_bindings": {
-        "title_046b0": {
-          "provider": "dispatch_local_05660",
-          "rva": "0x5660"
-        },
-        "title_047d0": {
-          "provider": "dispatch_local_05780",
-          "rva": "0x5780"
-        },
         "title_04710": {
           "provider": "title_04710",
           "rva": "0x56c0"
@@ -8571,10 +8531,6 @@
         "title_0c330": {
           "provider": "title_0c330",
           "rva": "0x2c2d0"
-        },
-        "g_26110": {
-          "provider": "g_26110",
-          "rva": "0x5cee0"
         },
         "g_engine_interface": {
           "provider": "g_engine_interface",

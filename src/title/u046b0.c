@@ -13,7 +13,7 @@ extern unsigned char g_default_palette;
 unsigned char title_04710(char *p, int b, int c, int d);
 unsigned char title_046b0(unsigned short key, unsigned int f);
 void title_047d0(int a, int v, int b);
-struct TitleTabEntry *title_047a0(TitleObject *c);
+struct TitleTabEntry *release_actor_token(TitleObject *c);
 void title_0c890(void *p, int n);
 
 /* f_46b0 */
@@ -62,7 +62,7 @@ void title_04760(void)
 }
 
 /* f_47a0 (integrator) */
-struct TitleTabEntry *title_047a0(TitleObject *c)
+struct TitleTabEntry *release_actor_token(TitleObject *c)
 {
     struct TitleTabEntry *entry;
     if (c->unknown_01e != 0xff) {

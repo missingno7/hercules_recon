@@ -108,7 +108,7 @@ extern Eng3Game *g_title_object_normal_callbacks;
 extern Eng3Host *g_pool_alternate_dispatch;
 extern unsigned char g_engine_interface[];
 #define g_eng3_table_407b4 (*(short **)((char *)&g_engine_interface + 0x14))
-extern short g_eng3_mode_41cb4;
+extern short g_mode;
 extern unsigned char g_eng3_script_355b0[];
 extern unsigned char g_eng3_script_355d0[];
 extern unsigned int eng3_01010(unsigned int);
@@ -226,7 +226,7 @@ void eng3_12250(Actor *o)
         } else {
             g_focus->unknown_110 = o;
             g_focus->unknown_116 = 0x40;
-            if (g_eng3_mode_41cb4 != 5)
+            if (g_mode != 5)
                 eng3_19200();
         }
     }
@@ -383,7 +383,7 @@ void eng3_12820(Actor *o)
                     && d[1] > -b.max_y && d[1] < b.max_y) {
                     g_focus->unknown_110 = o;
                     g_focus->unknown_116 = 0x25;
-                    if (g_eng3_mode_41cb4 != 5)
+                    if (g_mode != 5)
                         eng3_19200();
                 }
             }
@@ -472,7 +472,7 @@ void eng3_12c40(Actor *o)
             && g_focus->x < o->x + 0x5e0000 && g_focus->x > o->x - 0x5e0000) {
             g_focus->unknown_116 = 0x2d;
             g_focus->unknown_110 = o;
-            if (g_eng3_mode_41cb4 != 5)
+            if (g_mode != 5)
                 eng3_19200();
             o->state = 2;
         }
@@ -481,7 +481,7 @@ void eng3_12c40(Actor *o)
             && g_focus->x < o->x + 0x5e0000 && g_focus->x > o->x - 0x5e0000) {
             g_focus->unknown_116 = 0x2d;
             g_focus->unknown_110 = o;
-            if (g_eng3_mode_41cb4 != 5)
+            if (g_mode != 5)
                 eng3_19200();
             o->state = 2;
         }
@@ -709,7 +709,7 @@ void eng3_133b0(Actor *o)
         if (o->profile == g_focus->profile && d[2] > -0x20 && d[2] < 0x20 && d[0] > -0x20 && d[0] < 0x20) {
             g_focus->unknown_116 = 0x22;
             g_focus->unknown_110 = o;
-            if (g_eng3_mode_41cb4 != 5)
+            if (g_mode != 5)
                 eng3_19200();
             play_sound(0xe0a7, o);
             o->state = 2;
@@ -1043,7 +1043,7 @@ void eng3_13ea0(Actor *o)
         } else {
             g_focus->unknown_116 = 0x40;
             g_focus->unknown_110 = o;
-            if (g_eng3_mode_41cb4 != 5)
+            if (g_mode != 5)
                 eng3_19200();
         }
     }

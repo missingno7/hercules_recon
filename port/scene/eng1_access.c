@@ -18,21 +18,21 @@ extern uint16_t g_actor_token_references[32][2];
 extern unsigned char *g_frame_owner_7348c,*g_frame_owner_72870;
 extern uint16_t g_frame_seed_words_4d818[32];
 extern uint32_t g_frame_global_70d24,g_frame_global_70cf8,g_2df40;
-extern uint32_t g_frame_global_73488;
+extern uint32_t g_73488;
 extern uint32_t g_frame_global_70cf4;
 extern unsigned char g_frame_global_70cfc;
-extern uint32_t g_frame_owner_list_73490;
+extern uint32_t g_frame_owner_list_state;
 extern unsigned long g_frame_actor_list_734f8;
 extern unsigned char *g_title_draw_buffer;
 extern long g_camera_x_70ca0,g_camera_y_70ca4;
-extern uint16_t g_frame_global_73480;
+extern uint16_t g_frame_global_state;
 extern int32_t g_260c0[8];
 extern unsigned char *g_header_pointer_70d50;
 extern uint32_t g_mesh_colors_6f4e8[512];
 extern int g_display_draw_flag;
 extern int g_6ffbc;
 /* 04CA0's window list/pending owners (same cells as TITLE 2DF60/29D94). */
-extern unsigned short g_frame_upload_coordinates_734a0[32];
+extern unsigned short g_game_frame_upload_coordinates_var[32];
 extern int g_29d94;
 typedef char eng1_scene_x86[sizeof(void *)==4 && sizeof(long)==4?1:-1];
 __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng1View *v)
@@ -43,7 +43,7 @@ __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng
     memset(v,0,sizeof(*v));v->version=SCENE_ENG1_ACCESS_VERSION;v->size=sizeof(*v);
     v->root=g_resource_root;v->meshes=g_header_pointer_70d34;v->uvs=g_header_pointer_70d30;
     v->object_topology=g_header_pointer_70d28;v->object_shapes=g_header_pointer_70d2c;v->object_uvs=g_header_pointer_70d30;
-    v->object_head=(const unsigned char *)(uintptr_t)g_frame_owner_list_73490;
+    v->object_head=(const unsigned char *)(uintptr_t)g_frame_owner_list_state;
     v->effect_head=(uintptr_t)g_frame_actor_list_734f8;
     /* 20670 truncates the decoded root WORD+0E to this owned count byte. */
     v->object_count=(unsigned char)g_header_byte_70ecd;
@@ -85,7 +85,7 @@ __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng
         memcpy(&flags,p+0x54,4);memcpy(&kind,p+0x2e,2);
         if(kind&&(flags&0x60000000u)&&(p[0x23]==5||(flags&8)))v->unsafe_submissions=1;
     }}
-    v->tilemap=g_header_pointer_70d44;v->backdrop.color=g_frame_global_70cf8;v->backdrop.clut=g_frame_global_73480;
+    v->tilemap=g_header_pointer_70d44;v->backdrop.color=g_frame_global_70cf8;v->backdrop.clut=g_frame_global_state;
     /* Compare the actual copied callback binding, including the verified
      * data bridge's source dispatch entry. Row1 binds42320, row11 binds2FA0;
      * this is callback identity, not a current-level-number assumption. */
@@ -101,7 +101,7 @@ __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng
         /* 36C40: SAR2 X; low-DWORD wrap before signed /5 Y. */
         v->backdrop.kind=4;v->backdrop.scroll_x=g_camera_x_70ca0>>2;v->backdrop.scroll_y=(int32_t)((uint32_t)g_camera_y_70ca4-0x250u)/5;
     }else if(g_frame_global_70d24 && g_frame_global_70d24==(uintptr_t)eng1_profile_rows_5df08[9].pointer_00c){
-        v->backdrop.kind=5;v->parallax_x=g_camera_x_70ca0;v->parallax_color=g_frame_global_73488;
+        v->backdrop.kind=5;v->parallax_x=g_camera_x_70ca0;v->parallax_color=g_73488;
     }else if(g_frame_global_70d24 && g_frame_global_70d24==(uintptr_t)eng1_profile_rows_5df08[6].pointer_00c){
         /* 1EFA0 owns two gated 1EFE0 screen sprites, not a2FF0 tile grid. */
         v->backdrop.kind=6;v->parallax_x=g_camera_x_70ca0;v->backdrop.color=g_frame_global_70cf4;
@@ -112,7 +112,7 @@ __declspec(dllexport) int __cdecl hercules_scene_producers_v1(uint32_t bytes,Sce
 {
     unsigned i;if(bytes!=sizeof(*v)||!v)return 0;memset(v,0,sizeof(*v));v->version=3;v->size=sizeof(*v);
     v->cells=&g_actor_link_rows[0][0];v->cell_order=(const signed char *)&g_eng1_grid_query_coefficient_prefix_5e0d0[22];
-    v->window_cells=g_frame_upload_coordinates_734a0;v->window_pending=(const uint32_t *)&g_29d94;
+    v->window_cells=g_game_frame_upload_coordinates_var;v->window_pending=(const uint32_t *)&g_29d94;
     v->palette=g_frame_owner_7348c;v->staging=g_frame_owner_72870;v->palette_owner=&g_frame_owner_7348c;v->staging_owner=&g_frame_owner_72870;
     v->resources=g_actor_resources;v->resource_count=81;
     for(i=0;i<32;i++)v->keys[i]=g_actor_token_references[i][1];

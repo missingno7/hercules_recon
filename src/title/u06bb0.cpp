@@ -708,7 +708,7 @@ void title_07510(TitleProc *self)
         if (g_2a01c < 0x80) {
             g_2a01c += 0x10;
         }
-        if (g_26110[1].state_10 != 3 && title_04d80(1, 0xf8) == 0) {
+        if (g_actor_resources[1].state_10 != 3 && title_04d80(1, 0xf8) == 0) {
             self->state_04 = 10;
             self->delay_08 = 1;
             return;
@@ -1178,7 +1178,7 @@ void title_085d0(void)
     g_state_2bff4 = 0;
     g_title_unknown_2bff8 = 0;
     for (i = 0; i < 18; i++)
-        g_actor_slot_states[i] = (unsigned char)g_26110[i].state_10;
+        g_actor_slot_states[i] = (unsigned char)g_actor_resources[i].state_10;
     for (i = g_title_alternate_low_start; i < g_title_object_alternate_high_start; i++) {
         reca = &g_2dfa0[i];
         t = reca->w2e;

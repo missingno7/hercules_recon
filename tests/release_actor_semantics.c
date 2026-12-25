@@ -41,7 +41,7 @@ typedef char sidecar_flags_offset[(unsigned long)&(((Sidecar *)0)->flags) == 0x0
 typedef char sidecar_word_offset[(unsigned long)&(((Sidecar *)0)->field_00e) == 0x0e ? 1 : -1];
 
 extern KindInfo g_kind_info[];
-extern signed char g_special_frame_index;
+extern signed char g_special_frame_index_value;
 extern void detach_child(Actor *);
 extern void detach_buffer(Actor *);
 extern void detach_attachment(Actor *);
@@ -51,8 +51,8 @@ extern int remove_actor(Actor *);
 int release_actor(Actor *p);
 
 KindInfo g_kind_info[65536];
-signed char g_special_frame_index;
-#define g_special_kind g_special_frame_index
+signed char g_special_frame_index_value;
+#define g_special_kind g_special_frame_index_value
 static unsigned checks, failures;
 static int calls, order[4], mutate;
 static Actor snapshots[4];

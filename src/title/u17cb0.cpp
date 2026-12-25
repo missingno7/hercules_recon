@@ -125,7 +125,7 @@ void *g_260f0[8] = {  /* handler table, NULL-terminated */
     (void *)title_18f80, (void *)title_18f80, (void *)title_19040, (void *)title_19120, (void *)title_18f80, (void *)title_190d0, (void *)title_19270, 0,
 };
 extern char g_29128[];
-TitleRecord g_26110[18] = {
+TitleRecord g_actor_resources[18] = {
     {g_29128, 0},
     {"M:\\language\\grafix\\chop\\title\\menu1", 257},
     {"M:\\language\\grafix\\chop\\title\\optns", 165},
@@ -211,7 +211,7 @@ void title_17cb0(TitleObj *obj)
     unsigned short *e;
 
     flags = obj->flags_054;
-    if (g_26110[obj->b_022].type_10 != 3) {
+    if (g_actor_resources[obj->b_022].type_10 != 3) {
         if (title_04d80(obj->b_022, obj->w_034) == 0) {
             return;
         }
@@ -264,7 +264,7 @@ void title_17cb0(TitleObj *obj)
                 title_19470((char *)&g_2dfa0->w_0c, (int *)span);
             }
             id = span->id_00c;
-            e = (unsigned short *)g_26110[g_2dfa0->b_022].table_0c + (short)(id * 2);
+            e = (unsigned short *)g_actor_resources[g_2dfa0->b_022].table_0c + (short)(id * 2);
             if (e[0] != 0) {
                 g_2dfa0->w_034 = id;
                 g_2dfa0->flags_054 = (obj->flags_054 & 0xffff0000) | span->flags_00e;
@@ -626,7 +626,7 @@ int title_18600(TitleObj *o, struct title_pos *pos)
 
     pos->y = 0;
     pos->x = 0;
-    if (o->w_034 > g_26110[o->b_022].count_04) {
+    if (o->w_034 > g_actor_resources[o->b_022].count_04) {
         return 0;
     }
     p = title_18680(o->b_022, o->w_034);
@@ -653,12 +653,12 @@ unsigned char *title_18680(int index, int key)
     if (key == 0) {
         return 0;
     }
-    if (g_26110[index].type_10 != 3) {
+    if (g_actor_resources[index].type_10 != 3) {
         if (title_04d80(index, key) == 0) {
             return 0;
         }
     }
-    rec = &g_26110[index];
+    rec = &g_actor_resources[index];
     entries = (int *)(rec->table_0c + rec->count_04 * 4 + 8);
     value = entries[(short)key];
     if (value == 0) {

@@ -140,7 +140,7 @@ def load_eng1_report(report_path=DEFAULT_BUILD_REPORT):
         raise ValueError("ENG1 entry/interface data symbols fall outside the linked image")
     observed_cells = {
         'g_resource_root': 4, 'g_root_count_70ed0': 1,
-        'g_special_frame_index': 1, 'g_active_row_70d01': 1,
+        'g_special_frame_index_value': 1, 'g_active_row_70d01': 1,
         'g_group_count_70ece': 1, 'g_group_flag_70ecf': 1,
         'g_title_frame_main_pool': 4, 'g_2df4c': 4,
         'g_2dfa0': 4, 'g_object_normal_capacity': 2,

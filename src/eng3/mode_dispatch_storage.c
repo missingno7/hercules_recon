@@ -5,4 +5,4 @@
  */
 typedef void (__cdecl *Eng3ModeDispatch)(void);
 typedef char eng3_mode_dispatch_pointer32[sizeof(Eng3ModeDispatch)==4?1:-1];
-Eng3ModeDispatch g_eng3_mode_handlers_41c80[11];
+Eng3ModeDispatch g_mode_handlers_var[11];

@@ -442,7 +442,7 @@ void dispatch_local_262a0(void)
 
 void eng1_call_26480(void)
 {
-    unsigned short group = g_special_frame_index;
+    unsigned short group = g_special_frame_index_value;
     long delta = g_camera_x_70ca0 - g_camera_center_x_70cdc;
     ForestRecord *record;
     int i;

@@ -7,7 +7,7 @@
 
 extern ActorResource g_actor_resources[];
 extern short g_control_threshold;
-extern unsigned long g_control_forwarded_value;
+extern unsigned long g_engine_paths;
 extern unsigned long g_control_global_71ec0;
 extern unsigned char g_control_argument_6eef8[];
 extern unsigned char g_control_argument_6eefc[];

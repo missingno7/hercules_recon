@@ -54,7 +54,7 @@ extern void __cdecl dispatch_local_03270(void *, void *);
 extern void __cdecl dispatch_local_15090(void);
 extern void __cdecl eng1_color_profile_5dc0(u32);
 extern void __cdecl dispatch_local_25620(void);
-extern void __cdecl dispatch_local_058b0(void);
+extern void __cdecl title_04870(void);
 extern void __cdecl dispatch_local_2f840(void);
 extern void __cdecl dispatch_local_2fb70(void);
 extern void __cdecl dispatch_local_2da90(void);
@@ -205,7 +205,7 @@ void __cdecl dispatch_local_1f320(void)
     dispatch_engine_2c980(g_dispatch_frame_base_71ec8 + 0x1504, 0, link_flag, 0x9e, 0);
 
     g_frame_global_73498 = 1;
-    dispatch_local_058b0();
+    title_04870();
 
     title_0c5b0(g_title_draw_buffer);
     title_0c5b0(g_title_draw_buffer);

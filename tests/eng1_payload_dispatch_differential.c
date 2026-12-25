@@ -37,7 +37,7 @@ extern LinkRow g_actor_link_rows[256];
 extern signed char g_actor_link_map[16];
 extern BYTE1 g_actor_group_sequence_5e138[112];
 void *g_frame_owner_72870;
-extern WORD1 g_frame_upload_coordinates_734a0[32];
+extern WORD1 g_game_frame_upload_coordinates_var[32];
 extern DWORD1 g_frame_upload_pending_6ee7c;
 extern DWORD1 g_frame_upload_cursor_6ee78;
 extern BYTE1 g_frame_decode_scratch_6e660[DECODE_SCRATCH_BYTES];
@@ -53,7 +53,7 @@ unsigned long g_frame_global_73498;
 unsigned char eng1_profile_rows_5df08[12UL * 28UL];
 unsigned char *g_dispatch_frame_base_71ec8;
 unsigned char *g_title_draw_buffer;
-unsigned char *g_header_pointer_70d38;
+unsigned char *g_engine_header_pointer_cell;
 signed char g_root_count_70ed1;
 
 typedef struct CallbackEvent {
@@ -281,7 +281,7 @@ static int run_case(HMODULE image, BYTE1 code, const BYTE1 *program,
     ((LinkRow *)native_rows)[4].live_mask = 0x000fU;
     ((LinkRow *)native_rows)[1].live_mask = 0x000fU;
     memcpy(g_actor_link_rows, native_rows, LINK_ROWS_BYTES);
-    memcpy(g_frame_upload_coordinates_734a0, native_coordinates,
+    memcpy(g_game_frame_upload_coordinates_var, native_coordinates,
            COORDINATE_BYTES);
     memset(&g_frame_upload_pending_6ee7c, 0,
            sizeof(g_frame_upload_pending_6ee7c));
@@ -321,7 +321,7 @@ static int run_case(HMODULE image, BYTE1 code, const BYTE1 *program,
     checks += compare_bytes("link rows", native_rows, g_actor_link_rows,
                             LINK_ROWS_BYTES);
     checks += compare_bytes("coordinates", native_coordinates,
-                            g_frame_upload_coordinates_734a0,
+                            g_game_frame_upload_coordinates_var,
                             COORDINATE_BYTES);
     checks += compare_bytes("pending", base + PENDING_RVA,
                             &g_frame_upload_pending_6ee7c,
@@ -397,7 +397,7 @@ static int run_flush_case(HMODULE image)
         ((WORD1 *)native_coordinates)[i] = (WORD1)i;
     }
     memcpy(g_actor_link_rows, native_rows, LINK_ROWS_BYTES);
-    memcpy(g_frame_upload_coordinates_734a0, native_coordinates,
+    memcpy(g_game_frame_upload_coordinates_var, native_coordinates,
            COORDINATE_BYTES);
     *(DWORD1 *)(base + PENDING_RVA) = 32UL;
     *(DWORD1 *)(base + CURSOR_RVA) = 0;
@@ -455,7 +455,7 @@ static int run_flush_case(HMODULE image)
     checks += native_spill == 0x1234U;
     checks += compare_bytes("flushed coordinate prefix",
                             native_coordinates,
-                            g_frame_upload_coordinates_734a0,
+                            g_game_frame_upload_coordinates_var,
                             COORDINATE_BYTES);
     checks += compare_bytes("flushed link rows", native_rows,
                             g_actor_link_rows, LINK_ROWS_BYTES);
@@ -530,7 +530,7 @@ static int run_actual_case(HMODULE image, const BYTE1 *input,
     ((LinkRow *)native_rows)[4].live_mask = 0x000fU;
     ((LinkRow *)native_rows)[1].live_mask = 0x000fU;
     memcpy(g_actor_link_rows, native_rows, LINK_ROWS_BYTES);
-    memcpy(g_frame_upload_coordinates_734a0, native_coordinates,
+    memcpy(g_game_frame_upload_coordinates_var, native_coordinates,
            COORDINATE_BYTES);
     g_frame_upload_pending_6ee7c = 0;
     g_frame_upload_cursor_6ee78 = 0;
@@ -559,7 +559,7 @@ static int run_actual_case(HMODULE image, const BYTE1 *input,
     checks += compare_bytes("actual link rows", native_rows,
                             g_actor_link_rows, LINK_ROWS_BYTES);
     checks += compare_bytes("actual coordinates", native_coordinates,
-                            g_frame_upload_coordinates_734a0,
+                            g_game_frame_upload_coordinates_var,
                             COORDINATE_BYTES);
     checks += compare_bytes("actual pending", base + PENDING_RVA,
                             &g_frame_upload_pending_6ee7c,
@@ -624,7 +624,7 @@ static int run_flush_chain_case(HMODULE image)
         ((WORD1 *)native_coordinates)[i] = (WORD1)i;
     }
     memcpy(g_actor_link_rows, native_rows, LINK_ROWS_BYTES);
-    memcpy(g_frame_upload_coordinates_734a0, native_coordinates,
+    memcpy(g_game_frame_upload_coordinates_var, native_coordinates,
            COORDINATE_BYTES);
     *(DWORD1 *)(base + PENDING_RVA) = 31UL;
     *(DWORD1 *)(base + CURSOR_RVA) = 0;
@@ -685,7 +685,7 @@ static int run_flush_chain_case(HMODULE image)
     checks += compare_bytes("chain-flush link rows", native_rows,
                             g_actor_link_rows, LINK_ROWS_BYTES);
     checks += compare_bytes("chain-flush coordinates", native_coordinates,
-                            g_frame_upload_coordinates_734a0,
+                            g_game_frame_upload_coordinates_var,
                             COORDINATE_BYTES);
     checks += compare_bytes("chain-flush pending", base + PENDING_RVA,
                             &g_frame_upload_pending_6ee7c,

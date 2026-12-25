@@ -122,16 +122,16 @@ typedef struct ClipRect {
 } ClipRect;
 
 extern EngInterface g_engine_interface;
-extern FxRow g_engine_fx_records[24];
+extern FxRow g_engine_fx_records_cur[24];
 #ifdef ENGINE3
-/* ENG3 evidence: g_26110 has 20-byte rows; residency_state is +16.
+/* ENG3 evidence: g_actor_resources has 20-byte rows; residency_state is +16.
  * This SlotState view has the same 20-byte stride and exposes that byte at +0.
  * Keep the original /DENGINE3 string symbols $SG525/$SG528/$SG529/$SG531
  * for data RVAs 0x35470/0x35478/0x35490/0x354ac (see review.json). */
-extern unsigned char g_26110[];
-#define g_slots_5cef0 ((SlotState *)(g_26110 + 16))
+extern unsigned char g_actor_resources[];
+#define g_slots_5cef0 ((SlotState *)(g_actor_resources + 16))
 /* 0x4144c: the frame pair of ENG3 (frame_buffer_setup_0a700.c). */
-#define g_dispatch_frame_base_71ec8 g_eng3_frame_4144c
+#define g_dispatch_frame_base_71ec8 g_dispatch_frame_base_71ec8
 #else
 /* The same residency_state view of ENG1's resource table at 0x5cee0. */
 extern unsigned char g_actor_resources[];
@@ -139,7 +139,7 @@ extern unsigned char g_actor_resources[];
 #endif
 extern char *g_demo_paths[8];
 extern CtxMasks g_demo_masks;
-extern char *g_control_forwarded_value; /* first native path cell at 0x4d968 */
+extern char *g_engine_paths; /* first native path cell at 0x4d968 */
 extern short g_frame_word_6ee84;
 extern int g_context_sequence_phase;
 extern int g_demo_index;
@@ -149,7 +149,7 @@ extern unsigned short *g_demo_words;
 extern Palette *g_title_draw_buffer;
 extern Palette *g_dispatch_frame_base_71ec8;
 #ifdef ENGINE3
-extern int g_eng3_vsync_gate_41444;
+extern int g_game_vsync_gate_word;
 #else
 extern unsigned long g_dispatch_callback_flag_71ec0;
 #endif
@@ -164,12 +164,12 @@ extern unsigned long g_setup_previous_mute_6ee98;
 extern FxRow g_fx_pending;
 extern long g_fx_channel_6eee0;
 extern long g_fx_x_721b8;
-extern long g_fx_target_left_721bc;
-extern long g_fx_target_right_721c0;
-extern long g_fx_y_721c4;
+extern long g_level_fx_target_left_value;
+extern long g_fx_target_right_state;
+extern long g_cur_fx_y_2;
 extern long g_fx_focus_721c8;
 extern long g_fx_square_left_721cc;
-extern long g_fx_square_right_721d0;
+extern long g_fx_square_right_now;
 
 int dbg_printf(const char *fmt, ...);
 int sprintf(char *buffer, const char *fmt, ...);
@@ -230,64 +230,64 @@ void fx_clear_all_8117(void);
 #define FX_PAN(r) \
     g_fx_x_721b8 = (r)->owner_30->x_0c - 160; \
     if (g_fx_x_721b8 > -20 && g_fx_x_721b8 < 20) { \
-        g_fx_target_right_721c0 = g_fx_target_left_721bc = 0; \
+        g_fx_target_right_state = g_level_fx_target_left_value = 0; \
     } else { \
         if (g_fx_x_721b8 > -20) \
-            g_fx_target_left_721bc = g_fx_x_721b8 * 2 - 40; \
+            g_level_fx_target_left_value = g_fx_x_721b8 * 2 - 40; \
         else \
-            g_fx_target_left_721bc = 0 - (g_fx_x_721b8 + 20); \
+            g_level_fx_target_left_value = 0 - (g_fx_x_721b8 + 20); \
         if (g_fx_x_721b8 > 20) \
-            g_fx_target_right_721c0 = g_fx_x_721b8 - 20; \
+            g_fx_target_right_state = g_fx_x_721b8 - 20; \
         else \
-            g_fx_target_right_721c0 = (0 - (g_fx_x_721b8 + 20)) * 2; \
+            g_fx_target_right_state = (0 - (g_fx_x_721b8 + 20)) * 2; \
     } \
-    if (g_fx_target_left_721bc < -640) \
-        g_fx_target_left_721bc = -640; \
-    else if (g_fx_target_left_721bc > 640) \
-        g_fx_target_left_721bc = 640; \
-    if (g_fx_target_right_721c0 < -640) \
-        g_fx_target_right_721c0 = -640; \
-    else if (g_fx_target_right_721c0 > 640) \
-        g_fx_target_right_721c0 = 640; \
-    g_fx_target_left_721bc = 127 - g_fx_target_left_721bc / 5; \
-    g_fx_target_right_721c0 = 127 - g_fx_target_right_721c0 / 5; \
-    if (g_fx_target_left_721bc < 0) \
-        g_fx_target_left_721bc = 0; \
-    if (g_fx_target_left_721bc > 127) \
-        g_fx_target_left_721bc = 127; \
-    if (g_fx_target_right_721c0 < 0) \
-        g_fx_target_right_721c0 = 0; \
-    if (g_fx_target_right_721c0 > 127) \
-        g_fx_target_right_721c0 = 127; \
-    g_fx_y_721c4 = (r)->owner_30->y_10 * 2 - 320; \
+    if (g_level_fx_target_left_value < -640) \
+        g_level_fx_target_left_value = -640; \
+    else if (g_level_fx_target_left_value > 640) \
+        g_level_fx_target_left_value = 640; \
+    if (g_fx_target_right_state < -640) \
+        g_fx_target_right_state = -640; \
+    else if (g_fx_target_right_state > 640) \
+        g_fx_target_right_state = 640; \
+    g_level_fx_target_left_value = 127 - g_level_fx_target_left_value / 5; \
+    g_fx_target_right_state = 127 - g_fx_target_right_state / 5; \
+    if (g_level_fx_target_left_value < 0) \
+        g_level_fx_target_left_value = 0; \
+    if (g_level_fx_target_left_value > 127) \
+        g_level_fx_target_left_value = 127; \
+    if (g_fx_target_right_state < 0) \
+        g_fx_target_right_state = 0; \
+    if (g_fx_target_right_state > 127) \
+        g_fx_target_right_state = 127; \
+    g_cur_fx_y_2 = (r)->owner_30->y_10 * 2 - 320; \
     if ((r)->flags_34 & 0x1000) \
-        g_fx_y_721c4 <<= 1; \
+        g_cur_fx_y_2 <<= 1; \
     if ((r)->flags_34 & 0x2000) \
-        g_fx_y_721c4 >>= 1; \
-    g_fx_focus_721c8 = 0x800 - g_fx_y_721c4; \
+        g_cur_fx_y_2 >>= 1; \
+    g_fx_focus_721c8 = 0x800 - g_cur_fx_y_2; \
     if (g_fx_focus_721c8 < 0) \
         g_fx_focus_721c8 = 0; \
     if (g_fx_focus_721c8 > 0x800) \
         g_fx_focus_721c8 = 0x800; \
-    g_fx_target_left_721bc = (g_fx_target_left_721bc * g_fx_focus_721c8) >> 11; \
-    g_fx_target_right_721c0 = (g_fx_target_right_721c0 * g_fx_focus_721c8) >> 11; \
+    g_level_fx_target_left_value = (g_level_fx_target_left_value * g_fx_focus_721c8) >> 11; \
+    g_fx_target_right_state = (g_fx_target_right_state * g_fx_focus_721c8) >> 11; \
     if ((r)->flags_34 & 0x4000) { \
-        (r)->pan_l_10 = g_fx_target_left_721bc; \
-        (r)->pan_r_14 = g_fx_target_right_721c0; \
+        (r)->pan_l_10 = g_level_fx_target_left_value; \
+        (r)->pan_r_14 = g_fx_target_right_state; \
     } else { \
-        (r)->pan_l_10 += (g_fx_target_left_721bc - (r)->pan_l_10) >> 1; \
-        (r)->pan_r_14 += (g_fx_target_right_721c0 - (r)->pan_r_14) >> 1; \
+        (r)->pan_l_10 += (g_level_fx_target_left_value - (r)->pan_l_10) >> 1; \
+        (r)->pan_r_14 += (g_fx_target_right_state - (r)->pan_r_14) >> 1; \
     } \
     if (CTX->mute_004) { \
         (r)->pan_l_10 = 0; \
         (r)->pan_r_14 = 0; \
     } \
     g_fx_square_left_721cc = (r)->scale_38 * (r)->pan_l_10; \
-    g_fx_square_right_721d0 = (r)->scale_38 * (r)->pan_r_14; \
+    g_fx_square_right_now = (r)->scale_38 * (r)->pan_r_14; \
     g_fx_square_left_721cc *= g_fx_square_left_721cc; \
-    g_fx_square_right_721d0 *= g_fx_square_right_721d0; \
+    g_fx_square_right_now *= g_fx_square_right_now; \
     (r)->vol_l_18 = g_fx_square_left_721cc / 0x4000; \
-    (r)->vol_r_1c = g_fx_square_right_721d0 / 0x4000; \
+    (r)->vol_r_1c = g_fx_square_right_now / 0x4000; \
     (r)->vol_l_18 = (r)->vol_l_18 * 129 / 128; \
     (r)->vol_r_1c = (r)->vol_r_1c * 129 / 128;
 
@@ -370,14 +370,14 @@ int game_state_60f9(void)
         slot = 3;
         resource_destroy(slot);
 #ifdef ENGINE3
-        g_26110[slot].residency_state = 6;
+        g_actor_resources[slot].residency_state = 6;
 #else
         g_slots_5cef0[slot].state_00 = 6;
 #endif
         slot = 1;
         resource_destroy(slot);
 #ifdef ENGINE3
-        g_26110[slot].residency_state = 6;
+        g_actor_resources[slot].residency_state = 6;
 #else
         g_slots_5cef0[slot].state_00 = 6;
 #endif
@@ -387,7 +387,7 @@ int game_state_60f9(void)
                 CTX->load_failed_0b4(0);
         }
         resource_reclaim(1);
-        title_0c280("", g_control_forwarded_value);
+        title_0c280("", g_engine_paths);
         CTX->unknown_005 = 1;
         CTX->blocked_0df = 1;
         CTX->mode_003 = 0;
@@ -411,7 +411,7 @@ int game_state_60f9(void)
         demo_title_646c();
         title_0c5c0();
         CTX->state_000 = 0xff;
-        title_0c3d0("", g_control_forwarded_value);
+        title_0c3d0("", g_engine_paths);
     case 33:
         if (CTX->mode_09c == 1) {
             title_0c2d0();
@@ -420,7 +420,7 @@ int game_state_60f9(void)
         }
         CTX->unknown_128 = 0;
 #ifdef ENGINE3
-        g_eng3_vsync_gate_41444 = 0;
+        g_game_vsync_gate_word = 0;
 #else
         g_dispatch_callback_flag_71ec0 = 0;
 #endif
@@ -455,7 +455,7 @@ int game_state_60f9(void)
         if (CTX->handle_0e4)
             title_0c270();
         else
-            title_0c3d0("", g_control_forwarded_value);
+            title_0c3d0("", g_engine_paths);
         while (1)
             title_0c480();
     }
@@ -480,7 +480,7 @@ int demo_title_646c(void)
     CTX->rgb_134[0] = g_title_draw_buffer->rgb_19[0];
     CTX->rgb_134[1] = g_title_draw_buffer->rgb_19[1];
     CTX->rgb_134[2] = g_title_draw_buffer->rgb_19[2];
-    if (title_0c280("", g_control_forwarded_value) == 0)
+    if (title_0c280("", g_engine_paths) == 0)
         return 0;
     CTX->tick_038 = 0;
     CTX->unknown_03c = g_dispatch_global_6ff88;
@@ -500,7 +500,7 @@ int demo_title_646c(void)
     if (CTX->handle_0e4)
         title_0c270();
     else
-        title_0c3d0("", g_control_forwarded_value);
+        title_0c3d0("", g_engine_paths);
 }
 
 /* 0x6613 */
@@ -510,8 +510,8 @@ int fx_count_6613(int id)
     int i;
 
     for (i = 0; i < 24; i++) {
-        if (g_engine_fx_records[i].active_3c != 0) {
-            if (g_engine_fx_records[i].id_08 == id) {
+        if (g_engine_fx_records_cur[i].active_3c != 0) {
+            if (g_engine_fx_records_cur[i].id_08 == id) {
                 count++;
             }
         }
@@ -535,31 +535,31 @@ void fx_update_666b(void)
         if (playing[i] != 0) {
             dispatch_engine_2ca70(i, &info);
             if (0) {
-                g_engine_fx_records[i].active_3c = 0;
+                g_engine_fx_records_cur[i].active_3c = 0;
             } else {
-                g_engine_fx_records[i].active_3c = 1;
-                if (g_engine_fx_records[i].owner_30 != 0) {
-                    if (g_engine_fx_records[i].flags_34 & 0x800) {
-                        if (g_engine_fx_records[i].count_0a > 1) {
-                            if (g_engine_fx_records[i].owner_30->guard_68 != 0) {
-                                if (g_engine_fx_records[i].owner_30->y_10 != 0) {
-                                    entry = &g_engine_fx_records[i];
+                g_engine_fx_records_cur[i].active_3c = 1;
+                if (g_engine_fx_records_cur[i].owner_30 != 0) {
+                    if (g_engine_fx_records_cur[i].flags_34 & 0x800) {
+                        if (g_engine_fx_records_cur[i].count_0a > 1) {
+                            if (g_engine_fx_records_cur[i].owner_30->guard_68 != 0) {
+                                if (g_engine_fx_records_cur[i].owner_30->y_10 != 0) {
+                                    entry = &g_engine_fx_records_cur[i];
                                     FX_PAN(entry)
                                     if (CTX->stereo_1b24 == 0) {
                                         dispatch_engine_2cbb0((short)i,
-                                                       (g_engine_fx_records[i].vol_l_18 + g_engine_fx_records[i].vol_r_1c) * CTX->volume_1b18 >> 8,
-                                                       (g_engine_fx_records[i].vol_r_1c + g_engine_fx_records[i].vol_l_18) * CTX->volume_1b18 >> 8);
+                                                       (g_engine_fx_records_cur[i].vol_l_18 + g_engine_fx_records_cur[i].vol_r_1c) * CTX->volume_1b18 >> 8,
+                                                       (g_engine_fx_records_cur[i].vol_r_1c + g_engine_fx_records_cur[i].vol_l_18) * CTX->volume_1b18 >> 8);
                                     } else {
                                         dispatch_engine_2cbb0((short)i,
-                                                       g_engine_fx_records[i].vol_l_18 * CTX->volume_1b18 >> 7,
-                                                       g_engine_fx_records[i].vol_r_1c * CTX->volume_1b18 >> 7);
+                                                       g_engine_fx_records_cur[i].vol_l_18 * CTX->volume_1b18 >> 7,
+                                                       g_engine_fx_records_cur[i].vol_r_1c * CTX->volume_1b18 >> 7);
                                     }
                                 } else if (CTX->mute_004) {
                                     dispatch_engine_2cbb0((short)i, 0, 0);
                                 }
                             }
                         } else {
-                            g_engine_fx_records[i].count_0a++;
+                            g_engine_fx_records_cur[i].count_0a++;
                         }
                     } else if (CTX->mute_004) {
                         dispatch_engine_2cbb0((short)i, 0, 0);
@@ -570,14 +570,14 @@ void fx_update_666b(void)
                     g_setup_restore_latch_6ee8c = 1;
                 } else {
                     if (g_setup_restore_latch_6ee8c == 1)
-                        dispatch_engine_2cbb0((short)i, (short)g_engine_fx_records[i].vol_l_18, (short)g_engine_fx_records[i].vol_r_1c);
+                        dispatch_engine_2cbb0((short)i, (short)g_engine_fx_records_cur[i].vol_l_18, (short)g_engine_fx_records_cur[i].vol_r_1c);
                     dispatch_engine_2cb00((short)i, &leftvol, &rightvol);
-                    g_engine_fx_records[i].vol_l_18 = leftvol;
-                    g_engine_fx_records[i].vol_r_1c = rightvol;
+                    g_engine_fx_records_cur[i].vol_l_18 = leftvol;
+                    g_engine_fx_records_cur[i].vol_r_1c = rightvol;
                 }
             }
         } else {
-            g_engine_fx_records[i].active_3c = 0;
+            g_engine_fx_records_cur[i].active_3c = 0;
         }
     }
     if (CTX->mute_004) {
@@ -640,38 +640,38 @@ void LinkedSoundFx_6da0(unsigned short id, FxOwner *owner)
                                     g_fx_pending.pan_r_14 * CTX->volume_1b18 >> 7);
         }
         if (g_fx_channel_6eee0 >= 0) {
-            g_engine_fx_records[g_fx_channel_6eee0].unknown_00 = g_fx_pending.unknown_00;
-            g_engine_fx_records[g_fx_channel_6eee0].unknown_04 = g_fx_pending.unknown_04;
-            g_engine_fx_records[g_fx_channel_6eee0].pan_l_10 = g_fx_pending.pan_l_10;
-            g_engine_fx_records[g_fx_channel_6eee0].pan_r_14 = g_fx_pending.pan_r_14;
-            g_engine_fx_records[g_fx_channel_6eee0].vol_l_18 = g_fx_pending.vol_l_18;
-            g_engine_fx_records[g_fx_channel_6eee0].vol_r_1c = g_fx_pending.vol_r_1c;
+            g_engine_fx_records_cur[g_fx_channel_6eee0].unknown_00 = g_fx_pending.unknown_00;
+            g_engine_fx_records_cur[g_fx_channel_6eee0].unknown_04 = g_fx_pending.unknown_04;
+            g_engine_fx_records_cur[g_fx_channel_6eee0].pan_l_10 = g_fx_pending.pan_l_10;
+            g_engine_fx_records_cur[g_fx_channel_6eee0].pan_r_14 = g_fx_pending.pan_r_14;
+            g_engine_fx_records_cur[g_fx_channel_6eee0].vol_l_18 = g_fx_pending.vol_l_18;
+            g_engine_fx_records_cur[g_fx_channel_6eee0].vol_r_1c = g_fx_pending.vol_r_1c;
         }
         id &= ~0x4000;
     } else if (id & 0x800) {
         g_fx_channel_6eee0 = dispatch_engine_2cb80((short)g_fx_bank_value_6ee90, (short)g_fx_sample_value_6ee94, 0, 0x3c, 0, 0, 0);
         if (g_fx_channel_6eee0 >= 0) {
-            g_engine_fx_records[g_fx_channel_6eee0].pan_r_14 = 0;
-            g_engine_fx_records[g_fx_channel_6eee0].pan_l_10 = 0;
+            g_engine_fx_records_cur[g_fx_channel_6eee0].pan_r_14 = 0;
+            g_engine_fx_records_cur[g_fx_channel_6eee0].pan_l_10 = 0;
         }
     } else {
         vol = CTX->volume_1b18 * 127 >> 7;
         g_fx_channel_6eee0 = dispatch_engine_2cb80((short)g_fx_bank_value_6ee90, (short)g_fx_sample_value_6ee94, 0, 0x3c, 0, (short)vol, (short)vol);
         if (g_fx_channel_6eee0 >= 0) {
-            g_engine_fx_records[g_fx_channel_6eee0].pan_r_14 = vol;
-            g_engine_fx_records[g_fx_channel_6eee0].pan_l_10 = vol;
+            g_engine_fx_records_cur[g_fx_channel_6eee0].pan_r_14 = vol;
+            g_engine_fx_records_cur[g_fx_channel_6eee0].pan_l_10 = vol;
         }
     }
     if (g_fx_channel_6eee0 >= 0) {
-        g_engine_fx_records[g_fx_channel_6eee0].base_l_20 = g_engine_fx_records[g_fx_channel_6eee0].pan_l_10;
-        g_engine_fx_records[g_fx_channel_6eee0].base_r_24 = g_engine_fx_records[g_fx_channel_6eee0].pan_r_14;
-        g_engine_fx_records[g_fx_channel_6eee0].bank_0c = (short)g_fx_bank_value_6ee90;
-        g_engine_fx_records[g_fx_channel_6eee0].sample_0e = (short)g_fx_sample_value_6ee94;
-        g_engine_fx_records[g_fx_channel_6eee0].owner_30 = owner;
-        g_engine_fx_records[g_fx_channel_6eee0].id_08 = (short)g_fx_effect_index_6ee88;
-        g_engine_fx_records[g_fx_channel_6eee0].flags_34 = id;
-        g_engine_fx_records[g_fx_channel_6eee0].count_0a = 0;
-        g_engine_fx_records[g_fx_channel_6eee0].scale_38 = CTX->sound_2f0[g_fx_effect_index_6ee88][2];
+        g_engine_fx_records_cur[g_fx_channel_6eee0].base_l_20 = g_engine_fx_records_cur[g_fx_channel_6eee0].pan_l_10;
+        g_engine_fx_records_cur[g_fx_channel_6eee0].base_r_24 = g_engine_fx_records_cur[g_fx_channel_6eee0].pan_r_14;
+        g_engine_fx_records_cur[g_fx_channel_6eee0].bank_0c = (short)g_fx_bank_value_6ee90;
+        g_engine_fx_records_cur[g_fx_channel_6eee0].sample_0e = (short)g_fx_sample_value_6ee94;
+        g_engine_fx_records_cur[g_fx_channel_6eee0].owner_30 = owner;
+        g_engine_fx_records_cur[g_fx_channel_6eee0].id_08 = (short)g_fx_effect_index_6ee88;
+        g_engine_fx_records_cur[g_fx_channel_6eee0].flags_34 = id;
+        g_engine_fx_records_cur[g_fx_channel_6eee0].count_0a = 0;
+        g_engine_fx_records_cur[g_fx_channel_6eee0].scale_38 = CTX->sound_2f0[g_fx_effect_index_6ee88][2];
         if (owner != 0)
             owner->linked_6c = 1;
     }
@@ -738,38 +738,38 @@ void LinkedSoundFxAt_75e3(unsigned short id, FxOwner *owner, FxOwner *source)
                                fx_rec.pan_r_14 * CTX->volume_1b18 >> 7);
         }
         if (play_channel >= 0) {
-            g_engine_fx_records[play_channel].unknown_00 = fx_rec.unknown_00;
-            g_engine_fx_records[play_channel].unknown_04 = fx_rec.unknown_04;
-            g_engine_fx_records[play_channel].pan_l_10 = fx_rec.pan_l_10;
-            g_engine_fx_records[play_channel].pan_r_14 = fx_rec.pan_r_14;
-            g_engine_fx_records[play_channel].vol_l_18 = fx_rec.vol_l_18;
-            g_engine_fx_records[play_channel].vol_r_1c = fx_rec.vol_r_1c;
+            g_engine_fx_records_cur[play_channel].unknown_00 = fx_rec.unknown_00;
+            g_engine_fx_records_cur[play_channel].unknown_04 = fx_rec.unknown_04;
+            g_engine_fx_records_cur[play_channel].pan_l_10 = fx_rec.pan_l_10;
+            g_engine_fx_records_cur[play_channel].pan_r_14 = fx_rec.pan_r_14;
+            g_engine_fx_records_cur[play_channel].vol_l_18 = fx_rec.vol_l_18;
+            g_engine_fx_records_cur[play_channel].vol_r_1c = fx_rec.vol_r_1c;
         }
         id &= ~0x4000;
     } else if (id & 0x800) {
         play_channel = dispatch_engine_2cb80((short)snd_bank, (short)snd_sample, 0, 0x3c, 0, 0, 0);
         if (play_channel >= 0) {
-            g_engine_fx_records[play_channel].pan_r_14 = 0;
-            g_engine_fx_records[play_channel].pan_l_10 = 0;
+            g_engine_fx_records_cur[play_channel].pan_r_14 = 0;
+            g_engine_fx_records_cur[play_channel].pan_l_10 = 0;
         }
     } else {
         def_volume = CTX->volume_1b18 * 127 >> 7;
         play_channel = dispatch_engine_2cb80((short)snd_bank, (short)snd_sample, 0, 0x3c, 0, (short)def_volume, (short)def_volume);
         if (play_channel >= 0) {
-            g_engine_fx_records[play_channel].pan_r_14 = def_volume;
-            g_engine_fx_records[play_channel].pan_l_10 = def_volume;
+            g_engine_fx_records_cur[play_channel].pan_r_14 = def_volume;
+            g_engine_fx_records_cur[play_channel].pan_l_10 = def_volume;
         }
     }
     if (play_channel >= 0) {
-        g_engine_fx_records[play_channel].base_l_20 = g_engine_fx_records[play_channel].pan_l_10;
-        g_engine_fx_records[play_channel].base_r_24 = g_engine_fx_records[play_channel].pan_r_14;
-        g_engine_fx_records[play_channel].bank_0c = (short)snd_bank;
-        g_engine_fx_records[play_channel].sample_0e = (short)snd_sample;
-        g_engine_fx_records[play_channel].owner_30 = owner;
-        g_engine_fx_records[play_channel].id_08 = (short)fxid;
-        g_engine_fx_records[play_channel].flags_34 = id;
-        g_engine_fx_records[play_channel].count_0a = 0;
-        g_engine_fx_records[play_channel].scale_38 = CTX->sound_2f0[fxid][2];
+        g_engine_fx_records_cur[play_channel].base_l_20 = g_engine_fx_records_cur[play_channel].pan_l_10;
+        g_engine_fx_records_cur[play_channel].base_r_24 = g_engine_fx_records_cur[play_channel].pan_r_14;
+        g_engine_fx_records_cur[play_channel].bank_0c = (short)snd_bank;
+        g_engine_fx_records_cur[play_channel].sample_0e = (short)snd_sample;
+        g_engine_fx_records_cur[play_channel].owner_30 = owner;
+        g_engine_fx_records_cur[play_channel].id_08 = (short)fxid;
+        g_engine_fx_records_cur[play_channel].flags_34 = id;
+        g_engine_fx_records_cur[play_channel].count_0a = 0;
+        g_engine_fx_records_cur[play_channel].scale_38 = CTX->sound_2f0[fxid][2];
         if (owner != 0)
             owner->linked_6c = 1;
     }
@@ -787,10 +787,10 @@ void RemoveFxLinksKeep_7cde(int arg)
     title_0c6f0();
     dbg_printf("\n RemoveFxLinks(0x%x)", arg);
     for (i = 0; i < 24; i++) {
-        if (g_engine_fx_records[i].owner_30 == (FxOwner *)arg) {
-            if ((g_engine_fx_records[i].flags_34 & 0x8000) == 0)
+        if (g_engine_fx_records_cur[i].owner_30 == (FxOwner *)arg) {
+            if ((g_engine_fx_records_cur[i].flags_34 & 0x8000) == 0)
                 dispatch_engine_2cb70((short)i);
-            g_engine_fx_records[i].owner_30 = 0;
+            g_engine_fx_records_cur[i].owner_30 = 0;
         }
     }
     title_0c700();
@@ -809,20 +809,20 @@ void RemoveFxIdLinksKeep_7d67(unsigned short id, FxOwner *owner)
     dbg_printf("\n RemoveFxIdLinks(%d,0x%x)", id & ~0xf800, owner);
     if (owner == 0) {
         for (i = 0; i < 24; i++) {
-            if (snd_bank == g_engine_fx_records[i].bank_0c && snd_sample == g_engine_fx_records[i].sample_0e) {
-                if ((g_engine_fx_records[i].flags_34 & 0x8000) == 0)
+            if (snd_bank == g_engine_fx_records_cur[i].bank_0c && snd_sample == g_engine_fx_records_cur[i].sample_0e) {
+                if ((g_engine_fx_records_cur[i].flags_34 & 0x8000) == 0)
                     dispatch_engine_2cb70((short)i);
-                if (g_engine_fx_records[i].owner_30 != 0)
-                    g_engine_fx_records[i].owner_30 = 0;
+                if (g_engine_fx_records_cur[i].owner_30 != 0)
+                    g_engine_fx_records_cur[i].owner_30 = 0;
             }
         }
     } else {
         for (i = 0; i < 24; i++) {
-            if (owner == g_engine_fx_records[i].owner_30 && snd_bank == g_engine_fx_records[i].bank_0c && snd_sample == g_engine_fx_records[i].sample_0e) {
-                if ((g_engine_fx_records[i].flags_34 & 0x8000) == 0)
+            if (owner == g_engine_fx_records_cur[i].owner_30 && snd_bank == g_engine_fx_records_cur[i].bank_0c && snd_sample == g_engine_fx_records_cur[i].sample_0e) {
+                if ((g_engine_fx_records_cur[i].flags_34 & 0x8000) == 0)
                     dispatch_engine_2cb70((short)i);
-                if (g_engine_fx_records[i].owner_30 != 0)
-                    g_engine_fx_records[i].owner_30 = 0;
+                if (g_engine_fx_records_cur[i].owner_30 != 0)
+                    g_engine_fx_records_cur[i].owner_30 = 0;
             }
         }
     }
@@ -839,11 +839,11 @@ void RemoveFxLinks_7ef6(int arg)
     title_0c6f0();
     dbg_printf("\n RemoveFxLinks(0x%x)", arg);
     for (i = 0; i < 24; i++) {
-        if (g_engine_fx_records[i].owner_30 == (FxOwner *)arg) {
+        if (g_engine_fx_records_cur[i].owner_30 == (FxOwner *)arg) {
             dispatch_engine_2cb70((short)i);
-            if (g_engine_fx_records[i].owner_30 != 0) {
-                g_engine_fx_records[i].owner_30->linked_6c = 0;
-                g_engine_fx_records[i].owner_30 = 0;
+            if (g_engine_fx_records_cur[i].owner_30 != 0) {
+                g_engine_fx_records_cur[i].owner_30->linked_6c = 0;
+                g_engine_fx_records_cur[i].owner_30 = 0;
             }
         }
     }
@@ -863,21 +863,21 @@ void RemoveFxIdLinks_7f8e(unsigned short id, FxOwner *owner)
     dbg_printf("\n RemoveFxIdLinks(%d,0x%x)", id & ~0xf800, owner);
     if (owner == 0) {
         for (i = 0; i < 24; i++) {
-            if (snd_bank == g_engine_fx_records[i].bank_0c && snd_sample == g_engine_fx_records[i].sample_0e) {
+            if (snd_bank == g_engine_fx_records_cur[i].bank_0c && snd_sample == g_engine_fx_records_cur[i].sample_0e) {
                 dispatch_engine_2cb70((short)i);
-                if (g_engine_fx_records[i].owner_30 != 0) {
-                    g_engine_fx_records[i].owner_30->linked_6c = 0;
-                    g_engine_fx_records[i].owner_30 = 0;
+                if (g_engine_fx_records_cur[i].owner_30 != 0) {
+                    g_engine_fx_records_cur[i].owner_30->linked_6c = 0;
+                    g_engine_fx_records_cur[i].owner_30 = 0;
                 }
             }
         }
     } else {
         for (i = 0; i < 24; i++) {
-            if (owner == g_engine_fx_records[i].owner_30 && snd_bank == g_engine_fx_records[i].bank_0c && snd_sample == g_engine_fx_records[i].sample_0e) {
+            if (owner == g_engine_fx_records_cur[i].owner_30 && snd_bank == g_engine_fx_records_cur[i].bank_0c && snd_sample == g_engine_fx_records_cur[i].sample_0e) {
                 dispatch_engine_2cb70((short)i);
-                if (g_engine_fx_records[i].owner_30 != 0) {
-                    g_engine_fx_records[i].owner_30->linked_6c = 0;
-                    g_engine_fx_records[i].owner_30 = 0;
+                if (g_engine_fx_records_cur[i].owner_30 != 0) {
+                    g_engine_fx_records_cur[i].owner_30->linked_6c = 0;
+                    g_engine_fx_records_cur[i].owner_30 = 0;
                 }
             }
         }
@@ -893,11 +893,11 @@ void fx_clear_all_8117(void)
     title_0c6f0();
     dbg_printf("\n ClearAllSoundFx()");
     for (i = 0; i < 24; i++) {
-        if (g_engine_fx_records[i].active_3c != 0) {
+        if (g_engine_fx_records_cur[i].active_3c != 0) {
             dispatch_engine_2cb70((short)i);
-            g_engine_fx_records[i].bank_0c = 0xff;
-            g_engine_fx_records[i].sample_0e = 0;
-            g_engine_fx_records[i].owner_30 = 0;
+            g_engine_fx_records_cur[i].bank_0c = 0xff;
+            g_engine_fx_records_cur[i].sample_0e = 0;
+            g_engine_fx_records_cur[i].owner_30 = 0;
         }
     }
     title_0c700();
@@ -917,11 +917,11 @@ void fx_clear_except_819a(unsigned short id)
     snd_sample = CTX->sound_2f0[fxid][1];
     dbg_printf("\n ClearAllSoundFx_Excpt(%d)", id & ~0xf800);
     for (i = 0; i < 24; i++) {
-        if (snd_bank != g_engine_fx_records[i].bank_0c || snd_sample != g_engine_fx_records[i].sample_0e) {
+        if (snd_bank != g_engine_fx_records_cur[i].bank_0c || snd_sample != g_engine_fx_records_cur[i].sample_0e) {
             dispatch_engine_2cb70((short)i);
-            g_engine_fx_records[i].bank_0c = 0xff;
-            g_engine_fx_records[i].sample_0e = 0;
-            g_engine_fx_records[i].owner_30 = 0;
+            g_engine_fx_records_cur[i].bank_0c = 0xff;
+            g_engine_fx_records_cur[i].sample_0e = 0;
+            g_engine_fx_records_cur[i].owner_30 = 0;
         }
     }
     title_0c700();
@@ -954,8 +954,8 @@ void fx_init_82b7(int a)
     else
         title_0c550(0);
     for (i = 0; i < 24; i++) {
-        g_engine_fx_records[i].bank_0c = 0xff;
-        g_engine_fx_records[i].owner_30 = 0;
+        g_engine_fx_records_cur[i].bank_0c = 0xff;
+        g_engine_fx_records_cur[i].owner_30 = 0;
     }
 }
 

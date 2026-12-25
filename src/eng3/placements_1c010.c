@@ -32,8 +32,8 @@ struct Eng3Layer {
 };
 extern SpatialType *g_actor_spatial_types;
 extern KindInfo g_kind_info[];
-extern ProfileOffset g_eng3_offsets_40c40[];
-extern unsigned short g_eng3_40bc6;
+extern ProfileOffset g_offsets_var[];
+extern unsigned short g_engine_engine_eng3_word;
 extern Eng3Map g_eng3_map_40650;
 /* The allocator takes the address of the owner slot as an integer here: with a pointer parameter VC5
    shares that address with the earlier store to the slot, which the original does not (0x1c059,
@@ -51,9 +51,9 @@ void eng3_1c010(void)
     SpatialType *type;
     if (!types)
         return;
-    if (!g_eng3_40bc6) {
-        g_eng3_40bc6 = g_eng3_map_40650.layer_count_186;
-        for (group = 0; group < g_eng3_40bc6; group++) {
+    if (!g_engine_engine_eng3_word) {
+        g_engine_engine_eng3_word = g_eng3_map_40650.layer_count_186;
+        for (group = 0; group < g_engine_engine_eng3_word; group++) {
             g_kind_info[group].owner = 0;
             count4 = count2 = 0;
             g_kind_info[group].unknown = g_eng3_map_40650.layers_74[group].count;
@@ -81,12 +81,12 @@ void eng3_1c010(void)
                     }
                 }
             }
-            g_eng3_offsets_40c40[group].dx = count4;
-            g_eng3_offsets_40c40[group].dy = count2;
+            g_offsets_var[group].dx = count4;
+            g_offsets_var[group].dy = count2;
         }
         return;
     }
-    for (group = 0; group < g_eng3_40bc6; group++) {
+    for (group = 0; group < g_engine_engine_eng3_word; group++) {
         if (!g_kind_info[group].owner)
             continue;
         record = (ForestRecord *)g_kind_info[group].owner + 1;

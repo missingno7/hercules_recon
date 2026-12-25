@@ -3,5 +3,5 @@
  * (src/eng3/handlers_16240.cpp): one word and one byte-map pointer, both accessed whole.
  * This file is their single data-only definition; names keep the provisional labels.
  */
-short g_eng3_40b92;
-unsigned char *g_eng3_map_40790;
+short g_engine_eng3_var;
+unsigned char *g_map_cur;

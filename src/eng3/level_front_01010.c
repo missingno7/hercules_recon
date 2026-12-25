@@ -224,8 +224,8 @@ typedef void (*ActorCallback)(DispatchActor *context, DispatchActor *actor);
 
 /* Slot zero is the signed count; later 32-bit words hold actor pointers.
    The producer at ENG3 RVA 0x1b9f0 increments the count before storing a slot. */
-extern long g_actor_vector_primary[];
-extern long g_actor_vector_secondary[];
+extern long g_actor_vector_primary_now_now[];
+extern long g_game_actor_vector_secondary_word[];
 extern ActorCallback g_actor_callbacks[];
 
 #define DEFINE_DISPATCH(function_name, vector_name)                         \
@@ -245,8 +245,8 @@ extern ActorCallback g_actor_callbacks[];
         }                                                                 \
     }
 
-DEFINE_DISPATCH(dispatch_primary, g_actor_vector_primary)
-DEFINE_DISPATCH(dispatch_secondary, g_actor_vector_secondary)
+DEFINE_DISPATCH(dispatch_primary, g_actor_vector_primary_now_now)
+DEFINE_DISPATCH(dispatch_secondary, g_game_actor_vector_secondary_word)
 
 void vec_diff_fixed_1420(const int *a, const int *b, short *out)
 {
