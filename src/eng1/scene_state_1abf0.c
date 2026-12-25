@@ -58,7 +58,7 @@ extern long g_scene_cell_6f450;        /* ENG1 RVA 0x6f450 */
 extern long g_scene_cell_6f454;        /* ENG1 RVA 0x6f454 */
 extern long g_scene_cell_6efb8;        /* ENG1 RVA 0x6efb8 */
 extern SceneActor *g_scene_actor_6efbc; /* ENG1 RVA 0x6efbc */
-extern long g_scene_cell_6ffbc;        /* ENG1 RVA 0x6ffbc */
+extern long g_2acf4;        /* ENG1 RVA 0x6ffbc */
 extern long g_scene_cell_6f180;        /* ENG1 RVA 0x6f180 */
 extern void *g_scene_state_data_6f3f4; /* ENG1 RVA 0x6f3f4 */
 
@@ -111,7 +111,7 @@ void __cdecl eng1_native_code_target_001ac10(void)
     g_scene_cell_6f3f8 = 0;
     g_scene_cell_6efb8 = 8;
     g_scene_cell_6f3d4 = 0;
-    g_scene_cell_6ffbc = 0;
+    g_2acf4 = 0;
     g_camera_center_y_70ce0 = 0xa0;
     g_camera_adjust_y_70d04 = (short)0xffa0U;
     g_camera_adjust_x_70d02 = 0x20;

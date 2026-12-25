@@ -1,10 +1,10 @@
 #include <stdio.h>
 #include <string.h>
-#include "../src/eng1/resource_metadata.c"
+#include "resource_metadata_view.h"
 
 typedef char fixture_pointer_is_32[(sizeof(void *) == 4) ? 1 : -1];
 
-ActorResource g_actor_resources[81];
+ActorResource g_26110[81];
 
 #define BLOB_SIZE 0x80000
 #define BUFFER_OFFSET 0x22000
@@ -16,7 +16,7 @@ static int helper_metadata_index;
 static int checks;
 static int failures;
 
-int ensure_actor_resource_ready(unsigned long resource_id, int metadata_index)
+int title_04d80(unsigned long resource_id, int metadata_index)
 {
     ++helper_calls;
     helper_resource_id = resource_id;
@@ -44,7 +44,7 @@ static short signed_low_word(int value)
 static unsigned long *descriptor_cell(unsigned long resource_id, int metadata_index)
 {
     unsigned char *buffer = blob + BUFFER_OFFSET;
-    unsigned char *basis = buffer + (unsigned long)g_actor_resources[resource_id].entry_count * 4UL + 8UL;
+    unsigned char *basis = buffer + (unsigned long)g_26110[resource_id].entry_count * 4UL + 8UL;
     short index = signed_low_word(metadata_index);
     return (unsigned long *)(basis + index * 4);
 }
@@ -64,11 +64,11 @@ static void *expected_result(unsigned long resource_id, int metadata_index, int 
 
     if (metadata_index == 0)
         return 0;
-    if (g_actor_resources[resource_id].residency_state != 3 && !ready_result)
+    if (g_26110[resource_id].residency_state != 3 && !ready_result)
         return 0;
 
     buffer = blob + BUFFER_OFFSET;
-    basis = buffer + (unsigned long)g_actor_resources[resource_id].entry_count * 4UL + 8UL;
+    basis = buffer + (unsigned long)g_26110[resource_id].entry_count * 4UL + 8UL;
     low_index = (unsigned short)metadata_index;
     memcpy(&signed_index, &low_index, sizeof(signed_index));
     cell = basis + (long)signed_index * 4L;
@@ -95,14 +95,14 @@ static void run_case(const char *label, unsigned long resource_id,
     int expected_calls;
 
     memset(blob, 0, sizeof(blob));
-    memset(g_actor_resources, 0, sizeof(g_actor_resources));
+    memset(g_26110, 0, sizeof(g_26110));
     helper_result = ready_result;
     helper_calls = 0;
     helper_resource_id = 0xffffffffUL;
     helper_metadata_index = 0x12345678;
-    g_actor_resources[resource_id].references = (ActorReference *)buffer;
-    g_actor_resources[resource_id].entry_count = entry_count;
-    g_actor_resources[resource_id].residency_state = state;
+    g_26110[resource_id].references = (ActorReference *)buffer;
+    g_26110[resource_id].entry_count = entry_count;
+    g_26110[resource_id].residency_state = state;
     basis = buffer + (unsigned long)entry_count * 4UL + 8UL;
     if (metadata_index != 0)
         *descriptor_cell(resource_id, metadata_index) = descriptor_bits;

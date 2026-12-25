@@ -143,7 +143,7 @@ typedef struct Slot {
 } Slot;
 typedef struct Placement { long x,y,z,ax,ay,az,ox,oy,oz,bend,unused0,unused1,unused2,follow,unused3,unused4,min_x,max_x,ex,ey,ez; } Placement;
 typedef struct Flash { NStype *actor; long x,y,z,ax,ay,az,index,state,timer; } Flash;
-extern long g_6f3ec,g_scene_cell_6f44c,g_scene_cell_6efb8,g_scene_cell_6f3f8,g_scene_cell_6f444,g_scene_cell_6f448,g_scene_cell_6f454,g_6f468,g_scene_cell_6f3e4,g_6f480,g_5602c,g_56030,g_6f3e8,g_6f440,eng1_sim_state_72110,g_56040,g_6f460,g_6f464,g_boss_threshold_72184,g_eng1_color_transition_timer_71ecc,g_6f3d8,g_scene_cell_6ffbc,g_scene_cell_6f3d4,g_6f380;
+extern long g_6f3ec,g_scene_cell_6f44c,g_scene_cell_6efb8,g_scene_cell_6f3f8,g_scene_cell_6f444,g_scene_cell_6f448,g_scene_cell_6f454,g_6f468,g_scene_cell_6f3e4,g_6f480,g_5602c,g_56030,g_6f3e8,g_6f440,eng1_sim_state_72110,g_56040,g_6f460,g_6f464,g_boss_threshold_72184,g_eng1_color_transition_timer_71ecc,g_6f3d8,g_2acf4,g_scene_cell_6f3d4,g_6f380;
 extern unsigned long g_6f46c,g_6f470;
 extern long *g_scene_current_palette_6f3c8,*g_scene_palette_6f3cc;
 extern NStype *g_title_frame_main_pool,*g_6f3f4,*g_6f474,*g_6f478,*g_frame_global_734f4,*g_6f47c;
@@ -154,7 +154,7 @@ extern Flash g_57b18[];
 extern long g_57778[][10],g_56398[][3],g_562d8[][3],g_56338[][3],g_578b8[][16],g_57ab8[],g_57ae8[];
 extern short g_562b8[],g_55c28[],g_243e0[];
 extern short *g_57498[];
-extern Vec3s g_70840[];
+extern Vec3s g_2b720[];
 extern Eng1SpawnRecord g_eng1_spawn_records_0563f8[11];
 extern unsigned short g_native_word_72168,g_object_normal_capacity;
 extern short g_pipeline_word_71740[],g_pipeline_word_71720[],g_pipeline_word_71ca0[];
@@ -210,8 +210,8 @@ void eng1_native_code_target_001b370(NStype *p,NStype *q)
   else{x0=g_title_frame_main_pool->Vec.x+box.x;x1=x0+box.w;}
   y0=g_title_frame_main_pool->Vec.y+box.y;y1=y0+box.h;
   t=p->Container;
-  a=g_70840[t].x;b=g_70840[t+1].x;c=g_70840[t+2].x;
-  d=g_70840[t].y;e=g_70840[t+1].y;f=g_70840[t+2].y;
+  a=g_2b720[t].x;b=g_2b720[t+1].x;c=g_2b720[t+2].x;
+  d=g_2b720[t].y;e=g_2b720[t+1].y;f=g_2b720[t+2].y;
   if(a>b){t=a;a=b;b=t;}if(a>c){t=a;a=c;c=t;}if(b>c)c=b;
   if(d>e){t=d;d=e;e=t;}if(d>f){t=d;d=f;f=t;}if(e>f)f=e;
   if(((((x0>=a&&x0<=c)||(x1>=a&&x1<=c)) && ((y0>=d&&y0<=f)||(y1>=d&&y1<=f)))) ||
@@ -223,7 +223,7 @@ void eng1_native_code_target_001b370(NStype *p,NStype *q)
  else{x0=g_title_frame_main_pool->Vec.x+box.x;x1=x0+box.w;}
  y0=g_title_frame_main_pool->Vec.y+box.y;y1=y0+box.h;
  t=p->Container;
- a=g_70840[t].x;d=g_70840[t].y;
+ a=g_2b720[t].x;d=g_2b720[t].y;
  c=a+12;a-=12;f=d+12;d-=12;
  if(!((((x0>=a&&x0<=c)||(x1>=a&&x1<=c)) && ((y0>=d&&y0<=f)||(y1>=d&&y1<=f))) ||
       (((a>=x0&&a<=x1)||(c>=x0&&c<=x1)) && ((d>=y0&&d<=y1)||(f>=y0&&f<=y1)))))return;
@@ -586,7 +586,7 @@ void eng1_native_code_target_001d780(NStype *p)
   p->Zmove+=80;
   if(--p->Aux3Index==1){
    if(g_6f188[p->Aux2Index].effect){p->Aux3Index=2;return;}
-   if(!g_scene_cell_6f3e4){g_scene_cell_6f3e4=1;g_6f3d8=5;g_scene_cell_6ffbc=1;
+   if(!g_scene_cell_6f3e4){g_scene_cell_6f3e4=1;g_6f3d8=5;g_2acf4=1;
     for(i=0;i<3;i++){
      if(g_scene_cell_6f44c==1){q=spawn_normal(g_574d8[g_57b18[i].index].x,g_574d8[g_57b18[i].index].y,g_574d8[g_57b18[i].index].z,0x30);g_57b18[i].actor=q;if(q)g_title_object_normal_callbacks[0x240/4](q);g_57b18[i].state=0;
       g_57b18[i].actor->Xpos=g_57b18[i].x;g_57b18[i].actor->Ypos=g_57b18[i].y;g_57b18[i].actor->Zpos=g_57b18[i].z;g_57b18[i].actor->Angle.x=(short)g_57b18[i].ax;g_57b18[i].actor->Angle.y=(short)g_57b18[i].ay;g_57b18[i].actor->Angle.z=(short)g_57b18[i].az;g_57b18[i].actor->Scale=64;

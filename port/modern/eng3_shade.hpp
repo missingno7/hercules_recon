@@ -24,7 +24,7 @@ namespace modern::eng3_shade {
 inline int32_t mul(int32_t a,int32_t b){return int32_t(uint32_t(a)*uint32_t(b));}
 inline int16_t w16(int32_t x){return int16_t(uint16_t(uint32_t(x)));}
 struct Native {int16_t row2[3];int32_t tz;};
-// HERCULES BB00 row 2 for angles (r0,r1,r2), then BC30 by g_eng3_scale_39518 (0x2000).
+// HERCULES BB00 row 2 for angles (r0,r1,r2), then BC30 by g_mesh_scale_5ceb0 (0x2000).
 inline void bb00_row2(const int16_t *T,int r0,int r1,int r2,int16_t out[3]){
     int32_t s0=T[r0&0xfff],c0=T[(r0-0x400)&0xfff],s1=T[r1&0xfff],c1=T[(r1-0x400)&0xfff],s2=T[r2&0xfff],c2=T[(r2-0x400)&0xfff];
     int16_t t2=w16((c0*s1)>>12);

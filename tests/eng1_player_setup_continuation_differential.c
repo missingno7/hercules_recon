@@ -114,7 +114,7 @@ u32 __cdecl dispatch_local_30010(long x, long y, long z, unsigned short flags)
         g_title_frame_main_pool = query_actor_replacement;
     return 0;
 }
-void *__cdecl spawn_at_group_300c0(long x, long y, long z, unsigned short operand, long zero)
+void *__cdecl title_17ad0(long x, long y, long z, unsigned short operand, long zero)
 { (void)x; (void)y; (void)z; (void)operand; (void)zero;
   unexpected_fixture_service("0x300c0 actor operation"); return 0; }
 void __cdecl spawn_actor_with_owner(void *p, long x, long y, long z, unsigned short operand)

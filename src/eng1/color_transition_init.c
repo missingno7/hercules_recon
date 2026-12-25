@@ -136,10 +136,10 @@ void eng1_native_code_target_01ed30(ColorEffect *p)
 extern long g_camera_x_70ca0;
 extern unsigned long g_frame_global_70cf4;
 extern unsigned short g_frame_global_73480;
-extern unsigned char *g_frame_global_73484;
-extern unsigned char *g_dispatch_frame_current_71ec4;
+extern unsigned char *g_2df40;
+extern unsigned char *g_title_draw_buffer;
 extern ColorEffect *g_2dfa0;
-extern int eng1_32300(ColorEffect *);
+extern int title_196c0(ColorEffect *);
 extern void title_0c810(short *);
 void eng1_native_code_target_001efe0(long);
 
@@ -148,9 +148,9 @@ void eng1_frame_target_01efa0(void)
     unsigned char *frame;
     eng1_native_code_target_001efe0(0xb80);
     eng1_native_code_target_001efe0(0x580);
-    frame = g_dispatch_frame_current_71ec4;
+    frame = g_title_draw_buffer;
     *(unsigned long *)(void *)(frame + 0x70) = *(unsigned long *)(void *)(frame + 0x8c);
-    frame = g_dispatch_frame_current_71ec4;
+    frame = g_title_draw_buffer;
     *(unsigned long *)(void *)(frame + 0x8c) = (unsigned long)(frame + 0x70);
 }
 
@@ -164,9 +164,9 @@ void eng1_native_code_target_001efe0(long x)
     g_2dfa0->x = (long)((unsigned long)x << 16);
     g_2dfa0->y = 0x3000000;
     g_2dfa0->z = 0;
-    eng1_32300(g_2dfa0);
+    title_196c0(g_2dfa0);
     title_0c810(xy);
-    packet = g_frame_global_73484;
+    packet = g_2df40;
     *(short *)(void *)(packet + 8) = xy[0] - 56;
     *(short *)(void *)(packet + 10) = 0;
     *(short *)(void *)(packet + 16) = 80;
@@ -176,8 +176,8 @@ void eng1_native_code_target_001efe0(long x)
     *(unsigned short *)(void *)(packet + 14) = g_frame_global_73480;
     *(unsigned long *)(void *)(packet + 4) = g_frame_global_70cf4;
     packet[7] = 100;
-    *(unsigned long *)(void *)packet = *(unsigned long *)(void *)(g_dispatch_frame_current_71ec4 + 0x8c);
-    *(unsigned long *)(void *)(g_dispatch_frame_current_71ec4 + 0x8c) = (unsigned long)packet;
+    *(unsigned long *)(void *)packet = *(unsigned long *)(void *)(g_title_draw_buffer + 0x8c);
+    *(unsigned long *)(void *)(g_title_draw_buffer + 0x8c) = (unsigned long)packet;
     packet[7] = 100;
-    g_frame_global_73484 = packet + 20;
+    g_2df40 = packet + 20;
 }

@@ -17,19 +17,19 @@ extern uint32_t g_eng1_grid_query_coefficient_prefix_5e0d0[26];
 extern uint16_t g_actor_token_references[32][2];
 extern unsigned char *g_frame_owner_7348c,*g_frame_owner_72870;
 extern uint16_t g_frame_seed_words_4d818[32];
-extern uint32_t g_frame_global_70d24,g_frame_global_70cf8,g_frame_global_73484;
+extern uint32_t g_frame_global_70d24,g_frame_global_70cf8,g_2df40;
 extern uint32_t g_frame_global_73488;
 extern uint32_t g_frame_global_70cf4;
 extern unsigned char g_frame_global_70cfc;
 extern uint32_t g_frame_owner_list_73490;
 extern unsigned long g_frame_actor_list_734f8;
-extern unsigned char *g_dispatch_frame_current_71ec4;
+extern unsigned char *g_title_draw_buffer;
 extern long g_camera_x_70ca0,g_camera_y_70ca4;
 extern uint16_t g_frame_global_73480;
-extern int32_t g_5ce50[8];
+extern int32_t g_260c0[8];
 extern unsigned char *g_header_pointer_70d50;
 extern uint32_t g_mesh_colors_6f4e8[512];
-extern int g_frame_setup_gate_72868;
+extern int g_display_draw_flag;
 extern int g_6ffbc;
 /* 04CA0's window list/pending owners (same cells as TITLE 2DF60/29D94). */
 extern unsigned short g_frame_upload_coordinates_734a0[32];
@@ -48,7 +48,7 @@ __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng
     /* 20670 truncates the decoded root WORD+0E to this owned count byte. */
     v->object_count=(unsigned char)g_header_byte_70ecd;
     v->object_colour=g_frame_global_70cf4;v->object_ambient=g_frame_global_70cfc;
-    /* Set by the Hydra regrowth handler 1D780, cleared by 1ABF0 (as g_scene_cell_6ffbc). */
+    /* Set by the Hydra regrowth handler 1D780, cleared by 1ABF0 (as g_2acf4). */
     v->face_gate=g_6ffbc;
     v->cell_info=g_header_pointer_70d54;v->sections=g_header_pointer_70d58;
     /* 20670 publishes this directory count from the retained decoded root. */
@@ -74,9 +74,9 @@ __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng
     v->resources=g_actor_resources;v->sprite_cells=&g_actor_link_rows[0][0];
     v->cell_order=(const signed char *)&g_eng1_grid_query_coefficient_prefix_5e0d0[22];
     for(i=0;i<32;i++){uint16_t key=g_actor_token_references[i][1];v->palette_cache.keys[i]=key;if(key!=65535)v->palette_cache.assigned_mask|=1u<<i;}
-    v->frame=g_dispatch_frame_current_71ec4;v->primitive=(const unsigned char *)(uintptr_t)g_frame_global_73484;
-    v->floor_matrix=g_5ce50;
-    v->corners=g_header_pointer_70d50;v->mesh_colors=g_mesh_colors_6f4e8;v->paired_gate=g_frame_setup_gate_72868;
+    v->frame=g_title_draw_buffer;v->primitive=(const unsigned char *)(uintptr_t)g_2df40;
+    v->floor_matrix=g_260c0;
+    v->corners=g_header_pointer_70d50;v->mesh_colors=g_mesh_colors_6f4e8;v->paired_gate=g_display_draw_flag;
     {extern short g_actor_stage_table_5a848[];v->sprite_trig=g_actor_stage_table_5a848;}
     /* Screen-projected FT4/floor paths have no slot114 owner notification.
      * Fail closed for all observed submissions while such a live path exists. */

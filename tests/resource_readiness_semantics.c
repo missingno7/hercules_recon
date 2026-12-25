@@ -11,7 +11,7 @@ typedef struct TitleRecord {
 } TitleRecord;
 
 extern int __cdecl resource_metadata_scan(unsigned long resource_id, int index);
-extern int __cdecl ensure_actor_resource_ready(unsigned long resource_id, int index);
+extern int __cdecl title_04d80(unsigned long resource_id, int index);
 
 #include <stdio.h>
 
@@ -183,24 +183,24 @@ int main(void)
     g_26110[80].state_12 = 0U;
     reset_calls = 0;
     check("state two delegates and returns scan EAX",
-          ensure_actor_resource_ready(80UL, 2) == 1 && reset_calls == 0 &&
+          title_04d80(80UL, 2) == 1 && reset_calls == 0 &&
           g_26110[80].state_12 == 0U);
 
     g_26110[80].state_10 = 0U;
     g_26110[80].state_12 = 0U;
     check("state zero resets then stores unknown_012=3",
-          ensure_actor_resource_ready(80UL, 2) == 0 && reset_calls == 1 &&
+          title_04d80(80UL, 2) == 0 && reset_calls == 1 &&
           reset_resource_id == 80UL && g_26110[80].state_10 == 1U &&
           g_26110[80].state_12 == 3U);
 
     g_26110[80].state_10 = 1U;
     g_26110[80].state_12 = 9U;
     check("state one returns zero without reset or field write",
-          ensure_actor_resource_ready(80UL, 2) == 0 && reset_calls == 1 &&
+          title_04d80(80UL, 2) == 0 && reset_calls == 1 &&
           g_26110[80].state_12 == 9U);
 
     g_26110[80].state_10 = 3U;
-    check("state three is not a special bypass here", ensure_actor_resource_ready(80UL, 2) == 0 && reset_calls == 1);
+    check("state three is not a special bypass here", title_04d80(80UL, 2) == 0 && reset_calls == 1);
 
     printf("resource readiness fixture: %d checks, %d failures\n", check_count, failure_count);
     return failure_count ? 1 : 0;

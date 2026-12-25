@@ -275,13 +275,13 @@ void eng1_24980(Actor *p)
     int i, n;
     long offset, rise;
     Actor *child;
-    spawn_at_group_300c0(p->x, p->y - 0x200000, p->z, 0x2027, 0);
+    title_17ad0(p->x, p->y - 0x200000, p->z, 0x2027, 0);
     play_sound(0xc150, p);
     n = random_limit(11) + 8;
     for (i = 0; i < n; i++) {
         offset = (random_limit(0x40) - 0x20) << 16;
         rise = random_limit(0x30) << 16;
-        child = spawn_at_group_300c0(p->x + offset, p->y - rise, p->z, 0x4028, 0);
+        child = title_17ad0(p->x + offset, p->y - rise, p->z, 0x4028, 0);
         if (child) {
             child->render_flags |= 0x10000000;
             if (random_limit(2))
@@ -347,7 +347,7 @@ void eng1_24c60(Actor *p)
             p->parameter = 999;
             break;
         }
-        child = spawn_at_group_300c0(g_collision_context->x, p->y - 0x1000000, p->z, 0x4029, 0);
+        child = title_17ad0(g_collision_context->x, p->y - 0x1000000, p->z, 0x4029, 0);
         if (child) {
             child->render_flags |= 0x10000040;
             child->sprite = g_debris_sprites_601ac[random_limit(8)];
@@ -367,7 +367,7 @@ void eng1_24c60(Actor *p)
     n = random_limit(7) + 10;
     for (i = 0; i < n; i++) {
         offset = random_limit(0x80) - 0x40;
-        child = spawn_at_group_300c0((offset << 16) + g_collision_context->x, p->y - 0x1000000, p->z, 0x4028, 0);
+        child = title_17ad0((offset << 16) + g_collision_context->x, p->y - 0x1000000, p->z, 0x4028, 0);
         if (child) {
             child->render_flags |= 0x10000000;
             if (random_limit(2))
@@ -446,7 +446,7 @@ void eng1_25190(Actor *p)
     int i, n;
     long dx, dy, dz;
     Actor *child;
-    spawn_at_group_300c0(p->x, p->y - 0x200000, p->z, 0x2027, 0);
+    title_17ad0(p->x, p->y - 0x200000, p->z, 0x2027, 0);
     play_sound(0xc150, p);
     n = random_limit(8) + 0x18;
     for (i = 0; i < n; i++) {
@@ -455,7 +455,7 @@ void eng1_25190(Actor *p)
         if (dy < 0)
             dy = 0;
         dz = random_limit(0x60) - 0x30;
-        child = spawn_at_group_300c0(p->x + dx, p->y - (dy << 16), (dz << 16) + p->z, 0x4028, 0);
+        child = title_17ad0(p->x + dx, p->y - (dy << 16), (dz << 16) + p->z, 0x4028, 0);
         if (child) {
             child->render_flags |= 0x10000000;
             if (random_limit(2))
@@ -498,7 +498,7 @@ void eng1_253d0(Actor *p)
         if (random_limit(6))
             return;
         offset = (random_limit(0xa0) - 0x50) << 16;
-        child = spawn_at_group_300c0(offset + p->x, p->y - 0x1000000, p->z, 0x4028, 0);
+        child = title_17ad0(offset + p->x, p->y - 0x1000000, p->z, 0x4028, 0);
         if (child) {
             child->render_flags |= 0x10000000;
             if (random_limit(2))

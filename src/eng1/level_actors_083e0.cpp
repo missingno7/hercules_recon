@@ -143,7 +143,7 @@ extern int actor_bounds_2a880(Actor *, Bounds *, int);
 extern int eng1_native_code_target_002aa30(Actor *, int, int);
 extern unsigned long damped_contact_motion(Actor *);
 extern unsigned int random_limit(int);
-extern Actor *spawn_at_group_300c0(long, long, long, int, int);
+extern Actor *title_17ad0(long, long, long, int, int);
 extern void eng1_30290(unsigned long, int);
 
 typedef struct SlotState { unsigned short state_00; unsigned char unknown_02[0x12]; } SlotState;
@@ -920,9 +920,9 @@ void eng1_09db0(Actor *p)
             q->state = 0x3e;
         }
     }
-    spawn_at_group_300c0(p->x, p->y - 0x300000, p->z - 0x100000, 0x2027, 0);
-    spawn_at_group_300c0(p->x + 0x280000, p->y - 0x200000, p->z - 0x100000, 0x2027, 0);
-    spawn_at_group_300c0(p->x - 0x280000, p->y - 0x100000, p->z - 0x100000, 0x2027, 0);
+    title_17ad0(p->x, p->y - 0x300000, p->z - 0x100000, 0x2027, 0);
+    title_17ad0(p->x + 0x280000, p->y - 0x200000, p->z - 0x100000, 0x2027, 0);
+    title_17ad0(p->x - 0x280000, p->y - 0x100000, p->z - 0x100000, 0x2027, 0);
 }
 
 void eng1_09ec0(Actor *p)
@@ -944,7 +944,7 @@ void eng1_09ec0(Actor *p)
             attach_actor(q, 0x2024);
         }
     }
-    spawn_at_group_300c0((p->x + g_title_frame_main_pool->x) / 2, p->y, p->z - 0x300000, 0x2027, 0);
+    title_17ad0((p->x + g_title_frame_main_pool->x) / 2, p->y, p->z - 0x300000, 0x2027, 0);
 }
 
 void eng1_native_code_target_009fb0(Actor *p)
@@ -1029,9 +1029,9 @@ void eng1_0a140(Actor *p)
             q->motion_z.velocity = (random_limit(0x1000) - 0x800) << 8;
         }
     }
-    spawn_at_group_300c0(p->x, p->y - 0x300000, p->z - 0x100000, 0x2027, 0);
-    spawn_at_group_300c0(p->x + 0x280000, p->y - 0x200000, p->z - 0x300000, 0x2027, 0);
-    spawn_at_group_300c0(p->x - 0x280000, p->y - 0x100000, p->z - 0x300000, 0x2027, 0);
+    title_17ad0(p->x, p->y - 0x300000, p->z - 0x100000, 0x2027, 0);
+    title_17ad0(p->x + 0x280000, p->y - 0x200000, p->z - 0x300000, 0x2027, 0);
+    title_17ad0(p->x - 0x280000, p->y - 0x100000, p->z - 0x300000, 0x2027, 0);
 }
 
 void eng1_0a2c0(Actor *p)
@@ -1057,7 +1057,7 @@ void eng1_0a2c0(Actor *p)
             attach_actor(q, 0x2023);
         }
     }
-    spawn_at_group_300c0((p->x + g_title_frame_main_pool->x) / 2, p->y, p->z - 0x300000, 0x2027, 0);
+    title_17ad0((p->x + g_title_frame_main_pool->x) / 2, p->y, p->z - 0x300000, 0x2027, 0);
 }
 
 void eng1_native_code_target_00a420(Actor *p)
@@ -1486,7 +1486,7 @@ void eng1_0b250(Actor *p)
 void eng1_0b340(Actor *p)
 {
     stop_actor_sounds(p);
-    spawn_at_group_300c0(p->x, p->y, p->z - 0x80000, 0x2027, 0);
+    title_17ad0(p->x, p->y, p->z - 0x80000, 0x2027, 0);
     p->state = 0x23;
     select_frame(p, 6);
     interpret_signed_pairs(p);
@@ -2031,7 +2031,7 @@ void eng1_native_code_target_00bc50(Actor *p)
                 else
                     gx -= 0x40;
                 if (g_eng1_collision_map_04f1e0[grid_query_20d30(gx, gy, gz, p->profile)] & 2) {
-                    spawn_at_group_300c0(p->x - 0x200000, p->y - (b.min_y << 13), p->z - 0x100000, 0x2027, 0);
+                    title_17ad0(p->x - 0x200000, p->y - (b.min_y << 13), p->z - 0x100000, 0x2027, 0);
                     g_eng1_setup_word_6ef90 = 1;
                     g_eng1_dword_72178 = 1;
                     play_sound(0x24, 0);

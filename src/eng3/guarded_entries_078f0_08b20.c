@@ -4,7 +4,7 @@
 #include "../shared/resource_record.h"
 #include <string.h>
 
-extern ActorResource g_eng3_records_39548[10];
+extern ActorResource g_26110[10];
 extern int g_29d90, g_29d94;
 extern signed char g_eng3_shape_count_40788;
 extern void eng3_089e0(const unsigned char *, const unsigned char *);
@@ -20,7 +20,7 @@ extern void eng1_02b30(void *, int);
 extern unsigned char title_04710(void *, int, int, int);
 extern int dispatch_engine_2c7c0(int, int);
 extern void dispatch_engine_2ca00(void *);
-extern unsigned char *g_eng3_frame_41448, *g_eng3_frame_4144c;
+extern unsigned char *g_title_draw_buffer, *g_eng3_frame_4144c;
 extern int title_0c760(void *);
 extern void title_0c7b0(void);
 extern int title_0c810(void *);
@@ -36,20 +36,20 @@ extern long g_effect_level_6ee64;
 extern unsigned long g_e3g_draw_count_3fa28;
 extern unsigned short g_e3g_rect_35100[4];
 extern void eng1_02a10(void *);
-extern int eng3_24a80(void *);
+extern int title_195f0(void *);
 extern void title_0c790(void);
-extern void eng3_24f50(void *, unsigned long);
+extern void title_196f0(void *, unsigned long);
 extern unsigned char *g_2dfa0, *g_2df4c, *g_title_frame_main_pool;
 extern unsigned short g_title_object_alternate_high_start, g_pool_middle_high_base, g_object_normal_split;
 extern unsigned long g_e3g_40528, g_e3g_4052c;
-extern int g_eng3_42548;
+extern int g_display_draw_flag;
 extern unsigned char *g_frame_resource_list_734e4, *g_frame_owner_list_73490, *g_frame_actor_list_734f8;
 typedef struct Eng3Rect { short x, y, w, h; } Eng3Rect;
 extern Eng3Rect g_4d800[2];
 extern void eng1_05370(void *, unsigned int, unsigned int);
 extern void title_189e0(void *);
 extern void title_02dc0(void *);
-extern void eng3_08ca0(void *);
+extern void title_02cc0(void *);
 extern void (__cdecl *g_220d0[])(void *);
 extern ActorResource *g_title_frame_loading_slot;
 extern unsigned long g_29d98, g_6ee70;
@@ -74,7 +74,7 @@ extern void title_04ea0(int);
 void eng3_07d10(void *owner, int offset)
 {
     unsigned char *primitive = EP(owner,0x58);
-    unsigned char *frame = g_eng3_frame_41448;
+    unsigned char *frame = g_title_draw_buffer;
     unsigned char *commands = EP(owner,0x5c);
     unsigned char *chain;
     int count;
@@ -335,14 +335,14 @@ void eng3_07b90(void *owner)
         return;
     if (E16(owner,0x40) > 20)
         E16(owner,0x40) = 20;
-    coordinate = eng3_24a80(owner);
+    coordinate = title_195f0(owner);
     if (coordinate == -1)
         E8(owner,0x1f) |= 8;
     if ((unsigned int)((int)(short)E16(owner,0xc)+128) > 0x240 ||
         (unsigned int)((int)(short)E16(owner,0xe)+128) > 0x1f0)
         return;
     title_0c790();
-    eng3_24f50(owner,g_e3g_draw_count_3fa28 + (unsigned long)coordinate);
+    title_196f0(owner,g_e3g_draw_count_3fa28 + (unsigned long)coordinate);
     (*(E3gActorIndexCallback *)((unsigned char *)owner+0x118))(owner,(coordinate/2)&0xfff);
     if (E8(g_engine_interface.context_004,4) != 0)
         return;
@@ -372,14 +372,14 @@ void eng3_08b20(void)
     unsigned char *owners;
     g_e3g_40528 = 0;
     g_e3g_4052c = 0;
-    g_eng3_42548 = 1;
+    g_display_draw_flag = 1;
     g_frame_resource_list_734e4 = (unsigned char *)-1;
     g_frame_owner_list_73490 = (unsigned char *)-1;
     g_frame_actor_list_734f8 = (unsigned char *)-1;
     eng1_05370(g_2dfa0,g_title_object_alternate_high_start,0x94);
     eng1_05370(g_2df4c,g_pool_middle_high_base,0xec);
     eng1_05370(g_title_frame_main_pool,g_object_normal_split,0x134);
-    g_4d800[0].y = (g_eng3_frame_41448 != g_eng3_frame_4144c) * 0x100;
+    g_4d800[0].y = (g_title_draw_buffer != g_eng3_frame_4144c) * 0x100;
     g_4d800[0].h = 0xf0;
     g_29d94 = 0;
     g_29d90 = 0;
@@ -401,10 +401,10 @@ void eng3_08b20(void)
             title_02dc0(node);
         } else if (flags & 0x20000000UL) {
             g_220d0[E8(node,0x23)](node);
-        } else if (eng3_24a80(node) == -1) {
+        } else if (title_195f0(node) == -1) {
             E8(node,0x1f) |= 8;
         } else {
-            eng3_08ca0(node);
+            title_02cc0(node);
         }
         node = EP(node,0x68);
     }
@@ -426,9 +426,9 @@ int title_04b70(int resource_id, int async_mode)
         return 0;
     if (g_engine_interface.context_004->blocked_0df != 0)
         return 0;
-    if (g_eng3_records_39548[resource_id].residency_state == 3)
+    if (g_26110[resource_id].residency_state == 3)
         return 0;
-    g_title_frame_loading_slot = &g_eng3_records_39548[resource_id];
+    g_title_frame_loading_slot = &g_26110[resource_id];
     size = g_title_frame_loading_slot->entry_count * 4 + 4;
     length = g_title_frame_loading_slot->file_length;
     if (length == 0) {
@@ -436,11 +436,11 @@ int title_04b70(int resource_id, int async_mode)
         g_title_frame_loading_slot->file_length = length;
     }
     end = length + size;
-    clear = (unsigned short *)title_0c450((void **)&g_eng3_records_39548[resource_id].references,
+    clear = (unsigned short *)title_0c450((void **)&g_26110[resource_id].references,
                                                 (end & ~0x7ff) + 0x1000, 0x20);
     if (clear == 0) {
         eng3_1a8f0(0);
-        clear = (unsigned short *)title_0c450((void **)&g_eng3_records_39548[resource_id].references,
+        clear = (unsigned short *)title_0c450((void **)&g_26110[resource_id].references,
                                                     (end & ~0x7ff) + 0x1000, 0x20);
     }
     if (clear != 0) {
@@ -448,10 +448,10 @@ int title_04b70(int resource_id, int async_mode)
             clear[i * 2] = 0;
             clear[i * 2 + 1] = 0;
         }
-        g_eng3_records_39548[resource_id].residency_state = 2;
+        g_26110[resource_id].residency_state = 2;
         g_29d98 = end;
         g_22148 = resource_id;
-        g_eng3_records_39548[resource_id].unknown_012 = 1;
+        g_26110[resource_id].unknown_012 = 1;
         g_6ee70 = g_engine_interface.context_004->tick_038;
         if (async_mode != 0) {
             g_engine_interface.context_004->load_complete = title_04e40;
@@ -469,7 +469,7 @@ int title_04b70(int resource_id, int async_mode)
         return 0;
     }
     if (async_mode == 0)
-        g_eng3_records_39548[resource_id].residency_state = 0;
+        g_26110[resource_id].residency_state = 0;
     return 1;
 }
 
@@ -485,11 +485,11 @@ void eng3_08340(const unsigned char *first, const unsigned char *second)
     eng3_08a80();
     eng3_084b0(first, second);
     if (g_eng3_shape_count_40788 != 0)
-        g_eng3_records_39548[0].residency_state = 3;
+        g_26110[0].residency_state = 3;
     /* Native 0x847b..0x8485 uses a signed address comparison. ptrdiff_t keeps
      * the address width on the modern host as well as the original Win32 ABI. */
-    for (record = g_eng3_records_39548 + 1;
-         (ptrdiff_t)record < (ptrdiff_t)(g_eng3_records_39548 + 10); ++record) {
+    for (record = g_26110 + 1;
+         (ptrdiff_t)record < (ptrdiff_t)(g_26110 + 10); ++record) {
         clear = (unsigned short *)record->references;
         if (clear == 0 || record->residency_state != 3)
             continue;

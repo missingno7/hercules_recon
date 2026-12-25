@@ -14,8 +14,8 @@ extern u16 g_frame_word_6ee84;
 extern u8 g_frame_global_734f0, g_frame_global_734f1, g_frame_global_734f2;
 extern u8 *g_dispatch_frame_base_71ec8;
 extern u8 *g_header_pointer_70d44;
-extern u32 g_frame_global_70cf8, g_frame_global_73484;
-extern u8 *g_dispatch_frame_current_71ec4;
+extern u32 g_frame_global_70cf8, g_2df40;
+extern u8 *g_title_draw_buffer;
 extern u16 g_frame_global_73480;
 
 long g_camera_x_70ca0;
@@ -24,8 +24,8 @@ u16 g_frame_word_6ee84;
 u8 g_frame_global_734f0, g_frame_global_734f1, g_frame_global_734f2;
 u8 *g_dispatch_frame_base_71ec8;
 u8 *g_header_pointer_70d44;
-u32 g_frame_global_73484;
-u8 *g_dispatch_frame_current_71ec4;
+u32 g_2df40;
+u8 *g_title_draw_buffer;
 
 /* Test-only cells for unused color.c entrypoints; actual color_storage.c owns
  * the shared frame color and mesh table. Any accidental dispatch fails. */
@@ -226,9 +226,9 @@ static void run_paired_42320_zero_height_case(Native42320 native,
     g_camera_x_70ca0 = camera_x;
     g_camera_y_70ca4 = camera_y;
     g_header_pointer_70d44 = source_header;
-    g_dispatch_frame_current_71ec4 = source_frame;
+    g_title_draw_buffer = source_frame;
     g_dispatch_frame_base_71ec8 = source_frame;
-    g_frame_global_73484 = (u32)(unsigned long)(source_output + 0x10);
+    g_2df40 = (u32)(unsigned long)(source_output + 0x10);
     g_frame_global_70cf8 = 0x12345678UL;
     g_frame_word_6ee84 = 0x8001U;
     g_frame_global_73480 = 0x1357U;
@@ -241,7 +241,7 @@ static void run_paired_42320_zero_height_case(Native42320 native,
 
     native_cursor = *native_cursor_slot -
         (u32)(unsigned long)native_output;
-    source_cursor = g_frame_global_73484 -
+    source_cursor = g_2df40 -
         (u32)(unsigned long)source_output;
     check(native_cursor == source_cursor && native_cursor == 0x10UL,
           "native/source 2ff0 zero-height cursor remains unchanged");

@@ -31,7 +31,7 @@ void __cdecl eng1_incomplete_behavior(unsigned long rva, const char *reason)
     ExitProcess(97U);
 }
 
-int __cdecl ensure_actor_resource_ready(unsigned long resource_id,
+int __cdecl title_04d80(unsigned long resource_id,
                                         int metadata_index)
 {
     printf("UNEXPECTED resource readiness call id=%lu metadata=%d\n",

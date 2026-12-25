@@ -10,8 +10,8 @@ typedef unsigned short u16;
 typedef unsigned long u32;
 typedef long s32;
 
-extern u32 g_frame_global_73484;
-extern u8 *g_dispatch_frame_current_71ec4;
+extern u32 g_2df40;
+extern u8 *g_title_draw_buffer;
 extern int g_context_sequence_phase;
 extern void __cdecl dispatch_local_33620(s32, s32, s32, s32, s32, s32, s32);
 
@@ -94,19 +94,19 @@ void __cdecl dispatch_local_2c60(const u16 rectangle[4], u32 mode, u32 key)
     u8 *frame;
 
     /* The native body captures ESI before calling the host callback. */
-    record = (u8 *)(unsigned long)g_frame_global_73484;
+    record = (u8 *)(unsigned long)g_2df40;
     dispatch_local_2c9b0(record, rectangle, mode, key);
 
     /* These are two separate reads of the live current-frame global, as in
      * 0x2c84 and 0x2c8c. The target callback runs before either read. */
-    frame = *(u8 * volatile *)(void *)&g_dispatch_frame_current_71ec4;
+    frame = *(u8 * volatile *)(void *)&g_title_draw_buffer;
     write_u32(record, read_u32(frame + 0x88));
-    frame = *(u8 * volatile *)(void *)&g_dispatch_frame_current_71ec4;
+    frame = *(u8 * volatile *)(void *)&g_title_draw_buffer;
     write_u32(frame + 0x88, (u32)(unsigned long)record);
 
     /* Native 0x2c98 advances the captured record pointer, overwriting any
      * callback change to the global cursor. */
-    g_frame_global_73484 = (u32)(unsigned long)(record + 0x18);
+    g_2df40 = (u32)(unsigned long)(record + 0x18);
 }
 
 void __cdecl dispatch_local_24d0(s32 x, s32 y, s32 operation0,

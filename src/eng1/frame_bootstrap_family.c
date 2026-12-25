@@ -24,7 +24,7 @@ extern u32 g_frame_global_70d24;
 extern u32 g_frame_global_70ce8;
 extern u32 g_frame_global_70cec;
 extern u32 g_frame_global_70cf4;
-extern u32 g_frame_global_73484;
+extern u32 g_2df40;
 extern u32 g_frame_global_734f4;
 extern u8 g_frame_global_734f0;
 extern u8 g_frame_global_734f1;
@@ -151,7 +151,7 @@ void __cdecl dispatch_local_1f320(void)
     g_engine_interface.context_004->unknown_000[3] = 0;
     g_engine_interface.context_004->tick_038 = 0;
     g_active_row_70d01 = -1;
-    g_dispatch_frame_current_71ec4 = g_dispatch_frame_base_71ec8;
+    g_title_draw_buffer = g_dispatch_frame_base_71ec8;
     title_0c670(&g_eng1_hydra_static_data_588a8.fields.clear_rect, 0, 0, 0);
 
     g_frame_global_70d24 = *(u32 *)(g_frame_config_5df08 +
@@ -182,11 +182,11 @@ void __cdecl dispatch_local_1f320(void)
     title_0c690(g_dispatch_frame_base_71ec8 + 0x88, 0x500UL);
     title_0c690(g_dispatch_frame_base_71ec8 + 0x1510, 0x500UL);
 
-    if (g_dispatch_frame_current_71ec4 == g_dispatch_frame_base_71ec8)
-        g_frame_global_73484 = (u32)g_frame_owner_70c80 +
+    if (g_title_draw_buffer == g_dispatch_frame_base_71ec8)
+        g_2df40 = (u32)g_frame_owner_70c80 +
             *(u16 *)(g_frame_config_5df08 + ((int)(s8)g_engine_interface.context_004->unknown_000[0]) * 28 + 6) * 40;
     else
-        g_frame_global_73484 = (u32)g_frame_owner_70c80;
+        g_2df40 = (u32)g_frame_owner_70c80;
 
     title_0c520(g_dispatch_frame_base_71ec8, g_dispatch_frame_base_71ec8 + 0x1488);
 
@@ -206,18 +206,18 @@ void __cdecl dispatch_local_1f320(void)
     g_frame_global_73498 = 1;
     dispatch_local_058b0();
 
-    title_0c5b0(g_dispatch_frame_current_71ec4);
-    title_0c5b0(g_dispatch_frame_current_71ec4);
+    title_0c5b0(g_title_draw_buffer);
+    title_0c5b0(g_title_draw_buffer);
     dispatch_local_2f840();
     dispatch_local_2fb70();
     dispatch_local_2da90();
     dispatch_local_262a0();
     title_041d0();
-    title_0ca20(g_dispatch_frame_current_71ec4);
-    title_0ca10(g_dispatch_frame_current_71ec4 + 0x5c);
+    title_0ca20(g_title_draw_buffer);
+    title_0ca10(g_title_draw_buffer + 0x5c);
 
-    if (g_dispatch_frame_current_71ec4 == g_dispatch_frame_base_71ec8)
-        g_dispatch_frame_current_71ec4 = g_dispatch_frame_base_71ec8 + 0x1488;
+    if (g_title_draw_buffer == g_dispatch_frame_base_71ec8)
+        g_title_draw_buffer = g_dispatch_frame_base_71ec8 + 0x1488;
     else
-        g_dispatch_frame_current_71ec4 = g_dispatch_frame_base_71ec8;
+        g_title_draw_buffer = g_dispatch_frame_base_71ec8;
 }

@@ -215,7 +215,7 @@ extern PickupType g_pickup_types_52b90[];
 
 unsigned int random_limit(int limit);
 void play_sound(unsigned short id, Actor *p);
-Actor *spawn_at_group_300c0(long x, long y, long z, int kind, int group);
+Actor *title_17ad0(long x, long y, long z, int kind, int group);
 Actor *action_spawn_27d40(Actor *actor, unsigned long action);
 Actor *spawn_middle(long x, long y, long z, unsigned short kind);
 Actor *attach_actor(Actor *p, int tag);
@@ -393,7 +393,7 @@ void eng1_call_12960(void)
 Actor *eng1_129e0(long x, long y, long z, int kind, long argument)
 {
     g_spawn_argument_72198 = argument;
-    return spawn_at_group_300c0(x, y, z, kind, 0);
+    return title_17ad0(x, y, z, kind, 0);
 }
 
 /* ENG3 counterpart 0x168b0 (first half). */
@@ -897,13 +897,13 @@ void eng1_native_code_target_013570(Actor *o)
         o->delay = 0;
     if (box_overlaps_actor(&g_native_pointer_7217c->bounds, o)) {
         if (o->delay <= 2 && eng1_12ef0(o)) {
-            spawn_at_group_300c0(o->x, o->y - 0x80000, o->z, 0x2011, 0);
+            title_17ad0(o->x, o->y - 0x80000, o->z, 0x2011, 0);
             if (o->child)
                 detach_child(o);
             remove_actor_variant(o);
         }
     } else if (--o->unknown_097 == 0) {
-        spawn_at_group_300c0(o->x, o->y - 0x100000, o->z, 0x2011, 0);
+        title_17ad0(o->x, o->y - 0x100000, o->z, 0x2011, 0);
         if (o->child)
             detach_child(o);
         remove_actor_variant(o);

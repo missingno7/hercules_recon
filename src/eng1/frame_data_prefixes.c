@@ -11,9 +11,9 @@ typedef signed long Eng1ScriptDword;
 extern void __cdecl eng1_native_code_target_003f60(unsigned char *, struct TitleObject *, unsigned char);
 extern void __cdecl eng1_04010(unsigned char *, struct TitleObject *, unsigned char);
 extern void __cdecl eng1_native_code_target_0303d0(void *);
-extern void __cdecl eng1_30430(struct TitleObject *);
-extern void __cdecl eng1_304f0(struct TitleObj *);
-extern void __cdecl eng1_30a20(unsigned char *, struct TitleObj *, unsigned char);
+extern void __cdecl title_17bf0(struct TitleObject *);
+extern void __cdecl title_17cb0(struct TitleObj *);
+extern void __cdecl title_181e0(unsigned char *, struct TitleObj *, unsigned char);
 extern void __cdecl eng1_native_code_target_004c10(unsigned char *, struct TitleObject *, unsigned char);
 extern void __cdecl eng1_empty_c720(void);
 extern void __cdecl eng1_310e0(unsigned char *, struct TitleObj *, unsigned char);
@@ -40,9 +40,9 @@ Eng1FrameDispatchPrefix g_frame_callbacks_4d6f8_prefix = {
     eng1_native_code_target_003f60,
     eng1_04010,
     eng1_native_code_target_0303d0,
-    eng1_30430,
-    eng1_304f0,
-    eng1_30a20,
+    title_17bf0,
+    title_17cb0,
+    title_181e0,
     eng1_native_code_target_004c10,
     eng1_empty_c720,
     eng1_310e0,

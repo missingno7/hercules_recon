@@ -133,8 +133,8 @@ extern Eng3Game *g_title_object_normal_callbacks;
 extern Eng3Middle *g_middle_dispatch;
 extern Eng3Host *g_pool_alternate_dispatch;
 extern short g_eng3_mode_41cb4;
-extern FrameBuffer *g_eng3_frame_41448;
-extern unsigned char *g_eng3_prim_43164;
+extern FrameBuffer *g_title_draw_buffer;
+extern unsigned char *g_2df40;
 extern unsigned long g_eng3_color_43168;
 extern long g_demo_index;
 typedef struct HudCells {
@@ -149,7 +149,7 @@ extern unsigned char g_eng3_hud_cells_396e8[][2];
 extern Rect16 g_eng3_rect_39868;
 extern char *g_eng3_panel_file_3529c;
 
-extern int eng3_24280(int, int, int);
+extern int title_18f80(int, int, int);
 extern void dispatch_local_1f40(void);
 extern void dispatch_local_2c60(Rect16 *rect, int x, int y);
 extern unsigned int eng3_01010(unsigned int);
@@ -184,7 +184,7 @@ void eng3_25620(int x, int y, int u, int v, int w, int h, int mode);
 
 int eng3_25040(int a, int b, int c)
 {
-    return eng3_24280(a, b, c);
+    return title_18f80(a, b, c);
 }
 
 void eng3_25060(void)
@@ -295,17 +295,17 @@ void eng3_250f0(void)
             eng3_25620(0x52 + base + i * 24, 0xcd, 0, 0x30, rest, 6, 1);
     }
     dispatch_local_1f40();
-    dispatch_engine_2c980(g_eng3_prim_43164, 0, 0, 0x180, 0);
-    ((PrimTag *)g_eng3_prim_43164)->next = g_eng3_frame_41448->list;
-    g_eng3_frame_41448->list = g_eng3_prim_43164;
-    g_eng3_prim_43164 += 0xc;
+    dispatch_engine_2c980(g_2df40, 0, 0, 0x180, 0);
+    ((PrimTag *)g_2df40)->next = g_title_draw_buffer->list;
+    g_title_draw_buffer->list = g_2df40;
+    g_2df40 += 0xc;
 }
 
 void eng3_25620(int x, int y, int u, int v, int w, int h, int mode)
 {
     Sprite *p;
 
-    p = (Sprite *)g_eng3_prim_43164;
+    p = (Sprite *)g_2df40;
     p->clut = dispatch_engine_2c7c0(0x160, mode + 0x20);
     p->x0 = x;
     p->y0 = y;
@@ -317,14 +317,14 @@ void eng3_25620(int x, int y, int u, int v, int w, int h, int mode)
     p->code = 0x64;
     if (mode == 4)
         p->code = 0x66;
-    p->tag = g_eng3_frame_41448->list;
-    g_eng3_frame_41448->list = p;
-    g_eng3_prim_43164 = (unsigned char *)(p + 1);
+    p->tag = g_title_draw_buffer->list;
+    g_title_draw_buffer->list = p;
+    g_2df40 = (unsigned char *)(p + 1);
     if (mode == 4) {
-        dispatch_engine_2c980(g_eng3_prim_43164, 0, 0, 0x180, 0);
-        ((PrimTag *)g_eng3_prim_43164)->next = g_eng3_frame_41448->list;
-        g_eng3_frame_41448->list = g_eng3_prim_43164;
-        g_eng3_prim_43164 += 0xc;
+        dispatch_engine_2c980(g_2df40, 0, 0, 0x180, 0);
+        ((PrimTag *)g_2df40)->next = g_title_draw_buffer->list;
+        g_title_draw_buffer->list = g_2df40;
+        g_2df40 += 0xc;
     }
 }
 

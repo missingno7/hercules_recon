@@ -594,7 +594,7 @@ extern short eng1_2cbd0(short);
 extern short eng1_2cbe0(unsigned long *, short);
 extern short eng1_2cc00(unsigned long *, short);
 extern short eng1_2cc20(short);
-extern Actor *spawn_at_group_300c0(long, long, long, int, int);
+extern Actor *title_17ad0(long, long, long, int, int);
 extern void eng1_native_code_target_000ef10(Actor *);
 
 /* Walk one step along x in the facing direction; step back when the leading edge hits a wall cell. */
@@ -1909,8 +1909,8 @@ void eng1_native_code_target_00fa00(Actor *p)
         if (abs((p->x - g_collision_context->x) >> 16) < 0x40) {
             for (q = p->next; q; q = q->next) {
                 if (q == g_collision_context && (g_eng1_setup_word_72012 & 0x20 & ~g_native_word_72168)) {
-                    spawn_at_group_300c0(g_collision_context->x, g_collision_context->y, g_collision_context->z, 0x2027, 0);
-                    r = spawn_at_group_300c0(g_collision_context->x + ((random_limit(0x40) - 0x20) << 16),
+                    title_17ad0(g_collision_context->x, g_collision_context->y, g_collision_context->z, 0x2027, 0);
+                    r = title_17ad0(g_collision_context->x + ((random_limit(0x40) - 0x20) << 16),
                                              g_collision_context->y - (random_limit(0x20) << 16),
                                              g_collision_context->z - 0x100000, 0x2027, 0);
                     if (r)
@@ -2007,8 +2007,8 @@ void eng1_native_code_target_00fe60(Actor *p)
     if (contact_motion(p) & 1) {
         eng1_native_dep_00ff70(p, 0x10);
         play_sound((*(unsigned short **)(void *)&g_actor_pipeline_storage_71440[0x2d4 / 2])[0] | 0xc000, p);
-        spawn_at_group_300c0(p->x, p->y - 0x200000, p->z - 0x200000, 0x2027, 0);
-        q = spawn_at_group_300c0(p->x + ((random_limit(0x20) - 0x10) << 16), p->y - (random_limit(0x20) << 16) - 0x100000,
+        title_17ad0(p->x, p->y - 0x200000, p->z - 0x200000, 0x2027, 0);
+        q = title_17ad0(p->x + ((random_limit(0x20) - 0x10) << 16), p->y - (random_limit(0x20) << 16) - 0x100000,
                                  p->z - 0x200000, 0x2027, 0);
         if (q)
             q->unknown_04c = random_limit(10) + 10;
@@ -2028,7 +2028,7 @@ void eng1_native_dep_00ff70(Actor *p, int spread)
     for (i = 0; i < n; i++) {
         offset = (random_limit(spread * 2) - spread) << 16;
         random_limit(spread);
-        q = spawn_at_group_300c0(p->x + offset, p->y, p->z, 0x4024, 0);
+        q = title_17ad0(p->x + offset, p->y, p->z, 0x4024, 0);
         if (q) {
             q->render_flags |= 0x10000000;
             q->frame_command = (*(unsigned short **)(void *)&g_actor_pipeline_storage_71440[0x2d4 / 2])[random_limit(2) + 3];

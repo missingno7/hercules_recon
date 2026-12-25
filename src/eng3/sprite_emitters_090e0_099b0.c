@@ -35,12 +35,12 @@ typedef struct TitleTile {
     unsigned long xy_008;
 } TitleTile;
 typedef struct Eng3Buffer Eng3Buffer;
-extern Eng3Buffer *g_eng3_frame_41448;
-extern TitleTile *g_eng3_prim_43164;
+extern Eng3Buffer *g_title_draw_buffer;
+extern TitleTile *g_2df40;
 extern signed char g_264f8[];
 extern TitleCell g_render_cells[256];
 extern short g_eng3_sine_38688[];
-extern unsigned long eng3_23b00(TitleObject *);
+extern unsigned long make_colour(TitleObject *);
 
 static __inline unsigned long sprite_xy(int x, int y)
 {
@@ -78,7 +78,7 @@ void title_03100(unsigned char *stream, TitleObject *obj, unsigned char count)
     unsigned long y;
     unsigned int off;
 
-    tex = eng3_23b00(obj);
+    tex = make_colour(obj);
     flags = obj->unknown_054;
     d = *(signed char *)stream++;
     if (flags & 0x10)
@@ -89,8 +89,8 @@ void title_03100(unsigned char *stream, TitleObject *obj, unsigned char count)
     mode = (flags & 3) << 5;
     clut = ((obj->unknown_01e + 0xe0) << 6) | 0x30;
     hb = *stream++;
-    ot = (unsigned long *)((unsigned char *)g_eng3_frame_41448 + (0x820 - (obj->unknown_010 & ~3)) * 4);
-    prim = (TitlePrim *)g_eng3_prim_43164;
+    ot = (unsigned long *)((unsigned char *)g_title_draw_buffer + (0x820 - (obj->unknown_010 & ~3)) * 4);
+    prim = (TitlePrim *)g_2df40;
     do {
         v = ((cell >> 4) * 2u + (g_264f8[cell & 15] >> 1)) << 4;
         u = ((cell >> 8) * 2 + (g_264f8[cell & 15] & 1)) << 4;
@@ -153,7 +153,7 @@ void title_03100(unsigned char *stream, TitleObject *obj, unsigned char count)
         if (!((hb = *stream++) & 0x80))
             cell = ((TitleCell *)((char *)g_render_cells + off))->next_04[g_264f8[cell & 15]];
     } while (--count != 0);
-    g_eng3_prim_43164 = (TitleTile *)prim;
+    g_2df40 = (TitleTile *)prim;
 }
 
 void title_03420(unsigned char *stream, TitleObject *obj, unsigned char count)
@@ -185,7 +185,7 @@ void title_03420(unsigned char *stream, TitleObject *obj, unsigned char count)
     int cos2;
     unsigned int off;
 
-    tex = eng3_23b00(obj);
+    tex = make_colour(obj);
     flags = obj->unknown_054;
     dx = (signed char)*stream++;
     x0 = obj->unknown_00c + ((flags & 0x10) ? -dx : dx);
@@ -197,8 +197,8 @@ void title_03420(unsigned char *stream, TitleObject *obj, unsigned char count)
     sin2 = sprite_sin2(angle);
     cos2 = sprite_sin2(angle + 0x100);
     attr = (flags & 3) << 5;
-    bucket = (unsigned long *)((unsigned char *)g_eng3_frame_41448 + (0x820 - (obj->unknown_010 & ~3)) * 4);
-    prim = (TitlePrim *)g_eng3_prim_43164;
+    bucket = (unsigned long *)((unsigned char *)g_title_draw_buffer + (0x820 - (obj->unknown_010 & ~3)) * 4);
+    prim = (TitlePrim *)g_2df40;
     do {
         g = g_264f8[cell & 15];
         k = cell >> 4;
@@ -239,7 +239,7 @@ void title_03420(unsigned char *stream, TitleObject *obj, unsigned char count)
         if (!((hb = *stream++) & 0x80))
             cell = ((TitleCell *)((char *)g_render_cells + off))->next_04[g_264f8[cell & 15]];
     } while (--count);
-    g_eng3_prim_43164 = (TitleTile *)prim;
+    g_2df40 = (TitleTile *)prim;
 }
 
 void title_03740(unsigned char *stream, TitleObject *obj, unsigned char count, int sx, int sy)
@@ -268,7 +268,7 @@ void title_03740(unsigned char *stream, TitleObject *obj, unsigned char count, i
     int y2;
     unsigned int off;
 
-    tex = eng3_23b00(obj);
+    tex = make_colour(obj);
     flags = obj->unknown_054;
     d = sx * *(signed char *)stream++ >> 8;
     x0 = obj->unknown_00c + ((flags & 0x10) ? -d : d);
@@ -277,8 +277,8 @@ void title_03740(unsigned char *stream, TitleObject *obj, unsigned char count, i
     clut = ((obj->unknown_01e + 0xe0) << 6) | 0x30;
     hb = *stream++;
     mode = (flags & 3) << 5;
-    prim = (TitlePrim *)g_eng3_prim_43164;
-    ot = (unsigned long *)((unsigned char *)g_eng3_frame_41448 + (0x820 - (obj->unknown_010 & ~3)) * 4);
+    prim = (TitlePrim *)g_2df40;
+    ot = (unsigned long *)((unsigned char *)g_title_draw_buffer + (0x820 - (obj->unknown_010 & ~3)) * 4);
     do {
         g = g_264f8[cell & 15];
         k = cell >> 4;
@@ -319,7 +319,7 @@ void title_03740(unsigned char *stream, TitleObject *obj, unsigned char count, i
         if (!((hb = *stream++) & 0x80))
             cell = ((TitleCell *)((char *)g_render_cells + off))->next_04[g_264f8[cell & 15]];
     } while (--count != 0);
-    g_eng3_prim_43164 = (TitleTile *)prim;
+    g_2df40 = (TitleTile *)prim;
 }
 
 void title_039b0(unsigned char *stream, TitleObject *obj, unsigned char count, int sx, int sy)
@@ -359,7 +359,7 @@ void title_039b0(unsigned char *stream, TitleObject *obj, unsigned char count, i
     int cw;
     unsigned int off;
 
-    tex = eng3_23b00(obj);
+    tex = make_colour(obj);
     flags = obj->unknown_054;
     dx = (sx * (signed char)*stream++) >> 8;
     x0 = obj->unknown_00c + ((flags & 0x10) ? -dx : dx);
@@ -371,8 +371,8 @@ void title_039b0(unsigned char *stream, TitleObject *obj, unsigned char count, i
     sin2 = sprite_sin2(angle);
     cos2 = sprite_sin2(angle + 0x100);
     attr = (flags & 3) << 5;
-    bucket = (unsigned long *)((unsigned char *)g_eng3_frame_41448 + (0x820 - (obj->unknown_010 & ~3)) * 4);
-    prim = (TitlePrim *)g_eng3_prim_43164;
+    bucket = (unsigned long *)((unsigned char *)g_title_draw_buffer + (0x820 - (obj->unknown_010 & ~3)) * 4);
+    prim = (TitlePrim *)g_2df40;
     do {
         g = g_264f8[cell & 15];
         k = cell >> 4;
@@ -429,5 +429,5 @@ void title_039b0(unsigned char *stream, TitleObject *obj, unsigned char count, i
         if (!((hb = *stream++) & 0x80))
             cell = ((TitleCell *)((char *)g_render_cells + off))->next_04[g_264f8[cell & 15]];
     } while (--count);
-    g_eng3_prim_43164 = (TitleTile *)prim;
+    g_2df40 = (TitleTile *)prim;
 }

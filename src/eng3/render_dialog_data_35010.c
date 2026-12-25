@@ -7,11 +7,11 @@ extern void title_03050();
 extern void title_03100();
 extern void title_17b90();
 extern void title_17bf0();
-extern void eng3_22f00();
-extern void eng3_23440();
+extern void title_17cb0();
+extern void title_181e0();
 extern void title_03d10();
 extern void eng3_empty_2390();
-void (*g_220d0[8])() = { title_03050, title_03100, title_17b90, title_17bf0, eng3_22f00, eng3_23440, title_03d10, eng3_empty_2390 };
+void (*g_220d0[8])() = { title_03050, title_03100, title_17b90, title_17bf0, title_17cb0, title_181e0, title_03d10, eng3_empty_2390 };
 char *g_eng1_dialog_scripts_4d720[16] = {
     "PAUSED",
     "CONTINUE",

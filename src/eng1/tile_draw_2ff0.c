@@ -52,8 +52,8 @@ typedef char tile_frame_size[(sizeof(TileFrame) == 0x90) ? 1 : -1];
 
 extern short *g_header_pointer_70d44;
 extern u32 g_frame_global_70cf8;
-extern TileQuad *g_frame_global_73484;
-extern TileFrame *g_dispatch_frame_current_71ec4;
+extern TileQuad *g_2df40;
+extern TileFrame *g_title_draw_buffer;
 
 /* RVA 0x2ff0 */
 void __cdecl eng1_tile_draw_2ff0(const long *position)
@@ -74,7 +74,7 @@ void __cdecl eng1_tile_draw_2ff0(const long *position)
 
     color = (g_frame_global_70cf8 & 0xffffff) | 0x2c000000;
     map = g_header_pointer_70d44;
-    p = g_frame_global_73484;
+    p = g_2df40;
     width = *map++;
     height = *map++;
     x = position[0];
@@ -106,8 +106,8 @@ void __cdecl eng1_tile_draw_2ff0(const long *position)
                 u = bits & 0xf8;
                 v = (bits >> 8) & 0xf8;
                 kind = bits & 3;
-                p->tag = g_dispatch_frame_current_71ec4->list[page];
-                g_dispatch_frame_current_71ec4->list[page] = (u32)p;
+                p->tag = g_title_draw_buffer->list[page];
+                g_title_draw_buffer->list[page] = (u32)p;
                 if (kind) {
                     p->tpage = tpage[page];
                     p->x0 = screen_x;
@@ -143,11 +143,11 @@ void __cdecl eng1_tile_draw_2ff0(const long *position)
         }
         row++;
     }
-    g_dispatch_frame_current_71ec4->mode[0].tag = g_dispatch_frame_current_71ec4->list[0];
-    g_dispatch_frame_current_71ec4->list[0] = (u32)&g_dispatch_frame_current_71ec4->mode[0];
-    g_dispatch_frame_current_71ec4->mode[1].tag = g_dispatch_frame_current_71ec4->list[1];
-    g_dispatch_frame_current_71ec4->list[1] = (u32)&g_dispatch_frame_current_71ec4->mode[1];
-    g_frame_global_73484 = p;
+    g_title_draw_buffer->mode[0].tag = g_title_draw_buffer->list[0];
+    g_title_draw_buffer->list[0] = (u32)&g_title_draw_buffer->mode[0];
+    g_title_draw_buffer->mode[1].tag = g_title_draw_buffer->list[1];
+    g_title_draw_buffer->list[1] = (u32)&g_title_draw_buffer->mode[1];
+    g_2df40 = p;
 }
 
 extern long g_camera_x_70ca0;

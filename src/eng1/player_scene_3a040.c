@@ -261,7 +261,7 @@ extern Actor *g_player_trail_707fc;
 unsigned int random_limit(int limit);
 unsigned int dispatch_engine_2c470(void);
 void play_sound(unsigned short id, Actor *p);
-Actor *spawn_at_group_300c0(long x, long y, long z, int kind, int group);
+Actor *title_17ad0(long x, long y, long z, int kind, int group);
 Actor *spawn_normal(long x, long y, long z, short kind);
 Actor *attach_actor(Actor *p, int tag);
 Actor *action_spawn_27d40(Actor *actor, unsigned long action);
@@ -1526,7 +1526,7 @@ void eng1_3c130(void)
     Actor *a;
 
     g_level_actors_6fe78[0] = 0;
-    a = spawn_at_group_300c0(0, 0, 0, 0x38, 0);
+    a = title_17ad0(0, 0, 0, 0x38, 0);
     if (a != 0) {
         g_level_actors_6fe78[++g_level_actors_6fe78[0]] = (long)a;
     }
@@ -1670,8 +1670,8 @@ short g_platform_directions_686c0[4] = {
     4,
     3
 };
-extern FrameBuffer *g_dispatch_frame_current_71ec4;
-extern unsigned char *g_frame_global_73484;
+extern FrameBuffer *g_title_draw_buffer;
+extern unsigned char *g_2df40;
 extern unsigned short g_frame_global_73480;
 extern unsigned long g_frame_global_73488;
 #include "actor_control_state.h"
@@ -1822,33 +1822,33 @@ void eng1_3c600(void)
         eng1_3c980(w + 0x100, 0, rest, 0x80, 0, v, 0);
     eng1_3c980(w, 0, 0x100, 0x80, 0, !page << 7, 0);
 
-    dispatch_engine_2c980(g_frame_global_73484, 0, dtd, 0x80, 0);
-    *(unsigned long *)g_frame_global_73484 = g_dispatch_frame_current_71ec4->ot[1];
-    g_dispatch_frame_current_71ec4->ot[1] = (unsigned long)g_frame_global_73484;
-    g_frame_global_73484 += 0x28;
-    dispatch_engine_2c980(g_frame_global_73484, 0, dtd, 0x9c, 0);
-    *(unsigned long *)g_frame_global_73484 = g_dispatch_frame_current_71ec4->ot[2];
-    g_dispatch_frame_current_71ec4->ot[2] = (unsigned long)g_frame_global_73484;
-    g_frame_global_73484 += 0x28;
-    dispatch_engine_2c980(g_frame_global_73484, 0, dtd, 0x9e, 0);
-    *(unsigned long *)g_frame_global_73484 = g_dispatch_frame_current_71ec4->ot[3];
-    g_dispatch_frame_current_71ec4->ot[3] = (unsigned long)g_frame_global_73484;
-    g_frame_global_73484 += 0x28;
-    dispatch_engine_2c980(g_frame_global_73484, 0, dtd, 0x9c, 0);
-    *(unsigned long *)g_frame_global_73484 = g_dispatch_frame_current_71ec4->ot[4];
-    g_dispatch_frame_current_71ec4->ot[4] = (unsigned long)g_frame_global_73484;
-    g_frame_global_73484 += 0x28;
-    dispatch_engine_2c980(g_frame_global_73484, 0, dtd, 0x9e, 0);
-    *(unsigned long *)g_frame_global_73484 = g_dispatch_frame_current_71ec4->ot[5];
-    g_dispatch_frame_current_71ec4->ot[5] = (unsigned long)g_frame_global_73484;
-    g_frame_global_73484 += 0x28;
+    dispatch_engine_2c980(g_2df40, 0, dtd, 0x80, 0);
+    *(unsigned long *)g_2df40 = g_title_draw_buffer->ot[1];
+    g_title_draw_buffer->ot[1] = (unsigned long)g_2df40;
+    g_2df40 += 0x28;
+    dispatch_engine_2c980(g_2df40, 0, dtd, 0x9c, 0);
+    *(unsigned long *)g_2df40 = g_title_draw_buffer->ot[2];
+    g_title_draw_buffer->ot[2] = (unsigned long)g_2df40;
+    g_2df40 += 0x28;
+    dispatch_engine_2c980(g_2df40, 0, dtd, 0x9e, 0);
+    *(unsigned long *)g_2df40 = g_title_draw_buffer->ot[3];
+    g_title_draw_buffer->ot[3] = (unsigned long)g_2df40;
+    g_2df40 += 0x28;
+    dispatch_engine_2c980(g_2df40, 0, dtd, 0x9c, 0);
+    *(unsigned long *)g_2df40 = g_title_draw_buffer->ot[4];
+    g_title_draw_buffer->ot[4] = (unsigned long)g_2df40;
+    g_2df40 += 0x28;
+    dispatch_engine_2c980(g_2df40, 0, dtd, 0x9e, 0);
+    *(unsigned long *)g_2df40 = g_title_draw_buffer->ot[5];
+    g_title_draw_buffer->ot[5] = (unsigned long)g_2df40;
+    g_2df40 += 0x28;
 }
 
 void eng1_3c980(int x, int y, int w, int h, int u, int v, int layer)
 {
     Sprite *s;
 
-    s = (Sprite *)g_frame_global_73484;
+    s = (Sprite *)g_2df40;
     s->x0 = x;
     s->y0 = y;
     s->w = w;
@@ -1858,10 +1858,10 @@ void eng1_3c980(int x, int y, int w, int h, int u, int v, int layer)
     s->clut = g_frame_global_73480;
     *(unsigned long *)&s->r0 = g_frame_global_73488;
     eng1_2ca50(s);
-    s->tag = g_dispatch_frame_current_71ec4->ot[layer + 1];
-    g_dispatch_frame_current_71ec4->ot[layer + 1] = (unsigned long)s;
+    s->tag = g_title_draw_buffer->ot[layer + 1];
+    g_title_draw_buffer->ot[layer + 1] = (unsigned long)s;
     s->code = 0x64;
-    g_frame_global_73484 = (unsigned char *)(s + 1);
+    g_2df40 = (unsigned char *)(s + 1);
 }
 
 /* Duplicate retained for proof; canonical provider: src/eng1/forest_level_initializer_3ca10.c. */
@@ -3215,7 +3215,7 @@ void eng1_3f1c0(Actor *p)
             angle &= 0x3ff;
             p->angle_72 &= 0x3ff;
             if (abs(p->angle_72 - angle) < 0xc && !p->hits && !eng1_sim_state_72110) {
-                a = spawn_at_group_300c0(p->x, p->y - 0x200000, p->z, 0x4028, 0);
+                a = title_17ad0(p->x, p->y - 0x200000, p->z, 0x4028, 0);
                 if (a) {
                     a->motion_x_target = g_243e0[angle & 0x3ff] << 5;
                     a->motion_z_target = g_243e0[(angle + 0x100) & 0x3ff] << 5;

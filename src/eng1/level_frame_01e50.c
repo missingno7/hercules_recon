@@ -211,7 +211,7 @@ struct Effect {
     EffectDescriptor *descriptor;   /* 0x120 */
 };
 
-extern FrameBuffer *g_dispatch_frame_current_71ec4;
+extern FrameBuffer *g_title_draw_buffer;
 extern FrameBuffer *g_dispatch_frame_base_71ec8;
 extern u8 g_dispatch_key_7286c;
 extern long g_effect_level_6ee64;
@@ -225,7 +225,7 @@ extern u16 dispatch_engine_2c7c0(int x, int y);
 extern void title_0c790(void);
 extern void title_0c890(Rect16 *rect, void *pixels);
 extern int title_195f0(Effect *e);
-extern void eng1_32810(Effect *e, int n);
+extern void title_196f0(Effect *e, int n);
 extern void title_0c760(SVector *v);
 extern void title_0c7b0(void);
 extern void title_0c810(short *xy);
@@ -233,7 +233,7 @@ extern void title_0c840(long *z);
 extern int random_limit(int range);
 
 /* VRAM moves. */
-extern FrameRecord *g_frame_global_73484;
+extern FrameRecord *g_2df40;
 extern void dispatch_local_2c9b0(FrameRecord *record, Rect16 *rect, int x, int y);
 extern signed char g_root_count_70ed1;
 extern signed char g_root_count_70ed2;
@@ -576,7 +576,7 @@ void eng1_027a0(Effect *e)
     if ((unsigned)(e->sy + 0x80) > 0x1f0)
         return;
     title_0c790();
-    eng1_32810(e, depth + g_effect_sequence_6ee68);
+    title_196f0(e, depth + g_effect_sequence_6ee68);
     e->update(e, (depth / 2) & 0xfff);
     if (g_engine_interface.context->state != 0)
         return;
@@ -613,11 +613,11 @@ void eng1_02920(Effect *e, int width)
 
     v = e->verts;
     p = e->polys;
-    if (g_dispatch_frame_current_71ec4 == g_dispatch_frame_base_71ec8)
+    if (g_title_draw_buffer == g_dispatch_frame_base_71ec8)
         p += e->prims;
     n = e->count + 1;
     e = (Effect *)(void *)
-        ((FrameBuffer *)(void *)g_dispatch_frame_current_71ec4)->ot;
+        ((FrameBuffer *)(void *)g_title_draw_buffer)->ot;
     title_0c760(v);
     title_0c7b0();
     v++;
@@ -658,7 +658,7 @@ void eng1_02a10(Effect *e)
     g_effect_level_6ee64 = level;
     n = e->count + 1;
     p = e->polys;
-    if (g_dispatch_frame_current_71ec4 == g_dispatch_frame_base_71ec8)
+    if (g_title_draw_buffer == g_dispatch_frame_base_71ec8)
         p += e->prims;
     do {
         p->r0 = r;
@@ -676,7 +676,7 @@ void eng1_02a80(Effect *e, int y)
 
     n = e->count + 1;
     p = e->polys;
-    if (g_dispatch_frame_current_71ec4 == g_dispatch_frame_base_71ec8)
+    if (g_title_draw_buffer == g_dispatch_frame_base_71ec8)
         p += e->prims;
     do {
         p->y2 = y;
@@ -746,11 +746,11 @@ void dispatch_local_2c60(Rect16 *rect, int x, int y)
 {
     FrameRecord *record;
 
-    record = g_frame_global_73484;
+    record = g_2df40;
     dispatch_local_2c9b0(record, rect, x, y);
-    record->next = g_dispatch_frame_current_71ec4->list;
-    g_dispatch_frame_current_71ec4->list = record;
-    g_frame_global_73484 = record + 1;
+    record->next = g_title_draw_buffer->list;
+    g_title_draw_buffer->list = record;
+    g_2df40 = record + 1;
 }
 
 /* 0x2cb0 */

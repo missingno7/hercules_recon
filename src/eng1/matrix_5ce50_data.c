@@ -2,7 +2,7 @@
  * Minimum native-backed typed storage; no historical TU/capacity claim. */
 typedef struct TitleMatrix { short m[3][3]; long t[3]; } TitleMatrix;
 typedef char matrix_size32[sizeof(TitleMatrix)==32?1:-1];
-TitleMatrix g_5ce50 = {
+TitleMatrix g_260c0 = {
     { { 8192, 0, 0 }, { 0, 0, 8192 }, { 0, -8192, 0 } },
     { 0, 0, 0 }
 };

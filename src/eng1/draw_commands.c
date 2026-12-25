@@ -17,9 +17,9 @@ typedef void (__cdecl *FlagCallback)(void *, u32);
 typedef char draw_commands_require_32bit_ulong[(sizeof(u32) == 4) ? 1 : -1];
 
 extern u8 g_cold_start_state_bytes_70820[0x1c];
-extern u32 g_frame_global_73484;
+extern u32 g_2df40;
 extern u32 g_frame_global_73488;
-extern u8 *g_dispatch_frame_current_71ec4;
+extern u8 *g_title_draw_buffer;
 
 static u16 read_u16(const u8 *bytes)
 {
@@ -70,7 +70,7 @@ static void link_record(u8 *record)
     u8 *frame;
     u32 previous;
 
-    frame = g_dispatch_frame_current_71ec4;
+    frame = g_title_draw_buffer;
     previous = read_u32(frame + 0x1374);
     write_u32(record, previous);
     write_u32(frame + 0x1374, (u32)(unsigned long)record);
@@ -159,7 +159,7 @@ void __cdecl dispatch_local_33420(s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     uv_y = u + ((height + v) << 8);
     /* The native helper captured ESI from the cursor global before its first
      * host callback and retains that record base through the loop. */
-    cursor = (u8 *)(unsigned long)g_frame_global_73484;
+    cursor = (u8 *)(unsigned long)g_2df40;
     encoded = call_pack_callback(0x160UL, arg7 + 0x20UL);
 
     for (index = 0; index < 2UL; ++index) {
@@ -177,5 +177,5 @@ void __cdecl dispatch_local_33420(s32 arg1, s32 arg2, s32 arg3, s32 arg4,
         encoded = call_pack_callback(0x160UL, 0x26UL);
     }
 
-    g_frame_global_73484 = (u32)(unsigned long)cursor;
+    g_2df40 = (u32)(unsigned long)cursor;
 }

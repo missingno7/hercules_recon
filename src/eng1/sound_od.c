@@ -124,12 +124,12 @@ typedef struct ClipRect {
 extern EngInterface g_engine_interface;
 extern FxRow g_engine_fx_records[24];
 #ifdef ENGINE3
-/* ENG3 evidence: g_eng3_records_39548 has 20-byte rows; residency_state is +16.
+/* ENG3 evidence: g_26110 has 20-byte rows; residency_state is +16.
  * This SlotState view has the same 20-byte stride and exposes that byte at +0.
  * Keep the original /DENGINE3 string symbols $SG525/$SG528/$SG529/$SG531
  * for data RVAs 0x35470/0x35478/0x35490/0x354ac (see review.json). */
-extern unsigned char g_eng3_records_39548[];
-#define g_slots_5cef0 ((SlotState *)(g_eng3_records_39548 + 16))
+extern unsigned char g_26110[];
+#define g_slots_5cef0 ((SlotState *)(g_26110 + 16))
 /* 0x4144c: the frame pair of ENG3 (frame_buffer_setup_0a700.c). */
 #define g_dispatch_frame_base_71ec8 g_eng3_frame_4144c
 #else
@@ -148,7 +148,7 @@ extern char g_cold_file_prefix_byte_6eef4[];
 extern unsigned char g_control_argument_prefix[12];
 extern char g_prefix_6ef04[1];
 extern char g_prefix_6ef08[1];
-extern Palette *g_dispatch_frame_current_71ec4;
+extern Palette *g_title_draw_buffer;
 extern Palette *g_dispatch_frame_base_71ec8;
 #ifdef ENGINE3
 extern int g_eng3_vsync_gate_41444;
@@ -372,14 +372,14 @@ int game_state_60f9(void)
         slot = 3;
         resource_destroy(slot);
 #ifdef ENGINE3
-        g_eng3_records_39548[slot].residency_state = 6;
+        g_26110[slot].residency_state = 6;
 #else
         g_slots_5cef0[slot].state_00 = 6;
 #endif
         slot = 1;
         resource_destroy(slot);
 #ifdef ENGINE3
-        g_eng3_records_39548[slot].residency_state = 6;
+        g_26110[slot].residency_state = 6;
 #else
         g_slots_5cef0[slot].state_00 = 6;
 #endif
@@ -474,14 +474,14 @@ int demo_title_646c(void)
     clip.y0 = 0;
     clip.x1 = 0x140;
     clip.y1 = 0x100;
-    clip.y0 = (g_dispatch_frame_current_71ec4 == g_dispatch_frame_base_71ec8) << 8;
+    clip.y0 = (g_title_draw_buffer == g_dispatch_frame_base_71ec8) << 8;
     title_0c8e0(&clip, 0x140, 0);
-    offset = (g_dispatch_frame_current_71ec4 != g_dispatch_frame_base_71ec8) << 8;
+    offset = (g_title_draw_buffer != g_dispatch_frame_base_71ec8) << 8;
     title_0c8e0(&clip, 0, offset);
     title_0c370(0x140, 0, 4, 0, 0);
-    CTX->rgb_134[0] = g_dispatch_frame_current_71ec4->rgb_19[0];
-    CTX->rgb_134[1] = g_dispatch_frame_current_71ec4->rgb_19[1];
-    CTX->rgb_134[2] = g_dispatch_frame_current_71ec4->rgb_19[2];
+    CTX->rgb_134[0] = g_title_draw_buffer->rgb_19[0];
+    CTX->rgb_134[1] = g_title_draw_buffer->rgb_19[1];
+    CTX->rgb_134[2] = g_title_draw_buffer->rgb_19[2];
     if (title_0c280(g_prefix_6ef04, g_control_forwarded_value) == 0)
         return 0;
     CTX->tick_038 = 0;

@@ -1039,8 +1039,8 @@ typedef struct MeshVertex {
     unsigned long rgb;
 } MeshVertex;
 
-extern Eng1Buffer *g_dispatch_frame_current_71ec4;
-extern unsigned char *g_frame_global_73484;
+extern Eng1Buffer *g_title_draw_buffer;
+extern unsigned char *g_2df40;
 extern unsigned char *g_header_pointer_70d30, *g_header_pointer_70d34;
 extern unsigned long g_mesh_colors_6f4e8[];
 
@@ -1121,9 +1121,9 @@ int dispatch_local_2df20(MeshVisit *visit, int layer)
         }
     }
 
-    ot = &g_dispatch_frame_current_71ec4->ot[0x4ff - visit->depth_010];
+    ot = &g_title_draw_buffer->ot[0x4ff - visit->depth_010];
     faces = (unsigned long *)stream + count - 1;
-    packet = g_frame_global_73484;
+    packet = g_2df40;
     uv = g_header_pointer_70d30;
     vertices = (MeshVertex *)((unsigned char *)g_engine_interface.opaque_010[0] + 0x40);
     depth = (visit->depth_010 - 0x40) >> visit->shift_026;
@@ -1239,7 +1239,7 @@ int dispatch_local_2df20(MeshVisit *visit, int layer)
         } while (--face_count);
         break;
     }
-    g_frame_global_73484 = packet;
+    g_2df40 = packet;
     return 0;
 }
 

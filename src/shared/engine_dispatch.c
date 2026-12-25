@@ -94,19 +94,19 @@ void __cdecl title_05fb0(void)
             g_engine_interface.context_004->unknown_054 = dispatch_engine_2cc30(0);
             g_dispatch_callback_flag_71ec0 = 1;
             g_engine_interface.context_004->unknown_03c = g_dispatch_global_6ff88;
-            title_0c5b0(g_dispatch_frame_current_71ec4);
+            title_0c5b0(g_title_draw_buffer);
             if (g_engine_interface.context_004->unknown_000[4] == 0)
                 dispatch_local_02cb0();
             title_041d0();
             dispatch_local_058b0();
-            title_0c6b0(g_dispatch_frame_current_71ec4 + 0x88);
+            title_0c6b0(g_title_draw_buffer + 0x88);
             dispatch_local_0666b();
             dispatch_engine_2ca40(g_engine_interface.context_004->unknown_034);
             frame_base = g_dispatch_frame_base_71ec8;
-            frame_current = g_dispatch_frame_current_71ec4;
+            frame_current = g_title_draw_buffer;
             if (frame_current == frame_base)
                 frame_base += 0x1488;
-            g_dispatch_frame_current_71ec4 = frame_base;
+            g_title_draw_buffer = frame_base;
             ++g_engine_interface.context_004->tick_038;
         } while (dispatch_local_060f9() != 0);
     }

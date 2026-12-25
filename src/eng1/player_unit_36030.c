@@ -262,7 +262,7 @@ extern Actor *g_player_trail_707fc;
 unsigned int random_limit(int limit);
 unsigned int dispatch_engine_2c470(void);
 void play_sound(unsigned short id, Actor *p);
-Actor *spawn_at_group_300c0(long x, long y, long z, int kind, int group);
+Actor *title_17ad0(long x, long y, long z, int kind, int group);
 Actor *spawn_normal(long x, long y, long z, short kind);
 Actor *attach_actor(Actor *p, int tag);
 Actor *action_spawn_27d40(Actor *actor, unsigned long action);
@@ -385,15 +385,15 @@ void eng1_361a0(Actor *p)
         break;
     case 2:
         mark_actor_resource_for_release(p);
-        spawn_at_group_300c0(p->x + 0x100000, p->y - 0x700000, p->z, 0x2027, 0);
-        spawn_at_group_300c0(p->x - 0x180000, p->y - 0xb40000, p->z - 0x100000, 0x2027, 0);
-        spawn_at_group_300c0(p->x, p->y - 0x200000, p->z - 0x200000, 0x2027, 0);
-        a = spawn_at_group_300c0(((random_limit(0x20) - 0x10) << 16) + p->x, p->y - (random_limit(0x20) << 16) - 0x400000,
+        title_17ad0(p->x + 0x100000, p->y - 0x700000, p->z, 0x2027, 0);
+        title_17ad0(p->x - 0x180000, p->y - 0xb40000, p->z - 0x100000, 0x2027, 0);
+        title_17ad0(p->x, p->y - 0x200000, p->z - 0x200000, 0x2027, 0);
+        a = title_17ad0(((random_limit(0x20) - 0x10) << 16) + p->x, p->y - (random_limit(0x20) << 16) - 0x400000,
                                  p->z - 0x200000, 0x2027, 0);
         if (a != 0) {
             a->parameter = random_limit(8) + 4;
         }
-        a = spawn_at_group_300c0(((random_limit(0x20) - 0x10) << 16) + p->x, p->y - (random_limit(0x20) << 16) - 0x600000,
+        a = title_17ad0(((random_limit(0x20) - 0x10) << 16) + p->x, p->y - (random_limit(0x20) << 16) - 0x600000,
                                  p->z - 0x200000, 0x2027, 0);
         if (a != 0) {
             a->parameter = random_limit(0xc) + 6;
@@ -560,7 +560,7 @@ void eng1_367b0(Actor *p)
         x = (random_limit(0x20) - 0x10) << 16;
         y = (random_limit(0x60) + 0x30) << 16;
         z = (random_limit(0x20) - 0x10) << 16;
-        a = spawn_at_group_300c0(p->x + x, p->y - y, p->z + z, 0x4028, 0);
+        a = title_17ad0(p->x + x, p->y - y, p->z + z, 0x4028, 0);
         if (a != 0) {
             a->render_flags |= 0x10000000;
             if (random_limit(2)) {
@@ -598,7 +598,7 @@ void eng1_36990(Actor *p)
         x = (random_limit(0x20) - 0x10) << 16;
         y = random_limit(0x80) << 16;
         z = (random_limit(0x20) - 0x10) << 16;
-        a = spawn_at_group_300c0(p->x + x, p->y - y, p->z + z, 0x4028, 0);
+        a = title_17ad0(p->x + x, p->y - y, p->z + z, 0x4028, 0);
         if (a != 0) {
             a->render_flags |= 0x10000000;
             if (random_limit(2)) {
@@ -1161,7 +1161,7 @@ void eng1_379e0(void)
             select_frame(g_title_frame_main_pool, 7);
             interpret_signed_pairs(g_title_frame_main_pool);
             g_title_frame_main_pool->state = 0x4d;
-            spawn_at_group_300c0(g_title_frame_main_pool->x + 0x200000, g_title_frame_main_pool->y + 0x140000,
+            title_17ad0(g_title_frame_main_pool->x + 0x200000, g_title_frame_main_pool->y + 0x140000,
                                  g_title_frame_main_pool->z, 0x4005, 0);
         }
         break;

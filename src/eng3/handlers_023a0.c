@@ -192,7 +192,7 @@ extern unsigned int random_limit(int);
 
 typedef struct Eng3Box Eng3Box;
 struct Eng3Box { short x, y, z, size_z, size_y, size_x; };
-extern int eng3_24870(Actor *, Eng3Box *, int);
+extern int profile_extent_31ec0(Actor *, Eng3Box *, int);
 extern long g_eng3_431dc;
 extern short g_eng3_table_34ff8[][2];
 extern int g_eng3_unknown_40580;
@@ -218,10 +218,10 @@ typedef struct Eng3Ordering {
     unsigned char unknown_80[12];
     Eng3Primitive *buckets[2];
 } Eng3Ordering;
-extern Eng3Primitive *g_eng3_prim_43164;
+extern Eng3Primitive *g_2df40;
 extern unsigned short g_frame_global_73480;
 extern unsigned long g_eng3_color_43168;
-extern Eng3Ordering *g_eng3_frame_41448;
+extern Eng3Ordering *g_title_draw_buffer;
 extern void eng1_2ca50(Eng3Primitive *);
 void eng3_072a0(int, int, int, int, int, int, int);
 
@@ -2568,7 +2568,7 @@ static __inline int eng3_focus_touches(Actor *o)
     short d[6];
     Eng3Box bounds;
     vec_diff_fixed_1420((const int *)o, (const int *)g_focus, d);
-    eng3_24870(o, &bounds, 1);
+    profile_extent_31ec0(o, &bounds, 1);
     return d[2] > -(bounds.size_z >> 1) && d[2] < (bounds.size_z >> 1) &&
         d[0] > -(bounds.size_x >> 1) && d[0] < (bounds.size_x >> 1) &&
         d[1] > -bounds.size_y && d[1] < bounds.size_y;
@@ -2719,17 +2719,17 @@ void eng3_071a0(void)
     eng3_072a0(width, y, 0x100, 0xc0, 0, 0, 0);
     if (remaining > 0)
         eng3_072a0(width + 0x100, y, remaining, 0xc0, 0, 0, 0);
-    g_eng3_frame_41448->head_70 = g_eng3_frame_41448->buckets[0];
-    g_eng3_frame_41448->buckets[0] = &g_eng3_frame_41448->head_70;
-    g_eng3_frame_41448->head_7c = g_eng3_frame_41448->buckets[1];
-    g_eng3_frame_41448->buckets[1] = &g_eng3_frame_41448->head_7c;
+    g_title_draw_buffer->head_70 = g_title_draw_buffer->buckets[0];
+    g_title_draw_buffer->buckets[0] = &g_title_draw_buffer->head_70;
+    g_title_draw_buffer->head_7c = g_title_draw_buffer->buckets[1];
+    g_title_draw_buffer->buckets[1] = &g_title_draw_buffer->head_7c;
 }
 
 /* Reused from src/eng1/player_scene_3a040.c: eng1_3c980. */
 void eng3_072a0(int x, int y, int w, int h, int u, int v, int bucket)
 {
     Eng3Primitive *p;
-    p = g_eng3_prim_43164;
+    p = g_2df40;
     p->x = x;
     p->y = y;
     p->w = w;
@@ -2739,8 +2739,8 @@ void eng3_072a0(int x, int y, int w, int h, int u, int v, int bucket)
     p->tpage = g_frame_global_73480;
     *(unsigned long *)&p->r = g_eng3_color_43168;
     eng1_2ca50(p);
-    p->next = g_eng3_frame_41448->buckets[bucket];
-    g_eng3_frame_41448->buckets[bucket] = p;
+    p->next = g_title_draw_buffer->buckets[bucket];
+    g_title_draw_buffer->buckets[bucket] = p;
     p->code = 0x64;
-    g_eng3_prim_43164 = p + 1;
+    g_2df40 = p + 1;
 }

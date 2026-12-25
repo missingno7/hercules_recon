@@ -15,8 +15,8 @@ extern u8 g_cold_start_state_bytes_70820[0x1c];
 extern u16 g_stpanel1_upload_rectangle_words[4];
 extern int g_context_sequence_index;
 extern u8 g_frame_color_state_prefix_6ffc8[0x0c];
-extern u32 g_frame_global_73484;
-extern u8 *g_dispatch_frame_current_71ec4;
+extern u32 g_2df40;
+extern u8 *g_title_draw_buffer;
 extern void __cdecl dispatch_local_32bd0(void);
 
 enum { EVENT_33620 = 1, EVENT_33420, EVENT_2C60, EVENT_1F40, EVENT_2C980 };
@@ -143,8 +143,8 @@ static void reset_fixture(void)
     g_engine_interface.context_004 =
         (ResourceCallbackContext *)(void *)g_test_context;
     g_engine_interface.dispatch_2c980_2ac = fixture_engine_2c980;
-    g_dispatch_frame_current_71ec4 = g_test_frame;
-    g_frame_global_73484 = (u32)(void *)g_test_cursor;
+    g_title_draw_buffer = g_test_frame;
+    g_2df40 = (u32)(void *)g_test_cursor;
     *(u32 *)(void *)(g_test_frame + 0x1374) = 0x11223344UL;
     g_event_count = 0;
     g_failures = 0;
@@ -167,7 +167,7 @@ static int test_animation_and_frame_link(void)
     g_test_context[6] = 3;
     g_cold_start_state_bytes_70820[0x18] = 0xd0;
     g_cold_start_state_bytes_70820[0x1a] = 0xd0;
-    cursor = g_frame_global_73484;
+    cursor = g_2df40;
 
     dispatch_local_32bd0();
 
@@ -234,7 +234,7 @@ static int test_animation_and_frame_link(void)
     if (result) return result;
     result = check(*(u32 *)(void *)cursor == 0x11223344UL &&
                    *(u32 *)(void *)(g_test_frame + 0x1374) == cursor &&
-                   g_frame_global_73484 == cursor + 0x0c, __LINE__);
+                   g_2df40 == cursor + 0x0c, __LINE__);
     if (result) return result;
     return check(g_failures == 0, __LINE__);
 }
@@ -316,7 +316,7 @@ static int test_transition_cache_and_blend(void)
     *(u16 *)(void *)(g_cold_start_state_bytes_70820 + 0x1a) = 0xd0;
     g_frame_color_state_prefix_6ffc8[10] = 0xa5;
     g_frame_color_state_prefix_6ffc8[11] = 0xa5;
-    cursor = g_frame_global_73484;
+    cursor = g_2df40;
 
     dispatch_local_32bd0();
 

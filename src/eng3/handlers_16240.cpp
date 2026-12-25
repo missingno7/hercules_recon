@@ -218,9 +218,9 @@ extern Actor *g_eng3_actor_3fb50;
 extern Actor *g_eng3_actor_3fb54;
 extern Eng3Game *g_title_object_normal_callbacks;
 extern Eng3Range *g_eng3_ranges_4078c;
-extern Eng3Buffer *g_eng3_frame_41448;
+extern Eng3Buffer *g_title_draw_buffer;
 extern Eng3Buffer *g_eng3_frame_4144c;
-extern unsigned char *g_eng3_prim_43164;
+extern unsigned char *g_2df40;
 extern unsigned char g_eng3_image_37ba8[];
 extern unsigned char g_eng3_image_37c00[];
 extern unsigned char g_eng3_image_37c30[];
@@ -750,10 +750,10 @@ void eng3_16c40(void)
             g_eng3_unknown_3fb88 = 0xf0;
         if (g_eng3_unknown_3fb88 > 0xf0)
             g_eng3_unknown_3fb88 = 0xf0;
-        g_4d800[0].y = (g_eng3_frame_41448 != g_eng3_frame_4144c) * 0x100;
-        dispatch_engine_2c960(g_eng3_prim_43164, &g_4d800[0]);
-        title_0c650(g_eng3_frame_41448->ot[3], g_eng3_prim_43164);
-        g_eng3_prim_43164 += 0xc;
+        g_4d800[0].y = (g_title_draw_buffer != g_eng3_frame_4144c) * 0x100;
+        dispatch_engine_2c960(g_2df40, &g_4d800[0]);
+        title_0c650(g_title_draw_buffer->ot[3], g_2df40);
+        g_2df40 += 0xc;
         eng3_072a0(0, y + 0x100, w, 0x100, x, 0, 1);
         eng3_072a0(w, y + 0x100, 0x100, 0x100, 0, 0, 1);
         g_4d800[1].x = 0;
@@ -763,18 +763,18 @@ void eng3_16c40(void)
             g_4d800[1].y = top + g_4d800[0].y;
         }
         g_4d800[1].h = g_eng3_unknown_3fb88 - g_eng3_unknown_38520;
-        dispatch_engine_2c960(g_eng3_prim_43164, &g_4d800[1]);
-        title_0c650(g_eng3_frame_41448->ot[2], g_eng3_prim_43164);
-        g_eng3_prim_43164 += 0xc;
+        dispatch_engine_2c960(g_2df40, &g_4d800[1]);
+        title_0c650(g_title_draw_buffer->ot[2], g_2df40);
+        g_2df40 += 0xc;
     }
     eng3_072a0(0, y, w, 0x100, x, 0, 0);
     eng3_072a0(w, y, 0x100, 0x100, 0, 0, 0);
     if (rest > 0)
         eng3_072a0(w + 0x100, y, rest, 0x100, 0, 0, 0);
-    g_eng3_frame_41448->prim_70[0] = g_eng3_frame_41448->ot[1];
-    g_eng3_frame_41448->ot[1] = (unsigned long)g_eng3_frame_41448->prim_70;
-    g_eng3_frame_41448->prim_7c[0] = g_eng3_frame_41448->ot[2];
-    g_eng3_frame_41448->ot[2] = (unsigned long)g_eng3_frame_41448->prim_7c;
+    g_title_draw_buffer->prim_70[0] = g_title_draw_buffer->ot[1];
+    g_title_draw_buffer->ot[1] = (unsigned long)g_title_draw_buffer->prim_70;
+    g_title_draw_buffer->prim_7c[0] = g_title_draw_buffer->ot[2];
+    g_title_draw_buffer->ot[2] = (unsigned long)g_title_draw_buffer->prim_7c;
 }
 
 void eng3_16ea0(void)
@@ -2782,7 +2782,7 @@ extern void eng3_22070(void);
 extern void eng3_222c0(void);
 extern void eng3_22790(void);
 extern void eng3_22b90(long, long, long, int);
-extern int eng3_24a80(Actor *);
+extern int title_195f0(Actor *);
 extern void eng3_25060(void);
 extern void eng3_250f0(void);
 
@@ -2938,7 +2938,7 @@ void eng3_1a560(void)
     g_eng3_3fa44 = 0;
     g_engine_interface.context_004->unknown_03 = 0;
     g_engine_interface.context_004->tick = 0;
-    g_eng3_frame_41448 = g_eng3_frame_4144c;
+    g_title_draw_buffer = g_eng3_frame_4144c;
     title_0c670(&g_eng3_clear_rect_381c0, 0, 0, 0);
     g_eng3_after_draw_4064c = g_eng3_levels_39870[g_engine_interface.context_004->level].after_draw_10;
     g_eng3_actor_431d4 = g_title_frame_main_pool;
@@ -2961,11 +2961,11 @@ void eng3_1a560(void)
     eng3_1b9c0();
     title_0c690(g_eng3_frame_4144c[0].ot, 0x800);
     title_0c690(g_eng3_frame_4144c[1].ot, 0x800);
-    if (g_eng3_frame_41448 == g_eng3_frame_4144c)
-        g_eng3_prim_43164 = g_eng3_prims_405c4
+    if (g_title_draw_buffer == g_eng3_frame_4144c)
+        g_2df40 = g_eng3_prims_405c4
             + g_eng3_levels_39870[g_engine_interface.context_004->level].prim_count_08 * 40;
     else
-        g_eng3_prim_43164 = g_eng3_prims_405c4;
+        g_2df40 = g_eng3_prims_405c4;
     title_0c520(&g_eng3_frame_4144c[0], &g_eng3_frame_4144c[1]);
     dtd = g_eng3_levels_39870[g_engine_interface.context_004->level].flags_04 & 1;
     g_eng3_frame_4144c[1].dtd = dtd;
@@ -2983,15 +2983,15 @@ void eng3_1a560(void)
     title_0c6f0();
     title_04870();
     title_0c700();
-    title_0c5b0(g_eng3_frame_41448);
-    title_0c5b0(g_eng3_frame_41448);
+    title_0c5b0(g_title_draw_buffer);
+    title_0c5b0(g_title_draw_buffer);
     eng3_22070();
     eng3_222c0();
     eng3_20190();
     eng3_1c290();
-    title_0ca20(g_eng3_frame_41448);
-    title_0ca10(g_eng3_frame_41448->disp_5c);
-    g_eng3_frame_41448 = g_eng3_frame_41448 == g_eng3_frame_4144c ? &g_eng3_frame_4144c[1] : g_eng3_frame_4144c;
+    title_0ca20(g_title_draw_buffer);
+    title_0ca10(g_title_draw_buffer->disp_5c);
+    g_title_draw_buffer = g_title_draw_buffer == g_eng3_frame_4144c ? &g_eng3_frame_4144c[1] : g_eng3_frame_4144c;
 }
 
 void eng3_1a8f0(int wait)
@@ -3169,15 +3169,15 @@ void eng3_1abb0(void)
     g_eng3_vsync_gate_41444 = 1;
     g_engine_interface.context_004->unknown_3c = g_eng3_3fc70;
     g_engine_interface.context_004->unknown_54 = dispatch_engine_2cc30(1);
-    title_0c5b0(g_eng3_frame_41448);
+    title_0c5b0(g_title_draw_buffer);
     if (!g_engine_interface.context_004->unknown_04)
         eng3_08050();
     title_041d0();
     title_04870();
-    title_0c6b0(g_eng3_frame_41448->ot);
+    title_0c6b0(g_title_draw_buffer->ot);
     fx_update_666b();
     dispatch_engine_2ca40(g_engine_interface.context_004->unknown_34);
-    g_eng3_frame_41448 = g_eng3_frame_41448 == g_eng3_frame_4144c ? &g_eng3_frame_4144c[1] : g_eng3_frame_4144c;
+    g_title_draw_buffer = g_title_draw_buffer == g_eng3_frame_4144c ? &g_eng3_frame_4144c[1] : g_eng3_frame_4144c;
     g_engine_interface.context_004->tick++;
     if (game_state_60f9())
         goto restart;
@@ -3470,7 +3470,7 @@ int eng3_1b7f0(Actor *o)
     }
     if (x > range_end(o->profile))
         return 0;
-    return eng3_24a80(o) != -1;
+    return title_195f0(o) != -1;
 }
 
 void eng3_1b890(Actor *o)
@@ -3691,7 +3691,7 @@ typedef struct ForestRecord {
 extern long g_eng3_40610;
 extern long g_eng3_40648;
 extern long g_eng3_center_x_4061c;
-extern long g_eng3_focal_40624;
+extern long g_camera_focal_70ce4;
 extern unsigned char g_eng3_iterations_y_40636;
 extern unsigned char g_eng3_iterations_z_40637;
 extern short g_eng3_adjust_y_40642;
@@ -3846,7 +3846,7 @@ void eng3_1c720(void)
     g_special_frame_index = pos->layer;
     g_focus->profile = pos->layer;
     g_eng3_height_40640 = 0x140;
-    g_eng3_focal_40624 = 0x140;
+    g_camera_focal_70ce4 = 0x140;
     g_eng3_adjust_y_40642 = -0x40;
     g_eng3_center_x_4061c = 0xa0;
     g_eng3_center_y_40620 = -0x100;

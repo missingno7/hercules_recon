@@ -386,7 +386,7 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
     // of its MAC Z (32AA0, mode7, differs only there). Modern keeps the shape
     // and depth-tests it as if its origin were at Z 0xC00 (scale 0xC00/originZ).
     struct Slot {Vec p{};int z=0;bool known=false;float pin=0;};
-    std::array<Slot,256> scratch{};std::vector<Slot> exports;bool exports_lost=false,morph_pointer_zero=false; // 31330: g_70C40=g_70840
+    std::array<Slot,256> scratch{};std::vector<Slot> exports;bool exports_lost=false,morph_pointer_zero=false; // 31330: g_70C40=g_2b720
     using eng1_terrain::add32;using eng1_terrain::mul32;
     auto sub32=[](int32_t a,int32_t b){return int32_t(uint32_t(a)-uint32_t(b));};
     auto poison=[&]{for(auto &x:scratch)x.known=false;};

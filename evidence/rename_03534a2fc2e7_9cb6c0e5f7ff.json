@@ -1,0 +1,115 @@
+{
+  "evidence_files": {
+    "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+    "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+    "evidence/rename_84e0cd0a8023_8e7ef48c5241.json": "9dd005db6df22be6de3e0cabbf917c936dd7b9dc0a4ef46852fba1fcdfaeeb62",
+    "evidence/rename_fec11415901d_4588b464dbf0.json": "588bf2a73935fb1a13fe10d6b38322a4af0f76bbd3efbd5b6c891a2ff45094af",
+    "src/eng1/actor_region.h": "caa4a25d29942bbe336de8d537d69f29c1ff230c7ab206906d3c6e9a76d47926",
+    "src/eng1/actor_storage.c": "09dbad23c3402eb9f38a9ef76fd6cc8f10db44ee99202a1dda3932f2c80c0f68",
+    "src/eng1/cluster_storage.c": "8f5e6731569877c486146029b196db0b361c667ae44f89caa507dd5bee715ab2",
+    "src/eng1/cluster_view.h": "f625d7f7b4e0cbc211c6eafea89e4fd78fc234729cb3bdaa2e096f02122188ff",
+    "src/shared/effect_state.c": "9eb34c712a5ab207989faa71496d8879919ccf9ed9da5b290aac554d8842baf6",
+    "src/shared/engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+    "src/shared/resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+    "evidence/velocity_y_orefs1_eng1_tick_flicker_bindings.json": "63bab1c47c783a634025a9f1b0347e320a151a9b936a5578e9a871c3a263bb1e",
+    "evidence/y_o_units3_1_label_review_2026_12_24.json": "08577e50d3932aadc0e87733fd9bf5d49a5f121bd505e9a6fdcfc2d09d969ef2",
+    "evidence/rename_63bab1c47c78_08577e50d393.json": "9e5a11f7a8dbf627125d5d6fce04e155bd6bdc91fb8950d596bf9cb4bc933fcf",
+    "evidence/y_o_units3_2_label_review_2026_12_25.json": "ea9548277d3aa0fdf0013aa79bb71ba8b2330bdcdf306e108adc38b970e3b1ce",
+    "evidence/rename_9e5a11f7a8db_ea9548277d3a.json": "03534a2fc2e7eb0115c9caba319dd45bf6b44ff3a92267d439f08eab8b2ffc69",
+    "evidence/y_o_units3_3_label_review_2026_12_25.json": "9cb6c0e5f7fff0d304d8a1b4cbaaaf23997661c46b9b834645b75894535f45dc"
+  },
+  "function_identities": {
+    "eng1.wrapped_delta": {
+      "ledger_status": "FUNCTION_MATCH",
+      "origin": "recovery.json#functions.eng1.wrapped_delta; the FUNCTION_MATCH ledger row is the independent identity source, not derived from the pending caller",
+      "rva": 137184,
+      "size": 48,
+      "source": "src/shared/effect_state.c",
+      "source_sha256": "9eb34c712a5ab207989faa71496d8879919ccf9ed9da5b290aac554d8842baf6",
+      "symbol": "_wrapped_delta",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+    }
+  },
+  "functions": {
+    "eng1.tick_flicker": {
+      "symbols": {
+        "_g_cluster_tick_6fe30": {
+          "evidence": [
+            "evidence/o1_storage_review_2026_11_26.json#objects._g_cluster_tick_6fe30"
+          ],
+          "identity": {
+            "operand": 1,
+            "rva": 142707,
+            "sha256": "8896d837df0df5663a450caaa15c8b4a8d9a1d8e1ada61dc6c92a536d6f92763",
+            "size": 6
+          },
+          "kind": "bss",
+          "owner": {
+            "flags": [
+              "/O2"
+            ],
+            "source": "src/eng1/cluster_storage.c",
+            "symbol": "_g_cluster_tick_6fe30"
+          },
+          "references": [
+            {
+              "addend": 0,
+              "offset": 60,
+              "type": 6
+            }
+          ],
+          "rva": 458288,
+          "size": 4
+        },
+        "_wrapped_delta": {
+          "evidence": [
+            "function_identities:eng1.wrapped_delta"
+          ],
+          "kind": "function",
+          "references": [
+            {
+              "addend": 0,
+              "offset": 17,
+              "type": 20
+            }
+          ],
+          "rva": 137184,
+          "size": 48
+        },
+        "_g_title_frame_main_pool": {
+          "evidence": [
+            "evidence/loader_zero_axis_references_2026_10_25.json#pool_owner",
+            "evidence/normal_pool_pointer_2026_10_25.json"
+          ],
+          "identity": {
+            "operand": 0,
+            "rva": 127245,
+            "sha256": "836e409cdea35de995bd24f3da119d06584b5d9fbba437c970386cda0efee7b5",
+            "size": 5
+          },
+          "kind": "bss",
+          "owner": {
+            "source": "src/eng1/actor_storage.c",
+            "symbol": "_g_title_frame_main_pool",
+            "flags": [
+              "/O2"
+            ]
+          },
+          "references": [
+            {
+              "addend": 0,
+              "offset": 1,
+              "type": 6
+            }
+          ],
+          "rva": 469088,
+          "size": 4
+        }
+      }
+    }
+  },
+  "schema": 1,
+  "scope": "Focused references binding for eng1.tick_flicker: symbol records copied from accepted bindings or issued from unique accepted/masked-equal ledger rows; 0 opaque indirect transfer site(s) claim instruction identity only. No acceptance claim.",
+  "binding_rename_review": "evidence/y_o_units3_3_label_review_2026_12_25.json"
+}

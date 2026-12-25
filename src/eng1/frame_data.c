@@ -110,7 +110,7 @@ Eng1ProfileRow28 eng1_profile_rows_5df08[12] = {
 eng1_u32 g_dispatch_entry_state_6fcec;
 eng1_u8 g_dispatch_startup_gate_6fce8;
 eng1_u32 g_dispatch_callback_flag_71ec0;
-eng1_u8 *g_dispatch_frame_current_71ec4;
+eng1_u8 *g_title_draw_buffer;
 eng1_u8 *g_dispatch_frame_base_71ec8;
 
 /* Selected byte 71860 is owned by actor_pipeline_storage_71440. */
@@ -139,7 +139,7 @@ eng1_u32 g_frame_global_70c54;
 eng1_u16 g_frame_word_6ee84;
 eng1_u32 g_frame_global_70d24, g_frame_global_70ce8;
 eng1_u32 g_frame_global_70cec, g_frame_global_70cf4;
-eng1_u32 g_frame_global_73484, g_frame_global_734f4;
+eng1_u32 g_2df40, g_frame_global_734f4;
 eng1_u8 g_frame_global_734f0, g_frame_global_734f1, g_frame_global_734f2;
 eng1_u8 g_frame_global_73498;
 

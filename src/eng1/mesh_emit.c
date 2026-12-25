@@ -2,7 +2,7 @@
  * Genuine prep/emitter helpers remain external, supplied by disjoint workers. */
 #include "mesh_visit.h"
 extern u8 *g_header_pointer_70d30,*g_header_pointer_70d34,*g_header_pointer_70d54;
-extern u32 g_frame_global_73484;
+extern u32 g_2df40;
 extern u32 g_mesh_colors_6f4e8[];
 extern int __cdecl dispatch_local_2e3b0(Eng1MeshVisit *);
 extern int __cdecl dispatch_local_2e7a0(Eng1MeshVisit *);

@@ -44,8 +44,8 @@ typedef struct Snapshot {
 } Snapshot;
 
 extern u8 g_cold_start_state_bytes_70820[0x1c];
-extern u8 *g_dispatch_frame_current_71ec4;
-extern u32 g_frame_global_73484;
+extern u8 *g_title_draw_buffer;
+extern u32 g_2df40;
 extern u32 g_frame_global_73488;
 extern int g_context_sequence_phase;
 extern void __cdecl dispatch_local_2c60(const u16 *, u32, u32);
@@ -161,7 +161,7 @@ static void set_active_cursor(u32 value)
     if (g_native_active)
         *(u32 *)(void *)(g_native_base + 0x73484) = value;
     else
-        g_frame_global_73484 = value;
+        g_2df40 = value;
 }
 
 static void set_active_frame(u8 *frame)
@@ -170,7 +170,7 @@ static void set_active_frame(u8 *frame)
         *(u32 *)(void *)(g_native_base + 0x71ec4) =
             (u32)(unsigned long)frame;
     else
-        g_dispatch_frame_current_71ec4 = frame;
+        g_title_draw_buffer = frame;
 }
 
 static void __cdecl fixture_2c9b0(void *record, const void *rectangle,
@@ -249,8 +249,8 @@ static void reset_case(int native, int phase, u8 text_state, u8 flags,
     } else {
         g_engine_interface.context_004 =
             (ResourceCallbackContext *)(void *)g_context;
-        g_dispatch_frame_current_71ec4 = g_frame;
-        g_frame_global_73484 = (u32)(unsigned long)g_output;
+        g_title_draw_buffer = g_frame;
+        g_2df40 = (u32)(unsigned long)g_output;
         g_frame_global_73488 = 0xa1b2c3d4UL;
         g_context_sequence_phase = phase;
         set_candidate_callbacks();
@@ -270,7 +270,7 @@ static void capture(Snapshot *snapshot, int native)
     snapshot->event_count = g_event_count;
     snapshot->overflow = g_event_overflow;
     cursor = native ? *(u32 *)(void *)(g_native_base + 0x73484)
-                    : g_frame_global_73484;
+                    : g_2df40;
     snapshot->interface_context_address = native
         ? *(u32 *)(void *)(g_native_base + 0x70f24)
         : (u32)(unsigned long)g_engine_interface.context_004;

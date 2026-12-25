@@ -46,7 +46,7 @@ u32 g_dispatch_callback_flag_71ec0;
 u8 g_dispatch_key_7286c;
 u16 g_dispatch_setting_4d858;
 u16 g_dispatch_word_6ee80;
-u8 *g_dispatch_frame_current_71ec4;
+u8 *g_title_draw_buffer;
 u8 *g_dispatch_frame_base_71ec8;
 u32 g_dispatch_global_6ff88;
 const u8 g_dispatch_diagnostic_58ac8[] = "diagnostic fixture";
@@ -324,7 +324,7 @@ static void reset_fixture(void)
     g_dispatch_setting_4d858 = 0;
     g_dispatch_word_6ee80 = 0;
     g_dispatch_frame_base_71ec8 = saved_frame;
-    g_dispatch_frame_current_71ec4 = saved_frame;
+    g_title_draw_buffer = saved_frame;
     g_dispatch_global_6ff88 = 100;
     g_engine_interface.context_004 = &context_a;
     memset(frame_storage, 0, sizeof(frame_storage));
@@ -365,7 +365,7 @@ int main(void)
     check(context_b.unknown_1b30 == 256 && context_b.unknown_03c == 100 && context_b.unknown_054 == cc30_results[6], "restart and iteration write through current context pointer");
     check(context_b.unknown_000[3] == 5 && context_b.unknown_000[4] == 0 && context_b.unknown_000[5] == 1 && context_b.unknown_040 == 1, "restart context state and callback mutation");
     check(context_b.tick_038 == 2 && context_a.tick_038 == 9, "both iterations increment the current live context tick");
-    check(g_dispatch_frame_current_71ec4 == g_dispatch_frame_base_71ec8, "paired frame selection toggles twice back to base");
+    check(g_title_draw_buffer == g_dispatch_frame_base_71ec8, "paired frame selection toggles twice back to base");
     check(frame_arg_count == 2 && frame_args[0] == frame_storage && frame_args[1] == frame_storage + 0x1488, "frame bridge receives current and alternate frame");
     check(frame88_arg_count == 2 && frame88_args[0] == frame_storage + 0x88 && frame88_args[1] == frame_storage + 0x1488 + 0x88, "frame subview keeps the observed 0x88 offset");
     check(ca40_count == 4 && ca40_args[0] == g_engine_interface.opaque_010[0] + 0x400UL && ca40_args[1] == 0xdeadbeefUL, "interface DWORD argument and live context reload");
@@ -387,7 +387,7 @@ int main(void)
     check(count_event(0x0e670) == 1, "state-one still checks the live level gate");
     check(count_event(0x2fb70) == 0 && count_event(0x256e0) == 1, "live byte selects alternate per-iteration branch");
     check(count_event(0x32bd0) == 0 && count_event(0x2da90) == 0, "nonzero context DWORD skips both independent tests");
-    check(g_dispatch_frame_current_71ec4 == g_dispatch_frame_base_71ec8 + 0x1488, "single iteration selects second frame");
+    check(g_title_draw_buffer == g_dispatch_frame_base_71ec8 + 0x1488, "single iteration selects second frame");
 
     reset_fixture();
     g_dispatch_entry_state_6fcec = 7;

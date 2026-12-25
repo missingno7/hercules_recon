@@ -31,7 +31,7 @@ Existing definitions reused directly:
 | Normal/middle/alternate pool records | `src/shared/actor_pools.cpp`, `actor_types.h` |
 | Tracks, layer streams, ranges | `src/eng3/track_unit_20010.cpp`: 20190, 204C0, 22690, 22710, 22790 |
 | Decoded map bindings | `src/eng3/handlers_16240.cpp`: 1AF10 |
-| Sprite cache and part interpretation | `src/shared/resource_data.c`; `src/eng3/render_unit_22f00.cpp`: 231A0; `src/eng1/sprite_unit_03cd0.c`: 03CD0 (shared ENG3 projection) |
+| Sprite cache and part interpretation | `src/shared/resource_data.c`; `src/shared/render_unit.cpp`: 231A0; `src/eng1/sprite_unit_03cd0.c`: 03CD0 (shared ENG3 projection) |
 | Live host VRAM | `port/indexed_texture.h`, `src/pc/host_gpu_storage.c` (18 x 64 KiB, actual modern host storage) |
 | Palette, CLUT, shade/blends | `port/cpu_video.c`, `src/pc/host_graphics_table_storage.h`, `.c` |
 | Actual projection fields | `src/pc/host_gte_storage.c` (`g_host_gte`, 120-byte layout) |
@@ -133,7 +133,7 @@ additional 231A0 draw for `render_flags & 8`; this uses forced semitransparency
 and the original cache page, separately from the native render mode's material.
 `draw_paths`, `secondary_material` and `secondary_y_offset` retain that distinction
 without inventing a world/UI layer or replaying either draw. The existing
-original-backed e3up binding identifies `title_17f50` with `eng3_231a0`.
+original-backed e3up binding identifies `title_17f50` with `title_17f50`.
 Materials retain raw page/CLUT and
 UVs; ABR is `(tpage >> 5) & 3`, direct-colour and semi bits are explicit.
 Per-cell fog/shading inputs remain in the native attribute, shade, camera and

@@ -12,8 +12,8 @@ typedef long s32;
 
 extern u8 g_cold_start_state_bytes_70820[0x1c];
 extern int g_context_sequence_index;
-extern u32 g_frame_global_73484;
-extern u8 *g_dispatch_frame_current_71ec4;
+extern u32 g_2df40;
+extern u8 *g_title_draw_buffer;
 
 /* Separate entries with independently reviewed starts.  Their effects are
  * deliberately left external; the fixture records only the calls we make. */

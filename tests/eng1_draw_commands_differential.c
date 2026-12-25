@@ -24,9 +24,9 @@ typedef struct CallbackEvent {
 } CallbackEvent;
 
 extern u8 g_cold_start_state_bytes_70820[0x1c];
-extern u32 g_frame_global_73484;
+extern u32 g_2df40;
 extern u32 g_frame_global_73488;
-extern u8 *g_dispatch_frame_current_71ec4;
+extern u8 *g_title_draw_buffer;
 extern void __cdecl dispatch_local_33420(s32, s32, s32, s32, s32, s32, s32);
 extern void __cdecl dispatch_local_33620(s32, s32, s32, s32, s32, s32, s32);
 
@@ -57,7 +57,7 @@ static void set_active_cursor(u32 cursor)
     if (g_active_native)
         *(u32 *)(void *)(g_native_base + 0x73484) = cursor;
     else
-        g_frame_global_73484 = cursor;
+        g_2df40 = cursor;
 }
 
 static void check(int condition, const char *name)
@@ -195,8 +195,8 @@ static void reset_fixture(u32 initial_head)
     memset(g_cold_start_state_bytes_70820, 0, 0x1c);
     memset(g_frame_color_state_prefix_6ffc8, 0, 0x0c);
     *(u32 *)(void *)(g_frame + 0x1374) = initial_head;
-    g_dispatch_frame_current_71ec4 = g_frame;
-    g_frame_global_73484 = (u32)(unsigned long)g_output;
+    g_title_draw_buffer = g_frame;
+    g_2df40 = (u32)(unsigned long)g_output;
     g_frame_global_73488 = 0xa1b2c3d4UL;
     g_pack_calls = 0;
     g_packet_calls = 0;
@@ -235,7 +235,7 @@ static void test_basic_record(void)
           "basic: arg5 truncates to WORD");
     check(get_u16(g_output + 0x12) == 0x9bdfU,
           "basic: arg6, not hidden stack tail");
-    check(g_frame_global_73484 ==
+    check(g_2df40 ==
           (u32)(unsigned long)(g_output + 0x14), "basic: cursor advances 0x14");
     check(*(u32 *)(void *)(g_frame + 0x1374) ==
           (u32)(unsigned long)g_output, "basic: frame head updated");
@@ -264,7 +264,7 @@ static void test_mode_four_extra_record(void)
           g_2c980_args[0] == 0UL && g_2c980_args[1] == 0UL &&
           g_2c980_args[2] == 0x180UL && g_2c980_args[3] == 0UL,
           "mode4: one actual 2c980 callback tuple");
-    check(g_frame_global_73484 ==
+    check(g_2df40 ==
           (u32)(unsigned long)(g_output + 0x20), "mode4: cursor advances 0x20");
     check(*(u32 *)(void *)(g_frame + 0x1374) ==
           (u32)(unsigned long)(g_output + 0x14),
@@ -286,7 +286,7 @@ static void test_ordinary_33420_forwarding(void)
     check(get_u16(g_output + 0x10) == 0x3333U &&
           get_u16(g_output + 0x12) == 0x44U,
           "ordinary 33420: args5/6 forwarded");
-    check(g_pack_calls == 1 && g_frame_global_73484 ==
+    check(g_pack_calls == 1 && g_2df40 ==
           (u32)(unsigned long)(g_output + 0x14),
           "ordinary 33420: one command and cursor update");
 }
@@ -329,7 +329,7 @@ static void test_blend_pair(void)
           g_pack_first[1] == 0x160UL && g_pack_second[1] == 0x26UL &&
           g_pack_first[2] == 0x160UL && g_pack_second[2] == 0x26UL,
           "blend: initial and per-record pack callback inputs");
-    check(g_frame_global_73484 ==
+    check(g_2df40 ==
           (u32)(unsigned long)(g_output + 0x50),
           "blend: cursor advances exactly 0x50");
     check(*(u32 *)(void *)(g_frame + 0x1374) ==
@@ -448,7 +448,7 @@ static void run_differential_case(const char *name, u32 rva, u8 mode,
     g_mutate_cursor_in_2c980 = mutate_cursor_in_2c980;
     g_2c980_cursor_mutation_offset = cursor_2c980_offset;
     call_candidate_draw(rva, args);
-    capture_snapshot(&candidate_snapshot, g_frame_global_73484);
+    capture_snapshot(&candidate_snapshot, g_2df40);
 
     output_equal = memcmp(native_snapshot.output, candidate_snapshot.output,
                           sizeof(native_snapshot.output)) == 0;

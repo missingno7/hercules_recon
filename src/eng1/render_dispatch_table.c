@@ -15,7 +15,7 @@ extern void __cdecl eng1_32a30(TitleObj *, int *, int);
 extern void __cdecl title_190d0(TitleStream *);
 extern void __cdecl title_19270(TitleObj *, int *, int);
 extern void __cdecl eng1_32aa0(TitleObj *, int *, int);
-Eng1RenderDispatch g_5cec0[8] = {
+Eng1RenderDispatch g_260f0[8] = {
     (Eng1RenderDispatch)title_18f80,
     (Eng1RenderDispatch)eng1_32920,
     (Eng1RenderDispatch)title_19040,

@@ -156,7 +156,7 @@ void set_state_flags_41300(Actor *p)
 
 extern unsigned int __cdecl random_limit(int limit);
 extern unsigned int __cdecl dispatch_engine_2c470(void);
-extern Actor *__cdecl spawn_at_group_300c0(long x, long y, long z,
+extern Actor *__cdecl title_17ad0(long x, long y, long z,
                                            int kind,
                                            int group);
 
@@ -183,7 +183,7 @@ void eng1_41da0(Actor *p)
         unsigned long value;
         Actor *child;
 
-        child = spawn_at_group_300c0(source->x,
+        child = title_17ad0(source->x,
             source->y - (long)((dispatch_engine_2c470() & 0x1f00UL) << 8),
             source->z, 0x4037U, 0U);
         if (child != 0) {
@@ -561,12 +561,12 @@ void eng1_42770(Actor *p)
         switch ((unsigned short)p->state) {
         case 2:
             mark_actor_resource_for_release(p);
-            spawn_at_group_300c0(p->x + 0x100000, p->y - 0x700000, p->z, 0x2027, 0);
-            spawn_at_group_300c0(p->x - 0x180000, p->y - 0xb40000, p->z - 0x100000, 0x2027, 0);
-            spawn_at_group_300c0(p->x, p->y - 0x200000, p->z - 0x200000, 0x2027, 0);
-            q = spawn_at_group_300c0(p->x + ((long)(random_limit(32) - 16) << 16), p->y - (long)(random_limit(32) << 16) - 0x400000, p->z - 0x200000, 0x2027, 0);
+            title_17ad0(p->x + 0x100000, p->y - 0x700000, p->z, 0x2027, 0);
+            title_17ad0(p->x - 0x180000, p->y - 0xb40000, p->z - 0x100000, 0x2027, 0);
+            title_17ad0(p->x, p->y - 0x200000, p->z - 0x200000, 0x2027, 0);
+            q = title_17ad0(p->x + ((long)(random_limit(32) - 16) << 16), p->y - (long)(random_limit(32) << 16) - 0x400000, p->z - 0x200000, 0x2027, 0);
             if (q) q->timer = random_limit(8) + 4;
-            q = spawn_at_group_300c0(p->x + ((long)(random_limit(32) - 16) << 16), p->y - (long)(random_limit(32) << 16) - 0x600000, p->z - 0x200000, 0x2027, 0);
+            q = title_17ad0(p->x + ((long)(random_limit(32) - 16) << 16), p->y - (long)(random_limit(32) << 16) - 0x600000, p->z - 0x200000, 0x2027, 0);
             if (q) q->timer = random_limit(12) + 6;
             for (i = 0; i < list->count;) {
                 q = ((Actor **)list)[++i]; q->state = 1;
@@ -668,7 +668,7 @@ void eng1_42db0(Actor *p)
     remaining = count;
     do {
         x = (random_limit(32)-16) << 16; y = (random_limit(96)+48) << 16; z = (random_limit(32)-16) << 16;
-        q = spawn_at_group_300c0(p->x+x, p->y-y, p->z+z, 0x4041, 0);
+        q = title_17ad0(p->x+x, p->y-y, p->z+z, 0x4041, 0);
         if (q) {
             q->render_flags |= 0x10000000;
             if (random_limit(2)) q->sprite = 0x58; else q->sprite = 0x59;
@@ -702,7 +702,7 @@ void eng1_42f90(Actor *p)
     remaining = count;
     do {
         x = (random_limit(32)-16) << 16; y = random_limit(128) << 16; z = (random_limit(32)-16) << 16;
-        q = spawn_at_group_300c0(p->x+x, p->y-y, p->z+z, 0x4041, 0);
+        q = title_17ad0(p->x+x, p->y-y, p->z+z, 0x4041, 0);
         if (q) {
             q->render_flags |= 0x10000000;
             if (random_limit(2)) q->sprite = 0x58; else q->sprite = 0x59;
@@ -730,13 +730,13 @@ void eng1_43160(Actor *p)
     int count, remaining;
     long x,y,z,v;
     Actor *q;
-    spawn_at_group_300c0(p->x,p->y-0x200000,p->z,0x2027,0);
+    title_17ad0(p->x,p->y-0x200000,p->z,0x2027,0);
     count = random_limit(11) + 8;
     if (count > 0) {
     remaining = count;
     do {
         x = (random_limit(64)-32) << 16; y = random_limit(48) << 16; z = 0;
-        q = spawn_at_group_300c0(p->x+x, p->y-y, p->z+z, 0x4041, 0);
+        q = title_17ad0(p->x+x, p->y-y, p->z+z, 0x4041, 0);
         if (q) {
             q->render_flags |= 0x10000000;
             if (random_limit(2)) q->sprite = 0x58; else q->sprite = 0x59;
@@ -942,7 +942,7 @@ void eng1_43e20(Actor *p)
     p->state=35;select_frame(p,6);interpret_signed_pairs(p);
     if(p->unknown_a8>0x30000)p->unknown_a8=0x30000;
     if(p->unknown_a8 < -0x30000)p->unknown_a8=-0x30000;
-    spawn_at_group_300c0(p->x,p->y,p->z,0x2027,0);
+    title_17ad0(p->x,p->y,p->z,0x2027,0);
     eng1_43ff0(p);++g_eng1_control_70f0e;g_actor_pipeline_storage_71440[0xc / 2]=0;
 }
 void eng1_43ea0(Actor *p)
@@ -1089,12 +1089,12 @@ void eng1_410e0(HighActor *p)
             p->rate_z = 0;
         }
         if (p->state == 1 && p->y < (g_actor_pipeline_storage_71440[0x4a0 / 2] << 16)) {
-            spawn_at_group_300c0(p->x, p->y, p->z, 0x202e, p->profile);
+            title_17ad0(p->x, p->y, p->z, 0x202e, p->profile);
             LinkedSoundFx_6da0(0x405b, p);
             p->state = 2;
         }
         if (p->state < 9 && p->direction_y == 0 && p->y > 0x3600000) {
-            spawn_at_group_300c0(p->x, p->y, p->z, 0x202d, p->profile);
+            title_17ad0(p->x, p->y, p->z, 0x202d, p->profile);
             LinkedSoundFx_6da0(0x405c, p);
             p->state = 9;
             p->hits = 60;
@@ -1187,12 +1187,12 @@ void eng1_41490(HighActor *p)
             p->rate_x = 0;
         }
         if (p->state == 1 && p->y < (g_actor_pipeline_storage_71440[0x4a0 / 2] << 16)) {
-            spawn_at_group_300c0(p->x, p->y, p->z, 0x202e, p->profile);
+            title_17ad0(p->x, p->y, p->z, 0x202e, p->profile);
             LinkedSoundFx_6da0(0x405b, p);
             p->state = 2;
         }
         if (p->state < 9 && p->direction_y == 0 && p->y > 0x3600000) {
-            spawn_at_group_300c0(p->x, p->y, p->z, 0x202d, p->profile);
+            title_17ad0(p->x, p->y, p->z, 0x202d, p->profile);
             LinkedSoundFx_6da0(0x405c, p);
             p->state = 9;
             p->hits = 60;
@@ -1411,7 +1411,7 @@ void eng1_41b70(HighActor *p)
             p->state = 4;
         }
         if (p->y > (g_actor_pipeline_storage_71440[0x4a0 / 2] << 16)) {
-            spawn_at_group_300c0(p->x, p->y, p->z, 0x202e, p->profile);
+            title_17ad0(p->x, p->y, p->z, 0x202e, p->profile);
             p->sprite = 0;
             p->state = 4;
         }
@@ -1430,7 +1430,7 @@ void eng1_41c30(HighActor *p)
         do {
             unsigned long value;
             HighActor *child;
-            child = (HighActor *)spawn_at_group_300c0(source->x,
+            child = (HighActor *)title_17ad0(source->x,
                 source->y - (long)((dispatch_engine_2c470() & 0x1f00UL) << 8),
                 source->z, 0x4037, 0);
             if (child) {
@@ -2081,7 +2081,7 @@ void eng1_native_code_target_040c10(Actor *p)
     int count;
     if (p->state && (damped_contact_motion(p) & 1)) {
         for (count = random_limit(6) + 4; count > 0; --count)
-            spawn_at_group_300c0(p->x + (((dispatch_engine_2c470() & 0x1f00UL) + 0x1000UL) << 8),
+            title_17ad0(p->x + (((dispatch_engine_2c470() & 0x1f00UL) + 0x1000UL) << 8),
                 p->y - ((dispatch_engine_2c470() & 0x1f00UL) << 8), p->z, 0x4026, 0);
         p->sprite = 0;
         p->state = 0;
@@ -2158,7 +2158,7 @@ void eng1_native_code_target_040e50(Actor *p)
             else
                 LinkedSoundFx_6da0(0x403e, p);
             eng1_131c0(p->x, p->y, p->z, g_eng1_spawn_kinds_66e88[eng1_native_code_target_0041fd0(p->x)]);
-            spawn_at_group_300c0(p->x, p->y + 0x200000, p->z, 0x2027, 0);
+            title_17ad0(p->x, p->y + 0x200000, p->z, 0x2027, 0);
             g_eng1_control_70f0a = 1;
         }
         if ((unsigned short)p->state <= 7) {

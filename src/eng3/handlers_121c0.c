@@ -134,7 +134,7 @@ extern PendingActionGroup *acquire_pending_action_group(void);
 extern Actor *append_middle_action(PendingActionGroup *, long, long, long, int, int);
 extern void release_pending_action(PendingActionGroup *);
 extern unsigned int random_limit(int);
-extern int eng3_24870(Actor *, Bounds3D *, int);
+extern int profile_extent_31ec0(Actor *, Bounds3D *, int);
 int abs(int);
 
 void init_flags_12190(Actor *o)
@@ -379,7 +379,7 @@ void eng3_12820(Actor *o)
                     o->unknown_126 += 0xc;
             }
             if (c->sprite == 0x15 && o->profile == g_focus->profile) {
-                eng3_24870(c, &b, 1);
+                profile_extent_31ec0(c, &b, 1);
                 if (d[2] > -(b.max_x >> 1) && d[2] < b.max_x >> 1
                     && d[0] > -(b.max_z >> 1) && d[0] < b.max_z >> 1
                     && d[1] > -b.max_y && d[1] < b.max_y) {

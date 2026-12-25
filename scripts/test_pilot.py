@@ -50,7 +50,7 @@ SUITES = {
     "remove_actor": ["src/shared/actor_pools.cpp"],
     "resource_cleanup": ["src/eng1/cleanup_helpers_writers.c"],
     "resource_callbacks": ["src/eng1/resource_callbacks.c", "src/shared/resource_context.h"],
-    "resource_metadata": ["src/eng1/resource_metadata.c", "src/shared/resource_record.h"],
+    "resource_metadata": ["src/shared/render_unit.cpp", "src/shared/resource_record.h"],
     "resource_destroy": ["src/title/r04d80.c", "src/title/title_slots.h"],
     "resource_readiness": ["src/title/r04d80.c", "src/title/title_engine.h", "src/shared/resource_context.h"],
     "resource_provider": ["src/shared/resource_provider.c", "src/shared/resource_record.h", "src/shared/resource_context.h"],
@@ -114,6 +114,7 @@ EXTRA_UNITS = {
     "frame_state": SUITES["frame_state"],
     "action_registry": SUITES["action_registry"],
     "registry_allocation": SUITES["registry_allocation"],
+    "resource_metadata": ["src/shared/render_unit.cpp"],
 }
 
 # The functions of the shared actor units that each fixture tests; it supplies the other ones itself.
@@ -169,6 +170,9 @@ UNIT_FUNCTIONS = {
     },
     "action_registry_writers": {
         "src/shared/action_unit.c": ["retire_pending_action_group", "append_normal_action", "append_kind_action"],
+    },
+    "resource_metadata": {
+        "src/shared/render_unit.cpp": ["resource_metadata_pointer"],
     },
     "registry_allocation": {
         "src/shared/action_unit.c": ["initialize_pending_action_groups"],
@@ -317,7 +321,6 @@ def resource_readiness_fixture(source, output):
     scan = function_text(text, 'title_04dd0')
     ready = function_text(text, 'title_04d80')
     scan = re.sub(r'\btitle_04dd0\b', 'resource_metadata_scan', scan)
-    ready = re.sub(r'\btitle_04d80\b', 'ensure_actor_resource_ready', ready)
     ready = re.sub(r'\btitle_04dd0\b', 'resource_metadata_scan', ready)
     ready = re.sub(r'\btitle_04b50\b', 'resource_reset', ready)
     slots = '''typedef struct TitleRecord {

@@ -140,7 +140,7 @@ extern void release_pending_action(PendingActionGroup *);
 extern void advance_planar_motion(Actor *);
 extern void advance_vertical_motion(Actor *);
 extern unsigned int random_limit(int);
-extern int eng3_24870(Actor *, Box *, int);
+extern int profile_extent_31ec0(Actor *, Box *, int);
 
 void eng3_28ae0(Actor *o)
 {
@@ -414,7 +414,7 @@ void eng3_292f0(Actor *o)
             if (t == 0x5d)
                 e->unknown_96 = 0xff;
             vec_diff_fixed_1420((const int *)e, (const int *)g_focus, d);
-            eng3_24870(e, &b, 1);
+            profile_extent_31ec0(e, &b, 1);
             if (d[2] > -(b.size_z >> 1) && d[2] < b.size_z >> 1 && d[0] > -(b.size_x >> 1) && d[0] < b.size_x >> 1 &&
                 d[1] > -b.size_y && d[1] < b.size_y) {
                 g_focus->unknown_116 = 0x26;
@@ -697,7 +697,7 @@ void eng3_29a10(Actor *o)
                 }
                 if (eng3_01600(e))
                     e->unknown_e0 = 0;
-                eng3_24870(e, &b, 1);
+                profile_extent_31ec0(e, &b, 1);
                 if (d[2] > -(b.size_z >> 1) && d[2] < b.size_z >> 1 && d[0] > -(b.size_x >> 1) && d[0] < b.size_x >> 1 &&
                     d[1] > -b.size_y && d[1] < b.size_y) {
                     g_focus->unknown_116 = 0x34;

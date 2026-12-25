@@ -105,7 +105,7 @@ struct TitleObject {
 };
 
 #endif
-/* TITLE resource slots: one 20-byte record per loadable title file. The table g_5cee0 is
+/* TITLE resource slots: one 20-byte record per loadable title file. The table g_26110 is
    initialized data of the 0x17cb0 unit (paths and entry counts); +0x0c holds the loaded data
    (released through title_0c330) and +0x10/+0x12 the load state. */
 #ifndef TITLE_SLOTS_H
@@ -121,7 +121,7 @@ typedef struct TitleRecord {
     unsigned short state_12;
 } TitleRecord;
 
-extern TitleRecord g_5cee0[18];
+extern TitleRecord g_26110[18];
 
 #endif
 /* ENG1 display buffer: the PSX DRAWENV/DISPENV pair as in TITLE (title_gpu.h), but the ordering table
@@ -159,10 +159,10 @@ typedef struct Eng1Buffer {
     unsigned long ot[ENG1_OT_SIZE];   /* 0x0088 ordering table */
 } Eng1Buffer;
 
-extern Eng1Buffer *g_dispatch_frame_current_71ec4;
+extern Eng1Buffer *g_title_draw_buffer;
 extern Eng1Buffer *g_dispatch_frame_base_71ec8;
 
-/* 40-byte primitive record taken from the pool at g_frame_global_73484. */
+/* 40-byte primitive record taken from the pool at g_2df40. */
 typedef struct TitlePrim {
     struct TitlePrim *next_000;
     unsigned long tex_004;
@@ -180,28 +180,28 @@ typedef struct TitlePrim {
     unsigned short unknown_026;
 } TitlePrim;
 
-extern TitlePrim *g_frame_global_73484;
+extern TitlePrim *g_2df40;
 
-unsigned long eng1_311a0(TitleObject *obj);
+unsigned long make_colour(TitleObject *obj);
 void eng1_04010(unsigned char *stream, TitleObject *obj, unsigned char count);
 void eng1_04330(unsigned char *stream, TitleObject *obj, unsigned char count);
 void eng1_04650(unsigned char *stream, TitleObject *obj, unsigned char count, int sx, int sy);
 void eng1_048b0(unsigned char *stream, TitleObject *obj, unsigned char count, int sx, int sy);
 
-extern int g_frame_setup_gate_72868;
+extern int g_display_draw_flag;
 extern void (*g_frame_callbacks_4d6f8[8])();
 
 extern int g_camera_focal_70ce4;
 void eng1_05370(TitleObject *p, int count, int stride);
-int eng1_31330(int a);
+int title_189e0(int a);
 int title_195f0(TitleObject *p);
 void eng1_058e0(TitleObject *p, unsigned long *ot);
 void eng1_059f0(TitleObject *p, unsigned long *ot);
-void eng1_03bd0(TitleObject *p);
-void eng1_03cd0(TitleObject *p);
+void title_02cc0(TitleObject *p);
+void title_02dc0(TitleObject *p);
 void eng1_03f60(unsigned char *stream, TitleObject *p, unsigned char count);
 unsigned short title_03da0(unsigned char *q, int n, int m);
-void eng1_30790(unsigned char *stream, TitleObject *p, unsigned char count);
+void title_17f50(unsigned char *stream, TitleObject *p, unsigned char count);
 int title_184c0(TitleObject *p, unsigned char *box, int pass);
 
 /* OV10 SprtFRAME. ENG1 3dc6/3e16/3e30, ENG3 8e96/8ee6/8f00,
@@ -239,7 +239,7 @@ extern TitleObject *g_frame_actor_list_734f8;
 
 /* ENG1 RVA 0x3bd0: TITLE 0x2cc0 twin. It brackets the paired frame draw with
  * ENG1's ordering-table callbacks while preserving the same state save/reload order. */
-void eng1_03bd0(TitleObject *p)
+void title_02cc0(TitleObject *p)
 {
     unsigned long flags;
     unsigned long sel;
@@ -249,38 +249,38 @@ void eng1_03bd0(TitleObject *p)
     flags = p->unknown_054;
     sel = flags & 0x10000;
     if (sel) {
-        eng1_058e0(p, (unsigned long *)((unsigned char *)g_dispatch_frame_current_71ec4 +
+        eng1_058e0(p, (unsigned long *)((unsigned char *)g_title_draw_buffer +
             0x1384 - (p->unknown_010 << 2)));
     }
     if ((flags & 0x8000000) && p->unknown_036 != 0) {
         if (!(flags & 0x4000000)) {
-            eng1_03cd0(p);
-            g_frame_setup_gate_72868 = 0;
+            title_02dc0(p);
+            g_display_draw_flag = 0;
         }
         saved34 = p->unknown_034;
         saved46 = p->unknown_046;
         p->unknown_034 = p->unknown_036;
         p->unknown_046 = p->unknown_048;
-        eng1_03cd0(p);
-        g_frame_setup_gate_72868 = 0;
+        title_02dc0(p);
+        g_display_draw_flag = 0;
         p->unknown_048 = p->unknown_046;
         p->unknown_034 = saved34;
         p->unknown_046 = saved46;
         if (flags & 0x4000000) {
-            eng1_03cd0(p);
+            title_02dc0(p);
         }
-        g_frame_setup_gate_72868 = 1;
+        g_display_draw_flag = 1;
     } else {
-        eng1_03cd0(p);
+        title_02dc0(p);
     }
     if (sel) {
-        eng1_059f0(p, (unsigned long *)((unsigned char *)g_dispatch_frame_current_71ec4 +
+        eng1_059f0(p, (unsigned long *)((unsigned char *)g_title_draw_buffer +
             0x1384 - (p->unknown_010 << 2)));
     }
 }
 
 /* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
-void eng1_03cd0(TitleObject *p)
+void title_02dc0(TitleObject *p)
 {
     unsigned int off;
     unsigned char count;
@@ -301,12 +301,12 @@ void eng1_03cd0(TitleObject *p)
     unsigned int key;
     unsigned char *q;
 
-    n = g_5cee0[p->unknown_022].count_04;
+    n = g_26110[p->unknown_022].count_04;
     if (p->unknown_034 > n)
         return;
     if (p->unknown_010 <= 0)
         return;
-    base = g_5cee0[p->unknown_022].table_0c + n * 4 + 8;
+    base = g_26110[p->unknown_022].table_0c + n * 4 + 8;
     frame = ((long *)base)[(short)p->unknown_034];
     if (frame == 0)
         return;
@@ -332,7 +332,7 @@ void eng1_03cd0(TitleObject *p)
     s += 4;
     stream = s;
     if (p->unknown_046 == 0xffff) {
-        use = &((struct SprtFRAME *)g_5cee0[p->unknown_022].table_0c)[(short)p->unknown_034];
+        use = &((struct SprtFRAME *)g_26110[p->unknown_022].table_0c)[(short)p->unknown_034];
         if (use->Count == 0) {
             src = (unsigned long *)(base + 4) + *(unsigned short *)base;
             ((unsigned long *)g_engine_interface.data_010)[0] = src[0];
@@ -392,7 +392,7 @@ void eng1_03cd0(TitleObject *p)
 #if defined(HERCULES_SCENE_NOTIFICATIONS) && (!defined(_MSC_VER) || _MSC_VER > 1100)
         HERC_SCENE_SPRITE(p, stream, count, flags, 2, 1)
 #endif
-        eng1_30790(stream, p, count);
+        title_17f50(stream, p, count);
 #if defined(HERCULES_SCENE_NOTIFICATIONS) && (!defined(_MSC_VER) || _MSC_VER > 1100)
         HERC_SCENE_SPRITE(p, stream, count, flags, 2, 0)
 #endif
@@ -464,7 +464,7 @@ void eng1_04010(unsigned char *stream, TitleObject *obj, unsigned char count)
     int xa;
     unsigned int off;
 
-    tex = eng1_311a0(obj);
+    tex = make_colour(obj);
     flags = obj->unknown_054;
     d = *(signed char *)stream++;
     if (flags & 0x10)
@@ -478,8 +478,8 @@ void eng1_04010(unsigned char *stream, TitleObject *obj, unsigned char count)
     clut = ((obj->unknown_01e + 0xe0) << 6) | 0x30;
     flag &= 0x80;
     stream++;
-    ot = &g_dispatch_frame_current_71ec4->ot[ENG1_OT_SIZE - 0x41 - obj->unknown_010];
-    prim = g_frame_global_73484;
+    ot = &g_title_draw_buffer->ot[ENG1_OT_SIZE - 0x41 - obj->unknown_010];
+    prim = g_2df40;
     do {
         v = ((cell >> 4) * 2u + (g_264f8[cell & 15] >> 1)) << 4;
         u = ((cell >> 8) * 2 + (g_264f8[cell & 15] & 1)) << 4;
@@ -545,7 +545,7 @@ void eng1_04010(unsigned char *stream, TitleObject *obj, unsigned char count)
         if (!flag)
             cell = ((TitleCell *)((char *)g_render_cells + off))->next[g_264f8[cell & 15]];
     } while (--count != 0);
-    g_frame_global_73484 = prim;
+    g_2df40 = prim;
 }
 
 /* 0x4330 (TITLE 0x3420): as 0x4010 with the part corners rotated by the object angle (+0x74, 1024 steps; sine table
@@ -584,7 +584,7 @@ void eng1_04330(unsigned char *stream, TitleObject *obj, unsigned char count)
     int x;
     unsigned int off;
 
-    tex = eng1_311a0(obj);
+    tex = make_colour(obj);
     flags = obj->unknown_054;
     dx = (signed char)*stream++;
     x0 = obj->unknown_00c + ((flags & 0x10) ? -dx : dx);
@@ -598,8 +598,8 @@ void eng1_04330(unsigned char *stream, TitleObject *obj, unsigned char count)
     sin2 = g_243e0[(short)obj->unknown_074 & 0x3ff] * 2;
     cos2 = g_243e0[((short)obj->unknown_074 + 0x100) & 0x3ff] * 2;
     attr = (flags & 3) << 5;
-    bucket = &g_dispatch_frame_current_71ec4->ot[ENG1_OT_SIZE - 0x41 - obj->unknown_010];
-    prim = g_frame_global_73484;
+    bucket = &g_title_draw_buffer->ot[ENG1_OT_SIZE - 0x41 - obj->unknown_010];
+    prim = g_2df40;
     flip = (unsigned short)(flags & 0x10);
     do {
         g = g_264f8[cell & 15];
@@ -653,7 +653,7 @@ void eng1_04330(unsigned char *stream, TitleObject *obj, unsigned char count)
         if (!flag)
             cell = ((TitleCell *)((char *)g_render_cells + off))->next[g_264f8[cell & 15]];
     } while (--count);
-    g_frame_global_73484 = prim;
+    g_2df40 = prim;
 }
 
 /* 0x4650 (TITLE 0x3740): as 0x4010 with the part offsets and sizes scaled by sx/sy (8.8 fixed point). Origin: lane tA. */
@@ -689,19 +689,19 @@ void eng1_04650(unsigned char *stream, TitleObject *obj, unsigned char count, in
     unsigned long y3;
     unsigned int off;
 
-    tex = eng1_311a0(obj);
+    tex = make_colour(obj);
     flags = obj->unknown_054;
     d = sx * *(signed char *)stream++ >> 8;
     x0 = obj->unknown_00c + ((flags & 0x10) ? -d : d);
     y0 = obj->unknown_00e + (sy * *(signed char *)stream++ >> 8);
     cell = obj->unknown_046;
     hb = *stream;
-    prim = g_frame_global_73484;
+    prim = g_2df40;
     clut = ((obj->unknown_01e + 0xe0) << 6) | 0x30;
     stream++;
     flag = hb & 0x80;
     mode = (flags & 3) << 5;
-    ot = &g_dispatch_frame_current_71ec4->ot[ENG1_OT_SIZE - 0x41 - obj->unknown_010];
+    ot = &g_title_draw_buffer->ot[ENG1_OT_SIZE - 0x41 - obj->unknown_010];
     flip = flags & 0x10;
     do {
         /* VC5 steering: widen the cell once here so its high-byte shift
@@ -765,7 +765,7 @@ void eng1_04650(unsigned char *stream, TitleObject *obj, unsigned char count, in
         if (!flag)
             cell = ((TitleCell *)((char *)g_render_cells + off))->next[g_264f8[c & 15]];
     } while (--count != 0);
-    g_frame_global_73484 = prim;
+    g_2df40 = prim;
 }
 
 /* Measured VC5 compiler steering. These inline operations keep sx and sy
@@ -830,7 +830,7 @@ void eng1_048b0(unsigned char *stream, TitleObject *obj, unsigned char count, in
     int cw;
     unsigned int off;
 
-    tex = eng1_311a0(obj);
+    tex = make_colour(obj);
     flags = obj->unknown_054;
     dx = (sx * (signed char)*stream++) >> 8;
     x0 = obj->unknown_00c + ((flags & 0x10) ? -dx : dx);
@@ -843,8 +843,8 @@ void eng1_048b0(unsigned char *stream, TitleObject *obj, unsigned char count, in
     sin2 = sprite_sin2((short)obj->unknown_074);
     cos2 = sprite_sin2((short)obj->unknown_074 + 0x100);
     attr = (flags & 3) << 5;
-    bucket = &g_dispatch_frame_current_71ec4->ot[ENG1_OT_SIZE - 0x41 - obj->unknown_010];
-    prim = g_frame_global_73484;
+    bucket = &g_title_draw_buffer->ot[ENG1_OT_SIZE - 0x41 - obj->unknown_010];
+    prim = g_2df40;
     flip = (unsigned short)(flags & 0x10);
     do {
         g = g_264f8[cell & 15];
@@ -902,7 +902,7 @@ void eng1_048b0(unsigned char *stream, TitleObject *obj, unsigned char count, in
         if (!flag)
             cell = ((TitleCell *)((char *)g_render_cells + off))->next[g_264f8[cell & 15]];
     } while (--count);
-    g_frame_global_73484 = prim;
+    g_2df40 = prim;
 }
 
 /* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
@@ -1184,11 +1184,11 @@ void release_actor_resource_state(TitleObject *p)
 
     if (p->unknown_044 == 0xffff)
         return;
-    state = g_5cee0[p->unknown_044].state_10;
+    state = g_26110[p->unknown_044].state_10;
     k = p->unknown_046;
     if (k != 0xffff) {
         last = 0;
-        t = (struct SprtFRAME *)g_5cee0[p->unknown_044].table_0c;
+        t = (struct SprtFRAME *)g_26110[p->unknown_044].table_0c;
         if (t) {
             t += (short)p->unknown_040;
             if (--t->Count == 0)
@@ -1208,7 +1208,7 @@ void release_actor_resource_state(TitleObject *p)
     k = p->unknown_048;
     if (k != 0xffff) {
         last = 0;
-        t = (struct SprtFRAME *)g_5cee0[p->unknown_044].table_0c;
+        t = (struct SprtFRAME *)g_26110[p->unknown_044].table_0c;
         if (t) {
             t += (short)p->unknown_042;
             if (--t->Count == 0)
@@ -1230,7 +1230,7 @@ void release_actor_resource_state(TitleObject *p)
 }
 
 /* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
-void eng1_05310(TitleObject *p)
+void title_04410(TitleObject *p)
 {
     if (p->unknown_044 == p->unknown_022 && p->unknown_040 == p->unknown_034 && p->unknown_042 == p->unknown_036)
         return;
@@ -1254,12 +1254,7 @@ void title_0c890(void *p, int n);
 extern TitleObject *g_frame_resource_list_734e4;
 extern TitleObject *g_frame_owner_list_73490;
 extern TitleObject *g_frame_actor_list_734f8;
-#ifdef HERCULES_ENG3
-void title_04410(TitleObject *p);
 int title_04d80(int idx, int arg2);
-#else
-int ensure_actor_resource_ready(int idx, int arg2);
-#endif
 
 extern unsigned long g_6ee70;
 extern int g_context_sequence_phase;
@@ -1286,26 +1281,14 @@ void eng1_05370(TitleObject *p, int count, int stride)
                     g_frame_owner_list_73490 = p;
                 } else {
                     slot = p->unknown_022;
-#ifdef HERCULES_ENG3
                     title_04410(p);
-#else
-                    eng1_05310(p);
-#endif
                     if (slot != 0) {
-                        state = g_5cee0[slot].state_10;
-#ifdef HERCULES_ENG3
+                        state = g_26110[slot].state_10;
                         if (state == 3 || title_04d80(p->unknown_022, p->unknown_034) != 0) {
-#else
-                        if (state == 3 || ensure_actor_resource_ready(p->unknown_022, p->unknown_034) != 0) {
-#endif
                             if (f & 0x800000) {
                                 q = p->unknown_060;
                                 if (q != 0) {
-#ifdef HERCULES_ENG3
                                     title_04410(q);
-#else
-                                    eng1_05310(q);
-#endif
                                     q->unknown_000 = p->unknown_000 += p->unknown_014 << 16;
                                     q->unknown_004 = p->unknown_004 += p->unknown_016 << 16;
                                     q->unknown_008 = p->unknown_008 += p->unknown_018 << 16;
@@ -1375,11 +1358,11 @@ extern Eng1Level g_frame_config_5df08[];
 
 void dispatch_local_05600(void)
 {
-    title_0c690(g_dispatch_frame_current_71ec4->ot, ENG1_OT_SIZE);
-    if (g_dispatch_frame_current_71ec4 == g_dispatch_frame_base_71ec8)
-        g_frame_global_73484 = (TitlePrim *)g_frame_owner_70c80 + g_frame_config_5df08[(signed char)g_engine_interface.context_004->unknown_000[0]].prim_06;
+    title_0c690(g_title_draw_buffer->ot, ENG1_OT_SIZE);
+    if (g_title_draw_buffer == g_dispatch_frame_base_71ec8)
+        g_2df40 = (TitlePrim *)g_frame_owner_70c80 + g_frame_config_5df08[(signed char)g_engine_interface.context_004->unknown_000[0]].prim_06;
     else
-        g_frame_global_73484 = (TitlePrim *)g_frame_owner_70c80;
+        g_2df40 = (TitlePrim *)g_frame_owner_70c80;
 }
 
 /* 0x5660 (TITLE 0x46b0) */
@@ -1539,7 +1522,7 @@ void eng1_058e0(TitleObject *p, unsigned long *ot)
     title_0c760(area);
     title_0c7b0();
     y = p->unknown_00e;
-    title_0c650(ot, g_frame_global_73484);
+    title_0c650(ot, g_2df40);
     title_0c810(&r);
     if (p->unknown_054 & 0x20000) {
         if (p->unknown_054 & 0x40000)
@@ -1561,15 +1544,15 @@ void eng1_058e0(TitleObject *p, unsigned long *ot)
         g_4d800[1].y = y + g_4d800[0].y;
         g_4d800[1].h = g_4d800[0].h - y;
     }
-    dispatch_engine_2c960(g_frame_global_73484, g_4d800);
-    g_frame_global_73484 = (TitlePrim *)((char *)g_frame_global_73484 + 12);
+    dispatch_engine_2c960(g_2df40, g_4d800);
+    g_2df40 = (TitlePrim *)((char *)g_2df40 + 12);
 }
 
 void eng1_059f0(TitleObject *p, unsigned long *ot)
 {
-    dispatch_engine_2c960(g_frame_global_73484, &g_4d800[1]);
-    title_0c650(ot, g_frame_global_73484);
-    g_frame_global_73484 = (TitlePrim *)((char *)g_frame_global_73484 + 12);
+    dispatch_engine_2c960(g_2df40, &g_4d800[1]);
+    title_0c650(ot, g_2df40);
+    g_2df40 = (TitlePrim *)((char *)g_2df40 + 12);
 }
 
 /* ---- ENG1 colour fade group 0x5a60..0x5e00 (fade level g_frame_word_6ee84, packed RGB words) ---- */

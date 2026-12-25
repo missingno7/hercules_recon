@@ -27,8 +27,8 @@ typedef struct Eng3LevelConfig {
 extern Eng3InterfacePrefix g_engine_interface;
 extern Eng3LevelConfig g_eng3_levels_39870[12];
 extern unsigned char *g_eng3_prims_405c4;
-extern unsigned char *g_eng3_prim_43164;
-extern unsigned char *g_eng3_frame_41448;
+extern unsigned char *g_2df40;
+extern unsigned char *g_title_draw_buffer;
 extern unsigned char *g_eng3_frame_4144c;
 /* 0xaaa0 reads red with a masked dword load and green and blue as separate
  * bytes, as its ENG1 twin 0x5a60 does. */

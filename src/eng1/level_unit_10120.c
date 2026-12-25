@@ -183,7 +183,7 @@ extern short g_eng1_life_targets_55330[];
 unsigned int random_limit(int limit);
 unsigned int dispatch_engine_2c470(void);
 void play_sound(unsigned short id, Actor *p);
-Actor *spawn_at_group_300c0(long x, long y, long z, unsigned short kind, int group);
+Actor *title_17ad0(long x, long y, long z, unsigned short kind, int group);
 int remove_actor(Actor *p);
 int remove_actor_variant(Actor *p);
 void advance_frame(Actor *p);
@@ -253,7 +253,7 @@ void eng1_10120(Actor *p)
     for (i = 0; i < count; i++) {
         dx = (random_limit(0x60) - 0x30) << 16;
         random_limit(0x20);
-        a = spawn_at_group_300c0(p->x + dx, p->y, p->z, 0x4024, 0);
+        a = title_17ad0(p->x + dx, p->y, p->z, 0x4024, 0);
         if (a != 0) {
             a->render_flags |= 0x10000000;
             a->sprite = (*(unsigned short **)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x2d4])[random_limit(2) + 3];
@@ -318,13 +318,13 @@ void eng1_native_code_target_0103c0(Actor *p)
         remove_actor(p->link_060);
     } else if (!eng1_native_code_target_002a9e0(p, 0x200)) {
         if (eng1_native_code_target_002a9e0(p, 0x30)) {
-            a = spawn_at_group_300c0(p->x, p->y, p->z, (unsigned short)p->unknown_108, 0);
+            a = title_17ad0(p->x, p->y, p->z, (unsigned short)p->unknown_108, 0);
             if (a != 0) {
                 p->link_060 = a;
                 a->sprite = p->image_064[random_limit(8) + 2];
             }
             if (p->unknown_10c != 0)
-                spawn_at_group_300c0(p->x, p->y, p->z, (unsigned short)p->unknown_10c, 0);
+                title_17ad0(p->x, p->y, p->z, (unsigned short)p->unknown_10c, 0);
         }
         if (!eng1_native_code_target_002a9e0(p, 0x200))
             return;
@@ -1026,7 +1026,7 @@ void eng1_native_code_target_011950(Actor *p)
     p->flags = 0x81;
     p->unknown_097 = 0x55;
     ((long *)&g_actor_pipeline_storage_71440.dword_cells[0x280 / 4])[++((long *)&g_actor_pipeline_storage_71440.dword_cells[0x280 / 4])[0]] = (long)p;
-    spawn_at_group_300c0(0x26a00000, 0x4600000, 0, 0x2029, 0);
+    title_17ad0(0x26a00000, 0x4600000, 0, 0x2029, 0);
 }
 
 void eng1_native_code_target_0119a0(Actor *p)
@@ -1046,7 +1046,7 @@ void eng1_native_code_target_0119a0(Actor *p)
                     p->timer_030 = random_limit(0x14);
                 else
                     p->timer_030 = random_limit(10);
-                spawn_at_group_300c0(g_eng1_spawn_records_52100[r].x << 16, g_eng1_spawn_records_52100[r].y << 16,
+                title_17ad0(g_eng1_spawn_records_52100[r].x << 16, g_eng1_spawn_records_52100[r].y << 16,
                                      g_eng1_spawn_records_52100[r].z << 16, g_eng1_spawn_records_52100[r].kind, 0);
             }
         }

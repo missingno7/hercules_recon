@@ -34,7 +34,7 @@ extern unsigned short g_object_normal_split;
 extern void *g_title_frame_main_pool;
 extern void *g_2df4c;
 extern void *g_2dfa0;
-extern u8 *g_dispatch_frame_current_71ec4;
+extern u8 *g_title_draw_buffer;
 extern u8 *g_dispatch_frame_base_71ec8;
 
 /* Unprovided data cells observed by this family.  These are declarations only.
@@ -45,7 +45,7 @@ extern unsigned long g_resource_transition_ticks_6efb0;  /* 0x6efb0 */
 extern unsigned long g_frame_owner_list_73490;           /* 0x73490 */
 extern unsigned long g_frame_resource_list_734e4;        /* 0x734e4 */
 extern unsigned long g_frame_actor_list_734f8;           /* 0x734f8 */
-extern unsigned long g_frame_setup_gate_72868;           /* 0x72868 */
+extern unsigned long g_display_draw_flag;           /* 0x72868 */
 extern unsigned long g_frame_state_70c48;                /* 0x70c48 */
 extern unsigned long g_frame_state_70c4c;                /* 0x70c4c */
 extern unsigned short g_frame_setup_word_4d802;          /* 0x4d802 */
@@ -276,7 +276,7 @@ void __cdecl dispatch_local_03a50(void)
 
     g_frame_state_70c48 = 0;
     g_frame_state_70c4c = 0;
-    g_frame_setup_gate_72868 = 1;
+    g_display_draw_flag = 1;
     g_frame_resource_list_734e4 = 0xffffffffUL;
     g_frame_owner_list_73490 = 0xffffffffUL;
     g_frame_actor_list_734f8 = 0xffffffffUL;
@@ -288,7 +288,7 @@ void __cdecl dispatch_local_03a50(void)
     result = eng1_target_05370(g_title_frame_main_pool,
                                g_object_normal_split, 0x134UL);
 
-    g_frame_setup_word_4d802 = (g_dispatch_frame_current_71ec4 != g_dispatch_frame_base_71ec8) * 0x100;
+    g_frame_setup_word_4d802 = (g_title_draw_buffer != g_dispatch_frame_base_71ec8) * 0x100;
     g_frame_setup_word_4d806 = 0xf0;
 
     g_29d94 = 0;

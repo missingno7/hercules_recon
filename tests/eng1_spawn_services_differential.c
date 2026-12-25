@@ -55,7 +55,7 @@ static unsigned char source_callback_copy[0x134];
 static unsigned char native_callback_copy[0x134];
 static const unsigned long raw_callback_result = 0x12345678UL;
 
-extern void *__cdecl spawn_at_group_300c0(long, long, long,
+extern void *__cdecl title_17ad0(long, long, long,
                                             unsigned short, unsigned short);
 extern void __cdecl spawn_actor_with_owner(void *, long, long, long,
                                            unsigned short);
@@ -278,7 +278,7 @@ static void run_case(unsigned long rva, unsigned long kind,
         native_result = native_pool;
         native_before_callbacks = native_callbacks;
     } else {
-        source_result = spawn_at_group_300c0(x, y, z, kind, 0xdecafbadUL);
+        source_result = title_17ad0(x, y, z, kind, 0xdecafbadUL);
         source_before_callbacks = source_callbacks;
         callback_side = 1;
         native_result = ((void *(__cdecl *)(long, long, long, unsigned long, unsigned long))
@@ -356,7 +356,7 @@ static void run_middle_case(unsigned long rva, int owner_mode,
             (void *)native_cell(0x30180UL))(native_owner.bytes, x, y, z, kind);
         native_result = native_middle.bytes;
     } else {
-        source_result = spawn_at_group_300c0(x, y, z, (unsigned short)kind, 0x55aaU);
+        source_result = title_17ad0(x, y, z, (unsigned short)kind, 0x55aaU);
         callback_side = 1;
         native_result = ((void *(__cdecl *)(long, long, long, unsigned long, unsigned long))
             (void *)native_cell(0x300c0UL))(x, y, z, kind, 0x55aaU);
@@ -424,7 +424,7 @@ static void run_allocation_failure(int owner_case, int alternate)
     if (owner_case) {
         spawn_actor_with_owner(source_owner.bytes, 1L, 2L, 3L, kind);
     } else {
-        source_result = spawn_at_group_300c0(1L, 2L, 3L, kind, 0UL);
+        source_result = title_17ad0(1L, 2L, 3L, kind, 0UL);
     }
     callback_side = 1;
     if (owner_case) {

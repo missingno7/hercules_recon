@@ -12,8 +12,8 @@ extern unsigned short g_frame_global_73480;
 extern void __cdecl eng1_tile_draw_2ff0(const u32 *coordinates);
 u8 *g_header_pointer_70d44;
 u32 g_frame_global_70cf8;
-u32 g_frame_global_73484;
-u8 *g_dispatch_frame_current_71ec4;
+u32 g_2df40;
+u8 *g_title_draw_buffer;
 
 enum {
     FRAME_BYTES = 0x1488,
@@ -195,8 +195,8 @@ static void run_case(Native2ff0 native, const char *label,
 
     g_header_pointer_70d44 = source_header;
     g_frame_global_70cf8 = 0x12345678UL;
-    g_frame_global_73484 = (u32)(unsigned long)(source_output + OUTPUT_START);
-    g_dispatch_frame_current_71ec4 = source_frame;
+    g_2df40 = (u32)(unsigned long)(source_output + OUTPUT_START);
+    g_title_draw_buffer = source_frame;
     g_frame_global_73480 = texture_word;
 
     native(coordinates);
@@ -204,7 +204,7 @@ static void run_case(Native2ff0 native, const char *label,
 
     native_cursor = *native_cursor_slot -
         (u32)(unsigned long)native_output;
-    source_cursor = g_frame_global_73484 -
+    source_cursor = g_2df40 -
         (u32)(unsigned long)source_output;
     check(native_cursor == source_cursor,
           "native/source cursor advancement and base offset");
@@ -294,8 +294,8 @@ static void run_zero_width_fault(Native2ff0 native)
     *native_frame_slot = native_frame;
     g_header_pointer_70d44 = source_header;
     g_frame_global_70cf8 = 0x12345678UL;
-    g_frame_global_73484 = (u32)(unsigned long)(source_output + OUTPUT_START);
-    g_dispatch_frame_current_71ec4 = source_frame;
+    g_2df40 = (u32)(unsigned long)(source_output + OUTPUT_START);
+    g_title_draw_buffer = source_frame;
     coordinates[0] = 0;
     coordinates[1] = 0;
     native_exception = 0;
@@ -317,7 +317,7 @@ static void run_zero_width_fault(Native2ff0 native)
     check(source_exception == native_exception,
           "VC5 source signed modulo preserves zero-width divide error");
     check(*native_cursor_slot == (u32)(unsigned long)(native_output + OUTPUT_START) &&
-          g_frame_global_73484 == (u32)(unsigned long)(source_output + OUTPUT_START),
+          g_2df40 == (u32)(unsigned long)(source_output + OUTPUT_START),
           "divide error occurs before either cursor is advanced");
 }
 

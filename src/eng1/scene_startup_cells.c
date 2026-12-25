@@ -10,4 +10,4 @@ long g_scene_cell_6f450;
 long g_scene_cell_6f3d0;
 long g_scene_cell_6f3d4;
 long g_scene_state_6f3e0;
-long g_scene_cell_6ffbc;
+long g_2acf4;

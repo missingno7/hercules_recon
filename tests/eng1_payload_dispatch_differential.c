@@ -46,13 +46,13 @@ extern EngineInterface g_engine_interface;
 /* Link-only storage for unrelated frame_commands COMDATs.  The fixture calls
  * dispatch_local_050d0 only; none of these cells is read by that function. */
 unsigned long g_dispatch_callback_flag_71ec0;
-unsigned long g_frame_global_73484;
+unsigned long g_2df40;
 void *g_frame_owner_70c80;
 void *g_frame_owner_7348c;
 unsigned long g_frame_global_73498;
 unsigned char eng1_profile_rows_5df08[12UL * 28UL];
 unsigned char *g_dispatch_frame_base_71ec8;
-unsigned char *g_dispatch_frame_current_71ec4;
+unsigned char *g_title_draw_buffer;
 unsigned char *g_header_pointer_70d38;
 signed char g_root_count_70ed1;
 

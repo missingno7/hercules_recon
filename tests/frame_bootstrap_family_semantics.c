@@ -32,7 +32,7 @@ EngineInterface g_engine_interface;
 ENG1ActorPipelineStorage71440 g_actor_pipeline_storage_71440;
 u32 g_dispatch_callback_flag_71ec0;
 u8 g_dispatch_key_7286c;
-u8 *g_dispatch_frame_current_71ec4;
+u8 *g_title_draw_buffer;
 u8 *g_dispatch_frame_base_71ec8;
 
 #include "../src/shared/frame_configuration_row.h"
@@ -72,7 +72,7 @@ u32 g_frame_global_70d24;
 u32 g_frame_global_70ce8;
 u32 g_frame_global_70cec;
 u32 g_frame_global_70cf4;
-u32 g_frame_global_73484;
+u32 g_2df40;
 u32 g_frame_global_734f4;
 u8 g_frame_global_734f0;
 u8 g_frame_global_734f1;
@@ -379,7 +379,7 @@ static void __cdecl observe_dispatch_engine_2c570(void *pointer)
     ++current_callback_count;
     record(631 + current_callback_count - 1);
     if (current_callback_count == 1)
-        g_dispatch_frame_current_71ec4 = frame_current_mutated;
+        g_title_draw_buffer = frame_current_mutated;
 }
 
 void __cdecl dispatch_local_2f840(void)
@@ -416,7 +416,7 @@ static void __cdecl observe_dispatch_engine_2c8f0(void *pointer)
 {
     last_2c8f0 = pointer;
     record(638);
-    g_dispatch_frame_current_71ec4 = frame_b;
+    g_title_draw_buffer = frame_b;
 }
 
 static void __cdecl observe_dispatch_engine_2c8e0(void *pointer)
@@ -612,13 +612,13 @@ static void test_setup(void)
     g_engine_interface.context_004 =
         (ResourceCallbackContext *)context_setup_initial;
     g_dispatch_frame_base_71ec8 = frame_old;
-    g_dispatch_frame_current_71ec4 = frame_b;
+    g_title_draw_buffer = frame_b;
     g_dispatch_key_7286c = 0xa5;
     g_frame_global_70c54 = 0xabcdef01UL;
     g_frame_word_6ee84 = 0x1234;
     g_frame_word_70d12 = 9;
     g_frame_byte_70d01 = 0;
-    g_frame_global_73484 = 0;
+    g_2df40 = 0;
     g_frame_global_734f4 = 0;
     g_frame_global_70d24 = 0;
     g_frame_global_70ce8 = 0;
@@ -670,7 +670,7 @@ static void test_setup(void)
     CHECK(g_frame_global_734f1 == 0x22);
     CHECK(g_frame_global_734f2 == 0x33);
     CHECK(g_frame_global_70cf4 == 0xffffffffUL);
-    CHECK(g_frame_global_73484 == (u32)frame_current_mutated);
+    CHECK(g_2df40 == (u32)frame_current_mutated);
     CHECK(chain_pair_count == 1);
     CHECK(chain_pair[0] == frame_a);
     CHECK(chain_pair[1] == frame_a + 0x1488);
@@ -697,7 +697,7 @@ static void test_setup(void)
     CHECK(current_callback_values[1] == frame_current_mutated);
     CHECK(last_2c8f0 == frame_current_mutated);
     CHECK(last_2c8e0 == frame_b + 0x5c);
-    CHECK(g_dispatch_frame_current_71ec4 == frame_b + 0x1488);
+    CHECK(g_title_draw_buffer == frame_b + 0x1488);
     CHECK(g_frame_global_73498 == 1);
     CHECK(setup_calls_2f30 == 1 && setup_calls_15090 == 1);
     CHECK(setup_calls_5dc0 == 1 && setup_calls_25620 == 1);

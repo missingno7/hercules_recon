@@ -47,12 +47,12 @@ typedef struct SpyLog {
 
 static HMODULE g_oracle;
 EngineInterface g_engine_interface;
-unsigned char *g_dispatch_frame_current_71ec4;
+unsigned char *g_title_draw_buffer;
 unsigned char *g_dispatch_frame_base_71ec8;
 void *g_frame_owner_70c80;
 void *g_frame_owner_72870;
 void *g_frame_owner_7348c;
-unsigned long g_frame_global_73484;
+unsigned long g_2df40;
 unsigned char g_frame_global_73498;
 Eng1ProfileRow28 eng1_profile_rows_5df08[12];
 #define g_frame_config_5df08 (*(unsigned char (*)[sizeof(eng1_profile_rows_5df08)])eng1_profile_rows_5df08)
@@ -301,14 +301,14 @@ static void configure_frame_globals(int same_frame, int level)
     *(unsigned char **)((unsigned char *)g_oracle + 0x71ec4) =
         g_native_frame_current;
     *(unsigned char **)((unsigned char *)g_oracle + 0x71ec8) = native_base;
-    g_dispatch_frame_current_71ec4 = g_source_frame_current;
+    g_title_draw_buffer = g_source_frame_current;
     g_dispatch_frame_base_71ec8 = source_base;
     *(void **)((unsigned char *)g_oracle + 0x70c80) = g_native_pool;
     g_frame_owner_70c80 = g_source_pool;
     g_oracle_context.unknown_000[0] = (unsigned char)level;
     g_candidate_context.unknown_000[0] = (unsigned char)level;
     *(unsigned long *)((unsigned char *)g_oracle + 0x73484) = 0;
-    g_frame_global_73484 = 0;
+    g_2df40 = 0;
     fill_bytes(g_native_frame_current, FRAME_BYTES, 0xa5);
     fill_bytes(g_source_frame_current, FRAME_BYTES, 0xa5);
     fill_bytes(g_native_frame_base, FRAME_BYTES, 0xa5);
@@ -389,7 +389,7 @@ static void run_05600_case(const char *case_name, int same_frame, int level)
                      FRAME_BYTES) == 0,
               case_name, "separate base frame was modified");
     native_cursor = *(unsigned long *)((unsigned char *)g_oracle + 0x73484);
-    source_cursor = g_frame_global_73484;
+    source_cursor = g_2df40;
     expected_offset = same_frame ? (unsigned long)primitive_index * 40UL : 0;
     check(native_cursor - pointer_word(g_native_pool) == expected_offset,
           case_name, "native primitive cursor disagrees with observed contract");

@@ -126,7 +126,7 @@ int eng3_01460(Actor *p)
     return 0;
 }
 
-extern void eng3_24870(Actor *, short *, int);
+extern void profile_extent_31ec0(Actor *, short *, int);
 
 int eng3_01600(Actor *p)
 {
@@ -157,7 +157,7 @@ int eng3_01600(Actor *p)
     if (p->unknown_95 != 0)
         return 0;
     if ((p->render_flags & 0x10000000) && p->sprite != 0) {
-        eng3_24870(p, delta, 1);
+        profile_extent_31ec0(p, delta, 1);
         p->y += (long)delta[3] << 15;
     }
     if (*(signed char *)g_engine_interface.context_004 == 2 && p->y >= threshold) {
@@ -194,7 +194,7 @@ int eng3_01600(Actor *p)
         }
     }
     if ((p->render_flags & 0x10000000) && p->sprite != 0) {
-        eng3_24870(p, delta, 1);
+        profile_extent_31ec0(p, delta, 1);
         p->y -= (long)delta[3] << 15;
     }
     return 0;

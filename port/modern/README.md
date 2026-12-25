@@ -104,7 +104,7 @@ focal from 9030. Native mode-5/231A0 matrices already include scale; modern fact
 them back to world coordinates once, then projects them on the GPU. It preserves
 the source planar texture mask, clip and indexed blend, with depth read and no
 depth write. Shadow receiver bias is a small presentation correction, not a
-simulation pose write. Sources: `src/title/u02b70.c`, `src/eng3/render_unit_22f00.cpp`,
+simulation pose write. Sources: `src/title/u02b70.c`, `src/shared/render_unit.cpp`,
 `src/eng3/matrix_initializers_394b8.c`; ordering rules O13-O20/O22. These world
 factoring/receiver policies are ENG3-specific. ENG1 retains camera XYZ and uses
 native OT keys for actor/terrain composition, with no receiver correction.

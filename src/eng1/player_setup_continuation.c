@@ -61,7 +61,7 @@ extern void __cdecl dispatch_local_16790(void);
 unsigned long __cdecl dispatch_local_15d00(void);
 extern void __cdecl eng1_native_code_target_001a220(void), eng1_native_code_target_001a280(void), eng1_native_code_target_001a3e0(void), eng1_native_code_target_001a410(void);
 extern unsigned long __cdecl dispatch_local_30010(long, long, long, unsigned short);
-extern void *__cdecl spawn_at_group_300c0(long, long, long, unsigned short, long);
+extern void *__cdecl title_17ad0(long, long, long, unsigned short, long);
 extern void __cdecl spawn_actor_with_owner(PlayerActor *, long, long, long, unsigned short);
 extern unsigned int __cdecl random_limit(int);
 extern void __cdecl title_0c4f0(unsigned long);
@@ -163,7 +163,7 @@ unsigned long __cdecl dispatch_local_15d00(void)
         case -15: ((PlayerActor *)g_collision_context)->flags &= ~program[index].operand; break;
         case -16: g_eng1_setup_word_7183c = program[index].operand; break;
         case -18: spawn_actor_with_owner(((PlayerActor *)g_collision_context), actor->x, actor->y, actor->z, program[index].operand); break;
-        case -17: spawn_at_group_300c0(actor->x, actor->y, actor->z, program[index].operand, 0); break;
+        case -17: title_17ad0(actor->x, actor->y, actor->z, program[index].operand, 0); break;
         case -19:
             ((PlayerActor *)g_collision_context)->render_flags |= ((PlayerActor *)g_collision_context)->program[((PlayerActor *)g_collision_context)->phase].operand;
             break;

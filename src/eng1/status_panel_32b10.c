@@ -116,7 +116,7 @@ extern unsigned short g_level_word_pool_554f0[];
 extern unsigned char g_level_entries_5e688[];
 
 unsigned int random_limit(int limit);
-Actor *spawn_at_group_300c0(long x, long y, long z, int kind, int group);
+Actor *title_17ad0(long x, long y, long z, int kind, int group);
 void spawn_actor_with_owner(Actor *owner, long x, long y, long z, int kind);
 Actor *action_spawn_27d40(Actor *actor, unsigned long action);
 void play_sound(unsigned short id, Actor *p);
@@ -197,8 +197,8 @@ typedef struct PanelFrame {         /* ENG1 display buffer: ordering table slot 
 } PanelFrame;
 
 extern EngineInterfaceView g_engine_interface;
-extern PanelFrame *g_dispatch_frame_current_71ec4;
-extern PanelPacket *g_frame_global_73484;
+extern PanelFrame *g_title_draw_buffer;
+extern PanelPacket *g_2df40;
 extern unsigned long g_frame_global_73488;
 
 typedef struct PanelState {          /* 0x70820, 0x1c bytes */
@@ -422,10 +422,10 @@ void dispatch_local_32bd0(void)
         }
     }
     dispatch_local_1f40();
-    dispatch_engine_2c980(g_frame_global_73484, 0, 0, 0x180, 0);
-    g_frame_global_73484->tag = g_dispatch_frame_current_71ec4->ot_1374;
-    g_dispatch_frame_current_71ec4->ot_1374 = (unsigned long)g_frame_global_73484;
-    g_frame_global_73484++;
+    dispatch_engine_2c980(g_2df40, 0, 0, 0x180, 0);
+    g_2df40->tag = g_title_draw_buffer->ot_1374;
+    g_title_draw_buffer->ot_1374 = (unsigned long)g_2df40;
+    g_2df40++;
 }
 
 /* Duplicate retained for proof; canonical provider: src/eng1/draw_commands.c. */
@@ -440,7 +440,7 @@ void dispatch_local_33420(int x, int y, unsigned char u, unsigned char v, int w,
     unsigned short tpage;
     int i;
 
-    p = (PanelQuad *)g_frame_global_73484;
+    p = (PanelQuad *)g_2df40;
     blend = 0;
     if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).mode_14 == 2) {
         if (g_frame_color_state_prefix_6ffc8.level_08 == 0) {
@@ -481,19 +481,19 @@ void dispatch_local_33420(int x, int y, unsigned char u, unsigned char v, int w,
         eng1_2ca10(p);
         eng1_2ca20(p, 1);
         p->tpage = (((i + 1) << 5) & 0x60) | tpage;
-        p->tag = g_dispatch_frame_current_71ec4->ot_1374;
-        g_dispatch_frame_current_71ec4->ot_1374 = (unsigned long)p;
+        p->tag = g_title_draw_buffer->ot_1374;
+        g_title_draw_buffer->ot_1374 = (unsigned long)p;
         p++;
         clut = dispatch_engine_2c7c0(0x160, 0x26);
     }
-    g_frame_global_73484 = (PanelPacket *)p;
+    g_2df40 = (PanelPacket *)p;
 }
 
 void dispatch_local_33620(int x, int y, int u, int v, int w, int h, int mode)
 {
     PanelSprite *s;
 
-    s = (PanelSprite *)g_frame_global_73484;
+    s = (PanelSprite *)g_2df40;
     s->clut = dispatch_engine_2c7c0(0x160, mode + 0x20);
     s->x0 = x;
     s->y0 = y;
@@ -506,14 +506,14 @@ void dispatch_local_33620(int x, int y, int u, int v, int w, int h, int mode)
     if (mode == 4) {
         s->code = 0x66;
     }
-    s->tag = g_dispatch_frame_current_71ec4->ot_1374;
-    g_dispatch_frame_current_71ec4->ot_1374 = (unsigned long)s;
-    g_frame_global_73484 = (PanelPacket *)(s + 1);
+    s->tag = g_title_draw_buffer->ot_1374;
+    g_title_draw_buffer->ot_1374 = (unsigned long)s;
+    g_2df40 = (PanelPacket *)(s + 1);
     if (mode == 4) {
-        dispatch_engine_2c980(g_frame_global_73484, 0, 0, 0x180, 0);
-        g_frame_global_73484->tag = g_dispatch_frame_current_71ec4->ot_1374;
-        g_dispatch_frame_current_71ec4->ot_1374 = (unsigned long)g_frame_global_73484;
-        g_frame_global_73484++;
+        dispatch_engine_2c980(g_2df40, 0, 0, 0x180, 0);
+        g_2df40->tag = g_title_draw_buffer->ot_1374;
+        g_title_draw_buffer->ot_1374 = (unsigned long)g_2df40;
+        g_2df40++;
     }
 }
 
@@ -550,7 +550,7 @@ void eng1_337b0(void)
     Actor *a;
 
     g_level_actors_6fe78[0] = 0;
-    a = spawn_at_group_300c0(0, 0, 0, 0x35, 0);
+    a = title_17ad0(0, 0, 0, 0x35, 0);
     if (a != 0) {
         g_level_actors_6fe78[++g_level_actors_6fe78[0]] = (long)a;
     }
@@ -645,7 +645,7 @@ void eng1_33990(Actor *p)
         }
         if (p->unknown_097 == 0) {
             if (abs(dx) < 0x80 && abs(dz) < 8) {
-                spawn_at_group_300c0(p->x, p->y - 0x100000, p->z, 0x4a, 0);
+                title_17ad0(p->x, p->y - 0x100000, p->z, 0x4a, 0);
                 child = action_spawn_27d40(p, 0xa001);
                 if (child != 0) {
                     child->render_flags = (p->render_flags & 0x10) | 0x605;
@@ -1216,7 +1216,7 @@ void eng1_343e0(Actor *p)
                     g_pipeline_dword_71680[++g_pipeline_dword_71680[0]] = (random_limit(v + v) - v) << 6;
                 }
                 if (!random_limit(10)) {
-                    spawn_at_group_300c0(p->x, p->y, p->z, 0x402a, p->profile);
+                    title_17ad0(p->x, p->y, p->z, 0x402a, p->profile);
                 }
             }
         }
@@ -1724,7 +1724,7 @@ void eng1_352f0(Actor *p)
         }
         if (p->hits <= 0) {
             select_frame(p, 0x15);
-            spawn_at_group_300c0(p->x, p->y - 0x200000, p->z, 0x2027, 0);
+            title_17ad0(p->x, p->y - 0x200000, p->z, 0x2027, 0);
             p->flags &= ~0x200;
             return;
         }

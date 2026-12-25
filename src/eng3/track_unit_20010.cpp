@@ -229,7 +229,7 @@ typedef struct ActionRecord12 {
 
 extern Eng3Interface g_engine_interface;
 extern Eng3Matrix g_eng3_identity_39490;
-extern long g_eng3_scale_39518[];
+extern long g_mesh_scale_5ceb0[];
 extern Eng3LevelInfo g_eng3_levels_39870[];
 extern long g_eng3_unknown_3fb88;
 extern long g_eng3_unknown_3fb8c;
@@ -259,9 +259,9 @@ extern ActionRecord8 *g_middle_dispatch;
 extern ActionRecord8 *g_pool_alternate_dispatch;
 extern void (**g_sprite_pool_value_38)(int);
 extern unsigned short *g_actor_config_44;
-extern Eng3Frame *g_eng3_frame_41448;
+extern Eng3Frame *g_title_draw_buffer;
 extern unsigned long g_eng3_colors_41460[];
-extern unsigned char *g_eng3_prim_43164;
+extern unsigned char *g_2df40;
 extern Actor *g_eng3_actor_431d4;
 
 extern void title_0c740(long a, long b, long c);
@@ -317,7 +317,7 @@ extern long g_eng3_prior_x_40604;
 extern long g_eng3_prior_y_40608;
 extern long g_eng3_center_x_4061c;
 extern long g_eng3_center_y_40620;
-extern long g_eng3_focal_40624;
+extern long g_camera_focal_70ce4;
 extern signed char g_eng3_iterations_x_40635;
 extern signed char g_eng3_iterations_y_40636;
 extern signed char g_eng3_iterations_z_40637;
@@ -339,7 +339,7 @@ extern void *title_0c450(void **block, unsigned long size, unsigned long flags);
 /* 0x22de0 (TITLE 0x17b90 / ENG1 0x303d0 twin) callees, by their recorded symbols */
 extern void title_02dc0(Actor *actor);
 extern void title_04410(Actor *actor);
-extern int eng3_24a80(Actor *actor);
+extern int title_195f0(Actor *actor);
 
 
 static __inline unsigned char *relative_list(short *field)
@@ -582,9 +582,9 @@ int eng3_206f0(Eng3Visit *visit, int lane)
         depth = 0x80;
     else if (depth > 0x7fe)
         depth = 0x7fe;
-    ot = (unsigned char *)&g_eng3_frame_41448->ot[depth];
+    ot = (unsigned char *)&g_title_draw_buffer->ot[depth];
     p += count * 4 - 4;
-    packet = g_eng3_prim_43164;
+    packet = g_2df40;
     uvs = g_eng3_uvs_40658;
     verts = g_engine_interface.scratch + 0x40;
     depth = (visit->depth - 0x40) >> visit->shift;
@@ -653,7 +653,7 @@ int eng3_206f0(Eng3Visit *visit, int lane)
                 ((Eng3PolyGT4 *)packet)->c0.c.code = 0x3c;
             packet += sizeof(Eng3PolyGT4);
         } while (--remaining);
-        g_eng3_prim_43164 = packet;
+        g_2df40 = packet;
         return 0;
     }
     case 0: {
@@ -712,7 +712,7 @@ int eng3_206f0(Eng3Visit *visit, int lane)
         break;
     }
     }
-    g_eng3_prim_43164 = packet;
+    g_2df40 = packet;
     return 0;
 }
 
@@ -755,7 +755,7 @@ int eng3_20b60(Eng3Visit *visit)
         angles[1] = (short)a;
         eng3_slot_290(angles, m);
     }
-    eng3_slot_294(m, g_eng3_scale_39518);
+    eng3_slot_294(m, g_mesh_scale_5ceb0);
     eng3_slot_1b0(m);
     visit->angle = a;
     eng3_slot_1b4(m);
@@ -964,7 +964,7 @@ int eng3_21200(Eng3Visit *visit)
     angles[1] = 0;
     angles[0] = (short)visit->view.pitch;
     eng3_slot_290(angles, m);
-    eng3_slot_294(m, g_eng3_scale_39518);
+    eng3_slot_294(m, g_mesh_scale_5ceb0);
     eng3_slot_1b4(m);
     eng3_slot_1b0(m);
     visit->angle = a & 0xfff;
@@ -1331,7 +1331,7 @@ void eng3_22070(void)
     g_eng3_view_405a0.unknown_1c = grid_y;
     g_eng3_view_405a0.column = ((g_eng3_camera_z_405e8 + 0x40) >> 7) + 6;
     eng3_slot_2b8(g_eng3_center_x_4061c, g_eng3_center_y_40620 - 0x8a);
-    title_0cb30(g_eng3_focal_40624);
+    title_0cb30(g_camera_focal_70ce4);
 }
 
 static __inline long half_width(short width)
@@ -1675,7 +1675,7 @@ void title_17b90(Actor *actor)
     int count;
     Actor *item;
 
-    if (eng3_24a80(actor) == -1) {
+    if (title_195f0(actor) == -1) {
         actor->unknown_1f |= 8;
         return;
     }
@@ -1684,7 +1684,7 @@ void title_17b90(Actor *actor)
     while (count--) {
         item = (Actor *)*list++;
         title_04410(item);
-        eng3_24a80(item);
+        title_195f0(item);
         title_02dc0(item);
     }
 }

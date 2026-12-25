@@ -172,7 +172,7 @@ extern void eng1_31000(Actor *, Offset2 *);
 extern void unlink_12c(Actor *);
 extern void eng1_131c0(long, long, long, int);
 extern int eng1_native_code_target_002aa30(Actor *, int, int);
-extern Actor *spawn_at_group_300c0(long, long, long, int, int);
+extern Actor *title_17ad0(long, long, long, int, int);
 extern void play_sound(int, Actor *);
 extern int remove_actor_variant(Actor *);
 extern int eng1_30050(long, long, long);

@@ -11,8 +11,8 @@
 EngineInterface g_engine_interface;
 ResourceCallbackContext context;
 u8 *g_header_pointer_70d30,*g_header_pointer_70d34,*g_header_pointer_70d54,*g_header_pointer_70d50;
-u32 g_frame_global_73484,g_mesh_colors_6f4e8[512];
-u8 *g_dispatch_frame_current_71ec4;
+u32 g_2df40,g_mesh_colors_6f4e8[512];
+u8 *g_title_draw_buffer;
 long g_camera_angle_x_70cd0;
 static u32 scratch[160],frame[0x1488/4],pool[40],streams[64],descriptors[8],uvs[6],header[2],lighting[2];
 static short trig[4096],input[3],screen[2],screen_history[3][2];
@@ -72,11 +72,11 @@ static void reset(int gt4,int faces)
     g_engine_interface.context_004=&context;
     g_engine_interface.opaque_010[0]=(u32)scratch;
     g_engine_interface.opaque_010[1]=(u32)trig;
-    g_dispatch_frame_current_71ec4=(u8 *)frame;
+    g_title_draw_buffer=(u8 *)frame;
     g_header_pointer_70d30=(u8 *)uvs;g_header_pointer_70d34=(u8 *)streams;
     g_header_pointer_70d54=(u8 *)header;g_header_pointer_70d50=(u8 *)lighting;
     lighting[0]=0x04030201;
-    g_frame_global_73484=(u32)pool;g_camera_angle_x_70cd0=0;
+    g_2df40=(u32)pool;g_camera_angle_x_70cd0=0;
     for(i=0;i<512;++i)g_mesh_colors_6f4e8[i]=0x00102030;
     visit.header_004=(u8 *)descriptors;visit.packed_020=2;
     visit.cached_040=visit.cached_044=-1;
@@ -98,7 +98,7 @@ static void packet_contract(int gt4,int faces)
 {
     u8 *p=(u8 *)pool;
     int bytes=gt4?52:40;
-    CHECK(g_frame_global_73484==(u32)(p+bytes*faces));
+    CHECK(g_2df40==(u32)(p+bytes*faces));
     CHECK(frame[0x521-128]==(u32)(p+bytes*(faces-1)));
     CHECK(*(u32 *)p==0x12345678);
     CHECK(p[7]==(gt4?0x3c:0x2c));
@@ -124,7 +124,7 @@ int main(void)
     matrix_calls=project_calls=0;
     dispatch_local_2df20(&visit,0);
     CHECK(matrix_calls==0);CHECK(project_calls==5);
-    CHECK(g_frame_global_73484==(u32)((u8 *)pool+104));
+    CHECK(g_2df40==(u32)((u8 *)pool+104));
     reset(1,1);*(u16 *)((u8 *)descriptors+14)=0x8000;
     dispatch_local_2df20(&visit,0);packet_contract(1,1);
     reset(0,1);*(u16 *)((u8 *)descriptors+14)=0x4000;
@@ -141,14 +141,14 @@ int main(void)
     CHECK(pool[5]==0x009cff34);
 
     reset(0,1);visit.packed_020|=1;
-    dispatch_local_2df20(&visit,0);CHECK(g_frame_global_73484==(u32)pool);CHECK(pool[0]==0xcdcdcdcd);
+    dispatch_local_2df20(&visit,0);CHECK(g_2df40==(u32)pool);CHECK(pool[0]==0xcdcdcdcd);
     reset(0,1);visit.packed_020|=1;determinant=-1;
-    dispatch_local_2df20(&visit,0);CHECK(g_frame_global_73484==(u32)((u8 *)pool+40));
+    dispatch_local_2df20(&visit,0);CHECK(g_2df40==(u32)((u8 *)pool+40));
     CHECK(((short *)((u8 *)pool+8))[0]==14);
     reset(0,1);projected_depth=128;
-    dispatch_local_2df20(&visit,0);CHECK(g_frame_global_73484==(u32)pool);CHECK(project_calls==1 && normal_calls==0);
+    dispatch_local_2df20(&visit,0);CHECK(g_2df40==(u32)pool);CHECK(project_calls==1 && normal_calls==0);
     reset(0,1);context.unknown_040=1;
-    dispatch_local_2df20(&visit,0);CHECK(g_frame_global_73484==(u32)pool);CHECK(project_calls==0 && matrix_calls==0);
+    dispatch_local_2df20(&visit,0);CHECK(g_2df40==(u32)pool);CHECK(project_calls==0 && matrix_calls==0);
     printf("checks=%d failures=%d\n",checks,failures);
     return failures?1:0;
 }

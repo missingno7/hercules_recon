@@ -20,8 +20,8 @@ typedef struct Eng3LevelConfig {
 extern Eng3InterfacePrefix g_engine_interface;
 extern Eng3LevelConfig g_eng3_levels_39870[12];
 extern unsigned char *g_eng3_prims_405c4;
-extern unsigned char *g_eng3_prim_43164;
-extern unsigned char *g_eng3_frame_41448;
+extern unsigned char *g_2df40;
+extern unsigned char *g_title_draw_buffer;
 extern unsigned char *g_eng3_frame_4144c;
 extern unsigned long g_eng3_40628;
 extern unsigned long g_eng3_4062c;
@@ -40,14 +40,14 @@ void eng3_0a700(void)
 {
     unsigned long primitive_count;
 
-    title_0c690((void *)(g_eng3_frame_41448 + 0x88), 0x800);
-    if (g_eng3_frame_41448 == g_eng3_frame_4144c) {
+    title_0c690((void *)(g_title_draw_buffer + 0x88), 0x800);
+    if (g_title_draw_buffer == g_eng3_frame_4144c) {
         primitive_count =
             g_eng3_levels_39870[(int)g_engine_interface.context->level]
                 .primitive_count;
-        g_eng3_prim_43164 = g_eng3_prims_405c4 + primitive_count * 40;
+        g_2df40 = g_eng3_prims_405c4 + primitive_count * 40;
     } else {
-        g_eng3_prim_43164 = g_eng3_prims_405c4;
+        g_2df40 = g_eng3_prims_405c4;
     }
 }
 

@@ -33,7 +33,7 @@ extern void title_04f00(int index);
 extern void title_0c330(void *value);
 extern void *title_0c450(void **address, unsigned long bytes, unsigned long flags);
 
-extern ActorResource g_eng3_records_39548[10];
+extern ActorResource g_26110[10];
 extern void __cdecl eng3_07d10(void *owner, int offset);
 extern void __cdecl eng3_08610(int index, int mode);
 
@@ -87,7 +87,7 @@ void __cdecl eng3_08540(void)
     for (probes = 1; probes < 10; ++probes) {
         if (++candidate >= 10)
             candidate = 1;
-        if (g_eng3_records_39548[candidate].residency_state == 1) {
+        if (g_26110[candidate].residency_state == 1) {
             g_eng3_resource_scan_index_3fa34 = candidate;
             eng3_08610(candidate, 1);
             return;
@@ -101,12 +101,12 @@ void __cdecl eng3_085a0(void)
     int index;
 
     for (index = 1; index < 10; ++index) {
-        int state = g_eng3_records_39548[index].residency_state;
+        int state = g_26110[index].residency_state;
         if (state == 4)
             title_04f00(index);
         if (state == 7) {
             title_04f00(index);
-            g_eng3_records_39548[index].residency_state = 6;
+            g_26110[index].residency_state = 6;
         }
     }
 }
@@ -120,7 +120,7 @@ void __cdecl eng3_089e0(const unsigned char *keep_first,
     for (index = 0; index < 10; ++index) {
         unsigned char value;
 
-        if (g_eng3_records_39548[index].residency_state == 0)
+        if (g_26110[index].residency_state == 0)
             continue;
         if (keep_first != 0) {
             const unsigned char *entry = keep_first;

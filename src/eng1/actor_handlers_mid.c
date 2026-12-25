@@ -333,7 +333,7 @@ extern void finish_actor(ClusterActor *);
 extern void select_frame(ClusterActor *,int);
 extern ClusterActor **acquire_pending_action_group(void);
 extern ClusterActor *append_kind_action(ClusterActor **,long,long,long,int);
-extern void eng1_32130(ClusterActor *);
+extern void title_19680(ClusterActor *);
 extern void eng1_131c0(long,long,long,int);
 extern long eng1_native_code_target_00266a0(ClusterActor *,int,int);
 extern ClusterActor *g_collision_context;
@@ -347,7 +347,7 @@ extern void __cdecl eng1_unproven_read(unsigned long,unsigned long,
 /* Read checks are HERC_PORT_ONLY at their call sites, including the two
  * legacy null-base checks before calls that only read a group pointer. Keep
  * null-base gates before group-row stores and actor stores in both builds:
- * eng1_32130 also writes its actor, so its legacy null-base gate remains.
+ * title_19680 also writes its actor, so its legacy null-base gate remains.
  * Past the eight rows those writable targets are unresolved. No gameplay
  * access is inside the switch.
  * read_field is the DWORD field of record 0 that the caller reads next, or
@@ -779,7 +779,7 @@ extern void finish_actor(ClusterActor *);
 extern void advance_frame(ClusterActor *);
 extern void interpret_signed_pairs(ClusterActor *);
 extern void eng1_21aa0(ClusterActor *);
-extern void *__cdecl spawn_at_group_300c0(long,long,long,unsigned short,unsigned short);
+extern void *__cdecl title_17ad0(long,long,long,unsigned short,unsigned short);
 extern void title_0c4e0(void);
 extern void eng1_19240(void);
 extern long g_cluster_spawn_timer_6fde4,g_cluster_camera_shake_6fe1c;
@@ -829,7 +829,7 @@ void eng1_native_code_target_0021050(void)
     g_cluster_origin_6fe24->sprite=0x3d;
     eng1_22190(g_cluster_origin_6fe24);
     eng1_23040();
-    spawn_at_group_300c0(0,0x2e00000,0x2800000,0x202d,0);
+    title_17ad0(0,0x2e00000,0x2800000,0x202d,0);
     finish_actor(g_cluster_origin_6fe24);
     advance_frame(g_cluster_origin_6fe24);
     select_frame(g_cluster_origin_6fe24,0);
@@ -1032,7 +1032,7 @@ void eng1_22440(ClusterActor *p,int index,ClusterState *s)
                     eng1_131c0(g_cluster_groups_6fd00[s->index].bottom->x,g_cluster_groups_6fd00[s->index].bottom->y,CLUSTER_POOL->z,0x289);
                 }
                 require_cluster_group_index(s->index,0x22440UL,0);
-                eng1_32130(g_cluster_groups_6fd00[s->index].bottom);
+                title_19680(g_cluster_groups_6fd00[s->index].bottom);
                 require_cluster_group_index(s->index,0x22440UL,0);
                 g_cluster_groups_6fd00[s->index].bottom->unknown_68=-1;
                 HERC_PORT_ONLY(require_cluster_group_index(s->index,0x22440UL,0);)

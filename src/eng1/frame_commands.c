@@ -7,7 +7,7 @@
 extern void *g_frame_owner_70c80;
 extern void *g_frame_owner_72870;
 extern void *g_frame_owner_7348c;
-extern u32 g_frame_global_73484;
+extern u32 g_2df40;
 extern u8 g_frame_global_73498;
 extern u8 g_frame_config_5df08[];
 
@@ -31,18 +31,18 @@ void __cdecl dispatch_local_05600(void)
     int level;
     u16 primitive_offset;
 
-    frame = g_dispatch_frame_current_71ec4;
+    frame = g_title_draw_buffer;
     g_engine_interface.frame_chain_write_144(frame + 0x88, 0x500UL);
 
-    frame = g_dispatch_frame_current_71ec4;
+    frame = g_title_draw_buffer;
     base = g_dispatch_frame_base_71ec8;
     if (frame == base) {
         level = (int)(s8)g_engine_interface.context_004->unknown_000[0];
         primitive_offset = *(u16 *)(g_frame_config_5df08 + level * 28 + 6);
-        g_frame_global_73484 = (u32)g_frame_owner_70c80 +
+        g_2df40 = (u32)g_frame_owner_70c80 +
                                (u32)primitive_offset * 40UL;
     } else {
-        g_frame_global_73484 = (u32)g_frame_owner_70c80;
+        g_2df40 = (u32)g_frame_owner_70c80;
     }
 }
 

@@ -1,7 +1,7 @@
 /* Independent cells measured by the native level/input/frame consumers.
  * All DWORDs/pointers are loader-zero; the two WORD defaults are file-backed.
  * No larger aggregate, pointee capacity or original source identity is claimed. */
-unsigned long g_frame_setup_gate_72868;
+unsigned long g_display_draw_flag;
 unsigned long g_frame_state_70c48, g_frame_state_70c4c;
 void *g_resource_leaf_buffer_70c58;
 unsigned long g_resource_scan_cursor_6ee74;

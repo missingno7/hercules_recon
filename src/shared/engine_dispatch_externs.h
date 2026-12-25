@@ -17,7 +17,7 @@ extern u32 g_dispatch_callback_flag_71ec0;
 extern u8 g_dispatch_key_7286c;
 extern u16 g_dispatch_setting_4d858;
 extern u16 g_dispatch_word_6ee80;
-extern u8 *g_dispatch_frame_current_71ec4;
+extern u8 *g_title_draw_buffer;
 extern u8 *g_dispatch_frame_base_71ec8;
 extern u32 g_dispatch_global_6ff88;
 extern const u8 g_dispatch_diagnostic_58ac8[];
