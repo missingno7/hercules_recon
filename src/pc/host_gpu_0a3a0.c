@@ -169,7 +169,7 @@ extern long g_tpage_direct;         /* 0xa8e6fc */
 /* Original 0x5f91/0x5fb3 writes and 0xac60 reads share RVA 0x7a01fc.
  * The timing owner supplies this same byte to GPU dispatch. */
 extern unsigned char g_host_engine_call_flag_7a01fc;
-extern unsigned char g_exe_96e698, g_exe_96e699, g_exe_96e69a, g_exe_96e69b;
+extern unsigned long g_host_frame_prefix[]; /* the current DRAWENV; bytes 0x18..0x1b are isbg, r0, g0, b0 */
 
 extern void __cdecl graphics_native_06ee0(unsigned char, unsigned char, unsigned char);
 extern int __cdecl graphics_native_06ff0(void);
@@ -187,21 +187,22 @@ extern void __cdecl host_0cab0(void);
 
 void __cdecl host_0ac60(unsigned long *ot)
 {
-    unsigned long *p, *next;
+    unsigned long *p;
     unsigned int code;
 
     if (!g_host_engine_call_flag_7a01fc) {
-        if (g_exe_96e698)
-            graphics_native_06ee0(g_exe_96e699, g_exe_96e69a, g_exe_96e69b);
+        if (((unsigned char *)g_host_frame_prefix)[0x18])
+            graphics_native_06ee0(((unsigned char *)g_host_frame_prefix)[0x19],
+                                  ((unsigned char *)g_host_frame_prefix)[0x1a],
+                                  ((unsigned char *)g_host_frame_prefix)[0x1b]);
         graphics_native_06ff0();
     }
-    p = ot;
-    next = ot + 1;
+    p = ot++;
     for (;;) {
         p = (unsigned long *)*p;
-        while (p == next) {
+        while (p == ot) {
             p = (unsigned long *)*p;
-            next++;
+            ot++;
         }
         if (p == 0)
             break;
@@ -235,6 +236,11 @@ void __cdecl host_0ac60(unsigned long *ot)
                 g_tpage_abr = (PB(0x16) >> 5) & 3;
                 g_raster_color = PB(4);
                 g_raster_count = 4;
+                g_raster_clut = PW(0x0e);
+                if (PB(7) & 2)
+                    host_0e680();
+                else
+                    host_0d420();
             } else if (code == 0x3c) {
                 g_raster_x[0] = PS(0x08);
                 g_raster_y[0] = PS(0x0a);
@@ -260,6 +266,11 @@ void __cdecl host_0ac60(unsigned long *ot)
                 g_tpage_abr = (PB(0x1a) >> 5) & 3;
                 g_raster_color = PB(4);
                 g_raster_count = 4;
+                g_raster_clut = PW(0x0e);
+                if (PB(7) & 2)
+                    host_0e680();
+                else
+                    host_0d420();
             } else if (code == 0x24) {
                 g_raster_x[0] = PS(0x08);
                 g_raster_y[0] = PS(0x0a);
@@ -281,13 +292,12 @@ void __cdecl host_0ac60(unsigned long *ot)
                 g_tpage_abr = (PB(0x16) >> 5) & 3;
                 g_raster_color = PB(4);
                 g_raster_count = 3;
-            } else
-                continue;
-            g_raster_clut = PW(0x0e);
-            if (PB(7) & 2)
-                host_0e680();
-            else
-                host_0d420();
+                g_raster_clut = PW(0x0e);
+                if (PB(7) & 2)
+                    host_0e680();
+                else
+                    host_0d420();
+            }
         } else if ((code & 0xe0) == 0x60) {
             if (g_host_engine_call_flag_7a01fc)
                 continue;
@@ -301,12 +311,20 @@ void __cdecl host_0ac60(unsigned long *ot)
                 g_raster_u[0] = PB(0x0c);
                 g_raster_v[0] = PB(0x0d);
                 g_raster_w = g_raster_h = 16;
+                if (PB(7) & 2)
+                    host_0c8f0();
+                else
+                    host_0cab0();
             } else if (code == 0x74) {
                 g_raster_x[0] = PS(0x08);
                 g_raster_y[0] = PS(0x0a);
                 g_raster_u[0] = PB(0x0c);
                 g_raster_v[0] = PB(0x0d);
                 g_raster_w = g_raster_h = 8;
+                if (PB(7) & 2)
+                    host_0c8f0();
+                else
+                    host_0cab0();
             } else if (code == 0x64) {
                 g_raster_x[0] = PS(0x08);
                 g_raster_y[0] = PS(0x0a);
@@ -314,12 +332,11 @@ void __cdecl host_0ac60(unsigned long *ot)
                 g_raster_v[0] = PB(0x0d);
                 g_raster_w = PW(0x10);
                 g_raster_h = PW(0x12);
-            } else
-                continue;
-            if (PB(7) & 2)
-                host_0c8f0();
-            else
-                host_0cab0();
+                if (PB(7) & 2)
+                    host_0c8f0();
+                else
+                    host_0cab0();
+            }
         } else if ((code & 0xe0) == 0x40) {
             if (g_host_engine_call_flag_7a01fc)
                 continue;

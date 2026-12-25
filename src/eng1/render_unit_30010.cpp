@@ -1802,24 +1802,39 @@ extern TitleMatrix g_5ce90;
 extern long g_mesh_scale_5ceb0[3];
 void title_0ca60(TitleMatrix *m, long *s);
 
+/* Native 32300..32806. Measured against the original instructions (lane f_gen1, 2026-12-25):
+ *  - the order of the local declarations and of the six set-up stores in each inner block is a VC5 tie-break
+ *    (operand order and register choice follow the symbol order in this C++ unit), found by search; it carries no logic;
+ *  - the table reads are written in place: a value that contains a memory read is not moved past a store, which is what
+ *    keeps z (block 0) and y (other blocks) in a register and lets the height sum accumulate in d;
+ *  - h is the full difference and is narrowed at each use; d and m are reused for the later values, as the PS1 build
+ *    (ENGINE1 8003ab4c) keeps them in one register each;
+ *  - `base <<= 6` before the first vertex word gives the original shift order; base is not read afterwards. */
 int eng1_32300(TitleObj *o)
 {
-    short angles[3];
-    int t[3];
     short *v;
+    int rows;
     TrackCell *cell;
-    TrackCell *pc;
-    int z, d;
-    short h;
-    int layer;
-    int row, column;
     int key;
-    int curve, base;
+    int s;
+    int curve;
+    TrackCell *pc;
+    int row;
+    int c;
+    int dz;
+    int z;
+    int dx;
+    int m;
+    int h;
+    int d;
+    int layer;
+    int x;
+    int y;
+    int column;
+    int a;
+    int base;
     int yaw;
-    int a, r, k;
-    int dx, dz, s, c;
-    int x, y;
-    unsigned long packed;
+    int width;
 
     z = (short)(o->z_008 >> 16);
     d = z - g_camera_z_70ca8;
@@ -1833,87 +1848,87 @@ int eng1_32300(TitleObj *o)
     } else if (layer > g_group_count_70ece - 1) {
         layer = g_group_count_70ece - 1;
     }
-    column = o->pos_000.y >> 16;
-    row = o->pos_000.x >> 16;
-    column = (short)column >> 6;
-    row = ((short)row >> 6) - g_rebuilt_row_offsets_70e0c[layer + 16];
-    if ((unsigned int)row > (unsigned int)(g_rebuilt_row_offsets_70e0c[layer] - 1)) {
-        row = g_rebuilt_row_offsets_70e0c[layer] - 1;
+    column = (short)(o->pos_000.y >> 16) >> 6;
+    rows = g_rebuilt_row_offsets_70e0c[layer];
+    row = ((short)(o->pos_000.x >> 16) >> 6) - g_rebuilt_row_offsets_70e0c[layer + 16];
+    width = g_element_width_70d14;
+    if ((unsigned int)row > (unsigned int)(rows - 1)) {
+        row = rows - 1;
     }
-    if ((unsigned int)column > (unsigned int)(g_element_width_70d14 - 1)) {
-        column = g_element_width_70d14 - 1;
+    if ((unsigned int)column > (unsigned int)(width - 1)) {
+        column = width - 1;
     }
-    key = (g_rebuilt_row_pointers_70dcc[layer][g_element_width_70d14 * row + column] >> 11) & 0x1fff;
+    key = (g_rebuilt_row_pointers_70dcc[layer][width * row + column] >> 11) & 0x1fff;
     cell = &g_header_pointer_70d58[g_header_pointer_70d54[key].ref_000];
     pc = &g_header_pointer_70d58[cell->ref_00c];
     o->w_02c = key >> 16;
-    curve = cell->row_00e >> 14;
     base = cell->row_00e & 0x3fff;
+    curve = cell->row_00e >> 14;
     yaw = g_render_transform_70c60[4];
-    packed = pc->angle_008;
     if (curve == 0) {
-        r = -((packed & 0xfff) + yaw);
+        a = -((pc->angle_008 & 0xfff) + yaw);
         if (g_frame_state_70c4c != pc) {
+            short angles[3];
             g_frame_state_70c4c = pc;
-            dx = pc->x - g_render_transform_70c60[0];
-            dz = pc->z - g_render_transform_70c60[2];
-            s = g_sine_table_70f34[yaw & 0xfff];
-            c = g_sine_table_70f34[(yaw - 0x400) & 0xfff];
-            dz >>= 6;
-            dx >>= 6;
-            g_5ce90.t[0] = ((dx * s - dz * c) >> 18) << 1;
-            g_5ce90.t[1] = 0;
-            g_5ce90.t[2] = (d - h + ((dz * s + dx * c) >> 18)) * 2;
+            dx = (pc->x - g_render_transform_70c60[0]) >> 6;
+            dz = (pc->z - g_render_transform_70c60[2]) >> 6;
+            z = (dz * g_sine_table_70f34[yaw & 0xfff] + dx * g_sine_table_70f34[(yaw - 0x400) & 0xfff]) >> 18;
+            x = dx * g_sine_table_70f34[yaw & 0xfff] - dz * g_sine_table_70f34[(yaw - 0x400) & 0xfff];
+            g_5ce90.t[0] = (x >> 18) << 1;
+            g_5ce90.t[2] = (d - (short)h + z) * 2;
             angles[0] = (short)g_render_transform_70c60[3];
-            angles[1] = (short)r;
+            g_5ce90.t[1] = 0;
             angles[2] = 0;
+            angles[1] = (short)a;
             title_0ca40((unsigned short *)angles, (unsigned char *)&g_5ce90);
             title_0ca60(&g_5ce90, g_mesh_scale_5ceb0);
         }
         title_0c7d0(&g_5ce90);
         dispatch_engine_2c710(&g_5ce90);
         v = (short *)g_engine_interface.data_010;
-        v[0] = (short)((o->pos_000.x >> 16) - (base << 6));
+        base <<= 6;
+        v[0] = (short)((o->pos_000.x >> 16) - base);
         v[1] = (short)((o->pos_000.y >> 16) - g_render_transform_70c60[1]);
-        v[2] = h;
+        v[2] = (short)h;
         title_0c760(v);
         title_0c7b0();
-        return r * 2;
+        return a * 2;
     }
-    a = (packed >> 24) + yaw;
+    a = (pc->angle_008 >> 24) + yaw;
     if (g_frame_state_70c48 != (int)pc) {
+        short angles[3];
         g_frame_state_70c48 = (int)pc;
         dx = (pc->x - g_render_transform_70c60[0]) >> 6;
         dz = (pc->z - g_render_transform_70c60[2]) >> 6;
-        s = g_sine_table_70f34[yaw & 0xfff];
-        c = g_sine_table_70f34[(yaw - 0x400) & 0xfff];
-        x = (dx * s - dz * c) >> 6;
-        y = (dz * s + dx * c) >> 6;
+        x = (dx * g_sine_table_70f34[yaw & 0xfff] - dz * g_sine_table_70f34[(yaw - 0x400) & 0xfff]) >> 6;
+        y = (dz * g_sine_table_70f34[yaw & 0xfff] + dx * g_sine_table_70f34[(yaw - 0x400) & 0xfff]) >> 6;
         if (curve == 1) {
-            k = a + 0x400;
+            m = a + 0x400;
         } else {
-            k = a - 0x400;
+            m = a - 0x400;
         }
-        g_5ce70.t[0] = ((x + g_sine_table_70f34[k & 0xfff] * 0x28c) >> 12) << 1;
+        y = ((y + g_sine_table_70f34[(m - 0x400) & 0xfff] * 0x28c) >> 12) << 1;
+        g_5ce70.t[0] = ((x + g_sine_table_70f34[m & 0xfff] * 0x28c) >> 12) << 1;
         g_5ce70.t[1] = 0;
-        g_5ce70.t[2] = (((y + g_sine_table_70f34[(k - 0x400) & 0xfff] * 0x28c) >> 12) << 1) + (d - h) * 2;
+        angles[2] = 0;
+        g_5ce70.t[2] = y + (d - (short)h) * 2;
         angles[0] = (short)g_render_transform_70c60[3];
         angles[1] = 0;
-        angles[2] = 0;
         title_0ca40((unsigned short *)angles, (unsigned char *)&g_5ce70);
         title_0ca60(&g_5ce70, g_mesh_scale_5ceb0);
     }
     title_0c7d0(&g_5ce70);
     if (curve == 1) {
-        r = (base << 6) - (short)(o->pos_000.x >> 16) - a;
-        k = h - 0x28c;
-        a = r - 0x400;
+        a = (base << 6) - (short)(o->pos_000.x >> 16) - a;
+        m = a - 0x400;
+        d = (short)h - 0x28c;
     } else {
-        r = (short)(o->pos_000.x >> 16) - (base << 6) - a;
-        k = h + 0x28c;
-        a = r + 0x400;
+        a = (short)(o->pos_000.x >> 16) - (base << 6) - a;
+        m = a + 0x400;
+        d = (short)h + 0x28c;
     }
     if (o->flags_054 & 0x1000) {
+        int t[3];
         x = o->w_014;
         z = o->w_018;
         c = g_sine_table_70f34[(yaw - 0x400) & 0xfff];
@@ -1928,12 +1943,12 @@ int eng1_32300(TitleObj *o)
         dispatch_engine_2c710(&g_5ce70);
     }
     v = (short *)g_engine_interface.data_010;
-    v[0] = (short)((g_sine_table_70f34[-a & 0xfff] * k) >> 12);
-    v[2] = (short)((g_sine_table_70f34[(-0x400 - a) & 0xfff] * k) >> 12);
+    v[0] = (short)((g_sine_table_70f34[-m & 0xfff] * d) >> 12);
+    v[2] = (short)((g_sine_table_70f34[(-0x400 - m) & 0xfff] * d) >> 12);
     v[1] = (short)((o->pos_000.y >> 16) - g_render_transform_70c60[1]);
     title_0c760(v);
     title_0c7b0();
-    return r * 2;
+    return a * 2;
 }
 
 extern int g_camera_angle_x_70cd0;

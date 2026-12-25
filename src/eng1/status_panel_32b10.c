@@ -6,408 +6,18 @@
  * with a bare abs prototype instead, 0x33f30 is 40 bytes off and 0x33830 32 (context-sensitive).
  * The panel state 0x70820..0x7083b is one aggregate: aligned members (0x70820, 0x70828, 0x7082c) are read with
  * dword loads + mask, unaligned ones (0x70829, 0x7082e) with byte/word loads. */
-/* Measured compiler steering: one period Win32/CRT header context for this
- * translation unit. Selected against all of its accepted and instruction-equal
- * functions; this does not establish which headers the original source used. */
+/* Measured compiler steering: one period header context for this translation
+ * unit (<stdlib.h> is also used for abs). 0x32bd0 needs it: VC5 breaks register
+ * and operand ties there by the declaration count. All accepted and
+ * instruction-equal functions of the unit keep their code. This does not
+ * establish which headers the original source used. */
 #include <stdlib.h>
 #if defined(_WIN32)
 #include <windows.h>
+#include <ddraw.h>
 #endif
 #include <stdio.h>
-#include <math.h>
-#if defined(_WIN32)
-#include <io.h>
-#endif
-#include <time.h>
-#include <malloc.h>
 #include "../shared/port_diagnostics.h"
-
-
-typedef struct Rect16 {
-    short x, y, w, h;
-} Rect16;
-
-typedef struct PanelContext {       /* view of g_engine_interface.context_004 */
-    unsigned char unknown_000[3];
-    unsigned char state_003;
-    unsigned char paused_004;
-    unsigned char unknown_005;
-    unsigned char mode_006;
-    unsigned char unknown_007[0x1e - 0x07];
-    short target_01e;
-    short value_020;
-    short value_022;
-    short target_024;
-} PanelContext;
-
-typedef struct EngineInterfaceView {
-    unsigned long signature_000;
-    PanelContext *context_004;
-    unsigned long unknown_008[3];
-    short *sine_table_014;
-} EngineInterfaceView;
-
-typedef struct PanelSprite {        /* PSX SPRT */
-    unsigned long tag;
-    unsigned char r0, g0, b0, code;
-    short x0, y0;
-    unsigned char u0, v0;
-    unsigned short clut;
-    short w, h;
-} PanelSprite;
-
-typedef struct PanelQuad {          /* PSX POLY_FT4 */
-    unsigned long tag;
-    unsigned long rgbc;
-    unsigned long xy0;
-    unsigned short uv0;
-    unsigned short clut;
-    unsigned long xy1;
-    unsigned short uv1;
-    unsigned short tpage;
-    unsigned long xy2;
-    unsigned short uv2;
-    unsigned short pad2;
-    unsigned long xy3;
-    unsigned short uv3;
-    unsigned short pad3;
-} PanelQuad;
-
-typedef struct PanelPacket {        /* 12-byte draw-mode packet */
-    unsigned long tag;
-    unsigned long code[2];
-} PanelPacket;
-
-typedef struct PanelFrame {         /* ENG1 display buffer: ordering table slot used by the panel */
-    unsigned char unknown_0000[0x1374];
-    unsigned long ot_1374;
-} PanelFrame;
-
-extern EngineInterfaceView g_engine_interface;
-extern PanelFrame *g_dispatch_frame_current_71ec4;
-extern PanelPacket *g_frame_global_73484;
-extern unsigned long g_frame_global_73488;
-
-typedef struct PanelState {          /* 0x70820, 0x1c bytes */
-    unsigned short value_00;
-    unsigned short value_02;
-    unsigned short shown_04;
-    unsigned short shown_06;
-    unsigned char rate_08;
-    unsigned char rate_09;
-    unsigned char rate_0a;
-    unsigned char unknown_0b;
-    unsigned short flash_0c;
-    unsigned short flash_0e;
-    short level_10;
-    short target_12;                    /* 0x70832: g_native_word_70832 in the boss unit */
-    unsigned char mode_14;
-    unsigned char unknown_15;
-    short fade_16;
-    short x_18;
-    short y_1a;
-} PanelState;
-extern unsigned char g_cold_start_state_bytes_70820[0x1c];
-extern int g_context_sequence_index;
-extern unsigned char g_frame_coordinate_prefix_5dd80[][2];
-extern unsigned long g_frame_color_state_prefix_6ffc8[2];   /* two semi-transparent pass colours */
-extern unsigned short g_frame_global_6ffd0;     /* fade level */
-extern char *g_panel_file_4da18;
-extern Rect16 g_stpanel1_upload_rectangle_words;
-
-void *title_0c450(void **output, unsigned long bytes, unsigned long flags);
-unsigned long title_0c3f0(char *prefix, char *name, void *destination, unsigned long bytes);
-void title_0c890(Rect16 *rect, void *texels);
-void title_0c6d0(unsigned long value);
-void title_0c330(void *allocation);
-void dispatch_local_2c60(Rect16 *rect, int x, int y);
-void dispatch_local_1f40(void);
-void dispatch_engine_2c980(void *p, int dfe, int dtd, int tpage, int tw);
-unsigned short dispatch_engine_2c7c0(int x, int y);
-void eng1_2ca10(void *p);
-void eng1_2ca20(void *p, int on);
-void dispatch_local_33420(int x, int y, unsigned char u, unsigned char v, int w, int h, int mode);
-void dispatch_local_33620(int x, int y, int u, int v, int w, int h, int mode);
-
-void dispatch_local_32b10(void)
-{
-    void *buffer;
-
-    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_04 = 0xffff;
-    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_06 = 0xffff;
-    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 = 0xd0;
-    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a = 0xd0;
-    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).rate_08 = 2;
-    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).rate_0a = 2;
-    buffer = 0;
-    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_00 = 0;
-    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_02 = 0;
-    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).level_10 = 0;
-    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).target_12 = 0;
-    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).mode_14 = 0;
-    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).rate_09 = 3;
-    title_0c450(&buffer, 0x21000, 0);
-    title_0c3f0("", g_panel_file_4da18, buffer, 0x21000);
-    title_0c890(&g_stpanel1_upload_rectangle_words, buffer);
-    title_0c6d0(0);
-    title_0c330(buffer);
-}
-
-#if HERC_PORT_DIAGNOSTICS
-static unsigned long eng1_32bd0_coordinate_row(unsigned long row);
-#endif
-
-void dispatch_local_32bd0(void)
-{
-    Rect16 rect;
-    int n;
-    int i;
-    int height;
-    int level;
-    int t;
-    int w;
-    int q, r, k;
-    int start;
-    unsigned char c;
-    int x;
-
-    if (g_engine_interface.context_004->mode_006 == 3) {
-        n = (g_context_sequence_index + 30) / 60;
-        dispatch_local_33620(0x18, 0xd0, 0xf0, (n / 10) * 16 + 0x28, 0x10, 0x10, 3);
-        dispatch_local_33620(0x25, 0xd0, 0xf0, (n % 10) * 16 + 0x28, 0x10, 0x10, 3);
-        if (--g_context_sequence_index < 0) {
-            g_engine_interface.context_004->state_003 = 0x13;
-        }
-    }
-    if (g_engine_interface.context_004->paused_004 == 0) {
-        for (i = 0; i < (*(PanelState *)(void *)g_cold_start_state_bytes_70820).rate_08; i++) {
-            if (g_engine_interface.context_004->value_022 < g_engine_interface.context_004->target_024) {
-                g_engine_interface.context_004->value_022++;
-            } else if (g_engine_interface.context_004->value_022 > g_engine_interface.context_004->target_024) {
-                g_engine_interface.context_004->value_022--;
-            }
-        }
-        for (i = 0; i < (*(PanelState *)(void *)g_cold_start_state_bytes_70820).rate_09; i++) {
-            if (g_engine_interface.context_004->value_020 < g_engine_interface.context_004->target_01e) {
-                g_engine_interface.context_004->value_020++;
-            } else if (g_engine_interface.context_004->value_020 > g_engine_interface.context_004->target_01e) {
-                g_engine_interface.context_004->value_020--;
-            }
-        }
-        for (i = 0; i < (*(PanelState *)(void *)g_cold_start_state_bytes_70820).rate_0a; i++) {
-            if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).level_10 < (*(PanelState *)(void *)g_cold_start_state_bytes_70820).target_12) {
-                (*(PanelState *)(void *)g_cold_start_state_bytes_70820).level_10++;
-            } else if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).level_10 > (*(PanelState *)(void *)g_cold_start_state_bytes_70820).target_12) {
-                (*(PanelState *)(void *)g_cold_start_state_bytes_70820).level_10--;
-            }
-        }
-    }
-    rect.w = 0xc;
-    rect.h = 0x18;
-    if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_00 != (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_04) {
-        (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_04 = (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_00;
-        rect.x = g_frame_coordinate_prefix_5dd80[HERC_PORT_INDEX(eng1_32bd0_coordinate_row, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_00)][0] * 12;
-        rect.y = g_frame_coordinate_prefix_5dd80[HERC_PORT_INDEX(eng1_32bd0_coordinate_row, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_00)][1] * 24 + 0x238;
-        dispatch_local_2c60(&rect, 0, 0x238);
-    }
-    if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_02 != (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_06) {
-        (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_06 = (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_02;
-        rect.x = g_frame_coordinate_prefix_5dd80[HERC_PORT_INDEX(eng1_32bd0_coordinate_row, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_02)][0] * 12;
-        rect.y = g_frame_coordinate_prefix_5dd80[HERC_PORT_INDEX(eng1_32bd0_coordinate_row, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_02)][1] * 24 + 0x238;
-        dispatch_local_2c60(&rect, 0xc, 0x238);
-    }
-    height = g_engine_interface.context_004->value_020 * 146 / 256;
-    if (height < 0x1c) {
-        height = 0x1c;
-    } else if (height > 0xff) {
-        height = 0xff;
-    }
-    level = g_engine_interface.context_004->value_022 * 146 / 256;
-    if (level < 0) {
-        level = 0;
-    } else if (level > height - 1) {
-        level = height - 1;
-    }
-    if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).flash_0c != 0) {
-        t = 18 - (((*(PanelState *)(void *)g_cold_start_state_bytes_70820).flash_0c * 18) >> 8);
-        dispatch_local_33620(0x116, t + 0x15, 0xc8, t, 0x18, 18 - t, 1);
-    }
-    if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).flash_0e != 0) {
-        t = 20 - (((*(PanelState *)(void *)g_cold_start_state_bytes_70820).flash_0e * 20) >> 8);
-        dispatch_local_33620(0x3f, t + 0x25, 0xd0, t + 0x12, 0x18, 20 - t, 1);
-    }
-    dispatch_local_33620(0xec, 0x14, 0x88, 0, 0x40, 0x1f, 0);
-    dispatch_local_33620(height + 0x41, 0x17, 0xc8, 0x50, 0x24, 0x10, 0);
-    dispatch_local_33620(0x10, 0x14, 0, 0, 0x50, 0x25, 0);
-    dispatch_local_33620(0x60, 0x24, 0xc0, 0x20, 0x10, 5, 0);
-    dispatch_local_33620(0x2b, 0x17, 0, 0x38, 0x18, 0x18, 2);
-    dispatch_local_33620(0x103, 0x17, 0x18, 0x38, 0x18, 0x18, 2);
-    w = height - 12;
-    for (i = 0; i < w / 64; i++) {
-        dispatch_local_33620(i * 64 + 0x5c, 0x1a, 0x18, 0x28, 0x40, 0xd, 0);
-    }
-    dispatch_local_33620(i * 64 + 0x5c, 0x1a, 0x18, 0x28, w & 0x3f, 0xd, 0);
-    r = level % 24;
-    q = level / 24;
-    for (i = 0; i < q; i++) {
-        dispatch_local_33620(i * 24 + 0x52, 0x1d, 0, 0x28, 0x18, 6, 1);
-    }
-    dispatch_local_33620(i * 24 + 0x52, 0x1d, 0, 0x28, r, 6, 1);
-    k = height / 24 - q;
-    if (k == 0) {
-        dispatch_local_33620(level + 0x52, 0x1d, r, 0x30, height - level, 6, 1);
-    } else {
-        dispatch_local_33620(level + 0x52, 0x1d, r, 0x30, 0x18 - r, 6, 1);
-        start = (q + 1) * 24;
-        for (i = 0; i < k - 1; i++) {
-            dispatch_local_33620(start + i * 24 + 0x52, 0x1d, 0, 0x30, 0x18, 6, 1);
-        }
-        w = height - start - i * 24;
-        if (w > 0) {
-            dispatch_local_33620(start + i * 24 + 0x52, 0x1d, 0, 0x30, w, 6, 1);
-        }
-    }
-    if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).mode_14 != 0) {
-        if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).mode_14 == 2) {
-            if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).fade_16 < 0) {
-                (*(PanelState *)(void *)g_cold_start_state_bytes_70820).fade_16 = 0;
-            } else if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).fade_16 > 0x80) {
-                (*(PanelState *)(void *)g_cold_start_state_bytes_70820).fade_16 = 0x80;
-            }
-            g_frame_global_6ffd0 = (*(PanelState *)(void *)g_cold_start_state_bytes_70820).fade_16;
-            c = 0x80 - (0x80 - g_frame_global_6ffd0) * (0x80 - g_frame_global_6ffd0) / 0x80;
-            g_frame_color_state_prefix_6ffc8[0] = ((c << 8 | c) << 8) | c;
-            c = g_frame_global_6ffd0 * g_frame_global_6ffd0 / 0x80;
-            g_frame_color_state_prefix_6ffc8[1] = ((c << 8 | c) << 8) | c;
-        }
-        t = (*(PanelState *)(void *)g_cold_start_state_bytes_70820).level_10 * 64 / 256;
-        if (t < 0) {
-            t = 0;
-        } else if (t > 0x3f) {
-            t = 0x3f;
-        }
-        dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 - 0x14, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a, 0xa0, 0x50, 0x24, 0x10, 0);
-        dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + 0x30, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a, 0xc8, 0x50, 0x24, 0x10, 0);
-        for (i = 0; i < 0x40; i += 0x40) {
-            dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + i, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 3, 0x18, 0x28, 0x40, 0xd, 0);
-        }
-        r = t % 24;
-        q = t / 24;
-        for (i = 0; i < q; i++) {
-            dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + i * 24, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, 0, 0x28, 0x18, 6, 1);
-        }
-        dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + i * 24, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, 0, 0x28, r, 6, 1);
-        w = 0x18 - r;
-        n = 0x40 - t;
-        dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + t, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, r, 0x30, w, 6, 1);
-        t = (q + 1) * 24;
-        n -= w;
-        k = n / 24;
-        x = t;
-        for (i = 0; i < k; i++) {
-            dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + x, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, 0, 0x30, 0x18, 6, 1);
-            x += 24;
-        }
-        w = 0x40 - t - i * 24;
-        if (w > 0) {
-            dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + t + i * 24, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, 0, 0x30, w, 6, 1);
-        }
-    }
-    dispatch_local_1f40();
-    dispatch_engine_2c980(g_frame_global_73484, 0, 0, 0x180, 0);
-    g_frame_global_73484->tag = g_dispatch_frame_current_71ec4->ot_1374;
-    g_dispatch_frame_current_71ec4->ot_1374 = (unsigned long)g_frame_global_73484;
-    g_frame_global_73484++;
-}
-
-/* Duplicate retained for proof; canonical provider: src/eng1/draw_commands.c. */
-void dispatch_local_33420(int x, int y, unsigned char u, unsigned char v, int w, int h, int mode)
-{
-    PanelQuad *p;
-    int blend;
-    int clut;
-    unsigned long xy0, xy1, xy2, xy3;
-    unsigned short uv0, uv1, uv2, uv3;
-    unsigned short u0, u1, v0;
-    unsigned short tpage;
-    int i;
-
-    p = (PanelQuad *)g_frame_global_73484;
-    blend = 0;
-    if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).mode_14 == 2) {
-        if (g_frame_global_6ffd0 == 0) {
-            return;
-        }
-        if (g_frame_global_6ffd0 < 0x80) {
-            blend = 1;
-        }
-    }
-    if (!blend) {
-        dispatch_local_33620(x, y, u, v, w, h, mode);
-        return;
-    }
-    clut = dispatch_engine_2c7c0(0x160, mode + 0x20);
-    xy0 = (x & 0xffff) + (y << 16);
-    xy1 = ((x + w) & 0xffff) + (y << 16);
-    xy2 = (x & 0xffff) + ((y + h) << 16);
-    xy3 = ((x + w) & 0xffff) + ((y + h) << 16);
-    u0 = u;
-    v0 = v;
-    u1 = (unsigned char)(u + w);
-    uv0 = u0 + (v0 << 8);
-    uv1 = u1 + (v0 << 8);
-    uv2 = u0 + ((v0 + h) << 8);
-    uv3 = u1 + ((v0 + h) << 8);
-    tpage = ((v0 & 0x200) | 0x60) << 2;
-    for (i = 0; i < 2; i++) {
-        p->clut = clut;
-        p->rgbc = g_frame_color_state_prefix_6ffc8[i];
-        p->xy0 = xy0;
-        p->xy1 = xy1;
-        p->xy2 = xy2;
-        p->xy3 = xy3;
-        p->uv0 = uv0;
-        p->uv1 = uv1;
-        p->uv2 = uv2;
-        p->uv3 = uv3;
-        eng1_2ca10(p);
-        eng1_2ca20(p, 1);
-        p->tpage = (((i + 1) << 5) & 0x60) | tpage;
-        p->tag = g_dispatch_frame_current_71ec4->ot_1374;
-        g_dispatch_frame_current_71ec4->ot_1374 = (unsigned long)p;
-        p++;
-        clut = dispatch_engine_2c7c0(0x160, 0x26);
-    }
-    g_frame_global_73484 = (PanelPacket *)p;
-}
-
-void dispatch_local_33620(int x, int y, int u, int v, int w, int h, int mode)
-{
-    PanelSprite *s;
-
-    s = (PanelSprite *)g_frame_global_73484;
-    s->clut = dispatch_engine_2c7c0(0x160, mode + 0x20);
-    s->x0 = x;
-    s->y0 = y;
-    s->u0 = u;
-    s->v0 = v;
-    s->w = w;
-    s->h = h;
-    *(unsigned long *)&s->r0 = g_frame_global_73488;
-    s->code = 0x64;
-    if (mode == 4) {
-        s->code = 0x66;
-    }
-    s->tag = g_dispatch_frame_current_71ec4->ot_1374;
-    g_dispatch_frame_current_71ec4->ot_1374 = (unsigned long)s;
-    g_frame_global_73484 = (PanelPacket *)(s + 1);
-    if (mode == 4) {
-        dispatch_engine_2c980(g_frame_global_73484, 0, 0, 0x180, 0);
-        g_frame_global_73484->tag = g_dispatch_frame_current_71ec4->ot_1374;
-        g_dispatch_frame_current_71ec4->ot_1374 = (unsigned long)g_frame_global_73484;
-        g_frame_global_73484++;
-    }
-}
 
 /* ---- level actor handlers ---- */
 
@@ -525,6 +135,387 @@ int eng1_2a9e0(Actor *p, int range);
 int remove_actor(Actor *p);
 long eng1_native_code_target_00266a0(Actor *p, int a, int b);
 void attach_entries(Actor *p, void *entries);
+
+typedef struct Rect16 {
+    short x, y, w, h;
+} Rect16;
+
+typedef struct PanelContext {       /* view of g_engine_interface.context_004 */
+    unsigned char unknown_000[3];
+    unsigned char state_003;
+    unsigned char paused_004;
+    unsigned char unknown_005;
+    unsigned char mode_006;
+    unsigned char unknown_007[0x1e - 0x07];
+    short target_01e;
+    short value_020;
+    short value_022;
+    short target_024;
+} PanelContext;
+
+typedef struct EngineInterfaceView {
+    unsigned long signature_000;
+    PanelContext *context_004;
+    unsigned long unknown_008[3];
+    short *sine_table_014;
+} EngineInterfaceView;
+
+typedef struct PanelSprite {        /* PSX SPRT */
+    unsigned long tag;
+    unsigned char r0, g0, b0, code;
+    short x0, y0;
+    unsigned char u0, v0;
+    unsigned short clut;
+    short w, h;
+} PanelSprite;
+
+typedef struct PanelQuad {          /* PSX POLY_FT4 */
+    unsigned long tag;
+    unsigned long rgbc;
+    unsigned long xy0;
+    unsigned short uv0;
+    unsigned short clut;
+    unsigned long xy1;
+    unsigned short uv1;
+    unsigned short tpage;
+    unsigned long xy2;
+    unsigned short uv2;
+    unsigned short pad2;
+    unsigned long xy3;
+    unsigned short uv3;
+    unsigned short pad3;
+} PanelQuad;
+
+typedef struct PanelPacket {        /* 12-byte draw-mode packet */
+    unsigned long tag;
+    unsigned long code[2];
+} PanelPacket;
+
+typedef struct PanelFrame {         /* ENG1 display buffer: ordering table slot used by the panel */
+    unsigned char unknown_0000[0x1374];
+    unsigned long ot_1374;
+} PanelFrame;
+
+extern EngineInterfaceView g_engine_interface;
+extern PanelFrame *g_dispatch_frame_current_71ec4;
+extern PanelPacket *g_frame_global_73484;
+extern unsigned long g_frame_global_73488;
+
+typedef struct PanelState {          /* 0x70820, 0x1c bytes */
+    unsigned short value_00;
+    unsigned short value_02;
+    unsigned short shown_04;
+    unsigned short shown_06;
+    unsigned char rate_08;
+    unsigned char rate_09;
+    unsigned char rate_0a;
+    unsigned char unknown_0b;
+    unsigned short flash_0c;
+    unsigned short flash_0e;
+    short level_10;
+    short target_12;                    /* 0x70832: g_native_word_70832 in the boss unit */
+    unsigned char mode_14;
+    unsigned char unknown_15;
+    short fade_16;
+    short x_18;
+    short y_1a;
+} PanelState;
+extern unsigned char g_cold_start_state_bytes_70820[0x1c];
+extern int g_demo_index;
+extern unsigned char g_frame_coordinate_prefix_5dd80[][2];
+typedef struct PanelFade {           /* 0x6ffc8, 0xc bytes */
+    unsigned long color_00[2];          /* two semi-transparent pass colours */
+    unsigned short level_08;
+} PanelFade;
+extern PanelFade g_frame_color_state_prefix_6ffc8;
+extern char *g_panel_file_4da18;
+extern Rect16 g_stpanel1_upload_rectangle_words;
+
+void *title_0c450(void **output, unsigned long bytes, unsigned long flags);
+unsigned long title_0c3f0(char *prefix, char *name, void *destination, unsigned long bytes);
+void title_0c890(Rect16 *rect, void *texels);
+void title_0c6d0(unsigned long value);
+void title_0c330(void *allocation);
+void dispatch_local_2c60(Rect16 *rect, int x, int y);
+void dispatch_local_1f40(void);
+void dispatch_engine_2c980(void *p, int dfe, int dtd, int tpage, int tw);
+unsigned short dispatch_engine_2c7c0(int x, int y);
+void eng1_2ca10(void *p);
+void eng1_2ca20(void *p, int on);
+void dispatch_local_33420(int x, int y, unsigned char u, unsigned char v, int w, int h, int mode);
+void dispatch_local_33620(int x, int y, int u, int v, int w, int h, int mode);
+
+void dispatch_local_32b10(void)
+{
+    void *buffer;
+
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_04 = 0xffff;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_06 = 0xffff;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 = 0xd0;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a = 0xd0;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).rate_08 = 2;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).rate_0a = 2;
+    buffer = 0;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_00 = 0;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_02 = 0;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).level_10 = 0;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).target_12 = 0;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).mode_14 = 0;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).rate_09 = 3;
+    title_0c450(&buffer, 0x21000, 0);
+    title_0c3f0("", g_panel_file_4da18, buffer, 0x21000);
+    title_0c890(&g_stpanel1_upload_rectangle_words, buffer);
+    title_0c6d0(0);
+    title_0c330(buffer);
+}
+
+#if HERC_PORT_DIAGNOSTICS
+static unsigned long eng1_32bd0_coordinate_row(unsigned long row);
+#endif
+
+void dispatch_local_32bd0(void)
+{
+    Rect16 rect;
+    int n;
+    int i;
+    int height;
+    int level;
+    int t;
+    int w;
+    int q, r, k;
+    int start;
+    unsigned char c, d;
+
+    if (g_engine_interface.context_004->mode_006 == 3) {
+        n = (g_demo_index + 30) / 60;
+        dispatch_local_33620(0x18, 0xd0, 0xf0, (n / 10) * 16 + 0x28, 0x10, 0x10, 3);
+        dispatch_local_33620(0x25, 0xd0, 0xf0, (n % 10) * 16 + 0x28, 0x10, 0x10, 3);
+        if (--g_demo_index < 0) {
+            g_engine_interface.context_004->state_003 = 0x13;
+        }
+    }
+    if (g_engine_interface.context_004->paused_004 == 0) {
+        for (i = 0; i < (*(PanelState *)(void *)g_cold_start_state_bytes_70820).rate_08; i++) {
+            if (g_engine_interface.context_004->value_022 < g_engine_interface.context_004->target_024) {
+                g_engine_interface.context_004->value_022++;
+            } else if (g_engine_interface.context_004->value_022 > g_engine_interface.context_004->target_024) {
+                g_engine_interface.context_004->value_022--;
+            }
+        }
+        for (i = 0; i < (*(PanelState *)(void *)g_cold_start_state_bytes_70820).rate_09; i++) {
+            if (g_engine_interface.context_004->value_020 < g_engine_interface.context_004->target_01e) {
+                g_engine_interface.context_004->value_020++;
+            } else if (g_engine_interface.context_004->value_020 > g_engine_interface.context_004->target_01e) {
+                g_engine_interface.context_004->value_020--;
+            }
+        }
+        for (i = 0; i < (*(PanelState *)(void *)g_cold_start_state_bytes_70820).rate_0a; i++) {
+            if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).level_10 < (*(PanelState *)(void *)g_cold_start_state_bytes_70820).target_12) {
+                (*(PanelState *)(void *)g_cold_start_state_bytes_70820).level_10++;
+            } else if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).level_10 > (*(PanelState *)(void *)g_cold_start_state_bytes_70820).target_12) {
+                (*(PanelState *)(void *)g_cold_start_state_bytes_70820).level_10--;
+            }
+        }
+    }
+    rect.w = 0xc;
+    rect.h = 0x18;
+    if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_00 != (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_04) {
+        (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_04 = (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_00;
+        rect.x = g_frame_coordinate_prefix_5dd80[HERC_PORT_INDEX(eng1_32bd0_coordinate_row, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_00)][0] * 12;
+        rect.y = g_frame_coordinate_prefix_5dd80[HERC_PORT_INDEX(eng1_32bd0_coordinate_row, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_00)][1] * 24 + 0x238;
+        dispatch_local_2c60(&rect, 0, 0x238);
+    }
+    if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_02 != (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_06) {
+        (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_06 = (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_02;
+        rect.x = g_frame_coordinate_prefix_5dd80[HERC_PORT_INDEX(eng1_32bd0_coordinate_row, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_02)][0] * 12;
+        rect.y = g_frame_coordinate_prefix_5dd80[HERC_PORT_INDEX(eng1_32bd0_coordinate_row, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_02)][1] * 24 + 0x238;
+        dispatch_local_2c60(&rect, 0xc, 0x238);
+    }
+    height = g_engine_interface.context_004->value_020 * 146 / 256;
+    if (height < 0x1c) {
+        height = 0x1c;
+    } else if (height > 0xff) {
+        height = 0xff;
+    }
+    level = g_engine_interface.context_004->value_022 * 146 / 256;
+    if (level < 0) {
+        level = 0;
+    } else if (level > height - 1) {
+        level = height - 1;
+    }
+    if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).flash_0c != 0) {
+        t = 18 - (((*(PanelState *)(void *)g_cold_start_state_bytes_70820).flash_0c * 18) >> 8);
+        dispatch_local_33620(0x116, t + 0x15, 0xc8, t, 0x18, 18 - t, 1);
+    }
+    if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).flash_0e != 0) {
+        t = 20 - (((*(PanelState *)(void *)g_cold_start_state_bytes_70820).flash_0e * 20) >> 8);
+        dispatch_local_33620(0x3f, t + 0x25, 0xd0, t + 0x12, 0x18, 20 - t, 1);
+    }
+    dispatch_local_33620(0xec, 0x14, 0x88, 0, 0x40, 0x1f, 0);
+    dispatch_local_33620(height + 0x41, 0x17, 0xc8, 0x50, 0x24, 0x10, 0);
+    dispatch_local_33620(0x10, 0x14, 0, 0, 0x50, 0x25, 0);
+    dispatch_local_33620(0x60, 0x24, 0xc0, 0x20, 0x10, 5, 0);
+    dispatch_local_33620(0x2b, 0x17, 0, 0x38, 0x18, 0x18, 2);
+    dispatch_local_33620(0x103, 0x17, 0x18, 0x38, 0x18, 0x18, 2);
+    w = height - 12;
+    for (i = 0; i < w / 64; i++) {
+        dispatch_local_33620(i * 64 + 0x5c, 0x1a, 0x18, 0x28, 0x40, 0xd, 0);
+    }
+    dispatch_local_33620(i * 64 + 0x5c, 0x1a, 0x18, 0x28, w & 0x3f, 0xd, 0);
+    r = level % 24;
+    for (i = 0; i < level / 24; i++) {
+        dispatch_local_33620(i * 24 + 0x52, 0x1d, 0, 0x28, 0x18, 6, 1);
+    }
+    dispatch_local_33620(i * 24 + 0x52, 0x1d, 0, 0x28, r, 6, 1);
+    k = height / 24 - level / 24;
+    if (k == 0) {
+        dispatch_local_33620(level + 0x52, 0x1d, r, 0x30, height - level, 6, 1);
+    } else {
+        dispatch_local_33620(level + 0x52, 0x1d, r, 0x30, 0x18 - r, 6, 1);
+        start = (level / 24 + 1) * 24;
+        for (i = 0; i < k - 1; i++) {
+            dispatch_local_33620(start + i * 24 + 0x52, 0x1d, 0, 0x30, 0x18, 6, 1);
+        }
+        w = height - start - i * 24;
+        if (w > 0) {
+            dispatch_local_33620(start + i * 24 + 0x52, 0x1d, 0, 0x30, w, 6, 1);
+        }
+    }
+    if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).mode_14 != 0) {
+        if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).mode_14 == 2) {
+            g_frame_color_state_prefix_6ffc8.level_08 = (*(PanelState *)(void *)g_cold_start_state_bytes_70820).fade_16 < 0 ? 0
+                : (*(PanelState *)(void *)g_cold_start_state_bytes_70820).fade_16 > 0x80 ? 0x80
+                : (*(PanelState *)(void *)g_cold_start_state_bytes_70820).fade_16;
+            (*(PanelState *)(void *)g_cold_start_state_bytes_70820).fade_16 = g_frame_color_state_prefix_6ffc8.level_08;
+            c = 0x80 - (0x80 - g_frame_color_state_prefix_6ffc8.level_08) * (0x80 - g_frame_color_state_prefix_6ffc8.level_08) / 0x80;
+            g_frame_color_state_prefix_6ffc8.color_00[0] = ((c << 8 | c) << 8) | c;
+            d = g_frame_color_state_prefix_6ffc8.level_08 * g_frame_color_state_prefix_6ffc8.level_08 / 0x80;
+            g_frame_color_state_prefix_6ffc8.color_00[1] = ((d << 8 | d) << 8) | d;
+        }
+        t = (*(PanelState *)(void *)g_cold_start_state_bytes_70820).level_10 * 64 / 256;
+        if (t < 0) {
+            t = 0;
+        } else if (t > 0x3f) {
+            t = 0x3f;
+        }
+        dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 - 0x14, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a, 0xa0, 0x50, 0x24, 0x10, 0);
+        dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + 0x30, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a, 0xc8, 0x50, 0x24, 0x10, 0);
+        for (i = 0; i < 1; i++) {
+            dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + i * 64, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 3, 0x18, 0x28, 0x40, 0xd, 0);
+        }
+        r = t % 24;
+        q = t / 24;
+        for (i = 0; i < q; i++) {
+            dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + i * 24, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, 0, 0x28, 0x18, 6, 1);
+        }
+        dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + i * 24, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, 0, 0x28, r, 6, 1);
+        w = 0x18 - r;
+        n = 0x40 - t;
+        dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + t, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, r, 0x30, w, 6, 1);
+        start = (q + 1) * 24;
+        for (i = 0; i < (n - w) / 24; i++) {
+            dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + (q + 1 + i) * 24, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, 0, 0x30, 0x18, 6, 1);
+        }
+        w = 0x40 - start - i * 24;
+        if (w > 0) {
+            dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + start + i * 24, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, 0, 0x30, w, 6, 1);
+        }
+    }
+    dispatch_local_1f40();
+    dispatch_engine_2c980(g_frame_global_73484, 0, 0, 0x180, 0);
+    g_frame_global_73484->tag = g_dispatch_frame_current_71ec4->ot_1374;
+    g_dispatch_frame_current_71ec4->ot_1374 = (unsigned long)g_frame_global_73484;
+    g_frame_global_73484++;
+}
+
+/* Duplicate retained for proof; canonical provider: src/eng1/draw_commands.c. */
+void dispatch_local_33420(int x, int y, unsigned char u, unsigned char v, int w, int h, int mode)
+{
+    PanelQuad *p;
+    int blend;
+    int clut;
+    unsigned long xy0, xy1, xy2, xy3;
+    unsigned short uv0, uv1, uv2, uv3;
+    unsigned short u0, u1, v0;
+    unsigned short tpage;
+    int i;
+
+    p = (PanelQuad *)g_frame_global_73484;
+    blend = 0;
+    if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).mode_14 == 2) {
+        if (g_frame_color_state_prefix_6ffc8.level_08 == 0) {
+            return;
+        }
+        if (g_frame_color_state_prefix_6ffc8.level_08 < 0x80) {
+            blend = 1;
+        }
+    }
+    if (!blend) {
+        dispatch_local_33620(x, y, u, v, w, h, mode);
+        return;
+    }
+    clut = dispatch_engine_2c7c0(0x160, mode + 0x20);
+    xy0 = (x & 0xffff) + (y << 16);
+    xy1 = ((x + w) & 0xffff) + (y << 16);
+    xy2 = (x & 0xffff) + ((y + h) << 16);
+    xy3 = ((x + w) & 0xffff) + ((y + h) << 16);
+    u0 = u;
+    v0 = v;
+    u1 = (unsigned char)(u + w);
+    uv0 = u0 + (v0 << 8);
+    uv1 = u1 + (v0 << 8);
+    uv2 = u0 + ((v0 + h) << 8);
+    uv3 = u1 + ((v0 + h) << 8);
+    tpage = ((v0 & 0x200) | 0x60) << 2;
+    for (i = 0; i < 2; i++) {
+        p->clut = clut;
+        p->rgbc = g_frame_color_state_prefix_6ffc8.color_00[i];
+        p->xy0 = xy0;
+        p->xy1 = xy1;
+        p->xy2 = xy2;
+        p->xy3 = xy3;
+        p->uv0 = uv0;
+        p->uv1 = uv1;
+        p->uv2 = uv2;
+        p->uv3 = uv3;
+        eng1_2ca10(p);
+        eng1_2ca20(p, 1);
+        p->tpage = (((i + 1) << 5) & 0x60) | tpage;
+        p->tag = g_dispatch_frame_current_71ec4->ot_1374;
+        g_dispatch_frame_current_71ec4->ot_1374 = (unsigned long)p;
+        p++;
+        clut = dispatch_engine_2c7c0(0x160, 0x26);
+    }
+    g_frame_global_73484 = (PanelPacket *)p;
+}
+
+void dispatch_local_33620(int x, int y, int u, int v, int w, int h, int mode)
+{
+    PanelSprite *s;
+
+    s = (PanelSprite *)g_frame_global_73484;
+    s->clut = dispatch_engine_2c7c0(0x160, mode + 0x20);
+    s->x0 = x;
+    s->y0 = y;
+    s->u0 = u;
+    s->v0 = v;
+    s->w = w;
+    s->h = h;
+    *(unsigned long *)&s->r0 = g_frame_global_73488;
+    s->code = 0x64;
+    if (mode == 4) {
+        s->code = 0x66;
+    }
+    s->tag = g_dispatch_frame_current_71ec4->ot_1374;
+    g_dispatch_frame_current_71ec4->ot_1374 = (unsigned long)s;
+    g_frame_global_73484 = (PanelPacket *)(s + 1);
+    if (mode == 4) {
+        dispatch_engine_2c980(g_frame_global_73484, 0, 0, 0x180, 0);
+        g_frame_global_73484->tag = g_dispatch_frame_current_71ec4->ot_1374;
+        g_dispatch_frame_current_71ec4->ot_1374 = (unsigned long)g_frame_global_73484;
+        g_frame_global_73484++;
+    }
+}
 
 void eng1_33700(void)
 {
