@@ -11,10 +11,6 @@ ActorResource g_actor_resources[81];
 short g_control_threshold;
 unsigned long g_control_forwarded_value;
 unsigned long g_control_global_71ec0;
-unsigned char g_control_argument_prefix[12];
-#define g_control_argument_6eef8 (g_control_argument_prefix)
-#define g_control_argument_6eefc (g_control_argument_prefix + 4)
-#define g_control_argument_6ef00 (g_control_argument_prefix + 8)
 
 enum {
     EV_DESTROY_1 = 101, EV_DESTROY_3 = 103, EV_CANCEL = 200,
@@ -107,7 +103,7 @@ void __cdecl resource_reclaim(int wait_mode) { record(EV_RECLAIM_1 + wait_mode -
 void __cdecl host_two_argument(void *first, unsigned long second)
 {
     record(EV_TWOARG);
-    CHECK(first == g_control_argument_6eef8);
+    CHECK(*(const char *)first == '\0');
     CHECK(second == g_control_forwarded_value);
 }
 
@@ -124,7 +120,7 @@ void __cdecl host_worker(void) { record(EV_WORKER); }
 void __cdecl host_two_argument_update(void *first, unsigned long second)
 {
     record(EV_UPDATE);
-    CHECK(first == g_control_argument_6eefc || first == g_control_argument_6ef00);
+    CHECK(*(const char *)first == '\0');
     CHECK(second == g_control_forwarded_value);
 }
 

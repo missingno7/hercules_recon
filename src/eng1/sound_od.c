@@ -144,10 +144,8 @@ extern short g_frame_word_6ee84;
 extern int g_context_sequence_phase;
 extern int g_demo_index;
 extern unsigned short *g_demo_words;
-extern char g_cold_file_prefix_byte_6eef4[];
-extern unsigned char g_control_argument_prefix[12];
-extern char g_prefix_6ef04[1];
-extern char g_prefix_6ef08[1];
+/* Each "" below is a cell of its own in .bss (/Od): ENG1 6eef4..6ef08, ENG3 3fab4 and 3fabc..3fac8.
+ * ENG3 has one more at 3fab8, where ENG1 has the engine start of game_state_60f9; what stood there is not known. */
 extern Palette *g_title_draw_buffer;
 extern Palette *g_dispatch_frame_base_71ec8;
 #ifdef ENGINE3
@@ -309,7 +307,7 @@ void demo_load_5ea0(void)
         if (CTX->flags_030 & 0x2000000)
             index = 0;
         title_0c450(&g_demo_words, bytes, 0);
-        title_0c3f0(g_cold_file_prefix_byte_6eef4, g_demo_paths[index], g_demo_words, bytes);
+        title_0c3f0("", g_demo_paths[index], g_demo_words, bytes);
         CTX->unknown_001 = *(unsigned char *)g_demo_words;
         CTX->unknown_002 = CTX->unknown_001;
         CTX->flags_030 |= g_demo_words[1];
@@ -389,7 +387,7 @@ int game_state_60f9(void)
                 CTX->load_failed_0b4(0);
         }
         resource_reclaim(1);
-        title_0c280((const char *)(g_control_argument_prefix), g_control_forwarded_value);
+        title_0c280("", g_control_forwarded_value);
         CTX->unknown_005 = 1;
         CTX->blocked_0df = 1;
         CTX->mode_003 = 0;
@@ -413,7 +411,7 @@ int game_state_60f9(void)
         demo_title_646c();
         title_0c5c0();
         CTX->state_000 = 0xff;
-        title_0c3d0((const char *)(g_control_argument_prefix + 4), g_control_forwarded_value);
+        title_0c3d0("", g_control_forwarded_value);
     case 33:
         if (CTX->mode_09c == 1) {
             title_0c2d0();
@@ -457,7 +455,7 @@ int game_state_60f9(void)
         if (CTX->handle_0e4)
             title_0c270();
         else
-            title_0c3d0((const char *)(g_control_argument_prefix + 8), g_control_forwarded_value);
+            title_0c3d0("", g_control_forwarded_value);
         while (1)
             title_0c480();
     }
@@ -482,7 +480,7 @@ int demo_title_646c(void)
     CTX->rgb_134[0] = g_title_draw_buffer->rgb_19[0];
     CTX->rgb_134[1] = g_title_draw_buffer->rgb_19[1];
     CTX->rgb_134[2] = g_title_draw_buffer->rgb_19[2];
-    if (title_0c280(g_prefix_6ef04, g_control_forwarded_value) == 0)
+    if (title_0c280("", g_control_forwarded_value) == 0)
         return 0;
     CTX->tick_038 = 0;
     CTX->unknown_03c = g_dispatch_global_6ff88;
@@ -502,7 +500,7 @@ int demo_title_646c(void)
     if (CTX->handle_0e4)
         title_0c270();
     else
-        title_0c3d0(g_prefix_6ef08, g_control_forwarded_value);
+        title_0c3d0("", g_control_forwarded_value);
 }
 
 /* 0x6613 */
@@ -986,9 +984,3 @@ retry:
 void fx_nop_83d3(void)
 {
 }
-
-/* Native host engine-select prefixes: the host reads NUL-terminated text;
- * each observed loader-zero prefix stops at its first byte. No writable
- * string buffer capacity or native four-byte placement is implied. */
-char g_prefix_6ef04[1];
-char g_prefix_6ef08[1];
