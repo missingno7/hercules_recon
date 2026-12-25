@@ -6,6 +6,9 @@
  * views. No full capacity, historical source owner, or whole-image match is
  * claimed. Native signed row/category reads and unchecked addressing are kept.
  */
+/* Measured VC5 compiler steering: this standard header gives 0x1fc90 the
+ * original order of its last sum; the original includes are unknown. */
+#include <stdio.h>
 #include "../shared/engine_interface.h"
 #include "data_layouts.h"
 #include "resource_runtime_data.h"
@@ -190,5 +193,6 @@ unsigned long __cdecl dispatch_local_1fc90(unsigned long byte_count)
     rectangle[3] = 0x100;
     title_0c890(rectangle, (u8 *)(field + (*field >> 2)));
 
-    return field[1] + (unsigned long)(field + 1) - (unsigned long)g_resource_root;
+    field++;
+    return (unsigned long)field + *field - (unsigned long)g_resource_root;
 }

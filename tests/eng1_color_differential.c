@@ -7,6 +7,10 @@
 #include <stdio.h>
 #include <string.h>
 #include "../src/shared/engine_interface.h"
+/* Frame clear colour, 0x734f0: three bytes stored one by one, red and green
+ * loaded as one DWORD at 0x5e00. Declared alike in every unit that uses it. */
+typedef struct Eng1FrameColor { unsigned char r, g, b, cd; } Eng1FrameColor;
+extern Eng1FrameColor g_frame_global_734f0;
 
 #ifdef LEVEL6_COLOR_TEST
 #ifdef COLOR_LIST_PRODUCER_TEST
@@ -36,7 +40,7 @@ EngineInterface g_engine_interface;
 eng1_u16 g_frame_word_6ee84,g_dispatch_setting_4d858,g_dispatch_word_6ee80;
 eng1_u8 g_dispatch_key_7286c,g_packed_byte_70cf0,g_packed_byte_70cf1,g_packed_byte_70cf2;
 eng1_u32 g_frame_global_70cf4;
-eng1_u8 g_frame_global_734f0,g_frame_global_734f1,g_frame_global_734f2;
+Eng1FrameColor g_frame_global_734f0;
 eng1_u8 *g_dispatch_frame_base_71ec8;
 
 typedef void (__cdecl *Command0)(void);
@@ -195,9 +199,9 @@ static void bind_fixture(const Snapshot *p)
     g_packed_byte_70cf0=p->weight[0];*cell(0x70cf0)=p->weight[0];
     g_packed_byte_70cf1=p->weight[1];*cell(0x70cf1)=p->weight[1];
     g_packed_byte_70cf2=p->weight[2];*cell(0x70cf2)=p->weight[2];
-    g_frame_global_734f0=p->frame_rgb[0];*cell(0x734f0)=p->frame_rgb[0];
-    g_frame_global_734f1=p->frame_rgb[1];*cell(0x734f1)=p->frame_rgb[1];
-    g_frame_global_734f2=p->frame_rgb[2];*cell(0x734f2)=p->frame_rgb[2];
+    g_frame_global_734f0.r=p->frame_rgb[0];*cell(0x734f0)=p->frame_rgb[0];
+    g_frame_global_734f0.g=p->frame_rgb[1];*cell(0x734f1)=p->frame_rgb[1];
+    g_frame_global_734f0.b=p->frame_rgb[2];*cell(0x734f2)=p->frame_rgb[2];
     g_frame_global_70cf4=p->current;*(eng1_u32 *)cell(0x70cf4)=p->current;
     g_frame_global_70cf8=p->scaled;*(eng1_u32 *)cell(0x70cf8)=p->scaled;
     g_frame_global_73488=p->packet;*(eng1_u32 *)cell(0x73488)=p->packet;

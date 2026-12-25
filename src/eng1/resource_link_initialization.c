@@ -1,5 +1,13 @@
 /* Behavioral reconstruction of ENG1 RVA 0x39b0.
  * The row storage remains owned by calibration/resource_data.c. */
+/* Measured VC5 compiler steering: these standard headers give the original
+ * operand order; the statements are those of the TITLE twin 0x4fe0. The
+ * original includes are unknown. */
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <stdlib.h>
+#include <stdio.h>
+
 typedef struct ActorResourceLinkRow {
     unsigned short live_mask;
     unsigned short unknown_002;
@@ -18,15 +26,13 @@ void __cdecl eng1_target_039b0(void)
 {
     int i;
     int c;
-    int y;
     ActorResourceLinkRow *row;
 
     row = g_actor_link_rows;
     for (i = 0; i < 256; i++) {
         row->live_mask = 0;
         c = ((i / 64) & 2) + ((i / 8) & 1);
-        y = (c & 1) * 256;
-        row->unknown_002 = getTPage(1, 0, (c / 2 - 2) * 128, y);
+        row->unknown_002 = getTPage(1, 0, (c / 2) * 128 + 768, (c & 1) * 256);
         row++;
     }
     g_actor_link_rows[0].live_mask = 15;

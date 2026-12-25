@@ -436,7 +436,8 @@ void dispatch_local_33420(int x, int y, unsigned char u, unsigned char v, int w,
     int clut;
     unsigned long xy0, xy1, xy2, xy3;
     unsigned short uv0, uv1, uv2, uv3;
-    unsigned short u0, u1, v0;
+    unsigned char u0, u1;
+    unsigned short v0;
     unsigned short tpage;
     int i;
 
@@ -455,6 +456,7 @@ void dispatch_local_33420(int x, int y, unsigned char u, unsigned char v, int w,
         return;
     }
     clut = dispatch_engine_2c7c0(0x160, mode + 0x20);
+    i = 0;
     xy0 = (x & 0xffff) + (y << 16);
     xy1 = ((x + w) & 0xffff) + (y << 16);
     xy2 = (x & 0xffff) + ((y + h) << 16);
@@ -467,7 +469,7 @@ void dispatch_local_33420(int x, int y, unsigned char u, unsigned char v, int w,
     uv2 = u0 + ((v0 + h) << 8);
     uv3 = u1 + ((v0 + h) << 8);
     tpage = ((v0 & 0x200) | 0x60) << 2;
-    for (i = 0; i < 2; i++) {
+    for (; i < 2; i++) {
         p->clut = clut;
         p->rgbc = g_frame_color_state_prefix_6ffc8.color_00[i];
         p->xy0 = xy0;

@@ -13,9 +13,7 @@ unsigned char g_packed_byte_70cf0;
 unsigned char g_packed_byte_70cf1;
 unsigned char g_packed_byte_70cf2;
 unsigned long g_frame_global_70cf4;
-unsigned char g_frame_global_734f0;
-unsigned char g_frame_global_734f1;
-unsigned char g_frame_global_734f2;
+Eng1FrameColor g_frame_global_734f0;
 unsigned char *g_dispatch_frame_base_71ec8;
 static unsigned long callback_value;
 static int callback_count;
@@ -129,9 +127,9 @@ int main(void)
     g_packed_byte_70cf1 = 128;
     g_packed_byte_70cf2 = 192;
     g_frame_global_70cf4 = 0xffffffffUL;
-    g_frame_global_734f0 = 0x11;
-    g_frame_global_734f1 = 0x22;
-    g_frame_global_734f2 = 0x33;
+    g_frame_global_734f0.r = 0x11;
+    g_frame_global_734f0.g = 0x22;
+    g_frame_global_734f0.b = 0x33;
 
     eng1_color_grid_update_5a60(10, 20, 30, 50, 80, 110);
     CHECK(g_frame_global_70cf4 == 0x009e521dUL);
@@ -173,9 +171,9 @@ int main(void)
     CHECK(g_mesh_colors_6f4e8[64 + 63] == 0x009664c4UL);
     CHECK(g_mesh_colors_6f4e8[448 + 63] == 0x00c4c4c4UL);
 
-    g_frame_global_734f0 = 0;
-    g_frame_global_734f1 = 0xff;
-    g_frame_global_734f2 = 0x80;
+    g_frame_global_734f0.r = 0;
+    g_frame_global_734f0.g = 0xff;
+    g_frame_global_734f0.b = 0x80;
     eng1_frame_color_write_5e00(-1);
     CHECK(g_dispatch_frame_base_71ec8[0x19] == 0);
     CHECK(g_dispatch_frame_base_71ec8[0x1a] == 0xff);

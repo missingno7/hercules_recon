@@ -1,5 +1,10 @@
+/* Frame clear colour, 0x734f0: three bytes stored one by one, red and green
+ * loaded as one DWORD at 0x5e00. Declared alike in every unit that uses it. */
+typedef struct Eng1FrameColor { unsigned char r, g, b, cd; } Eng1FrameColor;
+extern Eng1FrameColor g_frame_global_734f0;
 /* Private ordinary-C reconstruction of the ENG1 color startup helpers.
  * Function task only: this source does not claim original TU ownership. */
+
 typedef unsigned char eng1_u8;
 typedef unsigned short eng1_u16;
 typedef unsigned long eng1_u32;
@@ -16,9 +21,6 @@ extern eng1_u32 g_frame_global_70cf4;
 extern eng1_u32 g_frame_global_70cf8;
 extern eng1_u8 g_frame_global_70cfc;
 extern eng1_u32 g_frame_global_73488;
-extern eng1_u8 g_frame_global_734f0;
-extern eng1_u8 g_frame_global_734f1;
-extern eng1_u8 g_frame_global_734f2;
 extern eng1_u8 *g_dispatch_frame_base_71ec8;
 extern eng1_u32 g_mesh_colors_6f4e8[512];
 extern void __cdecl title_0c960(eng1_u32 frame_value);
@@ -26,6 +28,13 @@ void __cdecl eng1_color_profile_5dc0(int level);
 
 static int eng1_clamp_above_255(int component)
 {
+    return component > 255 ? 255 : component;
+}
+
+static __inline int eng1_clamp_component(int component)
+{
+    if (component < 0)
+        return 0;
     return component > 255 ? 255 : component;
 }
 
@@ -78,26 +87,27 @@ void __cdecl eng1_color_fade_step_5d50(void)
     title_0c960((eng1_u32)(eng1_u8)next_value);
 }
 
-/* Duplicate retained for proof; canonical provider: src/eng3/color_fade_targets.c. */
+/* Writes the clear colour to both 0x1488-byte frame buffers. */
 void __cdecl eng1_frame_color_write_5e00(int unused_frame_word)
 {
     int red;
     int green;
     int blue;
-    eng1_u8 *frame;
 
     (void)unused_frame_word;
-    red = eng1_clamp_above_255((int)g_frame_global_734f0);
-    green = eng1_clamp_above_255((int)g_frame_global_734f1);
-    blue = eng1_clamp_above_255((int)g_frame_global_734f2);
-    frame = g_dispatch_frame_base_71ec8;
+    red = g_frame_global_734f0.r;
+    green = g_frame_global_734f0.g;
+    blue = g_frame_global_734f0.b;
+    red = eng1_clamp_component(red);
+    green = eng1_clamp_component(green);
+    blue = eng1_clamp_component(blue);
 
-    frame[0x19] = (eng1_u8)red;
-    frame[0x1a] = (eng1_u8)green;
-    frame[0x1b] = (eng1_u8)blue;
-    frame[0x1488 + 0x19] = (eng1_u8)red;
-    frame[0x1488 + 0x1a] = (eng1_u8)green;
-    frame[0x1488 + 0x1b] = (eng1_u8)blue;
+    g_dispatch_frame_base_71ec8[0x19] = (eng1_u8)red;
+    g_dispatch_frame_base_71ec8[0x1a] = (eng1_u8)green;
+    g_dispatch_frame_base_71ec8[0x1b] = (eng1_u8)blue;
+    g_dispatch_frame_base_71ec8[0x1488 + 0x19] = (eng1_u8)red;
+    g_dispatch_frame_base_71ec8[0x1488 + 0x1a] = (eng1_u8)green;
+    g_dispatch_frame_base_71ec8[0x1488 + 0x1b] = (eng1_u8)blue;
 }
 
 /* Duplicate retained for proof; canonical providers: src/eng1/sprite_unit_03cd0.c, src/eng3/color_fade_targets.c. */

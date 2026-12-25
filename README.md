@@ -21,17 +21,17 @@ Task branches are temporary and are removed after integration.
 |---|---|---:|---:|---|
 | Host program (HERCULES.EXE) | `█████░░░░░░░░░░░░░░░░░░░░░░░░░` 17.5% | 185 / 408 | 11,264 / 64,064 | `█████████████░░` 91.0% |
 | Title and menus (TITLE.DLL) | `█████████████████████████████░` 96.8% | 361 / 362 | 112,944 / 116,656 | `██████████████░` 96.8% |
-| Level engine 1 (ENG1.DLL) | `█████████████████░░░░░░░░░░░░░` 59.9% | 974 / 1,204 | 170,144 / 283,872 | `█████████████░░` 90.7% |
+| Level engine 1 (ENG1.DLL) | `█████████████████░░░░░░░░░░░░░` 59.9% | 974 / 1,209 | 170,144 / 283,872 | `█████████████░░` 91.0% |
 | Level engine 3 (ENG3.DLL) | `██████████████████░░░░░░░░░░░░` 60.0% | 487 / 627 | 101,104 / 168,464 | `██████████████░` 96.0% |
-| **All four modules** | `██████████████████░░░░░░░░░░░░` 62.4% | 2,007 / 2,601 | 395,456 / 633,056 | `█████████████░░` 93.2% |
+| **All four modules** | `██████████████████░░░░░░░░░░░░` 62.4% | 2,007 / 2,606 | 395,456 / 633,056 | `██████████████░` 93.4% |
 
 | Bytes of game code | Strict | Equal, awaiting reference proof | Reconstructed, code differs | Not recorded |
 |---|---:|---:|---:|---:|
 | Host program (HERCULES.EXE) | 11,264 | 47,040 | 5,712 | 48 |
 | Title and menus (TITLE.DLL) | 112,944 | 0 | 3,712 | 0 |
-| Level engine 1 (ENG1.DLL) | 170,144 | 87,400 | 14,640 | 11,688 |
+| Level engine 1 (ENG1.DLL) | 170,144 | 88,312 | 14,640 | 10,776 |
 | Level engine 3 (ENG3.DLL) | 101,104 | 60,735 | 5,552 | 1,073 |
-| **All four modules** | 395,456 | 195,175 | 29,616 | 12,809 |
+| **All four modules** | 395,456 | 196,087 | 29,616 | 11,897 |
 
 - **Strict match**: the original compiler (Visual C++ 5.0) produces exactly the original bytes from our source, and every address in them is proven to point to the right place.
 - **Same instructions**: also counts functions whose code is already equal, but for which at least one address is not proven yet.

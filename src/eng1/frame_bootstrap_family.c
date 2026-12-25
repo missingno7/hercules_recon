@@ -2,6 +2,10 @@
 #include "data_layouts.h"
 #include <string.h>
 #include "../shared/engine_dispatch_externs.h"
+/* Frame clear colour, 0x734f0: three bytes stored one by one, red and green
+ * loaded as one DWORD at 0x5e00. Declared alike in every unit that uses it. */
+typedef struct Eng1FrameColor { unsigned char r, g, b, cd; } Eng1FrameColor;
+extern Eng1FrameColor g_frame_global_734f0;
 
 /* Address-backed views used by the reviewed bootstrap/setup callers.  These
  * names describe observed cells and table bases only; they do not claim the
@@ -26,9 +30,6 @@ extern u32 g_frame_global_70cec;
 extern u32 g_frame_global_70cf4;
 extern u32 g_2df40;
 extern u32 g_frame_global_734f4;
-extern u8 g_frame_global_734f0;
-extern u8 g_frame_global_734f1;
-extern u8 g_frame_global_734f2;
 extern u8 g_frame_global_73498;
 extern u8 g_frame_config_5df08[];
 
@@ -172,9 +173,9 @@ void __cdecl dispatch_local_1f320(void)
     resource_rebuild_group_rows();
 
     g_engine_interface.context_004->unknown_128 |= 4;
-    g_frame_global_734f0 = g_frame_config_5df08[((int)(s8)g_engine_interface.context_004->unknown_000[0]) * 28];
-    g_frame_global_734f1 = g_frame_config_5df08[((int)(s8)g_engine_interface.context_004->unknown_000[0]) * 28 + 1];
-    g_frame_global_734f2 = g_frame_config_5df08[((int)(s8)g_engine_interface.context_004->unknown_000[0]) * 28 + 2];
+    g_frame_global_734f0.r = g_frame_config_5df08[((int)(s8)g_engine_interface.context_004->unknown_000[0]) * 28];
+    g_frame_global_734f0.g = g_frame_config_5df08[((int)(s8)g_engine_interface.context_004->unknown_000[0]) * 28 + 1];
+    g_frame_global_734f0.b = g_frame_config_5df08[((int)(s8)g_engine_interface.context_004->unknown_000[0]) * 28 + 2];
     g_frame_global_70cf4 = -1;
     eng1_color_profile_5dc0(0);
     dispatch_local_25620();

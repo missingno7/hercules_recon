@@ -49,6 +49,7 @@ perform the access without a check.
 | `src/eng1/setup_source.c` | dispatch_local_15090, descriptor | read | level outside the 12 rows at 0x5a690, subindex outside the measured child rows | ENG1.DLL 0x15425 |
 | `src/eng1/setup_source.c` | dispatch_local_15090, category | read | level outside the 12 rows at 0x55278 | ENG1.DLL 0x15544 |
 | `src/eng1/status_panel_32b10.c` | dispatch_local_32bd0 | read | row outside the 192 measured pairs at 0x5dd80 | ENG1.DLL 0x32d5c, 0x32d64, 0x32dbe, 0x32dc6 |
+| `src/shared/resource_rebind.c` | resource_rebuild_blob, resource_select_group, resource_rebuild_group_rows | read and store | row index beyond the end of the reconstructed owner 0x70d5c..0x70ed8; every row inside it, including the ones that overlap later fields, is modelled and needs no check | ENG1.DLL 0x2074a, 0x20842, 0x20884, 0x208a2, 0x20948, 0x20950, 0x20954, 0x2095d |
 
 ## Checks that stay in both builds
 
@@ -57,5 +58,4 @@ perform the access without a check.
 | `src/eng1/camera_smoothing_26730.c` | eng1_call_26730 | The checks mark unresolved semantics: the level-6 equal-colour path depends on stack history that is not established, and the list lengths are bounded by measured prefixes of the pipeline storage. |
 | `src/eng1/actor_pipeline_255f0.cpp` | eng1_call_26040, first pass | It precedes stores into rows beyond the one kind-info row whose storage is proven (0x260a0, 0x260a9). The storage model has to be settled first. |
 | `src/eng1/actor_handlers_mid.c` | eng1_22440, group rows and actor writes | The checks precede stores into group rows (0x2268b, 0x226ce, 0x22711, 0x22755) and through actor pointers taken from unproven rows. |
-| `src/shared/resource_rebind.c` | 20670, 20830, 208f0 | The checks precede stores that can leave the reconstructed owner. |
 | `src/eng1/query_20990.c`, `src/eng1/grid_query_20b50.c` | 20990, 20b50 | The coefficient rows before and after the owned data, and the group storage behind the measured rows, have no reconstructed owner. |

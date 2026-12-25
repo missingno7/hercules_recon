@@ -1,6 +1,10 @@
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
+/* Frame clear colour, 0x734f0: three bytes stored one by one, red and green
+ * loaded as one DWORD at 0x5e00. Declared alike in every unit that uses it. */
+typedef struct Eng1FrameColor { unsigned char r, g, b, cd; } Eng1FrameColor;
+extern Eng1FrameColor g_frame_global_734f0;
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -11,7 +15,6 @@ typedef void (__cdecl *Native42320)(void);
 extern long g_camera_x_70ca0;
 extern long g_camera_y_70ca4;
 extern u16 g_frame_word_6ee84;
-extern u8 g_frame_global_734f0, g_frame_global_734f1, g_frame_global_734f2;
 extern u8 *g_dispatch_frame_base_71ec8;
 extern u8 *g_header_pointer_70d44;
 extern u32 g_frame_global_70cf8, g_2df40;
@@ -21,7 +24,7 @@ extern u16 g_frame_global_73480;
 long g_camera_x_70ca0;
 long g_camera_y_70ca4;
 u16 g_frame_word_6ee84;
-u8 g_frame_global_734f0, g_frame_global_734f1, g_frame_global_734f2;
+Eng1FrameColor g_frame_global_734f0;
 u8 *g_dispatch_frame_base_71ec8;
 u8 *g_header_pointer_70d44;
 u32 g_2df40;
@@ -125,17 +128,17 @@ static void run_native_5a30_case(Native5a30 native, const char *label,
     *native_base = native_frame;
     g_frame_word_6ee84 = frame_word;
     g_dispatch_frame_base_71ec8 = source_frame;
-    native_rgb[0] = g_frame_global_734f0 = 0x11U;
-    native_rgb[1] = g_frame_global_734f1 = 0x22U;
-    native_rgb[2] = g_frame_global_734f2 = 0x33U;
+    native_rgb[0] = g_frame_global_734f0.r = 0x11U;
+    native_rgb[1] = g_frame_global_734f0.g = 0x22U;
+    native_rgb[2] = g_frame_global_734f0.b = 0x33U;
 
     native(red, green, blue);
     eng1_color_rgb_forward_5a30(red, green, blue);
     check(native_rgb[0] == (u8)red && native_rgb[1] == (u8)green &&
           native_rgb[2] == (u8)blue, "native 5a30 stores low RGB bytes");
-    check(g_frame_global_734f0 == (u8)red &&
-          g_frame_global_734f1 == (u8)green &&
-          g_frame_global_734f2 == (u8)blue, "source 5a30 stores low RGB bytes");
+    check(g_frame_global_734f0.r == (u8)red &&
+          g_frame_global_734f0.g == (u8)green &&
+          g_frame_global_734f0.b == (u8)blue, "source 5a30 stores low RGB bytes");
     check(memcmp(native_frame, source_frame, sizeof(native_frame)) == 0,
           "native/source 5a30 frame writes agree through actual color.c 5e00");
     check(native_frame[0x19] == (u8)red && native_frame[0x1a] == (u8)green &&
@@ -232,9 +235,9 @@ static void run_paired_42320_zero_height_case(Native42320 native,
     g_frame_global_70cf8 = 0x12345678UL;
     g_frame_word_6ee84 = 0x8001U;
     g_frame_global_73480 = 0x1357U;
-    g_frame_global_734f0 = 0x11U;
-    g_frame_global_734f1 = 0x22U;
-    g_frame_global_734f2 = 0x33U;
+    g_frame_global_734f0.r = 0x11U;
+    g_frame_global_734f0.g = 0x22U;
+    g_frame_global_734f0.b = 0x33U;
 
     native();
     eng1_frame_target_042320();
@@ -247,8 +250,8 @@ static void run_paired_42320_zero_height_case(Native42320 native,
           "native/source 2ff0 zero-height cursor remains unchanged");
     check(native_rgb[0] == red && native_rgb[1] == green && native_rgb[2] == blue,
           "native 42320 chooses expected RGB after native 2ff0");
-    check(g_frame_global_734f0 == red && g_frame_global_734f1 == green &&
-          g_frame_global_734f2 == blue,
+    check(g_frame_global_734f0.r == red && g_frame_global_734f0.g == green &&
+          g_frame_global_734f0.b == blue,
           "source 42320 chooses expected RGB after source 2ff0");
 
     memcpy(native_frame_copy, native_frame, sizeof(native_frame_copy));

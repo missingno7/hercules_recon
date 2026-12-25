@@ -5,6 +5,10 @@
  */
 #include "configuration_control_cells.h"
 #include "data_layouts.h"
+/* Frame clear colour, 0x734f0: three bytes stored one by one, red and green
+ * loaded as one DWORD at 0x5e00. Declared alike in every unit that uses it. */
+typedef struct Eng1FrameColor { unsigned char r, g, b, cd; } Eng1FrameColor;
+extern Eng1FrameColor g_frame_global_734f0;
 
 typedef unsigned char eng1_u8;
 typedef unsigned short eng1_u16;
@@ -140,7 +144,7 @@ eng1_u16 g_frame_word_6ee84;
 eng1_u32 g_frame_global_70d24, g_frame_global_70ce8;
 eng1_u32 g_frame_global_70cec, g_frame_global_70cf4;
 eng1_u32 g_2df40, g_frame_global_734f4;
-eng1_u8 g_frame_global_734f0, g_frame_global_734f1, g_frame_global_734f2;
+Eng1FrameColor g_frame_global_734f0;
 eng1_u8 g_frame_global_73498;
 
 /* NUL-terminated string portion at 0x58ac8, kept separate from following bytes. */

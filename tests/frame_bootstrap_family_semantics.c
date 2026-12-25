@@ -36,6 +36,10 @@ u8 *g_title_draw_buffer;
 u8 *g_dispatch_frame_base_71ec8;
 
 #include "../src/shared/frame_configuration_row.h"
+/* Frame clear colour, 0x734f0: three bytes stored one by one, red and green
+ * loaded as one DWORD at 0x5e00. Declared alike in every unit that uses it. */
+typedef struct Eng1FrameColor { unsigned char r, g, b, cd; } Eng1FrameColor;
+extern Eng1FrameColor g_frame_global_734f0;
 ConfigurationRow72 g_26980[9];
 #define g_configuration_selected_71860 (g_actor_pipeline_storage_71440.byte_cells[0x420])
 unsigned short g_low_normal_start, g_actor_normal_low_cursor;
@@ -74,9 +78,7 @@ u32 g_frame_global_70cec;
 u32 g_frame_global_70cf4;
 u32 g_2df40;
 u32 g_frame_global_734f4;
-u8 g_frame_global_734f0;
-u8 g_frame_global_734f1;
-u8 g_frame_global_734f2;
+Eng1FrameColor g_frame_global_734f0;
 u8 g_frame_global_73498;
 u8 g_frame_config_5df08[28 * 8];
 u8 g_frame_descriptor_links_5a69c[24 * 4];
@@ -624,9 +626,9 @@ static void test_setup(void)
     g_frame_global_70ce8 = 0;
     g_frame_global_70cec = 0;
     g_frame_global_70cf4 = 0;
-    g_frame_global_734f0 = 0;
-    g_frame_global_734f1 = 0;
-    g_frame_global_734f2 = 0;
+    g_frame_global_734f0.r = 0;
+    g_frame_global_734f0.g = 0;
+    g_frame_global_734f0.b = 0;
     g_frame_global_73498 = 0;
     memset(callback_args, 0, sizeof(callback_args));
     memset(callback_words, 0, sizeof(callback_words));
@@ -666,9 +668,9 @@ static void test_setup(void)
     CHECK(g_frame_global_70cec == 32UL);
     CHECK(descriptor_args[0] == &descriptor_object);
     CHECK(descriptor_args[1] == expected_nested);
-    CHECK(g_frame_global_734f0 == 0x11);
-    CHECK(g_frame_global_734f1 == 0x22);
-    CHECK(g_frame_global_734f2 == 0x33);
+    CHECK(g_frame_global_734f0.r == 0x11);
+    CHECK(g_frame_global_734f0.g == 0x22);
+    CHECK(g_frame_global_734f0.b == 0x33);
     CHECK(g_frame_global_70cf4 == 0xffffffffUL);
     CHECK(g_2df40 == (u32)frame_current_mutated);
     CHECK(chain_pair_count == 1);

@@ -1,5 +1,10 @@
+/* Frame clear colour, 0x734f0: three bytes stored one by one, red and green
+ * loaded as one DWORD at 0x5e00. Declared alike in every unit that uses it. */
+typedef struct Eng1FrameColor { unsigned char r, g, b, cd; } Eng1FrameColor;
+extern Eng1FrameColor g_frame_global_734f0;
 /* Ordinary-C reconstruction of ENG1.DLL RVA 0x42320 and its
  * color forwarding helper 0x5a30.  This is a function task only. */
+
 typedef unsigned char Eng1Call42320Byte;
 typedef unsigned short Eng1Call42320Word;
 typedef unsigned long Eng1Call42320Dword;
@@ -13,9 +18,6 @@ extern long g_camera_x_70ca0;
 extern long g_camera_y_70ca4;
 
 extern Eng1Call42320Word g_frame_word_6ee84;
-extern Eng1Call42320Byte g_frame_global_734f0;
-extern Eng1Call42320Byte g_frame_global_734f1;
-extern Eng1Call42320Byte g_frame_global_734f2;
 extern Eng1Call42320Byte *g_dispatch_frame_base_71ec8;
 
 /* The source body for this missing semantic dependency is supplied by a
@@ -59,15 +61,11 @@ void __cdecl eng1_color_rgb_forward_5a30(Eng1Call42320Dword red_arg,
     int signed_frame_word;
 
     /* Native stores red before it reads and sign-extends the WORD. */
-    *(volatile Eng1Call42320Byte *)(void *)&g_frame_global_734f0 =
-        (Eng1Call42320Byte)red_arg;
-    signed_frame_word = (int)(short)
-        *(volatile Eng1Call42320Word *)(void *)&g_frame_word_6ee84;
+    g_frame_global_734f0.r = (Eng1Call42320Byte)red_arg;
+    signed_frame_word = (int)(short)g_frame_word_6ee84;
 
-    *(volatile Eng1Call42320Byte *)(void *)&g_frame_global_734f1 =
-        (Eng1Call42320Byte)green_arg;
-    *(volatile Eng1Call42320Byte *)(void *)&g_frame_global_734f2 =
-        (Eng1Call42320Byte)blue_arg;
+    g_frame_global_734f0.g = (Eng1Call42320Byte)green_arg;
+    g_frame_global_734f0.b = (Eng1Call42320Byte)blue_arg;
     eng1_frame_color_write_5e00(signed_frame_word);
 }
 

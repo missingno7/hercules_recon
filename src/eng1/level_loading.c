@@ -269,10 +269,9 @@ void __cdecl dispatch_local_034d0(void)
 
 void __cdecl dispatch_local_03a50(void)
 {
-    unsigned long result;
     unsigned char *node;
     unsigned long flags;
-    unsigned long callback_index;
+    unsigned long owners;
 
     g_frame_state_70c48 = 0;
     g_frame_state_70c4c = 0;
@@ -281,19 +280,17 @@ void __cdecl dispatch_local_03a50(void)
     g_frame_owner_list_73490 = 0xffffffffUL;
     g_frame_actor_list_734f8 = 0xffffffffUL;
 
-    result = eng1_target_05370(g_2dfa0,
-                               g_title_object_alternate_high_start, 0x94UL);
-    result = eng1_target_05370(g_2df4c,
-                               g_pool_middle_high_base, 0xecUL);
-    result = eng1_target_05370(g_title_frame_main_pool,
-                               g_object_normal_split, 0x134UL);
+    eng1_target_05370(g_2dfa0, g_title_object_alternate_high_start, 0x94UL);
+    eng1_target_05370(g_2df4c, g_pool_middle_high_base, 0xecUL);
+    eng1_target_05370(g_title_frame_main_pool, g_object_normal_split, 0x134UL);
 
     g_frame_setup_word_4d802 = (g_title_draw_buffer != g_dispatch_frame_base_71ec8) * 0x100;
     g_frame_setup_word_4d806 = 0xf0;
 
     g_29d94 = 0;
     g_29d90 = 0;
-    eng1_target_31330(g_frame_owner_list_73490);
+    owners = g_frame_owner_list_73490;
+    eng1_target_31330(owners);
 
     node = (unsigned char *)(unsigned long)g_frame_actor_list_734f8;
     while ((unsigned long)node != 0xffffffffUL) {
@@ -313,8 +310,7 @@ void __cdecl dispatch_local_03a50(void)
             *(unsigned short *)(node + 0x10) = 4;
             eng1_target_03cd0(node);
         } else if ((flags & 0x20000000UL) != 0) {
-            callback_index = node[0x23];
-            g_frame_callbacks_4d6f8[callback_index](node);
+            g_frame_callbacks_4d6f8[node[0x23]](node);
         } else if (eng1_target_320d0(node) == -1) {
             node[0x1f] |= 8;
         } else {
@@ -322,6 +318,4 @@ void __cdecl dispatch_local_03a50(void)
         }
         node = (unsigned char *)*(unsigned long *)(node + 0x68);
     }
-
-    (void)result;
 }

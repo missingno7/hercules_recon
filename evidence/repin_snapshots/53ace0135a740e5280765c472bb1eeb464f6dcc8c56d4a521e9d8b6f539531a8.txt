@@ -1,0 +1,194 @@
+#include "hydra_effect_data.h"
+/* ENG1 resource completion.
+ *
+ * These RVA-named routines are behavioral source hypotheses from the local PC
+ * ENG1 oracle. They use the existing typed copied-interface and resource data
+ * views. No full capacity, historical source owner, or whole-image match is
+ * claimed. Native signed row/category reads and unchecked addressing are kept.
+ */
+#include "../shared/engine_interface.h"
+#include "data_layouts.h"
+#include "resource_runtime_data.h"
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef short s16;
+typedef unsigned long u32;
+
+/* One separately observed byte at ENG1 RVA 0x70c50. */
+extern u8 g_pending_resource_row_70c50;
+/* Independently owned frame data cells / literal prefix. */
+extern u32 g_frame_global_734f4;
+extern long g_camera_x_70ca0;
+extern signed char g_frame_transition_flag_5ce48;
+
+/* Existing genuine providers: keep each allocation, file, callback and
+ * resource-rebind implementation at its measured source owner. */
+extern unsigned long __cdecl title_0c310(int pool_id);
+extern void *__cdecl title_0c450(
+    void **output_slot, unsigned long bytes, unsigned long flags);
+extern int __cdecl title_0c2a0(
+    const char *prefix, const char *suffix, int sector_offset,
+    void *destination, unsigned long bytes);
+extern void __cdecl title_0c330(void *pointer);
+extern void __cdecl title_0c300(void);
+extern void __cdecl title_0c890(void *rectangle,
+                                           const void *texels);
+extern void __cdecl resource_rebuild_blob(void);
+extern void __cdecl resource_rebuild_group_rows(void);
+extern void __cdecl resource_select_group(int selector);
+
+/* These three wrapper bodies are separate unresolved graph dependencies. Their
+ * exact PC callees and argument words are retained; semantics/names are open. */
+extern unsigned long __cdecl eng1_target_02c400(
+    const char *prefix, const char *suffix);                  /* RVA 0x2c400 */
+extern unsigned long __cdecl eng1_target_02c4f0(
+    unsigned long row_word_000);                              /* RVA 0x2c4f0 */
+extern unsigned long __cdecl eng1_target_02c480(
+    void *row_buffer, int load_mode);                         /* RVA 0x2c480 */
+
+void __cdecl dispatch_local_1fb90(void);
+void __cdecl dispatch_local_1fc60(void);
+
+extern void __cdecl resource_reclaim(int wait_for_compaction);
+
+/* Native RVA 0x1f9e0. The first row word is unsigned; the following size word
+ * is sign-extended and is also passed to the async file callback as a DWORD.
+ * The allocation expression intentionally keeps the native 32-bit shift,
+ * mask, and addition. The row/category expressions have no invented clamp. */
+int __cdecl dispatch_local_1f9e0(int row, int load_mode)
+{
+    int sector_offset;
+    int sector_count;
+    int byte_count;
+
+    if (row >= (int)(signed char)g_group_flag_70ecf)
+        return 0;
+
+    sector_offset = *(u16 *)(g_header_pointer_70d48 + row * 12);
+    sector_count = *(s16 *)(g_header_pointer_70d48 + row * 12 + 2);
+
+    if (g_allocated_row_slots_71e40[row + g_special_frame_index * 8] != 0)
+        title_0c330(g_allocated_row_slots_71e40[row + g_special_frame_index * 8]);
+
+    /* The allocator owns this pointer cell and writes its result through it. */
+    byte_count = sector_count << 11;
+    title_0c450(
+        (void **)&g_allocated_row_slots_71e40[row + g_special_frame_index * 8],
+        (byte_count & 0xfffff800UL) + 0x1000UL, 0x20UL);
+
+    if (g_allocated_row_slots_71e40[row + g_special_frame_index * 8] == 0) {
+        resource_reclaim(0);
+        title_0c450(
+            (void **)&g_allocated_row_slots_71e40[row + g_special_frame_index * 8],
+            (byte_count & 0xfffff800UL) + 0x1000UL, 0x20UL);
+        if (g_allocated_row_slots_71e40[row + g_special_frame_index * 8] == 0)
+            return 0;
+    }
+
+    g_pending_resource_row_70c50 = (u8)row;
+    if (load_mode == 0) {
+        eng1_target_02c400(
+            (const char *)eng1_descriptor_rows_5a690[
+                (signed char)g_engine_interface.context_004->unknown_000[0]].pointer_000,
+            g_eng1_hydra_static_data_588a8.fields.map_filename);
+        eng1_target_02c4f0((unsigned long)sector_offset);
+        eng1_target_02c480(
+            g_allocated_row_slots_71e40[row + g_special_frame_index * 8],
+            sector_count);
+        title_0c300();
+        dispatch_local_1fb90();
+        return 1;
+    }
+
+    g_engine_interface.context_004->load_complete = dispatch_local_1fb90;
+    g_engine_interface.context_004->load_failed = dispatch_local_1fc60;
+
+    title_0c2a0(
+        (const char *)eng1_descriptor_rows_5a690[
+            (signed char)g_engine_interface.context_004->unknown_000[0]].pointer_000,
+        g_eng1_hydra_static_data_588a8.fields.map_filename, (int)sector_offset,
+        g_allocated_row_slots_71e40[row + g_special_frame_index * 8],
+        byte_count);
+    return 1;
+}
+
+/* Native completion callback registered in ResourceCallbackContext +0xb0.
+ * Frame displacement math uses 32-bit wrap, the signed row-word load, and the
+ * live category/transition bytes. The four-by-eight free walk is an observed
+ * loop, not evidence that the resource has no additional allocation slots. */
+void __cdecl dispatch_local_1fb90(void)
+{
+    int category;
+    int row_index;
+    long delta;
+
+    if (g_frame_transition_flag_5ce48 != -1) {
+        delta = *(s16 *)(g_header_pointer_70d48 +
+                         (signed char)g_active_row_70d01 * 12 + 0x10) << 6;
+        g_camera_x_70ca0 -= delta;
+        *(long *)g_frame_global_734f4 -= delta << 16;
+
+        g_special_frame_index = g_frame_transition_flag_5ce48;
+        resource_select_group(g_frame_transition_flag_5ce48);
+        resource_select_group(g_frame_transition_flag_5ce48);
+
+        g_frame_transition_flag_5ce48 = -1;
+        for (category = 0; category < 4; ++category) {
+            /* Native 1fc06 reloads the transition byte for each category;
+             * 1fc18 tests row_index in category zero, then 1fc20 loads the
+             * current category slot. A null current slot is still freed. */
+            if (category == g_frame_transition_flag_5ce48)
+                continue;
+            for (row_index = 0; row_index < 8; ++row_index) {
+                if (g_allocated_row_slots_71e40[row_index] != 0)
+                    title_0c330(g_allocated_row_slots_71e40[row_index + category * 8]);
+            }
+        }
+    }
+
+    g_active_row_70d01 = g_pending_resource_row_70c50;
+    resource_rebuild_group_rows();
+}
+
+/* Native failure callback at RVA 0x1fc60 calls free for the saved row's slot
+ * without checking it and does not clear the owner cell. */
+void __cdecl dispatch_local_1fc60(void)
+{
+    int category;
+    int row;
+    int slot_index;
+
+    category = (int)(signed char)g_special_frame_index;
+    row = (int)g_pending_resource_row_70c50;
+    slot_index = row + category * 8;
+    title_0c330(g_allocated_row_slots_71e40[slot_index]);
+}
+
+/* Native RVA 0x1fc90 ignores byte_count. It sends two root-relative spans
+ * through the already-owned host texture callback, then returns the root
+ * offset computed from the following DWORD. Stack words are preserved exactly;
+ * original rectangle field names are unknown. */
+unsigned long __cdecl dispatch_local_1fc90(unsigned long byte_count)
+{
+    u32 *field;
+    u16 rectangle[4];
+
+    (void)byte_count;
+    field = (u32 *)(g_resource_root + 0x14);
+
+    rectangle[0] = 0;
+    rectangle[1] = 0;
+    rectangle[2] = 0x300;
+    rectangle[3] = 0x200;
+    title_0c890(rectangle, (u8 *)(field + (*field >> 2)));
+
+    field++;
+    rectangle[0] = 0x300;
+    rectangle[1] = 0x100;
+    rectangle[2] = 0x100;
+    rectangle[3] = 0x100;
+    title_0c890(rectangle, (u8 *)(field + (*field >> 2)));
+
+    return field[1] + (unsigned long)(field + 1) - (unsigned long)g_resource_root;
+}
