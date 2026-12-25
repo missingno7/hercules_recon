@@ -434,3 +434,19 @@ its relocation fields, with an original base fixup at exactly each absolute fiel
 `"code_sections": "one-section-without-gy-v1"` and repeats this evidence on every build; any other request refuses.
 The exception changes no acceptance rule: a function still needs all its linked bytes equal at its original address.
 Another unit needs a new owner decision.
+
+## Owner rulings for the whole-module links (2026-12-25)
+
+A function counts as exact through a link only when a fresh link of the module reproduces its original bytes at its
+original address. The rulings below only allow inputs of that link; none of them accepts a function.
+
+- **HERCULES.EXE:** library-order hints for LINK; exact link settings where original evidence shows them (precompiled
+  header, default folding, `/Gy` per file); `/FORCE:MULTIPLE` only for the duplicate `new` and `delete`; one switched-off
+  debug line in `0x9740` as a documented placeholder.
+- **ENG3.DLL:** the library-order hints only (floating-point support). No other force option or setting is covered.
+- **Unused variables in ENG3.DLL and ENG1.DLL:** the rule already used for TITLE.DLL and HERCULES.EXE. A range may be
+  declared as a documented unused variable only if nothing in the module refers to it and alignment cannot explain it.
+  Each declaration states its address, size and evidence. ENG3 `0x3fab8` is the empty text of a removed call, not a
+  variable, and is not declared.
+
+Anything wider needs a new ruling.
