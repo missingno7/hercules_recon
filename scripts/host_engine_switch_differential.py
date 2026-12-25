@@ -10,10 +10,11 @@ from pooled_literals import pooled
 import pefile
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_ECX,UC_X86_REG_EDX,UC_X86_REG_EBX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP,UC_X86_REG_ESP,UC_X86_REG_EIP
+from unit_parts import part
 parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path,default=ROOT/'work/host_engine_switch_public')
 parser.add_argument('--native-exe',type=Path,default=Path('D:/Prog/hercules_recon/work/discs/pc_install/HERCULES.EXE'))
 args=parser.parse_args();OUT=args.output.resolve();assert OUT.is_relative_to((ROOT/'work').resolve());OUT.mkdir(parents=True,exist_ok=True)
-SOURCE=ROOT/'src/pc/host_engine_switch.c'
+SOURCE=part('src/pc/host_engine_switch.c')
 ORACLE=args.native_exe.resolve();ORACLE_SHA='587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
 PROFILE={'switch':('_host_service_4040',0x4040,144),'zero':('_host_zero_callback',0xa340,16),'free':('_host_free',0x4750,112),'bulk':('_bulk_free',0x47c0,112),'coalesce':('_coalesce_pool',0x4830,96),'compact_wrapper':('_compact_all_wrapper',0x4890,16),'compact':('_compact_pool',0x48a0,336),'count':('_count_used',0x49f0,64),'reverse':('_reverse_dword_copy',0x43a0,176),'empty':('_empty_host_callback',0xbe30,16),'set_one':('_host_set_callback_one',0xbdd0,16),'diagnostic':('_host_diagnostic',0x63c0,16),'select':('_host_engine_select',0x5cd0,320)}
 CTX_SIZE=0x1b34;DATA=0x60000000;CTXS=[DATA+0x10020,DATA+0x20020,DATA+0x30020];HEAP=0x61000020;STACK=0x62000000;ESP=STACK+0x8000;STOP=STACK+0xf000
@@ -34,7 +35,7 @@ def maps(path):
     return {m.group(1):int(m.group(2),16)for l in path.read_text(errors='replace').splitlines()if (m:=pat.match(l))}
 def build():
     assert sha(ORACLE)==ORACLE_SHA;verify_toolchain(DEFAULT_TOOLCHAIN)
-    files=[SOURCE,*[ROOT/p for p in ['src/pc/host_pool_repaired.c','src/pc/host_pool_lifecycle_repaired.c','src/pc/host_pool_counts.c','src/pc/pool_reverse_copy.c','src/pc/host_pool_storage.c','src/pc/host_callback_protocol.c','src/pc/host_callback_storage.c','src/pc/host_zero_callback.c','src/pc/interface_callbacks.c','src/pc/host_diagnostic.c']]]
+    files=[SOURCE,*[ROOT/p for p in [part('src/pc/host_pool_repaired.c'),part('src/pc/host_pool_lifecycle_repaired.c'),part('src/pc/host_pool_counts.c'),part('src/pc/pool_reverse_copy.c'),part('src/pc/host_pool_storage.c'),'src/pc/host_callback_protocol.c','src/pc/host_callback_storage.c','src/pc/host_zero_callback.c','src/pc/interface_callbacks.c','src/pc/host_diagnostic.c']]]
     watched=[*files,*[ROOT/p for p in ['src/shared/engine_interface.h','src/shared/resource_context.h','src/pc/host_callback_protocol_externs.h','toolchains/manifest.json','scripts/coff.py','scripts/match.py','scripts/masked.py','scripts/pooled_literals.py']],ORACLE,Path(__file__).resolve()]
     before={str(p):sha(p)for p in watched}
     h=os.path.relpath(ROOT/'src/shared/engine_interface.h',OUT).replace('\\','/')
@@ -65,7 +66,7 @@ __declspec(dllexport) int __cdecl engine_switch_fixture_anchor(const char *a,con
         comps.append(dict(role=name,symbol=symbol,source_extent=width,native_extent=size,raw=raw,diagnostic=diag))
     assert next(r for r in comps if r['role']=='switch')['diagnostic']['masked_equal']
     assert all(next(r for r in comps if r['role']==name)['raw']['exact']for name in ['zero','empty','diagnostic'])
-    format_index=next(i for i,p in enumerate(files) if p==ROOT/'src/pc/host_pool_lifecycle_repaired.c')
+    format_index=next(i for i,p in enumerate(files) if p==part('src/pc/host_pool_lifecycle_repaired.c'))
     literals=dict(pooled([COFF(objects[format_index])]));assert len(literals)==1
     symbol,actual=next(iter(literals.items()))
     original=pefile.PE(str(ORACLE)).get_data(0x36130,37)

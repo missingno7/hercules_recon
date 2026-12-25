@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdarg.h>
+#include <string.h>
 #include "../src/pc/host_pool_shrink.c"
 
 const char g_fmt_remalloc[] = "ReMalloc Heap%d @ 0x%x,Size %d\n";
@@ -106,7 +107,7 @@ void __cdecl host_diagnostic(const char *format, ...)
 {
     va_list args;
     ++diagnostic_calls;
-    check(format == g_fmt_remalloc, "ReMalloc diagnostic format");
+    check(strcmp(format, g_fmt_remalloc) == 0, "ReMalloc diagnostic format");
     check(call_order == 2, "diagnostic follows coalesce");
     va_start(args, format);
     seen_pool = va_arg(args, U32);

@@ -13,6 +13,7 @@ from title_behavioral import context_files
 import pefile
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
+from unit_parts import part
 ORACLE=Path('D:/Prog/hercules_recon/work/discs/pc_install/HERCULES.EXE')
 BASE=0x400000;POOL=BASE+0x7a29c0;DATA=0x61000000;OWNER=DATA+0x400;HEAP=0x64000040;STACK=0x63000000;ESP=STACK+0x8000;STOP=STACK+0xf000
 NV=[UC_X86_REG_EBX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP];SEEDS=[0x11223344,0x22334455,0x33445566,0x44556677]
@@ -39,9 +40,14 @@ def verified_copy(oracle,out):
  assert all(a==b for i,(a,b)in enumerate(zip(section['data'],target))if i not in covered)
  return dict(archive=str(archive),archive_sha256=sha(archive),member_sha256=sha(lib),object=str(lib),complete_bytes=821,local_operands_verified=46,nonrelocation_bytes_equal=True,variant_limit='LIBC/LIBCMT and memcpy/memmove code are identical here;original public name/runtime variant is unproved.')
 
+def specs(coffs):
+ """(named cells, literals) of these objects: a unit spells the format text of 4690 as a literal, the former fragment named it."""
+ named={s['name']for c in coffs for s in c.symbols.values()if s['section']>0 or s['value']>0}
+ return [x for x in SPECS if x[0]in named],STRINGS+[(rv,n)for name,rv,n in SPECS if name not in named]
+
 def build(source,fmt,out):
  library=verified_copy(ORACLE,out);archive=Path(library['archive']);lib=Path(library['object']);co=COFF(lib)
- files=[source,ROOT/'src/pc/host_pool_repaired.c',ROOT/'src/pc/host_diagnostic.c',ROOT/'src/pc/host_pool_storage.c',fmt]
+ files=[source,part('src/pc/host_pool_repaired.c'),ROOT/'src/pc/host_diagnostic.c',part('src/pc/host_pool_storage.c'),fmt]
  runtime=Path('C:/tools/hercules/renderer-oracle-python/unicorn/lib/unicorn.dll');assert sha(runtime)=='010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1'
  watched={Path(__file__),ORACLE,archive,runtime,ROOT/'recovery.json',ROOT/'toolchains/manifest.json',ROOT/'scripts/crt_copy_evidence.py'}
  for p in files:watched.update(context_files(p))
@@ -57,7 +63,8 @@ def build(source,fmt,out):
   if role=='diagnostic':assert rr['exact']
   measurements.append(dict(role=role,symbol=name,rva=hex(rv),native_size=n,compiled_size=coffs[i].function(name)['size'],raw=rr,diagnostic=masked_compare(Path(objects[i]),name,ORACLE,rv,n)))
  data=[];native=PE(ORACLE)
- for name,rv,n in SPECS+image_strings(coffs,native,STRINGS):
+ cells,strings=specs(coffs)
+ for name,rv,n in cells+image_strings(coffs,native,strings):
   candidates=[(c,s)for c in coffs for s in c.symbols.values()if s['name']==name and(s['section']>0 or s['section']==0 and s['value']>0)];assert len(candidates)==1,name;c,s=candidates[0]
   if s['section']==0:assert s['value']==n;raw=bytes(n)
   else:sec=c.sections[s['section']-1];assert s['value']+n<=sec['size']and not sec['relocations'];raw=sec['data'][s['value']:s['value']+n]if sec['data']else bytes(n)
@@ -145,7 +152,7 @@ def scenarios():
 
 def main():
  global ORACLE
- parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',type=Path,default=ROOT/'src/pc/host_pool_shrink.c');parser.add_argument('--format',type=Path,default=ROOT/'src/pc/host_pool_shrink_format.c');parser.add_argument('--output',type=Path,required=True);parser.add_argument('--original-root',type=Path,default=Path('D:/Prog/hercules_recon'))
+ parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',type=Path,default=part('src/pc/host_pool_shrink.c'));parser.add_argument('--format',type=Path,default=part('src/pc/host_pool_shrink_format.c'));parser.add_argument('--output',type=Path,required=True);parser.add_argument('--original-root',type=Path,default=Path('D:/Prog/hercules_recon'))
  args=parser.parse_args();OUT=args.output.resolve();assert OUT.is_relative_to(ROOT/'work');OUT.mkdir(parents=True,exist_ok=True);ORACLE=args.original_root/'work/discs/pc_install/HERCULES.EXE'
  b=build(args.source.resolve(),args.format.resolve(),OUT/'build');p=prepare(b);ss=scenarios();cases=[]
  for s in ss:

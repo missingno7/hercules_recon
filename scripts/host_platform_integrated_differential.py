@@ -97,18 +97,18 @@ def build(source=None,out=None):
     verify_toolchain(DEFAULT_TOOLCHAIN)
     files=[source,ROOT/'src/pc/host_platform_state_storage.c',
            *[ROOT/p for p in ['src/pc/host_sound_channels.cpp','src/pc/host_sound_bank.cpp',
-            'src/pc/host_sound_decoder.c','src/pc/host_sound_decoder_tables.c',
+            part('src/pc/host_sound_decoder.c'),part('src/pc/host_sound_decoder_tables.c'),
             'src/pc/host_sound_bank_storage.c','src/pc/host_sound_scratch_storage.c',
             'src/pc/audio_bank_release.cpp','src/pc/host_sound_channel_storage.cpp',
-            'src/pc/sound_bank_storage.cpp','src/pc/archive_storage.c',
+            'src/pc/sound_bank_storage.cpp',part('src/pc/archive_storage.c'),
             'src/pc/host_warm_delivery.cpp','src/pc/host_warm_delivery_storage.cpp',
             'src/pc/host_callback_storage.c',part('src/shared/registry_storage.c'),
             'src/pc/audio_small_helpers.c','src/pc/audio_gain_storage.c',
             'src/pc/host_cd_resume.c','src/pc/mci_pause.c','src/pc/mci_readiness.cpp',
             'src/pc/mci_storage.c','src/pc/display_mode_setter.c',
             part('src/pc/graphics_storage.cpp'),part('src/pc/host_system_key_storage.c'),
-            part('src/pc/host_startup_storage.c'),'src/pc/audio_suspend.cpp',
-            'src/pc/audio_priority.cpp','src/pc/audio_storage.cpp',
+            part('src/pc/host_startup_storage.c'),part('src/pc/audio_suspend.cpp'),
+            part('src/pc/audio_priority.cpp'),part('src/pc/audio_storage.cpp'),
             part('src/pc/fatal_storage.c')]]]
     libraries=[DEFAULT_TOOLCHAIN/'lib'/p for p in ['libcmt.lib','kernel32.lib','user32.lib','winmm.lib']]
     watched={ORACLE,ROOT/'recovery.json',Path(__file__),ROOT/'toolchains/manifest.json',*libraries}

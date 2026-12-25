@@ -57,7 +57,7 @@ for row in toolchain["files"]:
 source_units = [
     ("reader", "host_registry_readers", part("src/pc/host_config_readers.c", source_root)),
     ("cluster", "host_config_helpers", part("src/pc/host_config_helpers.c", source_root)),
-    ("context", "host_config_context_setters", source_root / "src/pc/host_config_context_setters.c"),
+    ("context", "host_config_context_setters", part("src/pc/host_config_context_setters.c", source_root)),
     ("cleanup", "cleanup_registry", part("src/pc/cleanup_registry.c", source_root)),
     ("audio", "audio_small_helpers", source_root / "src/pc/audio_small_helpers.c"),
     ("registry_storage", "registry_storage", part("src/shared/registry_storage.c", source_root)),

@@ -12,6 +12,7 @@ from title_behavioral import context_files
 import pefile
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
+from unit_parts import part
 ORACLE=Path('D:/Prog/hercules_recon/work/discs/pc_install/HERCULES.EXE')
 BASE=0x400000;POOL=BASE+0x7a29c0;HEAP=0x64000040;DATA=0x61000000;OWNER=DATA+0x400;STACK=0x63000000;ESP=STACK+0x8000;STOP=STACK+0xf000
 NV=[UC_X86_REG_EBX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP];SEEDS=[0x11223344,0x22334455,0x33445566,0x44556677]
@@ -24,7 +25,7 @@ def text_at(u,a):
 def build(source,out):
  verify_toolchain(DEFAULT_TOOLCHAIN);out.mkdir(parents=True,exist_ok=True);assert sha(ORACLE)=='587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
  runtime=Path('C:/tools/hercules/renderer-oracle-python/unicorn/lib/unicorn.dll');assert sha(runtime)=='010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1'
- files=[source,ROOT/'src/pc/host_diagnostic.c',ROOT/'src/pc/host_pool_storage.c'];watched={Path(__file__),ORACLE,runtime,ROOT/'recovery.json',ROOT/'toolchains/manifest.json',*[ROOT/'scripts'/p for p in ['match.py','masked.py','coff.py','pe.py','env.py','title_behavioral.py','pooled_literals.py']]}
+ files=[source,ROOT/'src/pc/host_diagnostic.c',part('src/pc/host_pool_storage.c')];watched={Path(__file__),ORACLE,runtime,ROOT/'recovery.json',ROOT/'toolchains/manifest.json',*[ROOT/'scripts'/p for p in ['match.py','masked.py','coff.py','pe.py','env.py','title_behavioral.py','pooled_literals.py']]}
  for p in files:watched.update(context_files(p))
  pins={str(p):sha(p)for p in watched};compiles=[];coffs=[]
  for p in files:
@@ -118,7 +119,7 @@ def scenarios():
  return result
 def main():
  global ORACLE
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',type=Path,default=ROOT/'src/pc/host_pool_repaired.c');p.add_argument('--original-root',type=Path,default=Path('D:/Prog/hercules_recon'));p.add_argument('--output',type=Path,required=True);a=p.parse_args();out=a.output.resolve();assert out.is_relative_to(ROOT/'work');out.mkdir(parents=True,exist_ok=True);ORACLE=a.original_root/'work/discs/pc_install/HERCULES.EXE'
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',type=Path,default=part('src/pc/host_pool_repaired.c'));p.add_argument('--original-root',type=Path,default=Path('D:/Prog/hercules_recon'));p.add_argument('--output',type=Path,required=True);a=p.parse_args();out=a.output.resolve();assert out.is_relative_to(ROOT/'work');out.mkdir(parents=True,exist_ok=True);ORACLE=a.original_root/'work/discs/pc_install/HERCULES.EXE'
  b=build(a.source.resolve(),out/'build');plan=prepare(b);ss=scenarios();cases=[]
  for s in ss:
   native=execute(True,b,plan,s);source=execute(False,b,plan,s);assert native==source,(s,native,source);cases.append(dict(scenario=s,equal=True,native=native,source=source))

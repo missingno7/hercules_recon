@@ -30,12 +30,13 @@ from coff import COFF
 import pefile
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
+from unit_parts import part
 compiler = ReplayToolchain(args.compiler, OUT/'compiler')
 compile_source = compiler.compile_source
 
 ORACLE = args.native_exe.resolve()
-SOURCE = ROOT/'src/pc/host_sound_decoder.c'
-TABLE_SOURCE = ROOT/'src/pc/host_sound_decoder_tables.c'
+SOURCE = part('src/pc/host_sound_decoder.c')
+TABLE_SOURCE = part('src/pc/host_sound_decoder_tables.c')
 TABLE_HEADER = ROOT/'src/pc/host_sound_decoder_tables.h'
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 pack = lambda v: struct.pack('<I', v & 0xffffffff)

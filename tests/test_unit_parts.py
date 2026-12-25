@@ -85,9 +85,26 @@ class UnitPartTests(unittest.TestCase):
             self.table(old_c=[dict(item, file='src/pc/u1.c')])
             with self.assertRaisesRegex(ValueError, message):
                 parts.part('src/pc/old.c', self.root)
-        self.table(old_cpp=[dict(file='src/pc/u1.c', functions=['first'])])
-        with self.assertRaisesRegex(ValueError, 'C functions in a C'):
-            parts.part('src/pc/old.cpp', self.root)
+
+    def test_a_part_has_the_language_of_its_unit(self):
+        self.table(old_cpp=[dict(file='src/pc/u1.c', functions=['first'])], cells_c=[dict(file='src/pc/rest.cpp', cells=['g_rest'])])
+        path = parts.part('src/pc/old.cpp', self.root)
+        self.assertEqual(path.name, 'old.c')
+        self.assertNotIn('extern "C"', path.read_text('utf-8'))
+        self.table(old_c=[dict(file='src/pc/u1.c', functions=['first']), dict(file='src/pc/rest.cpp')])     # both languages
+        path = parts.part('src/pc/old.c', self.root)
+        self.assertEqual((path.name, path.read_text('utf-8').count('extern "C" {\n')), ('old.cpp', 2))
+        self.table(cells_c=[dict(file='src/pc/rest.cpp', cells=['g_rest'])], cells_cpp=[dict(file='src/pc/rest.cpp', cells=['g_rest'])])
+        self.assertIn('extern "C" {\nint g_rest = 0;', parts.part('src/pc/cells.cpp', self.root).read_text('utf-8'))
+        path = parts.part('src/pc/cells.c', self.root)      # cells only: the fixture's own language
+        self.assertEqual((path.name, 'extern "C"' in path.read_text('utf-8')), ('cells.c', False))
+
+    def test_a_renamed_cell_keeps_the_name_that_fixtures_know(self):
+        self.table(old_c=[dict(file='src/pc/u1.c', functions=['first'])], cells_c=[dict(file='src/pc/u1.c', cells=['g_slots'])])
+        path = self.root / parts.TABLE
+        path.write_text(json.dumps(dict(json.loads(path.read_text('utf-8')), renamed=dict(g_first='g_exe_1000'))), 'utf-8')
+        self.assertIn('#define g_first g_exe_1000\n', parts.part('src/pc/old.c', self.root).read_text('utf-8'))
+        self.assertNotIn('#define g_first', parts.part('src/pc/cells.c', self.root).read_text('utf-8'))
 
     def test_every_entry_of_the_repository_table_resolves(self):
         for name, items in parts.table().items():

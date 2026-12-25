@@ -29,6 +29,7 @@ from coff import COFF
 import pefile
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE,UC_HOOK_MEM_READ
 from unicorn.x86_const import *
+from unit_parts import part
 compiler=ReplayToolchain(args.compiler,OUT/'compiler');compile_source=compiler.compile_source
 
 ORACLE = args.native_exe.resolve()
@@ -65,10 +66,10 @@ def build():
     assert sha(ORACLE)=='587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
     verify_toolchain(DEFAULT_TOOLCHAIN)
     files=[ROOT/'src/pc/host_sound_bank.cpp',ROOT/'src/pc/host_sound_bank_storage.c',
-           *[ROOT/p for p in ['src/pc/host_sound_decoder.c',
-            'src/pc/host_sound_decoder_tables.c','src/pc/audio_bank_release.cpp',
+           *[ROOT/p for p in [part('src/pc/host_sound_decoder.c'),
+            part('src/pc/host_sound_decoder_tables.c'),'src/pc/audio_bank_release.cpp',
             'src/pc/host_sound_channel_storage.cpp','src/pc/sound_bank_storage.cpp',
-            'src/pc/archive_storage.c','src/pc/host_sound_scratch_storage.c']]]
+            part('src/pc/archive_storage.c'),'src/pc/host_sound_scratch_storage.c']]]
     libraries=[DEFAULT_TOOLCHAIN/'lib'/p for p in ['libcmt.lib','kernel32.lib','user32.lib']]
     assert sha(FS)==FS_SHA
     pins={str(p):sha(p)for p in [*files,*libraries,ORACLE,FS,Path(__file__),

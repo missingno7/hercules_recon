@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdarg.h>
+#include <string.h>
 #include "../src/pc/host_arena_reset.c"
 extern void __cdecl reinitialize_pool0(U8 *new_arena);
 HostPoolState g_host_pool;
@@ -55,7 +56,7 @@ int main(void)
     CHECK(no_shift[0].descriptor == (POOL_FREE | 27));
     CHECK(no_shift[1].descriptor == 0x13572468UL);
     CHECK(coalesce_calls == 1 && coalesce_id == 0);
-    CHECK(diagnostic_calls == 1 && diagnostic_format == g_fmt_reinit_pool);
+    CHECK(diagnostic_calls == 1 && strcmp(diagnostic_format, g_fmt_reinit_pool) == 0);
     CHECK(diagnostic_id == 0 && diagnostic_arena == (U8 *)no_shift && diagnostic_bytes == 128);
 
     g_host_pool.saved_arena = (U8 *)shifted;
@@ -73,7 +74,7 @@ int main(void)
     CHECK(shifted[4].descriptor == (POOL_FREE | 21));
     CHECK(shifted[0].descriptor == 0x24681357UL);
     CHECK(coalesce_calls == 1 && coalesce_id == 0);
-    CHECK(diagnostic_calls == 1 && diagnostic_format == g_fmt_reinit_pool);
+    CHECK(diagnostic_calls == 1 && strcmp(diagnostic_format, g_fmt_reinit_pool) == 0);
     CHECK(diagnostic_id == 0 && diagnostic_arena == (U8 *)shifted + 16 && diagnostic_bytes == 112);
 
     printf("checks=%lu failures=%lu\n", checks, fails);

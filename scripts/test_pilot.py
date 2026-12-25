@@ -176,6 +176,20 @@ UNIT_FUNCTIONS = {
 }
 
 
+def harness(source, output):
+    """The harness; a former fragment that it includes is the part of its unit (scripts/unit_parts.py)."""
+    text = source.read_text(encoding='utf-8')
+    units = {u: part(u) for u in re.findall(r'#include "\.\./(src/[\w/]+\.c(?:pp)?)"', text)}
+    if all(p == ROOT / u for u, p in units.items()):
+        return source
+    text = re.sub(r'#include "\.\./([\w/.]+)"', lambda m: '#include "' + units.get(m[1], ROOT / m[1]).as_posix() + '"', text)
+    text = re.sub(r'#include "([\w.]+)"', lambda m: '#include "' + (source.parent / m[1]).as_posix() + '"'
+                  if (source.parent / m[1]).is_file() else m[0], text)
+    resolved = output / source.name
+    resolved.write_text(text, encoding='utf-8', newline='\n')
+    return resolved
+
+
 def notification_fixture(source, output, toolchain):
     """Keep unrelated host setup dependencies out of this bounded fixture.
 
@@ -360,7 +374,7 @@ def run(toolchain, suite="pilot"):
     environment["PATH"] = str(toolchain / "bin") + os.pathsep + environment.get("PATH", "")
     environment["INCLUDE"] = str(toolchain / "include")
     environment["LIB"] = str(toolchain / "lib")
-    units = [ROOT / s for s in EXTRA_UNITS.get(suite, [])]
+    units = [part(s) for s in EXTRA_UNITS.get(suite, [])]
     projections = []
     if suite == 'engine_control':
         owner = ROOT / 'src/eng1/sound_od.c'
@@ -414,7 +428,7 @@ def run(toolchain, suite="pilot"):
     flags = ["/Od", "/Gy"] if suite == "engine_control" else ["/O2", "/Gy"]
     command = [str(toolchain / "bin/cl.exe"), "/nologo", *flags, "/ML",
                "/Fo" + object_output,
-               "/Fe" + str(executable), str(source), *map(str, units), "/link", "/INCREMENTAL:NO"]
+               "/Fe" + str(executable), str(harness(source, output)), *map(str, units), "/link", "/INCREMENTAL:NO"]
     if suite == "engine_control":
         command.append("/OPT:REF")
     compiled = subprocess.run(command, cwd=output, env=environment, capture_output=True,
@@ -428,7 +442,7 @@ def run(toolchain, suite="pilot"):
     report = {"toolchain": identity, "command": command, "exit_code": result.returncode,
               "stdout": result.stdout.strip(), "stderr": result.stderr.strip(),
               "harness_sha256": digest(source.read_bytes()),
-              "source_sha256": {str(s): digest((ROOT / s).read_bytes()) for s in SUITES[suite]},
+              "source_sha256": {str(s): digest(part(s).read_bytes()) for s in SUITES[suite]},
               "fixture_projections": projections,
               "executable_sha256": digest(executable.read_bytes()),
               "output_directory": str(output.relative_to(ROOT)),

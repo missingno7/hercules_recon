@@ -9,17 +9,18 @@ from coff import COFF
 from pooled_literals import image_strings
 from pe import PE
 from title_behavioral import context_files
-from host_resize_differential import verified_copy,SPECS,STRINGS as POOL_STRINGS
+from host_resize_differential import verified_copy,specs as pool_specs
 from host_music_paths_data import verify_data
 import host_archive_pipeline_differential as archive_pipeline
 import pefile
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
+from unit_parts import part
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--source',type=Path,default=ROOT/'src/pc/host_music.c');parser.add_argument('--data',type=Path,default=ROOT/'src/pc/host_music_storage.c')
-parser.add_argument('--paths-source',type=Path,default=ROOT/'src/pc/host_music_paths.c');parser.add_argument('--paths-definition',type=Path,default=ROOT/'evidence/host_music_paths_data.json')
-parser.add_argument('--sfx-source',type=Path,default=ROOT/'src/pc/host_sfx.c')
-parser.add_argument('--pool-source',type=Path,default=ROOT/'src/pc/host_pool_repaired.c')
+parser.add_argument('--source',type=Path,default=part('src/pc/host_music.c'));parser.add_argument('--data',type=Path,default=ROOT/'src/pc/host_music_storage.c')
+parser.add_argument('--paths-source',type=Path,default=part('src/pc/host_music_paths.c'));parser.add_argument('--paths-definition',type=Path,default=ROOT/'evidence/host_music_paths_data.json')
+parser.add_argument('--sfx-source',type=Path,default=part('src/pc/host_sfx.c'))
+parser.add_argument('--pool-source',type=Path,default=part('src/pc/host_pool_repaired.c'))
 parser.add_argument('--output',type=Path,required=True);parser.add_argument('--original-root',type=Path,default=Path('D:/Prog/hercules_recon'))
 args=parser.parse_args();OUT=args.output.resolve();assert OUT.is_relative_to(ROOT/'work');OUT.mkdir(parents=True,exist_ok=True)
 ORACLE=args.original_root/'work/discs/pc_install/HERCULES.EXE'
@@ -57,8 +58,8 @@ def build(source,data,out):
  verify_toolchain(DEFAULT_TOOLCHAIN);out.mkdir(parents=True,exist_ok=True)
  assert sha(ORACLE)=='587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
  runtime=Path('C:/tools/hercules/renderer-oracle-python/unicorn/lib/unicorn.dll');assert sha(runtime)=='010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1'
- files=[source,ROOT/'src/pc/host_file_callbacks.c',ROOT/'src/pc/host_file_prepare.c',ROOT/'src/pc/interface_callbacks.c',ROOT/'src/pc/host_diagnostic.c',ROOT/'src/pc/host_zero_callback.c',ROOT/'src/pc/exe_helpers.c',data,ROOT/'src/pc/host_resource_storage.c']
- files.extend([ROOT/'src/pc/host_pool_shrink.c',args.pool_source.resolve(),ROOT/'src/pc/host_pool_storage.c',ROOT/'src/pc/host_pool_shrink_format.c'])
+ files=[source,part('src/pc/host_file_callbacks.c'),part('src/pc/host_file_prepare.c'),ROOT/'src/pc/interface_callbacks.c',ROOT/'src/pc/host_diagnostic.c',ROOT/'src/pc/host_zero_callback.c',part('src/pc/exe_helpers.c'),data,part('src/pc/host_resource_storage.c')]
+ files.extend([part('src/pc/host_pool_shrink.c'),args.pool_source.resolve(),part('src/pc/host_pool_storage.c'),part('src/pc/host_pool_shrink_format.c')])
  files.append(args.sfx_source.resolve())
  files.extend([ROOT/p for p in archive_pipeline.SOURCE_FILES])
  library=verified_copy(ORACLE,out);watched={Path(__file__),ORACLE,runtime,ROOT/'recovery.json',ROOT/'toolchains/manifest.json',ROOT/'scripts/host_resize_differential.py',ROOT/'scripts/crt_copy_evidence.py',Path(library['archive'])}
@@ -76,11 +77,12 @@ def build(source,data,out):
   raw=compare(Path(compiles[i]['object']),sym,ORACLE,rv,n);d=masked_compare(Path(compiles[i]['object']),sym,ORACLE,rv,n)
   if role in ['empty','diagnostic','zero','true']:assert raw['exact'],role
   measurements.append(dict(role=role,symbol=sym,rva=hex(rv),native_size=n,compiled_size=coffs[i].function(sym)['size'],raw=raw,diagnostic=d))
- fields=[];strings=[*FILE_STRINGS,*POOL_STRINGS,*[(rv,len(native.read_rva(rv,256).split(b'\0')[0])+1)for rv in MUSIC_STRINGS+SFX_STRINGS]]
+ pool_cells,pool_strings=pool_specs(coffs)
+ fields=[];strings=[*FILE_STRINGS,*pool_strings,*[(rv,len(native.read_rva(rv,256).split(b'\0')[0])+1)for rv in MUSIC_STRINGS+SFX_STRINGS]]
  owner=lambda name:next(i for i,c in enumerate(coffs)if any(s['name']==name and s['section']>0 for s in c.symbols.values()))
  spec=[(owner(name),name,rv,n)for name,rv,n in image_strings(coffs,native,strings)]
  spec.extend([(7,'_g_host_music_bank_headers_rva_68e790',0x68e790,64),(8,'_g_resource_prepare_scalar',0x352b0,4)])
- for name,rv,n in SPECS:
+ for name,rv,n in pool_cells:
   i=next(i for i,c in enumerate(coffs)if any(s['name']==name and(s['section']>0 or s['section']==0 and s['value']>0)for s in c.symbols.values()));spec.append((i,name,rv,n))
  for i,name,rv,n in spec:
   c=coffs[i];s=next(s for s in c.symbols.values()if s['name']==name and(s['section']>0 or s['section']==0 and s['value']>0))

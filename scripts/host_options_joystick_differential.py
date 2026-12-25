@@ -56,7 +56,7 @@ def build(source,state,out,accept=True):
  assert Path(libs[1]['path']).name=='libcmt.lib'and libs[1]['sha256']=='7e161e461fd97f6fd5a8e6c1fdb5c7ec1b408e75bfacbc1c226f7556ccd1995b'
  assert all(sha(x['path'])==x['sha256']for x in libs)
  runtime=Path('C:/tools/hercules/renderer-oracle-python/unicorn/lib/unicorn.dll');assert sha(runtime)=='010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1'
- files=[source,state,part('src/shared/registry_storage.c'),part('src/pc/host_startup_storage.c'),part('src/pc/host_input.c'),part('src/pc/host_config_helpers.c'),ROOT/'src/pc/host_bootstrap_text.c']
+ files=[source,state,part('src/shared/registry_storage.c'),part('src/pc/host_startup_storage.c'),part('src/pc/host_input.c'),part('src/pc/host_config_helpers.c'),part('src/pc/host_bootstrap_text.c')]
  watched={Path(__file__),graph,HEADER,ORACLE,runtime,ROOT/'recovery.json',ROOT/'toolchains/manifest.json',*[Path(x['path'])for x in libs]}
  for p in files:watched.update(context_files(p))
  watched.update(ROOT/'scripts'/p for p in ['match.py','coff.py','masked.py','pe.py','env.py','title_behavioral.py'])
@@ -112,7 +112,7 @@ def build(source,state,out,accept=True):
     proofs.append(dict(role=role,symbol=sym,rva=hex(rva),bytes=width,member=member,library=libs[owner]['path'],member_sha256=sha(obj),diagnostic=d,object=str(obj),execution='actual unchanged body'if role in ['SetText','BaseDestroy','BaseOK']else'modeled identified boundary'))
    pos+=60+n+(n&1);index+=1
  assert len(proofs)==8 and pins=={p:sha(p)for p in pins}
- return dict(inputs=pins,compiles=compiles,measurements=measurements,dependencies=dependencies,literals=literal_proofs,working=dict(rva='0x56e5d8',bytes=28,backing='virtual_zero'),external_text=dict(symbol='_g_host_empty_text_3f74c',native_rva='0x3f74c',observed_prefix_bytes=1,canonical_provider=True,capacity_accepted=False),library=proofs,libraries=libs,coff_code_objects=[str(object_by_source[p])for p in [source,part('src/pc/host_input.c'),part('src/pc/host_config_helpers.c')]],coff_data_objects=[str(object_by_source[p])for p in [state,part('src/shared/registry_storage.c'),part('src/pc/host_startup_storage.c'),ROOT/'src/pc/host_bootstrap_text.c']])
+ return dict(inputs=pins,compiles=compiles,measurements=measurements,dependencies=dependencies,literals=literal_proofs,working=dict(rva='0x56e5d8',bytes=28,backing='virtual_zero'),external_text=dict(symbol='_g_host_empty_text_3f74c',native_rva='0x3f74c',observed_prefix_bytes=1,canonical_provider=True,capacity_accepted=False),library=proofs,libraries=libs,coff_code_objects=[str(object_by_source[p])for p in [source,part('src/pc/host_input.c'),part('src/pc/host_config_helpers.c')]],coff_data_objects=[str(object_by_source[p])for p in [state,part('src/shared/registry_storage.c'),part('src/pc/host_startup_storage.c'),part('src/pc/host_bootstrap_text.c')]])
 
 DATA_SPECS=[
  ('_g_host_empty_text_3f74c',0x3f74c,1),

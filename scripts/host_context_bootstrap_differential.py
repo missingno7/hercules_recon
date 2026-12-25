@@ -13,13 +13,14 @@ from host_dispatch_differential import archive_members
 import pefile
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP,UC_X86_REG_ESP,UC_X86_REG_EIP
+from unit_parts import part
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output',type=Path,default=ROOT/'work/host_context_bootstrap_public')
 parser.add_argument('--native-exe',type=Path,default=Path('D:/Prog/hercules_recon/work/discs/pc_install/HERCULES.EXE'))
 args=parser.parse_args();OUT=args.output.resolve()
 assert OUT.is_relative_to((ROOT/'work').resolve());OUT.mkdir(parents=True,exist_ok=True)
-SOURCE=ROOT/'src/pc/host_context_bootstrap.c'
+SOURCE=part('src/pc/host_context_bootstrap.c')
 ORACLE=args.native_exe.resolve()
 ORACLE_SHA='587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
 CTX_SIZE=0x1b34;POOL_SIZE=48;TABLE_SIZE=1000
@@ -46,8 +47,8 @@ def map_symbols(path):
 def build():
     assert sha(ORACLE)==ORACLE_SHA
     verify_toolchain(DEFAULT_TOOLCHAIN)
-    watched=[SOURCE,ROOT/'src/shared/engine_interface.h',ROOT/'src/shared/resource_context.h',ROOT/'src/pc/host_pool_repaired.c',ROOT/'src/pc/host_pool_storage.c',ROOT/'src/pc/host_diagnostic.c',ROOT/'scripts/pooled_literals.py',Path(__file__).resolve(),ROOT/'toolchains/manifest.json',ROOT/'scripts/host_dispatch_differential.py',ROOT/'scripts/coff.py',ROOT/'scripts/match.py',ROOT/'scripts/masked.py',ORACLE]
-    watched += [DEFAULT_TOOLCHAIN/'include/stdlib.h',DEFAULT_TOOLCHAIN/'include/string.h',ROOT/'src/pc/host_bootstrap_text.c',ROOT/'src/pc/host_bootstrap_text.h']
+    watched=[SOURCE,ROOT/'src/shared/engine_interface.h',ROOT/'src/shared/resource_context.h',part('src/pc/host_pool_repaired.c'),part('src/pc/host_pool_storage.c'),ROOT/'src/pc/host_diagnostic.c',ROOT/'scripts/pooled_literals.py',Path(__file__).resolve(),ROOT/'toolchains/manifest.json',ROOT/'scripts/host_dispatch_differential.py',ROOT/'scripts/coff.py',ROOT/'scripts/match.py',ROOT/'scripts/masked.py',ORACLE]
+    watched += [DEFAULT_TOOLCHAIN/'include/stdlib.h',DEFAULT_TOOLCHAIN/'include/string.h',part('src/pc/host_bootstrap_text.c'),ROOT/'src/pc/host_bootstrap_text.h']
     archives=[DEFAULT_TOOLCHAIN/'lib'/n for n in ['libcmt.lib','kernel32.lib','user32.lib','advapi32.lib']]
     watched+=archives
     before={str(p):sha(p)for p in watched}
@@ -70,7 +71,7 @@ int __cdecl host_service_4040(const char *a,const char *b) { return 0; }
 int main(void) { for (;;) {} }
 __declspec(dllexport) void __cdecl context_bootstrap_fixture_anchor(void) { host_service_1ff0(); }
 '''%header).encode())
-    sources=[SOURCE,ROOT/'src/pc/host_pool_repaired.c',ROOT/'src/pc/host_pool_storage.c',fixture,ROOT/'src/pc/host_diagnostic.c',ROOT/'src/pc/host_bootstrap_text.c']
+    sources=[SOURCE,part('src/pc/host_pool_repaired.c'),part('src/pc/host_pool_storage.c'),fixture,ROOT/'src/pc/host_diagnostic.c',part('src/pc/host_bootstrap_text.c')]
     objects=[];compiles=[]
     for s in sources:
         obj,cmd=compile_source(s,['/O2'])

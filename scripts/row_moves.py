@@ -29,7 +29,7 @@ function, or none. The review holds, and the transaction may change, exactly:
                    the new plan reproduces its complete recorded bytes at its original address (linked_repin.Gate).
                    Accepted rows that pin the old plan as evidence read its snapshot, as in link_plan_revision.py.
 
-plan["companions"] {path: {"before_sha256", "candidate", "candidate_sha256"}} are files under config/, port/ or tests/ that
+plan["companions"] {path: {"before_sha256", "candidate", "candidate_sha256"}} are files under config/, port/, dropin_renderer/ or tests/ that
 select providers by source name (config/<module>/sources.json, link_plan.json). They are published and restored
 with the ledger; they are never proof inputs.
 
@@ -57,7 +57,7 @@ STRICT = ('FUNCTION_MATCH', 'FUNCTION_MATCH_RELOCATED')
 DIAGNOSTIC = ('CODEGEN_SIMILAR', 'RECONSTRUCTED')
 SOURCE_SUFFIXES = ('.c', '.cpp', '.h', '.inc')
 UNIT_SUFFIXES = ('.c', '.cpp')
-COMPANION_ROOTS = ('config', 'port', 'tests')
+COMPANION_ROOTS = ('config', 'port', 'dropin_renderer', 'tests')
 SYMBOL = re.compile(r'[_?@$A-Za-z][\w@?$]*')
 SELECTIONS = {'HERCULES.EXE': 'pc'}      # config/<directory>/sources.json; other modules use their lower-case stem
 PARTIAL = {'HERCULES.EXE'}               # selections that do not list every unit of the module yet

@@ -7,6 +7,7 @@ from match import compile_source,verify_toolchain,DEFAULT_TOOLCHAIN
 from coff import COFF
 from pe import PE
 from title_behavioral import context_files
+from unit_parts import part
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 def asset_lookup(definition,oracle,archive):
@@ -39,6 +40,9 @@ def verify_data(source,definition,oracle,out):
  symbols={}
  for name in ['_g_host_music_paths_rva_35178',*[x['symbol']for x in spec['literals']]]:
   ss=[s for s in c.symbols.values()if re.fullmatch(re.escape(name)+r'(?:\$S[0-9]+)?',s['name'])and s['section']>0]
+  if not ss:   # the pooled literal with these bytes
+   text=next((x['literal'].encode('ascii')+b'\0'for x in spec['literals']if x['symbol']==name),None)
+   ss=[s for s in c.symbols.values()if s['name'].startswith('??_C@')and s['section']>0 and c.sections[s['section']-1]['data']==text]
   if len(ss)!=1:raise ValueError('Missing or duplicate data symbol: '+name+';defined='+repr([s['name']for s in c.symbols.values()if s['section']>0]))
   symbols[name]=ss[0]
  segments=[];literal_rows=[]
@@ -72,9 +76,9 @@ def verify_data(source,definition,oracle,out):
  return dict(inputs=pins,source=str(source),source_sha256=sha(source),object=str(obj),object_sha256=sha(obj),command=cmd,records=len(rows),pointer_fields_verified=len(rels),literal_bytes=sum(x['bytes']for x in literal_rows),literals=literal_rows,rows=rows,fixture_segments=segments,relocated_fields_equal=True,raw_pointer_table_equal=False,limits='Observed initialized prefix and literal/alias identities only. Native base relocations are stripped;no original total capacity,unique declarations,TU,section layout or linked-image equality.')
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',type=Path,default=ROOT/'src/pc/host_music_paths.c');p.add_argument('--definition',type=Path,default=ROOT/'evidence/host_music_paths_data.json');p.add_argument('--original-root',type=Path,default=Path('D:/Prog/hercules_recon'));p.add_argument('--output',type=Path,required=True);a=p.parse_args();out=a.output.resolve();assert out.is_relative_to(ROOT/'work');out.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',type=Path,default=part('src/pc/host_music_paths.c'));p.add_argument('--definition',type=Path,default=ROOT/'evidence/host_music_paths_data.json');p.add_argument('--original-root',type=Path,default=Path('D:/Prog/hercules_recon'));p.add_argument('--output',type=Path,required=True);a=p.parse_args();out=a.output.resolve();assert out.is_relative_to(ROOT/'work');out.mkdir(parents=True,exist_ok=True)
  source=a.source.resolve();definition=a.definition.resolve();oracle=a.original_root/'work/discs/pc_install/HERCULES.EXE';good=verify_data(source,definition,oracle,out/'build');text=source.read_text();negatives=[]
- wrong={'wrong_literal':text.replace('q:\\\\TRAINING','r:\\\\TRAINING'),'wrong_unknown_DWORD':text.replace('0x3390bUL','0x3390aUL',1),'broken_pointer_alias':text.replace('{ host_music_path_training,','{ host_music_path_playroom,',1)}
+ wrong={'wrong_literal':text.replace('q:\\\\TRAINING','r:\\\\TRAINING'),'wrong_unknown_DWORD':text.replace('0x3390bUL','0x3390aUL',1),'broken_pointer_alias':text.replace('{ host_music_path_training,','{ host_music_path_playroom,',1).replace('{ "q:\\\\TRAINING\\\\",','{ "q:\\\\PLAYROOM\\\\",',1)}
  for name,code in wrong.items():
   assert code!=text;lane=out/name;lane.mkdir(exist_ok=True);bad=lane/'wrong.c';code=re.sub(r'#include "([^"]+)"',lambda m:'#include "'+(source.parent/m.group(1)).resolve().as_posix()+'"',code);bad.write_bytes(code.encode())
   try:verify_data(bad,definition,oracle,lane/'build')
