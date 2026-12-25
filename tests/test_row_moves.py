@@ -204,6 +204,24 @@ class RowMoveTests(unittest.TestCase):
         self.refuse('diagnostic function compiles differently: m.late',
                     plan=self.pending((code, [(1, '_old_callee', 20)]), (code[:-1] + b'\xcc', [(1, '_new_callee', 20)])))
 
+    def test_a_reconstructed_row_may_only_change_into_the_original(self):
+        """Its new unit closes the function; anything else, a masked row or an unknown original refuses."""
+        old, new = b'\xe8\0\0\0\0\xc3' + b'\x90' * 10, b'\xe8\0\0\0\0\x40\xc3' + b'\x90' * 9
+        def plan(status):
+            p = self.pending((old, [(1, '_old_callee', 20)]), (new, [(1, '_new_callee', 20)]))
+            next(r for r in self.fx.state['functions'] if r['id'] == 'm.late')['status'] = status
+            self.save_state()
+            p['state_sha256'] = sha((self.root / 'recovery.json').read_bytes())
+            return p
+        for status, equal in (('RECONSTRUCTED', False), ('CODEGEN_SIMILAR', True)):
+            with self.subTest(status=status, equal=equal), base.patch.object(row_moves, '_masked_equal', lambda *_: equal):
+                self.refuse('diagnostic function compiles differently: m.late', plan=plan(status))
+                self.tearDown(); self.setUp()
+        with base.patch.object(row_moves, '_masked_equal', lambda *_: True):
+            receipt = self.run_apply(plan('RECONSTRUCTED'))
+        self.assertEqual(receipt['row_moves']['closed'], ['m.late'])
+        self.assertEqual(self.rows()['m.late']['status'], 'RECONSTRUCTED')
+
     # ---- refused; every byte restored
 
     def home(self, caller=CALLER, callee='_new_callee', externals=(), text=b'/* variant */\n'):
@@ -279,7 +297,8 @@ class RowMoveTests(unittest.TestCase):
                 ('as the ledger records it', {'m.callee': dict(good, from_source='src/home.c', to_source='src/callee.c')}),
                 ('as the ledger records it', {'m.callee': dict(good, from_symbol='_stay')}),
                 ('Unknown moved row', {'m.nobody': good}),
-                ('Invalid row move', {'m.callee': dict(good, to_source='src/callee.c')}),
+                ('Only a linked row is renamed', {'m.callee': dict(good, to_source='src/callee.c')}),
+                ('Invalid row move', {'m.callee': dict(good, to_source='src/callee.c', to_symbol='_old_callee')}),
                 ('Invalid row move', {'m.callee': dict(good, rva='0x1000')}),
                 ('C or C\\+\\+ units', {'m.callee': dict(good, to_source='src/home.h')})):
             with self.subTest(message=message, moves=moves):
@@ -301,6 +320,125 @@ class RowMoveTests(unittest.TestCase):
         next(r for r in state['functions'] if r['id'] == 'm.home')['flags'] = ['/Od']
         with self.assertRaisesRegex(ValueError, 'another profile'):
             row_moves.load(self.fx.move_plan()).place(state)
+
+    def flag_plan(self, **flags):
+        moves = {'m.callee': dict(from_source='src/callee.c', to_source='src/new.c', from_symbol='_old_callee', to_symbol='_new_callee'),
+                 'm.caller': dict(from_source='src/caller.c', to_source='src/new.c', from_symbol='_caller', to_symbol='_caller')}
+        for row_id, value in flags.items():
+            moves['m.' + row_id]['to_flags'] = value
+        text = b'void new_callee(void) {}\nint caller(void) { new_callee(); return cell; } /* shared */\n'
+        self.fx.object(text, [('_new_callee', RET, []), CALLER], [('_cell', 0)], [])
+        return self.fx.move_plan(home=HOME_BEFORE, moves=moves, created={'src/new.c': self.fx.candidate(text)})
+
+    def test_a_unit_that_needs_one_more_macro(self):
+        flags = ['/O2', '/DHERCULES_ENGINE1']
+        old = self.rows()
+        self.assertEqual(old['m.caller']['flags'], ['/O2'])
+        plan = self.flag_plan(callee=flags, caller=flags)
+        del plan['sources']['src/home.c']
+        self.run_apply(plan)
+        for row_id in ('m.callee', 'm.caller'):
+            row = self.rows()[row_id]
+            self.assertEqual((row['flags'], row['source']), (flags, 'src/new.c'))
+            self.assertEqual(row['compiler_profile_history'], [dict(review=plan['row_moves'], before=['/O2'], after=flags)])
+        self.assertEqual(self.rows()['m.stay'], dict(old['m.stay'], proof=self.rows()['m.stay']['proof']))
+
+    def test_only_one_appended_plain_macro_and_one_profile_per_unit(self):
+        good = ['/O2', '/DHERCULES_ENGINE1']
+        for flags in (['/O1'], ['/O2'], ['/O1', '/DX'], ['/O2', '/Oy'], ['/O2', '/DX=1'], ['/O2', '/DX', '/DY'], ['/DX', '/O2'], '/O2 /DX', None):
+            with self.subTest(flags=flags), self.assertRaisesRegex(ValueError, 'append one plain macro'):
+                row_moves.load(self.flag_plan(callee=flags, caller=flags)).place(copy.deepcopy(self.fx.state))
+        with self.assertRaisesRegex(ValueError, 'one profile in a module'):
+            row_moves.load(self.flag_plan(callee=good)).place(copy.deepcopy(self.fx.state))
+        with self.assertRaisesRegex(ValueError, 'another profile'):      # the unit exists and has the old profile here
+            moves = {'m.callee': dict(from_source='src/callee.c', to_source='src/home.c', from_symbol='_old_callee',
+                                      to_symbol='_new_callee', to_flags=good)}
+            row_moves.load(self.fx.move_plan(moves=moves)).place(copy.deepcopy(self.fx.state))
+
+    def test_a_complete_unit_proof_ends_only_with_its_whole_unit(self):
+        moves = {'m.callee': dict(from_source='src/callee.c', to_source='src/home.c', from_symbol='_old_callee', to_symbol='_new_callee')}
+        plan = lambda: row_moves.load(self.fx.move_plan(callee=None, moves=moves, removed=('src/callee.c',)))
+        state = copy.deepcopy(self.fx.state)
+        row = next(r for r in state['functions'] if r['id'] == 'm.callee')
+        row['proof'].update(unit_inventory_sha256='a' * 64, unit_inventory_portable_sha256='c' * 64)
+        with self.assertRaisesRegex(ValueError, 'complete old unit'):    # stay() lives in the unit as well
+            plan().place(copy.deepcopy(state))
+        state['functions'] = [r for r in state['functions'] if r['id'] != 'm.stay']
+        relocated = copy.deepcopy(state)
+        next(r for r in relocated['functions'] if r['id'] == 'm.callee')['status'] = RELOCATED
+        with self.assertRaisesRegex(ValueError, 'complete old unit'):
+            plan().place(relocated)
+        old, moved = copy.deepcopy(row['proof']), plan()
+        moved.place(state)
+        self.assertEqual(row['source_history'][-1]['proof'], old)
+        moved.renew(row, {'src/home.c': 'b' * 64})
+        self.assertEqual(row['proof'], dict({k: v for k, v in old.items() if k not in row_moves.UNIT_PROOF}, source_sha256='b' * 64))
+
+    def test_a_link_plan_changes_only_by_whole_reviewed_sources(self):
+        old = dict(module='T', libraries=[1], link_flags=['/OPT:REF'], objects=[
+            dict(source='src/a.c', flags=['/O2'], role='code_unit', first_rva='0x1000'), dict(source='src/b.c', flags=['/O2'])])
+        def check(created=(), removed=(), **change):
+            row_moves.check_plan_revision(old, dict(copy.deepcopy(old), **change), created, removed)
+        a, b = old['objects']
+        new = dict(source='src/new.c', flags=['/O2'])
+        check(created=['src/new.c'], objects=[a, new, b])
+        check(objects=[dict(a, first_rva='0x1010'), b])
+        check(removed=['src/b.c'], objects=[a])
+        for message, options in (('gains only created', dict(objects=[a, new, b])),
+                                 ('gains only created', dict(objects=[a])),
+                                 ('only the objects', dict(link_flags=[])),
+                                 ('only the objects', dict(libraries=[])),
+                                 ('keeps its profile', dict(objects=[dict(a, flags=['/O1']), b])),
+                                 ('keeps its profile', dict(objects=[dict(a, code_sections=1), b])),
+                                 ('a source twice', dict(objects=[a, b, b]))):
+            with self.subTest(message=message, options=options), self.assertRaisesRegex(ValueError, message):
+                check(**options)
+
+    def test_a_linked_row_moves_only_with_the_plan_of_its_module(self):
+        module = Path(base.T).name.upper()
+        name = CONFIG.replace('sources.json', 'link_plan.json')
+        old = dict(module=module, objects=[dict(source='src/callee.c', flags=['/O2']), dict(source='src/home.c', flags=['/O2'])])
+        self.fx.write_json(name, old)
+        state = copy.deepcopy(self.fx.state)
+        row = next(r for r in state['functions'] if r['id'] == 'm.callee')
+        row['status'] = 'LINKED_MATCH'
+        after = json.dumps(dict(old, objects=old['objects'][::-1])).encode()
+        def plan(reviewed=True, companion=after, **more):
+            p = self.fx.move_plan(**more)
+            p['companions'][name] = self.fx.change(name, companion)
+            review = json.loads((self.root / 'evidence/moves.json').read_bytes())
+            if reviewed:
+                review['link_plans'] = {name: sha(after)}
+            self.fx.declare(p, 'evidence/moves.json', **review)
+            return p
+        self.assertEqual(row_moves.module_of(row), module)
+        with self.assertRaisesRegex(ValueError, 'Linked or retained'):
+            row_moves.load(plan(reviewed=False)).place(copy.deepcopy(state))
+        with self.assertRaisesRegex(ValueError, 'reviewed companion'):
+            row_moves.load(plan(companion=after + b' '))
+        moved = row_moves.load(plan())
+        moved.place(state)
+        self.assertEqual((moved.origins, row['source']), ({'m.callee': 'src/callee.c'}, 'src/home.c'))
+        # Without a linked module nothing proves the new plan.
+        class Gate: enabled = False
+        with self.assertRaisesRegex(ValueError, 'needs linked rows'):
+            moved.open_gate(Gate(), state)
+        Gate.enabled = True
+        with self.assertRaisesRegex(ValueError, 'needs linked rows'):
+            moved.open_gate(Gate(), dict(functions=[]))
+
+    def test_only_a_linked_row_takes_a_new_name_in_its_unit_here(self):
+        def plan(to='_attach', **change):
+            p = self.fx.move_plan()
+            review = json.loads((self.root / 'evidence/moves.json').read_bytes())
+            move = dict(review['moves']['m.callee'], to_source='src/callee.c', from_symbol='_old_callee', to_symbol=to, **change)
+            self.fx.declare(p, 'evidence/moves.json', **dict(review, moves={'m.callee': move}))
+            return p
+        with self.assertRaisesRegex(ValueError, 'Only a linked row is renamed in its unit here'):
+            row_moves.load(plan()).place(copy.deepcopy(self.fx.state))
+        for change in (dict(to='_old_callee'), dict(to_flags=['/O2', '/DX'])):
+            with self.assertRaisesRegex(ValueError, 'Invalid row move'):
+                row_moves.load(plan(**change))
 
     def test_a_removed_file_that_is_still_named(self):
         self.fx.state['functions'].append(self.fx.row('m.pending', '_pending', 'src/caller.c', 'RECONSTRUCTED', 0x4000))

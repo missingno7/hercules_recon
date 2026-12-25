@@ -148,6 +148,62 @@ class LinkedRepinTests(unittest.TestCase):
                 else:
                     with self.assertRaisesRegex(ValueError,'only declared sources changed'):finish()
 
+    def revised(self,joined=(b'int joined;\n',),objects=None,removed=(),move=True):
+        """src/new.c joins the link plan and takes the first linked row over, as row_moves.py does it"""
+        self.relink();path=linked.plan_path('ONE.DLL');before=path.read_bytes();new=self.root/'src/new.c'
+        old=copy.deepcopy(self.plans['ONE.DLL']);row=self.state['functions'][0]
+        if move:row['source']='src/new.c'
+        gate=linked_repin.prepare(self.state,self.plan,self.root/'work/receipt',self.root,origins={row['id']:self.source} if move else {})
+        after=dict(old,objects=objects or [old['objects'][0],dict(source='src/new.c',flags=['/O2']),old['objects'][1]])
+        raw=json.dumps(after).encode();gate.revise('ONE.DLL',path,before,raw,{new},{self.root/r for r in removed})
+        candidate=b'int unit; /* the function left */\n'
+        for p,data in ((new,joined[0]),(self.root/self.source,candidate)):
+            p.write_bytes(data)
+        gate.repository[new]=gate.inputs[new]=linked.digest(joined[0])
+        path.write_bytes(raw);self.plans['ONE.DLL']=after
+        return gate,lambda:gate.finish(self.state,{self.root/self.source:candidate,new:joined[0]},self.root)
+
+    def test_a_revised_plan_moves_a_linked_row_into_a_created_object(self):
+        before=copy.deepcopy(self.state);gate,finish=self.revised();self.delta=(len(self.object_bytes)-1,self.object_bytes[-1]^1)
+        receipt=finish()[0]
+        self.assertEqual(receipt['link_plan_revision']['joined'],['src/new.c'])
+        self.assertEqual(receipt['link_plan_revision']['before_sha256'],before['functions'][0]['proof']['link_plan_sha256'])
+        for a,b in zip(before['functions'],self.state['functions']):
+            self.assertEqual(b['proof']['link_plan_sha256'],linked.digest(linked.plan_path('ONE.DLL').read_bytes()))
+            self.assertEqual(b['proof']['source_sha256'],linked.digest((self.root/b['source']).read_bytes()))
+            self.assertEqual(b['proof']['function_bytes_sha256'],a['proof']['function_bytes_sha256'])
+
+    def test_a_revised_plan_still_needs_every_linked_function_and_every_other_object(self):
+        for name in ('bad_equal','bad_hash','other object'):
+            with self.subTest(failure=name):
+                self.setUp();gate,finish=self.revised()
+                if name=='other object':self.delta_source=self.other;self.delta=(len(self.object_bytes)-1,self.object_bytes[-1]^1)
+                else:setattr(self,name,True)
+                with self.assertRaisesRegex(ValueError,'fresh linked equality|function proof|complete object bytes'):finish()
+
+    def test_a_revised_plan_refuses_other_objects_and_other_bytes(self):
+        extra=dict(source='src/stray.c',flags=['/O2']);(self.root/'src/stray.c').write_bytes(b'int stray;\n')
+        unit,other=self.plans['ONE.DLL']['objects'];new=dict(source='src/new.c',flags=['/O2'])
+        for objects,message in (([unit,new,other,extra],'join the link plan'),([unit,new],'leave the link plan')):
+            with self.subTest(message=message):
+                self.setUp();(self.root/'src/stray.c').write_bytes(b'int stray;\n');gate,finish=self.revised(objects=objects)
+                with self.assertRaisesRegex(ValueError,message):finish()
+        self.setUp();gate,finish=self.revised();(self.root/'src/new.c').write_bytes(b'int something_else;\n')
+        with self.assertRaisesRegex(ValueError,'frozen input|only declared sources'):finish()
+        self.setUp();gate,finish=self.revised();path=linked.plan_path('ONE.DLL');path.write_bytes(path.read_bytes()+b' ')
+        with self.assertRaisesRegex(ValueError,'frozen input|link plan'):finish()
+
+    def test_a_revised_plan_needs_a_relinked_module_and_its_own_base(self):
+        gate=self.prepare();path=linked.plan_path('ONE.DLL')
+        with self.assertRaisesRegex(ValueError,'linked_relinked'):gate.revise('ONE.DLL',path,path.read_bytes(),b'{}',set(),set())
+        self.relink();gate=self.prepare()
+        with self.assertRaisesRegex(ValueError,'link plan base'):gate.revise('ONE.DLL',path,b'{}',b'{}',set(),set())
+        with self.assertRaisesRegex(ValueError,'linked_relinked'):gate.revise('TWO.DLL',path,b'{}',b'{}',set(),set())
+
+    def test_a_moved_linked_row_without_its_origin_refuses(self):
+        self.relink();(self.root/'src/new.c').write_bytes(b'int joined;\n');self.state['functions'][0]['source']='src/new.c'
+        with self.assertRaisesRegex((ValueError,KeyError),'.'):self.prepare()
+
     def test_a_source_cannot_be_declared_both_unchanged_and_relinked(self):
         self.plan['linked_relinked']=copy.deepcopy(self.plan['linked_object_unchanged'])
         with self.assertRaisesRegex(ValueError,'either'):self.prepare()

@@ -113,7 +113,7 @@ def context_additions(item, revised=None):
     TU-context header such as <windows.h>) or existing canonical headers under src/
     may be added; each must match its declared hash now. A header the same plan revises
     (revised: resolved path -> candidate sha256) must be declared at exactly its candidate
-    hash, never at the bytes the plan replaces. Nothing is removed or replaced here: the full after verification still recomputes the closure and every
+    hash, never at the bytes the plan replaces; the same holds for a header the plan creates. Nothing is removed or replaced here: the full after verification still recomputes the closure and every
     accepted contribution, relocation and reference.
     """
     from match import DEFAULT_TOOLCHAIN
@@ -125,7 +125,7 @@ def context_additions(item, revised=None):
     for name, expected in declared.items():
         path = Path(name)
         inside = path.is_relative_to(toolchain) or (path.is_relative_to(canonical) and path.suffix == '.h')
-        if not path.is_absolute() or path.resolve() != path or not inside or not path.is_file():
+        if not path.is_absolute() or path.resolve() != path or not inside or not (path.is_file() or path in (revised or {})):
             raise ValueError('Context additions must be existing toolchain files or canonical src/ headers: ' + name)
         if ((revised or {}).get(path) or sha(path.read_bytes())) != expected:
             raise ValueError('Context addition hash mismatch: ' + name)
@@ -135,7 +135,7 @@ def context_additions(item, revised=None):
 def context_removals(item):
     """Reviewed, explicitly declared includes one changed source no longer reaches: {absolute path: pinned sha256}.
 
-    The mirror of context_additions, with the same admissible files. A removal must take exactly a pin the
+    The mirror of context_additions, with the same admissible files and the included parts of a unit (.inc). A removal must take exactly a pin the
     accepted row holds (without_context); the after gate then recomputes the real closure, so a header that is
     still included, or one that vanished undeclared, fails, and every accepted contribution, relocation and
     reference is verified again in the new context.
@@ -147,7 +147,7 @@ def context_removals(item):
     toolchain, canonical = DEFAULT_TOOLCHAIN.resolve(), (ROOT / 'src').resolve()
     for name, expected in declared.items():
         path = Path(name)
-        inside = path.is_relative_to(toolchain) or (path.is_relative_to(canonical) and path.suffix == '.h')
+        inside = path.is_relative_to(toolchain) or (path.is_relative_to(canonical) and path.suffix in ('.h', '.inc'))
         if not path.is_absolute() or path.resolve() != path or not inside or not path.is_file():
             raise ValueError('Context removals must be existing toolchain files or canonical src/ headers: ' + name)
         if not isinstance(expected, str) or not re.fullmatch('[0-9a-f]{64}', expected):
@@ -165,23 +165,34 @@ def without_context(context, removed, row_id):
     return {name: value for name, value in context.items() if name not in removed}
 
 
-def declared_additions(item):
+def declared_additions(item, flags=None):
     """Reviewed new function definitions of one changed source.
 
     Whole-unit alias receipts count the caller object's functions; a reviewed
     addition may raise that count by exactly the declared symbols, which must be
     defined functions of the fresh after object. Everything else stays identical.
+    A unit that modules compile with their own define may gain a different list per profile: a mapping from
+    the joined flags of a profile to its list. flags selects it; every profile of an accepted row is declared.
     """
-    return _function_list(item, 'added_functions')
+    return _function_list(item, 'added_functions', flags)
 
 
-def declared_removals(item):
+def declared_removals(item, flags=None):
     """Function definitions one changed source loses (moved to their own unit); the count falls by exactly these."""
-    return _function_list(item, 'removed_functions')
+    return _function_list(item, 'removed_functions', flags)
 
 
-def _function_list(item, key):
+def _function_list(item, key, flags=None):
     added = item.get(key, [])
+    if isinstance(added, dict):
+        lists = {profile: _function_list({key: names}, key) for profile, names in added.items()}
+        if not lists or any(not isinstance(p, str) or ' '.join(p.split()) != p or not p for p in lists):
+            raise ValueError(key + ' must name each profile by its joined flags')
+        if flags is None:
+            raise ValueError(key + ' differs between profiles; one list for the unit is needed here')
+        if ' '.join(flags) not in lists:
+            raise ValueError(key + ' does not declare the profile ' + ' '.join(flags))
+        return lists[' '.join(flags)]
     if (not isinstance(added, list) or len(set(added)) != len(added) or
             any(not isinstance(s, str) or not s.startswith('_') for s in added)):
         raise ValueError(key + ' must list distinct COFF function symbols')
@@ -196,7 +207,7 @@ def check_refresh_additions(plan, inventory_refresh):
     inventory. Both describe one source change, so they must agree exactly.
     """
     from unit_refresh import declared_added_functions
-    for name, declaration in inventory_refresh.items():
+    for name, declaration in inventory_refresh.items():       # refuses a unit with one list per profile
         if sorted(declared_added_functions(declaration)) != sorted(declared_additions(plan['sources'][name])):
             raise ValueError('Inventory refresh and plan disagree about added functions: ' + name)
 
@@ -668,8 +679,11 @@ def apply(plan_path, before_path, original_root, directory):
         moves.compile_before(old_state)
         moves.place(state)
         changed = set(plan['sources']) | set(created) | set(removed)
-        added_functions = {name: declared_additions(item) for name, item in plan['sources'].items()}
-        removed_functions = {name: declared_removals(item) for name, item in plan['sources'].items()}
+        for name, item in plan['sources'].items():      # every declared list is well formed before anything is compiled
+            for key in ('added_functions', 'removed_functions'):
+                if isinstance(item.get(key), dict):
+                    for profile in item[key]: _function_list(item, key, profile.split())
+                else: _function_list(item, key)
         check_refresh_additions(plan, inventory_refresh)
         source_before, candidates, additions, removals = {}, {}, {}, {}
         for name, item in plan['sources'].items():
@@ -690,7 +704,7 @@ def apply(plan_path, before_path, original_root, directory):
             additions[name] = context_additions(item, revised)
             removals[name] = context_removals(item)
         from linked_repin import prepare as prepare_linked_repin
-        linked_gate = prepare_linked_repin(state, plan, directory, original_root)
+        linked_gate = prepare_linked_repin(state, plan, directory, original_root, **(dict(origins=moves.origins) if moves.origins else {}))
         moves.open_gate(linked_gate, state)
         docs = documents()
         audit = impact(state, docs, changed)
@@ -800,6 +814,7 @@ def apply(plan_path, before_path, original_root, directory):
         check_owner_pins(old_rows, renames, lambda path: renames.binding_document(path) or docs.get(path, {}))
         moves.rename(state, renames)
         moves.check_owners(state, lambda path: renames.binding_document(path) or docs[path])
+        moves.redirect_plans(state, lambda path: renames.binding_document(path) or docs[path])
         # LINKED_MATCH inputs are protected by the explicit complete-object gate.
         pending = {}
         selected = []
@@ -873,7 +888,7 @@ def apply(plan_path, before_path, original_root, directory):
                 peers = [r for r in accepted_rows(state['functions']) if r['id'] not in moves.rows]
                 inventory_receipts = refresh(peers, old_results,
                                             inventory_refresh, original_root,
-                                            renamed={i: before_symbols[i] for i in renames.definitions},
+                                            renamed={i: before_symbols[i] for i in renames.definitions if i in before_symbols},
                                             changes={k: v for k, v in renames.rows.items() if v})
             rows = accepted_rows(state['functions'])
             # RELOCATED requests retain their pending status until the gate passes.
@@ -894,9 +909,10 @@ def apply(plan_path, before_path, original_root, directory):
                 # re-issue has no symbol changes but still moves to its descendant manifest.
                 provenance = (binding_rename.reissued_provenance(new_proofs[old['id']])
                               if old['id'] in renames.rows else None)
+                delta = plan['sources'].get(old.get('source'), {})
                 expected = (row_moves.expected_moved(a, b['object']) if old['id'] in moves.rows else
-                            expected_after(a, added_functions.get(old.get('source'), []), b['object'],
-                                           removed_functions.get(old.get('source'), [])))
+                            expected_after(a, declared_additions(delta, old.get('flags') or ['/O2']), b['object'],
+                                           declared_removals(delta, old.get('flags') or ['/O2'])))
                 require_equal(binding_rename.expected_findings(expected, changes,
                                   rebound.get(old['id']), provenance),
                               binding_rename.observed_findings(invariant(b), changes, provenance),

@@ -23,8 +23,11 @@ hash-pinned review in evidence/, everything that may differ, and nothing else:
                move, plus the source and optionally the flags when moving to another unit. A move to
                another unit may keep the name (new == old). Both
                complete objects must pass the parent's storage profile and have equal COFF identities.
-               The descendant pins the verified new owner's compile inputs. Aliased and member owners
-               cannot use this form. An optional section_member declaration (offset, section_size
+               The descendant pins the verified new owner's compile inputs. Member owners cannot use
+               this form. A record that names the cell through a source_alias needs "drop_alias": true:
+               caller and owner then share the one new name and the alias proof ends, because the fresh
+               caller refers to the owner directly. Address, extent, uses and native anchor stay, and the
+               owner object behind both names must keep its identity. An optional section_member declaration (offset, section_size
                and ordered offsets) transitions COMMON to zero-section-member-v1. The old exact
                COMMON and the new strong .bss object's exact CodeView type independently prove
                the same size. The inverse fixes the RVA, extent, uses and native evidence, and
@@ -35,6 +38,8 @@ hash-pinned review in evidence/, everything that may differ, and nothing else:
                its place in the new layout, or to its new place in a provider that lost other cells. Both layouts
                are then proved complete, each by its own profile. The new owner unit may be one the plan creates.
                No transition back to COMMON is permitted.
+               A rooted callback proof (indirect_calls, rooted-callback-v1) that starts at the cell names
+               it as its root; the root follows the rename, and so does the finding the gate reports.
       storage_splits
                {old: [{"symbol": new, "offset": n, "size": n, "owner_source": source,
                "owner_flags": optional flags, "identity": native anchor}, ...]}: one COMMON owner turns out
@@ -236,6 +241,15 @@ def _rename_table_labels(tables, labels):
     return renamed
 
 
+def _rooted(call):
+    return isinstance(call, dict) and call.get('kind') == 'rooted-callback-v1'
+
+
+def _rename_roots(calls, names):
+    """The roots of rooted callback proofs follow a renamed cell; nothing else of a record changes."""
+    return [dict(call, root=names.get(call['root'], call['root'])) if _rooted(call) else call for call in calls]
+
+
 def _accepted_binding(row, documents, path, sha):
     if row is None or row['status'] != RELOCATED or row.get('prior_raw_proof'):
         raise ValueError('Binding renames apply to accepted RELOCATED rows only')
@@ -363,6 +377,9 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
             if new in symbols and new != old:
                 raise ValueError('A reviewed storage name collides with another bound symbol in ' + row_id)
             other_fields = {key: value for key, value in binding.items() if key != 'symbols'}
+            if 'indirect_calls' in binding:     # a callback root follows its cell, below
+                other_fields['indirect_calls'] = [{k: v for k, v in call.items() if k != 'root'} if _rooted(call) else call
+                                                  for call in binding['indirect_calls']]
             if _mentions(other_fields, old) or any(_mentions(value, old) for name, value in symbols.items() if name != old):
                 raise ValueError('A renamed storage owner is also referenced by name elsewhere in its binding: ' + old)
             renamed[new] = record
@@ -420,10 +437,15 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
             raise ValueError('A reviewed name collides with another bound symbol in ' + row_id)
         derived['symbols'].update(renamed)
         label_map = {old: changes[old][0] for old in labels}
+        roots = {old: changes[old][0] for old in item.get('storage_renames', {})}
+        if roots and 'indirect_calls' in derived:
+            derived['indirect_calls'] = _rename_roots(derived['indirect_calls'], roots)
         if 'tables' in derived:
             derived['tables'] = _rename_table_labels(derived['tables'], label_map)
         # Independently undo exactly the reviewed changes: the parent binding must reappear.
         restored = copy.deepcopy(derived)
+        if roots and 'indirect_calls' in restored:
+            restored['indirect_calls'] = _rename_roots(restored['indirect_calls'], {n: o for o, n in roots.items()})
         if 'tables' in restored:
             restored['tables'] = _rename_table_labels(restored['tables'], {n: o for o, n in label_map.items()})
         for old, change in changes.items():
@@ -437,6 +459,10 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
         for old, (new, delta) in plain.items():
             record = taken[old]
             if old in item.get('storage_renames', {}):
+                if 'drop_alias' in item['storage_renames'][old]:
+                    if set(record) & set(ALIAS_FIELDS):
+                        raise ValueError('A dropped alias left its proof behind: ' + old)
+                    record.update({k: copy.deepcopy(symbols[old][k]) for k in ALIAS_FIELDS if k in symbols[old]})
                 original_owner = symbols[old]['owner']
                 reviewed_owner = item['storage_renames'][old]
                 expected = dict(source=reviewed_owner['owner_source'], symbol=new,
@@ -501,8 +527,23 @@ def _canonical_owner_source(name, created=()):
     return path
 
 
+ALIAS_FIELDS = ('source_alias', 'alias_profile')
+
+
 def _renamed_storage(original, old, spec, changed_sources, created=()):
     from zero_section_member import PROFILE as ZERO_MEMBER, owner_profile as member_profile
+    if isinstance(spec, dict) and 'drop_alias' in spec:
+        from storage_alias import alias_names
+        if (spec['drop_alias'] is not True or 'section_member' in spec or not isinstance(original, dict) or
+                original.get('kind') != 'bss' or 'source_alias' not in original):
+            raise ValueError('Only a reviewed bss source alias can be dropped: ' + old)
+        if 'alias_profile' not in original:
+            alias_names(original, old)
+        elif (original.get('owner') or {}).get('symbol') == old:
+            raise ValueError('A dropped alias names another symbol than its owner: ' + old)
+        plain = {k: v for k, v in original.items() if k not in ALIAS_FIELDS}
+        return _renamed_storage(plain, plain['owner']['symbol'], {k: v for k, v in spec.items() if k != 'drop_alias'},
+                                changed_sources, created)
     if (not isinstance(original, dict) or original.get('kind') != 'bss' or
             original.get('owner_storage') not in (None, 'zero-section-v1', ZERO_MEMBER) or
             set(original) & {'source_alias', 'alias_profile', 'member'} or
@@ -652,7 +693,8 @@ def _storage_inventory(plan, rows, bindings, documents):
             if names.setdefault(old, new) != new:
                 raise ValueError('Accepted storage name identifies multiple addresses, names or owner units: ' + old)
             names = destinations.setdefault(target, {})
-            if names.setdefault(spec['symbol'], (old, rva)) != (old, rva):
+            # Two providers of one native cell may become its one name; two cells may not.
+            if names.setdefault(spec['symbol'], rva) != rva:
                 raise ValueError('Reviewed storage renames collide at ' + spec['symbol'])
             if 'section_member' in spec or parent['symbols'][old].get('owner_storage') == ZERO_MEMBER:
                 member_claims.setdefault(target, [])
@@ -665,7 +707,7 @@ def _storage_inventory(plan, rows, bindings, documents):
         names = destinations[target]
 
         def check(name, rva):
-            if name in names and rva != names[name][1]:
+            if name in names and rva != names[name]:
                 raise ValueError('New storage name already bound at another address: %s in %s' % (name, row_id))
 
         check(row['symbol'], int(row['rva'], 16))
@@ -680,7 +722,8 @@ def _storage_inventory(plan, rows, bindings, documents):
             owner = (record.get('owner') or {}).get('symbol')
             old_names = {name, owner} & inventory[target].keys()
             reviewed = bindings.get(row_id, {}).get('storage_renames', {})
-            if old_names and (old_names != {name} or name not in reviewed):
+            both = {name, owner} if 'drop_alias' in reviewed.get(name, {}) else {name}
+            if old_names and (not old_names <= both or name not in reviewed):
                 raise ValueError('An accepted row also uses the renamed storage and is not reviewed: ' + row_id)
             check(name, record.get('rva'))
             check(owner, record.get('rva'))
@@ -858,6 +901,12 @@ def _check_caller_rows(source, path, declared, callers):
 
 
 def _is_owner_record(record):
+    """An owner whose storage the strict gate proves from the recompiled source alone.
+
+    A complete initialized owner that holds pointers also names its children, so it is not revisable.
+    """
+    if record.get('data_profile') == 'complete-initialized-owner-v1':
+        return record.get('kind') == 'data' and 'pointer_payload' not in record
     return record.get('kind') == 'bss' or record.get('data_profile') == 'file-data-owner-v1'
 
 
@@ -1128,6 +1177,9 @@ def expected_findings(result, changes, compiled_sha256=None, provenance=None):
     for receipt in result.get('byte_table_checks', []):
         if isinstance(receipt, dict) and _is_label(receipt.get('symbol')) and receipt['symbol'] in changes:
             receipt['symbol'] = changes[receipt['symbol']][0]
+    if 'indirect_call_checks' in result:    # the root of a rooted callback is one of the row's references
+        result['indirect_call_checks'] = _rename_roots(result['indirect_call_checks'], {
+            old: change[0] for old, change in changes.items() if not isinstance(change, Split)})
     checks = result.get('source_alias_checks')
     if isinstance(checks, dict):
         for old in changes:

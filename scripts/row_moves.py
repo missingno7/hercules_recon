@@ -10,11 +10,23 @@ function, or none. The review holds, and the transaction may change, exactly:
                    move with their proof: source hash and include context are those of the new unit, everything else
                    is verified again. CODEGEN_SIMILAR and RECONSTRUCTED rows move when their function compiles to the
                    same masked bytes and relocations in both units; stages of similar.py restage them afterwards.
-                   Refused: LINKED_MATCH rows and retained RAW proofs (the natural link proves those), and rows
-                   whose proof covers their complete old unit (unit_inventory_sha256).
+                   A RECONSTRUCTED function may also differ from its old compilation when its new unit reproduces
+                   the original's complete masked bytes; the row keeps its status until such a stage.
+                   "to_flags" (optional) names the new unit's profile when it is the row's profile with exactly one
+                   plain macro appended (reviewed-append-define-v1), as /DHERCULES_ENGINE3 of a shared unit.
+                   A LINKED_MATCH row moves only together with its module's link plan (link_plans). It may also stay
+                   in its unit and take a new name there (from_source == to_source): the same fresh link proves it.
+                   Refused: retained RAW proofs, and rows whose proof covers their complete old unit
+                   (unit_inventory_sha256) unless that unit disappears and the row is its only one: the row then
+                   keeps an ordinary strict RAW proof, compiled and compared afresh in the new unit.
   created_sources  {path: sha256}: new canonical units and headers (plan["created_sources"] names the candidates).
   removed_sources  {path: sha256}: canonical files that nothing names any more: no row, no accepted storage owner,
                    no include, no linked module. Their pins in old evidence read the preserved snapshot.
+  link_plans       {config/<module>/link_plan.json: sha256}: the companion that replaces the module's reviewed link
+                   plan. Only its objects differ: they may gain created sources and lose removed ones; a source in
+                   both keeps its flags. Every linked row of the module is proved again: the fresh natural link with
+                   the new plan reproduces its complete recorded bytes at its original address (linked_repin.Gate).
+                   Accepted rows that pin the old plan as evidence read its snapshot, as in link_plan_revision.py.
 
 plan["companions"] {path: {"before_sha256", "candidate", "candidate_sha256"}} are files under config/, port/ or tests/ that
 select providers by source name (config/<module>/sources.json, link_plan.json). They are published and restored
@@ -49,6 +61,8 @@ SYMBOL = re.compile(r'[_?@$A-Za-z][\w@?$]*')
 SELECTIONS = {'HERCULES.EXE': 'pc'}      # config/<directory>/sources.json; other modules use their lower-case stem
 PARTIAL = {'HERCULES.EXE'}               # selections that do not list every unit of the module yet
 KEYS = ('from_source', 'to_source', 'from_symbol', 'to_symbol')
+LINKED = 'LINKED_MATCH'
+UNIT_PROOF = ('unit_inventory_sha256', 'unit_inventory_portable_sha256', 'context_sha256')
 
 
 def sha(data):
@@ -88,6 +102,29 @@ def candidate_bytes(item):
     if sha(data) != item['candidate_sha256']:
         raise ValueError('Preservation failed: candidate identity ' + item['candidate'])
     return data
+
+
+def appended_define(before, after):
+    """Whether after is the profile before with exactly one new plain macro, the only change repin.py reviews."""
+    return (isinstance(after, list) and len(after) == len(before) + 1 and after[:-1] == before and
+            isinstance(after[-1], str) and re.fullmatch(r'/D[A-Za-z_][A-Za-z0-9_]*', after[-1]) is not None and
+            after[-1] not in before)
+
+
+def check_plan_revision(before, after, created, removed):
+    """A move replaces nothing of a link plan but its list of objects, and that only by whole reviewed sources."""
+    if {k: v for k, v in before.items() if k != 'objects'} != {k: v for k, v in after.items() if k != 'objects'}:
+        raise ValueError('A move changes only the objects of a link plan')
+    old, new = ({o['source']: o for o in plan['objects']} for plan in (before, after))
+    if len(new) != len(after['objects']):
+        raise ValueError('The new link plan names a source twice')
+    if set(new) - set(old) - set(created) or set(old) - set(new) - set(removed):
+        raise ValueError('A link plan gains only created and loses only removed sources: %s' % sorted(
+            set(new) - set(old) - set(created) | set(old) - set(new) - set(removed)))
+    for source in set(old) & set(new):
+        if any(old[source].get(k) != new[source].get(k) for k in set(old[source]) | set(new[source])
+               if k not in ('first_rva', 'evidence')):
+            raise ValueError('A linked object keeps its profile and role: ' + source)
 
 
 def _hashes(value, label):
@@ -151,8 +188,11 @@ class Moves:
         self.created, self.removed, self.companions = {}, {}, {}   # path -> bytes; companions: path -> (before, after)
         self.guard = {}
         self.diagnostic = {}    # id -> what a masked or reconstructed function compiled to in its old unit
+        self.closed = []        # reconstructed rows whose new unit gives the original's masked bytes
         self.names = {}         # target -> {old symbol: new symbol} of the moved rows
         self.contexts = {}
+        self.plans = {}         # link plan path -> (before, after)
+        self.origins = {}       # linked row id -> its old source
 
     def __bool__(self):
         return self.review is not None
@@ -171,34 +211,76 @@ class Moves:
                 raise ValueError('Unknown moved row: ' + row_id)
             if row['source'] != move['from_source'] or row['symbol'] != move['from_symbol']:
                 raise ValueError('A move names the row as the ledger records it: ' + row_id)
-            if row['status'] not in STRICT + DIAGNOSTIC or row.get('prior_raw_proof'):
+            linked = row['status'] == LINKED and self.link_plan(module_of(row)) in self.plans
+            if row['status'] not in STRICT + DIAGNOSTIC and not linked or row.get('prior_raw_proof'):
                 raise ValueError('Linked or retained RAW rows do not move here: ' + row_id)
-            if 'unit_inventory_sha256' in row.get('proof', {}):
+            if move['from_source'] == move['to_source'] and not linked:
+                raise ValueError('Only a linked row is renamed in its unit here; use the binding review: ' + row_id)
+            if 'unit_inventory_sha256' in row.get('proof', {}) and not (
+                    row['status'] == 'FUNCTION_MATCH' and row['source'] in gone and
+                    [r['id'] for r in state['functions'] if r['source'] == row['source']] == [row_id]):
                 raise ValueError('The proof covers the complete old unit; it cannot move: ' + row_id)
             if move['to_source'] in gone:
                 raise ValueError('A row moves into a removed source: ' + row_id)
+            if 'to_flags' in move and (linked or not appended_define(row['flags'], move['to_flags'])):
+                raise ValueError('A move may only append one plain macro define: ' + row_id)
             peers = [r for r in state['functions'] if r['source'] == move['to_source'] and r['target'] == row['target']
                      and r['id'] not in self.rows]
-            if any(r['flags'] != row['flags'] for r in peers):
+            if any(r['flags'] != move.get('to_flags', row['flags']) for r in peers):
                 raise ValueError('The new unit is compiled with another profile in this module: ' + row_id)
             if move['to_symbol'] != move['from_symbol']:
                 names = self.names.setdefault(row['target'], {})
                 if names.setdefault(move['from_symbol'], move['to_symbol']) != move['to_symbol']:
                     raise ValueError('One old name moves to two new names: ' + move['from_symbol'])
+        profiles = {}
+        for row_id, move in self.rows.items():
+            key, flags = (move['to_source'], ids[row_id]['target']), move.get('to_flags', ids[row_id]['flags'])
+            if profiles.setdefault(key, flags) != flags:
+                raise ValueError('One unit has one profile in a module: ' + row_id)
         for row_id, move in self.rows.items():
             row = ids[row_id]
+            if row['status'] == LINKED:
+                self.origins[row_id] = row['source']
             history = dict(review=self.review['path'], review_sha256=self.review['sha256'], source=row['source'])
             if move['to_symbol'] != move['from_symbol']:
                 history['symbol'] = row['symbol']
+            if 'unit_inventory_sha256' in row.get('proof', {}):
+                history['proof'] = copy.deepcopy(row['proof'])
+            if 'to_flags' in move:
+                row.setdefault('compiler_profile_history', []).append(dict(
+                    review=dict(self.review), before=list(row['flags']), after=list(move['to_flags'])))
+                row['flags'] = list(move['to_flags'])
             row.setdefault('source_history', []).append(history)
             row['source'] = move['to_source']
         for row in state['functions']:
             if row['source'] in gone:
                 raise ValueError('A removed source is still named by %s: %s' % (row['id'], row['source']))
 
+    @staticmethod
+    def link_plan(module):
+        return (ROOT / 'config' / SELECTIONS.get(module, Path(module).stem.lower()) / 'link_plan.json').resolve()
+
+    def redirect_plans(self, state, document):
+        """Accepted rows that pin a replaced link plan as historical evidence read its preserved bytes."""
+        if not self.plans:
+            return
+        from link_plan_revision import redirect
+        from repin import snapshot
+        revised = {path.relative_to(ROOT).as_posix(): sha(before) for path, (before, _) in self.plans.items()}
+        changes = redirect(state, revised, document)
+        for path, (before, _) in self.plans.items():
+            snapshot(path.relative_to(ROOT).as_posix(), before)
+        for row in state['functions']:
+            if row['id'] in changes:
+                proof = row['proof']
+                proof['reference_snapshots'] = {**proof.get('reference_snapshots', {}), **changes[row['id']]}
+
     def renew(self, row, hashes):
         """The proof fields of one moved strict row that name its unit."""
         proof = row['proof']
+        if 'unit_inventory_sha256' in proof:     # place() admitted it: the unit it covered is gone, history keeps the proof
+            for key in UNIT_PROOF:
+                proof.pop(key, None)
         proof['source_sha256'] = hashes[row['source']]
         if isinstance(proof.get('context_sha256'), dict):
             proof['context_sha256'] = dict(self.contexts[row['source'], tuple(row['flags'])])
@@ -273,18 +355,30 @@ class Moves:
 
     def open_gate(self, gate, state):
         """Admit exactly the reviewed created and removed files into the linked gate's frozen source inventory."""
+        if self.plans and not gate.enabled:
+            raise ValueError('A link plan revision needs linked rows that prove it')
         if not self or not gate.enabled:
             return
         import linked
         import linked_repin
         modules = sorted({module_of(r) for r in state['functions'] if r['status'] == linked.STATUS})
+        if set(self.plans) - {self.link_plan(module) for module in modules}:
+            raise ValueError('A link plan revision needs linked rows that prove it')
         for module in modules:
             link_plan, _ = linked.load_plan(module, linked.plan_path(module))
+            if self.link_plan(module) in self.plans:    # the revised plan need not name a removed source any more
+                kept = [o for o in link_plan['objects'] if (ROOT / o['source']).resolve() not in self.removed]
+                link_plan = dict(link_plan, objects=kept)
             closure, _ = linked_repin.include_inputs(link_plan)
             read = {(ROOT / o['source']).resolve() for o in link_plan['objects']} | set(closure)
-            read |= {Path(p) for r in gate.modules.get(module, {}).get('dependencies', []) for p in r['compile_inputs']}
+            before = gate.modules.get(module, {})
+            read |= {Path(p) for o, r in zip(before.get('plan', {}).get('objects', []), before.get('dependencies', []))
+                     if o in link_plan['objects'] for p in r['compile_inputs']}
             if read & set(self.removed):
                 raise ValueError('A removed source is an input of the linked module ' + module)
+            if self.link_plan(module) in self.plans:
+                gate.revise(module, self.link_plan(module), *self.plans[self.link_plan(module)],
+                            created=set(self.created), removed=set(self.removed))
         for path, data in self.created.items():
             gate.repository[path] = gate.inputs[path] = sha(data)
         for path in self.removed:
@@ -314,7 +408,9 @@ class Moves:
             row = ids[row_id]
             after = _masked(_object(row['source'], row['flags']), row['symbol'])
             if after != before:
-                raise ValueError('Preservation failed: a moved diagnostic function compiles differently: ' + row_id)
+                if row['status'] != 'RECONSTRUCTED' or not _masked_equal(row, original_root):
+                    raise ValueError('Preservation failed: a moved diagnostic function compiles differently: ' + row_id)
+                self.closed.append(row_id)
         self._old_providers(state, old_state)
         self._old_names(state)
         selections = {module: check_selection(module, state, self) for module in
@@ -326,7 +422,7 @@ class Moves:
                     created={p.relative_to(ROOT).as_posix(): sha(d) for p, d in self.created.items()},
                     removed={p.relative_to(ROOT).as_posix(): sha(d) for p, d in self.removed.items()},
                     companions={p.relative_to(ROOT).as_posix(): [None if b is None else sha(b), sha(a)]
-                                for p, (b, a) in self.companions.items()}, selections=selections)
+                                for p, (b, a) in self.companions.items()}, selections=selections, closed=sorted(self.closed))
 
     def _old_providers(self, state, old_state):
         """The old unit may keep the function only as the recorded function of another module."""
@@ -385,6 +481,16 @@ def _masked(obj, symbol):
     section = COFF(obj).function(symbol)
     return dict(size=section['size'], flags=section['flags'], sha256=sha(bytes(section['data'])),
                 relocations=[(r['offset'], r['type']) for r in section['relocations']])
+
+
+def _masked_equal(row, original_root):
+    """Whether the function in its new unit equals the original's complete extent outside relocation fields."""
+    from masked import masked_compare
+    target = (Path(original_root) if original_root else ROOT) / row['target']
+    if sha(target.read_bytes()) != row['target_sha256']:
+        raise ValueError('Original target changed: ' + row['id'])
+    return masked_compare(_object(row['source'], row['flags']), row['symbol'], target,
+                          int(row['rva'], 16), row['size'])['masked_equal']
 
 
 def expected_moved(result, after_object):
@@ -481,13 +587,15 @@ def load(plan):
         raise ValueError('Row move review hash mismatch')
     review = load_json(raw)
     if (not isinstance(review, dict) or review.get('schema') != 1 or review.get('profile') != PROFILE or
-            set(review) - {'schema', 'profile', 'reason', 'moves', 'created_sources', 'removed_sources'} or
+            set(review) - {'schema', 'profile', 'reason', 'moves', 'created_sources', 'removed_sources', 'link_plans'} or
             not isinstance(review.get('reason'), str) or not review['reason'].strip() or
             not isinstance(review.get('moves'), dict) or not review['moves']):
         raise ValueError('Invalid row move review')
     for row_id, move in review['moves'].items():
-        if (not isinstance(move, dict) or set(move) != set(KEYS) or any(not isinstance(v, str) for v in move.values()) or
-                move['from_source'] == move['to_source'] or not SYMBOL.fullmatch(move['to_symbol'])):
+        if (not isinstance(move, dict) or set(move) - {'to_flags'} != set(KEYS) or
+                any(not isinstance(move[k], str) for k in KEYS) or
+                (move['from_source'], move['from_symbol']) == (move['to_source'], move['to_symbol']) or
+                move['from_source'] == move['to_source'] and 'to_flags' in move or not SYMBOL.fullmatch(move['to_symbol'])):
             raise ValueError('Invalid row move: ' + row_id)
         if Path(move['to_source']).suffix not in UNIT_SUFFIXES:
             raise ValueError('Rows move into C or C++ units: ' + row_id)
@@ -517,6 +625,14 @@ def load(plan):
         if data is not None and sha(data) != before:
             raise ValueError('Preservation failed: companion base ' + name)
         moves.companions[target] = data, candidate_bytes(entry)
+    for name, expected in _hashes(review.get('link_plans', {}), 'link_plans').items():
+        path = canonical(name, ('config',), True)
+        if path != moves.link_plan(path.parent.name) or path not in moves.companions or sha(
+                moves.companions[path][1]) != expected:
+            raise ValueError('A link plan revision is the reviewed companion of its module: ' + name)
+        before, after = moves.companions[path]
+        check_plan_revision(load_json(before), load_json(after), declared['created_sources'], removed)
+        moves.plans[path] = before, after
     for move in moves.rows.values():
         target = (ROOT / move['to_source']).resolve()
         if target not in moves.created:

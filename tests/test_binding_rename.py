@@ -1018,6 +1018,20 @@ class OwnerRevisionDeriveTests(unittest.TestCase):
         digest = self.reseal('evidence/pipe_b.json', self.fx.doc_b, 'm.p3')
         self.assertEqual(sorted(self.derive(mutate).owner_rows), ['m.p1', 'm.p2', 'm.p3'])
 
+    def test_a_complete_initialized_owner_is_revisable_unless_it_holds_pointers(self):
+        record = self.fx.doc_b['functions']['m.p3']['symbols']['_pipe']
+        record.update(kind='data', data_profile='complete-initialized-owner-v1')
+        mutate = lambda r: r['owner_revisions']['src/pipe.c']['rows']['m.p3'].update(bindings_sha256=digest)
+        digest = self.reseal('evidence/pipe_b.json', self.fx.doc_b, 'm.p3')
+        self.assertEqual(sorted(self.derive(mutate).owner_rows), ['m.p1', 'm.p2', 'm.p3'])
+        record['pointer_payload'] = {'profile': 'literal-child-pointer-payload-v1', 'children': {}}
+        digest = self.reseal('evidence/pipe_b.json', self.fx.doc_b, 'm.p3')
+        self.refuses('only as a loader-zero or file-data owner', mutate)
+        del record['pointer_payload']
+        record['kind'] = 'bss-like'
+        digest = self.reseal('evidence/pipe_b.json', self.fx.doc_b, 'm.p3')
+        self.refuses('only as a loader-zero or file-data owner', mutate)
+
     def test_a_review_with_nothing_to_do_is_refused(self):
         self.refuses('must declare', lambda r: r.pop('owner_revisions'))
 
@@ -2329,6 +2343,90 @@ class StorageRenameTests(unittest.TestCase):
                 if labels:
                     self.assertEqual(plan.rows['m.p1']['$L1'], ('$L2', 0))
 
+    def aliased(self, rid='m.p1', size=4, **alias):
+        """rid names the cell _pipe through the source alias _view"""
+        for letter in ('a', 'b'):
+            doc = getattr(self.fx, 'doc_' + letter)
+            if rid in doc['functions']:
+                symbols = doc['functions'][rid]['symbols']
+                symbols['_view'] = dict(symbols.pop('_pipe'), source_alias=dict(dict(
+                    kind='owner-compile-renaming', header='src/view_alias.h', renames={'view': 'pipe'},
+                    pointer_types={'view': 'void'}), **alias))
+        for letter in ('a', 'b'):
+            for binding in getattr(self.fx, 'doc_' + letter)['functions'].values():
+                for name in ('_pipe', '_view'):
+                    if name in binding['symbols']:
+                        binding['symbols'][name]['size'] = size
+                        for use in binding['symbols'][name]['references']:
+                            use['addend'] = 0
+        self.before = write_common(self.root / 'objects/pipe4.obj', '_pipe', size)
+        self.after = write_common(self.root / 'objects/renamed4.obj', '_renamed', size)
+        review, documents = self.review()
+        for path, (raw, doc) in documents.items():
+            if rid in doc['functions']:
+                review['bindings'][rid] = dict(bindings_path=path, bindings_sha256=sha(raw), storage_renames={
+                    '_view': dict(symbol='_renamed', owner_source=self.after_source, drop_alias=True)})
+        return review, documents
+
+    def test_caller_alias_and_owner_can_take_one_name(self):
+        review, docs = self.aliased()
+        plan = self.derive(review, docs)
+        path, _ = plan.parents['m.p1']
+        old, new = docs[path][1]['functions']['m.p1']['symbols'], plan.manifests[path][1]['functions']['m.p1']['symbols']
+        expected = {k: v for k, v in old['_view'].items() if k != 'source_alias'}
+        expected['owner'] = dict(expected['owner'], symbol='_renamed')
+        self.assertEqual(new['_renamed'], expected)
+        self.assertNotIn('_view', new)
+        self.assertEqual(plan.rows['m.p1']['_view'], ('_renamed', 0))
+
+    def test_an_alias_ends_only_as_reviewed_and_with_its_unchanged_owner(self):
+        def spec(review):
+            return review['bindings']['m.p1']['storage_renames']['_view']
+        for label, change, message in (
+                ('undeclared', lambda r: spec(r).pop('drop_alias'), 'Invalid reviewed bss storage rename'),
+                ('not true', lambda r: spec(r).update(drop_alias='yes'), 'can be dropped'),
+                ('with a transition', lambda r: spec(r).update(section_member={}), 'can be dropped'),
+                ('another name than the owner', lambda r: spec(r).update(symbol='_other'), 'collide|identifies|object|symbol|users'),
+                ('owner users not reviewed', lambda r: r['bindings'].pop('m.p2'), 'not reviewed'),
+                ('no alias there', lambda r: r['bindings']['m.p2']['storage_renames']['_pipe'].update(drop_alias=True),
+                 'can be dropped')):
+            with self.subTest(label):
+                self.setUp()
+                review, docs = self.aliased()
+                change(review)
+                with self.assertRaisesRegex(ValueError, message):
+                    self.derive(review, docs)
+        with self.subTest('the alias proof names another owner'):
+            self.setUp()
+            review, docs = self.aliased(renames={'view': 'elsewhere'}, pointer_types={'view': 'void'})
+            with self.assertRaisesRegex(ValueError, 'disagree with the exact'):
+                self.derive(review, docs)
+        with self.subTest('another object'):
+            self.setUp()
+            review, docs = self.aliased()
+            self.after = write_common(self.root / 'objects/longer.obj', '_renamed', 8)
+            with self.assertRaises(ValueError):
+                self.derive(review, docs)
+
+    def test_a_rooted_callback_follows_its_cell(self):
+        call = dict(kind='rooted-callback-v1', offset=9, root_offset=2, root='_pipe', mask=0x1ff, stride=8, identity={}, evidence=['e'])
+        self.fx.doc_a['functions']['m.p1']['indirect_calls'] = [call]
+        review, docs = self.review()
+        plan = self.derive(review, docs)
+        path, _ = plan.parents['m.p1']
+        self.assertEqual(plan.manifests[path][1]['functions']['m.p1']['indirect_calls'], [dict(call, root='_renamed')])
+        changes = plan.rows['m.p1']
+        found = binding_rename.expected_findings(dict(indirect_call_checks=[dict(call, root_rva=1)]), changes)
+        self.assertEqual(found['indirect_call_checks'], [dict(call, root='_renamed', root_rva=1)])
+        other = dict(call, root='_other')
+        self.assertEqual(binding_rename.expected_findings(dict(indirect_call_checks=[other]), changes)['indirect_call_checks'], [other])
+        for wrong in (dict(call, kind='another-proof'), dict(call, evidence=['_pipe'])):
+            self.setUp()
+            self.fx.doc_a['functions']['m.p1']['indirect_calls'] = [wrong]
+            review, docs = self.review()
+            with self.assertRaisesRegex(ValueError, 'referenced by name elsewhere'):
+                self.derive(review, docs)
+
     def test_a_move_may_keep_the_name_but_must_change_something(self):
         def keep(review):
             for item in review['bindings'].values():
@@ -2401,6 +2499,32 @@ class StorageRenameTests(unittest.TestCase):
         review, docs = self.review()
         with self.assertRaisesRegex(ValueError, 'collides with another bound symbol'):
             self.derive(review, docs)
+
+    def test_two_providers_of_one_cell_may_take_one_name_but_two_cells_may_not(self):
+        for rva, message in ((None, None), (0x9000, 'collide at _renamed')):
+            with self.subTest(rva=rva):
+                self.setUp()
+                holder = next(doc for doc in (self.fx.doc_a, self.fx.doc_b) if 'm.p3' in doc['functions'])
+                symbols = holder['functions']['m.p3']['symbols']
+                symbols['_tube'] = dict(symbols.pop('_pipe'), owner=dict(source='src/dest.c', symbol='_tube', flags=['/O2']))
+                holder['evidence_files']['src/dest.c'] = self.hashes['src/dest.c'][0]
+                if rva:
+                    symbols['_tube']['rva'] = rva
+                review, docs = self.review()
+                path = next(p for p, (_, doc) in docs.items() if 'm.p3' in doc['functions'])
+                review['bindings']['m.p3'] = dict(bindings_path=path, bindings_sha256=sha(docs[path][0]), storage_renames={
+                    '_tube': dict(symbol='_renamed', owner_source=self.after_source)})
+                tube = write_common(self.root / 'objects/tube.obj', '_tube', 0x40)
+                def build(side, source, flags):
+                    obj = self.after if side else tube if source == 'src/dest.c' else self.before
+                    return obj, {source: self.hashes[source][side]}
+                run = lambda: binding_rename.derive(self.fx.state, review, docs, 'evidence/storage_review.json', 'a' * 64,
+                                                    set(self.hashes), self.hashes, owner_build=build)
+                if message:
+                    with self.assertRaisesRegex(ValueError, message):
+                        run()
+                else:
+                    self.assertEqual(run().rows['m.p3'], {'_tube': ('_renamed', 0)})
 
     def test_wrong_owner_source_and_absent_symbol_refuse(self):
         review, docs = self.review()

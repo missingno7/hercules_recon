@@ -280,6 +280,23 @@ class Gate:
             receipts.append(record)
         return receipts
 
+    @staticmethod
+    def repository_names(paths):
+        return {Path(p).relative_to(ROOT).as_posix() for p in paths if Path(p).is_relative_to(ROOT)}
+
+    def revise(self, module, path, before, after, created, removed):
+        """Admit one reviewed link plan (row_moves.py link_plans): finish() links and proves the module with it.
+
+        created and removed are the absolute paths of the sources the same transaction creates and removes."""
+        gate = self.modules.get(module)
+        if gate is None or not gate['relinked']:
+            raise ValueError('A link plan revision relinks its module: declare its changed sources linked_relinked')
+        path = path.resolve()
+        equal(linked.digest(before), gate['plan_sha256'], 'link plan base')
+        gate['revision'] = dict(after=after, created=created, removed=removed)
+        self.inputs[path] = linked.digest(after)
+        self.guard.pop(path, None)      # published and compared as a companion of the transaction
+
     def assert_after(self, candidates):
         if not self.enabled:
             return
@@ -294,14 +311,17 @@ class Gate:
         self.assert_after(candidates)
         for module, before in self.modules.items():
             linked.verify_toolchain.cache_clear()
-            dependencies_after = self.dependencies(before['plan'], candidates)
+            revision = before.get('revision')
+            plan = linked.load_json(revision['after']) if revision else before['plan']
+            dependencies_after = self.dependencies(plan, candidates)
             self.assert_after(candidates)
             report = linked.build(module, out=before['out'] / 'after',
                                   original_root=original_root, quiet=True)
-            equal(report['link_plan_sha256'], before['plan_sha256'], 'link plan')
+            equal(report['link_plan_sha256'], linked.digest(revision['after']) if revision else before['plan_sha256'],
+                  'link plan')
             equal(report['toolchain'], before['toolchain'], 'toolchain')
             equal({l['name']: l['sha256'] for l in report['libraries']}, before['libraries'], 'libraries')
-            sources = linked.source_hashes(linked.snapshot(before['plan'], ROOT), ROOT)
+            sources = linked.source_hashes(linked.snapshot(plan, ROOT), ROOT)
             equal(report['sources'], sources, 'fresh source inventory')
             expected = dict(before['sources'])
             for name in before['changed']:
@@ -311,17 +331,34 @@ class Gate:
             for name, reviewed in before['additions'].items():
                 if name in sources:
                     expected.setdefault(name, reviewed)
+            if revision:
+                # A created unit and the headers it reads join at their frozen bytes; a removed unit leaves with its own.
+                for name in set(sources) - set(expected):
+                    expected[name] = self.inputs[(ROOT / name).resolve()]
+                for name in set(expected) - set(sources):
+                    if (ROOT / name).resolve() in revision['removed'] or name not in {
+                            n for r in dependencies_after for n in self.repository_names(r['compile_inputs'])}:
+                        del expected[name]
             equal(sources, expected, 'only declared sources changed')
             objects = {o['source']: o for o in report['objects']}
             unique_paths([o['source'] for o in report['objects']], 'fresh linked objects')
-            equal(set(objects), set(before['objects']), 'complete link-plan object inventory')
+            inventory = set(before['objects'])
+            if revision:
+                created = {p.relative_to(ROOT).as_posix() for p in revision['created']}
+                removed = {p.relative_to(ROOT).as_posix() for p in revision['removed']}
+                equal(set(objects) - inventory - created, set(), 'objects that join the link plan')
+                equal(inventory - set(objects) - removed, set(), 'objects that leave the link plan')
+                inventory = set(objects)
+            equal(set(objects), inventory, 'complete link-plan object inventory')
             # Only an object that really reads a relinked source, before or after the change, may differ.
             relinked = {str((ROOT / n).resolve()) for n in before['relinked']}
-            may_change = {o['source'] for o, *records in zip(before['plan']['objects'], before['dependencies'],
-                                                             dependencies_after)
-                          if any(relinked & set(r['compile_inputs']) for r in records)}
+            may_change = {o['source'] for objs, records in ((before['plan']['objects'], before['dependencies']),
+                                                            (plan['objects'], dependencies_after))
+                          for o, r in zip(objs, records) if relinked & set(r['compile_inputs'])}
             checked, differs = [], []
             for name, old in before['objects'].items():
+                if name not in objects:
+                    continue        # a removed source, checked above
                 obj = before['out'] / 'after' / 'objects' / objects[name]['object']
                 data = obj.read_bytes()
                 normalized_before, normalized_after = normalized_object(old), normalized_object(data)
@@ -344,7 +381,7 @@ class Gate:
                 equal(proof, before['proofs'][rid], 'linked proof changed before gate ' + rid)
                 equal(result['equal'], True, 'fresh linked equality ' + rid)
                 equal(result['function_bytes_sha256'], proof['function_bytes_sha256'], 'function proof ' + rid)
-                if before['relinked']:
+                if before['relinked'] or revision:
                     row['proof'] = linked.proof(result, report)
                 else:
                     proof['source_sha256'] = sources[row['source']]
@@ -354,18 +391,24 @@ class Gate:
                                  objects=checked, sources_before=before['sources'], sources_after=sources,
                                  opaque_includes=before['opaque'],
                                  dependencies_before=before['dependencies'], dependencies_after=dependencies_after,
+                                 link_plan_revision=dict(before_sha256=before['plan_sha256'], after_sha256=report['link_plan_sha256'],
+                                                         joined=sorted(set(objects) - set(before['objects'])),
+                                                         left=sorted(set(before['objects']) - set(objects))) if revision else None,
                                  proofs_before=before['proofs'], report=report))
         self.assert_after(candidates)
         return receipts
 
 
-def prepare(state, plan, directory, original_root):
+def prepare(state, plan, directory, original_root, origins=None):
     """Discover ALL linked modules using any changed input, then require exact opt-in.
+
+    origins: {id: old source} of linked rows that a row move has already pointed at their new unit.
 
     Opaque include forms require explicit coverage of every changed input. Every
     opted-in module's complete plan object inventory is compiled and preserved.
     """
     gate = Gate()
+    origins = origins or {}
     changed = set(plan['sources'])
     unique_paths(plan['sources'], 'plan sources')
     for name in changed:
@@ -412,7 +455,7 @@ def prepare(state, plan, directory, original_root):
                   if Path(p).is_relative_to(ROOT / 'src')}
         touched = changed if opaque else changed & ({p.relative_to(ROOT).as_posix() for p in closure} | actual)
         # A malformed plan must never hide an accepted changed source from discovery.
-        direct = {r['source'] for r in linked.module_rows(state, module)
+        direct = {origins.get(r['id'], r['source']) for r in linked.module_rows(state, module)
                   if r['status'] == linked.STATUS} & changed
         equal(direct - set(sources), set(), 'linked row source absent from plan')
         if not touched:
@@ -437,7 +480,7 @@ def prepare(state, plan, directory, original_root):
                 continue
             proof = row['proof']
             equal(proof['scope'], linked.SCOPE, 'linked scope ' + row['id'])
-            equal(proof['source_sha256'], sources[row['source']], 'before source pin ' + row['id'])
+            equal(proof['source_sha256'], sources[origins.get(row['id'], row['source'])], 'before source pin ' + row['id'])
             equal(proof['link_plan'], path.relative_to(ROOT).as_posix(), 'proof link plan')
             equal(proof['link_plan_sha256'], linked.digest(raw), 'proof link plan pin')
             equal(proof['toolchain'], link_plan['toolchain'], 'proof toolchain')

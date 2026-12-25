@@ -248,7 +248,7 @@ class ContextAdditionTests(unittest.TestCase):
         header = (repin.ROOT / 'src' / 'shared' / 'engine_interface.h').resolve()
         declared = {str(header): repin.sha(header.read_bytes())}
         self.assertEqual(repin.context_additions(dict(context_additions=declared)), declared)
-        for path in ((repin.ROOT / 'src' / 'shared' / 'remove_actor.c').resolve(),
+        for path in ((repin.ROOT / 'src' / 'title' / 'u0c1f0.c').resolve(),
                      (repin.ROOT / 'scripts' / 'repin.py').resolve()):
             with self.subTest(path=path.name), self.assertRaises(ValueError):
                 repin.context_additions(dict(context_additions={str(path): repin.sha(path.read_bytes())}))
@@ -262,6 +262,20 @@ class ContextAdditionTests(unittest.TestCase):
         for declared, revised in ((now, plan), ('d' * 64, plan), (candidate, None), (candidate, {self.header: candidate})):
             with self.subTest(declared=declared[:4]), self.assertRaisesRegex(ValueError, 'hash mismatch'):
                 repin.context_additions(dict(context_additions={str(header): declared}), revised)
+
+    def test_header_created_by_the_same_plan_is_declared_at_its_candidate_hash_only(self):
+        header, candidate = (repin.ROOT / 'src' / 'shared').resolve() / 'not_there_yet.h', 'c' * 64
+        self.assertFalse(header.exists())
+        self.assertEqual(repin.context_additions(dict(context_additions={str(header): candidate}), {header: candidate}),
+                         {str(header): candidate})
+        source, outside = header.with_suffix('.c'), (repin.ROOT / 'not_there_yet.h').resolve()
+        for path, declared, revised, message in (
+                (header, 'd' * 64, {header: candidate}, 'hash mismatch'), (header, candidate, None, 'must be existing'),
+                (header, candidate, {self.header: candidate}, 'must be existing'),
+                (source, candidate, {source: candidate}, 'must be existing'),
+                (outside, candidate, {outside: candidate}, 'must be existing')):
+            with self.subTest(path=path.name, declared=declared[:4]), self.assertRaisesRegex(ValueError, message):
+                repin.context_additions(dict(context_additions={str(path): declared}), revised)
 
     def test_removals_name_admissible_files_and_exactly_a_pin_the_row_holds(self):
         good = repin.sha(self.header.read_bytes())
@@ -280,6 +294,19 @@ class ContextAdditionTests(unittest.TestCase):
         for removed in ({'src/a.h': 'c' * 64}, {'src/b.h': 'b' * 64}):
             with self.assertRaisesRegex(ValueError, 'not pinned by the accepted row'):
                 repin.without_context(pinned, removed, 'm.r')
+
+    def test_a_removal_may_name_the_included_part_of_a_unit_but_not_a_unit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve(); (root / 'src').mkdir()
+            part, unit = root / 'src' / 'views.inc', root / 'src' / 'unit.c'
+            part.write_bytes(b'1'); unit.write_bytes(b'2')
+            with patch.object(repin, 'ROOT', root):
+                declared = {str(part): repin.sha(b'1')}
+                self.assertEqual(repin.context_removals(dict(context_removals=declared)), declared)
+                with self.assertRaisesRegex(ValueError, 'canonical src/ headers'):
+                    repin.context_removals(dict(context_removals={str(unit): repin.sha(b'2')}))
+                with self.assertRaisesRegex(ValueError, 'canonical src/ headers'):
+                    repin.context_additions(dict(context_additions=declared))
 
     def test_outside_toolchain_wrong_hash_missing_or_malformed_refuses(self):
         good = repin.sha(self.header.read_bytes())
@@ -337,6 +364,20 @@ class DeclaredAdditionTests(unittest.TestCase):
         for bad in (['_a', '_a'], ['a'], '_a', [1]):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 repin.declared_additions({'added_functions': bad})
+
+    def test_a_shared_unit_declares_its_functions_per_profile(self):
+        one, two = ['/O2'], ['/O2', '/DHERCULES_ENGINE1']
+        item = {'added_functions': {'/O2': [], '/O2 /DHERCULES_ENGINE1': ['_a']}}
+        self.assertEqual(repin.declared_additions(item, one), [])
+        self.assertEqual(repin.declared_additions(item, two), ['_a'])
+        self.assertEqual(repin.declared_additions({'added_functions': ['_b']}, two), ['_b'])
+        with self.assertRaisesRegex(ValueError, 'does not declare the profile'):
+            repin.declared_additions(item, ['/O2', '/DHERCULES_ENGINE3'])
+        with self.assertRaisesRegex(ValueError, 'one list for the unit'):
+            repin.declared_additions(item)                      # an inventory refresh knows no profiles
+        for bad in ({}, {'': ['_a']}, {'/O2  /Gy': []}, {'/O2': ['a']}, {'/O2': ['_a', '_a']}, {'/O2': {'/O2': []}}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                repin.declared_removals({'removed_functions': bad}, one)
 
     def test_without_alias_receipts_or_additions_findings_are_unchanged(self):
         result = dict(exact=True, source_alias_checks={'_x': dict(functions=2, uses=[1]), '_y': dict(functions=0)})
