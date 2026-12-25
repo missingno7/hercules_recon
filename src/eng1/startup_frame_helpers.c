@@ -57,27 +57,21 @@ extern unsigned long __cdecl eng1_target_01fc90(
 extern int __cdecl dispatch_local_1f9e0(
     int row, int load_mode);                                  /* RVA 0x1f9e0 */
 
+static __inline long elapsed(unsigned long now)
+{
+    return now - g_engine_interface.context_004->unknown_054;
+}
+
 void __cdecl dispatch_local_1f6f0(void)
 {
-    ResourceCallbackContext *context;
-    unsigned long current;
-    long difference;
     long remaining;
-    unsigned long allocation_bytes;
 
-    context = g_engine_interface.context_004;
-    if (context->mode_09c == 1)
+    if (g_engine_interface.context_004->mode_09c == 1)
         return;
-
-    current = dispatch_engine_2cc30(1UL);
-    context = g_engine_interface.context_004;
-    difference = (long)(current - context->unknown_054);
-    remaining = 0x1c0L - difference;
+    remaining = 0x1c0 - elapsed(dispatch_engine_2cc30(1UL));
     if (remaining <= 0)
         return;
-
-    allocation_bytes = (unsigned long)remaining << 9;
-    eng1_target_02c2a0(0UL, allocation_bytes);
+    eng1_target_02c2a0(0UL, (unsigned long)remaining << 9);
     resource_rebuild_blob();
     resource_rebuild_group_rows();
     dispatch_engine_2cc30(1UL);

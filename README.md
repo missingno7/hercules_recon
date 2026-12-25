@@ -29,9 +29,9 @@ Task branches are temporary and are removed after integration.
 |---|---:|---:|---:|---:|
 | Host program (HERCULES.EXE) | 11,264 | 48,224 | 4,528 | 48 |
 | Title and menus (TITLE.DLL) | 112,944 | 0 | 3,712 | 0 |
-| Level engine 1 (ENG1.DLL) | 170,144 | 88,312 | 14,640 | 10,776 |
+| Level engine 1 (ENG1.DLL) | 170,144 | 88,408 | 14,544 | 10,776 |
 | Level engine 3 (ENG3.DLL) | 101,104 | 60,735 | 5,552 | 1,073 |
-| **All four modules** | 395,456 | 197,271 | 28,432 | 11,897 |
+| **All four modules** | 395,456 | 197,367 | 28,336 | 11,897 |
 
 - **Strict match**: the original compiler (Visual C++ 5.0) produces exactly the original bytes from our source, and every address in them is proven to point to the right place.
 - **Same instructions**: also counts functions whose code is already equal, but for which at least one address is not proven yet.
