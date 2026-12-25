@@ -28,7 +28,7 @@ extern unsigned char *g_eng3_map_40790, *g_title_draw_buffer, *g_eng3_frame_4144
 extern unsigned char *g_focus, *g_2dfa0;
 extern uint32_t g_eng3_color_43168;
 extern unsigned char g_eng3_levels_39870[12][32];
-extern int16_t g_4d800[2][4];
+extern int16_t g_220f0[2][4];
 extern int32_t g_260c0[8];
 extern void (*g_eng3_after_draw_4064c)(void);
 extern void eng3_16c40(void),eng3_071a0(void);
@@ -64,9 +64,9 @@ static int __cdecl read_eng3(SceneEngineView *v)
     v->frame=g_title_draw_buffer;v->frame_base=g_eng3_frame_4144c;v->primitive=g_2df40;
     v->focus=g_focus;v->scratch_actor=g_2dfa0;v->color=g_eng3_color_43168;
     v->wrap_enabled=g_eng3_levels_39870[v->context[0]][3];
-    v->fog_limit=g_eng3_levels_39870[v->context[0]][12];v->fog_shift=g_eng3_levels_39870[v->context[0]][13];v->clip_rects=&g_4d800[0][0];
+    v->fog_limit=g_eng3_levels_39870[v->context[0]][12];v->fog_shift=g_eng3_levels_39870[v->context[0]][13];v->clip_rects=&g_220f0[0][0];
     v->billboard_matrix=g_260c0;
-    v->band_rects[0]=g_4d800[0];v->band_rects[1]=g_4d800[1];v->band_active=g_eng3_unknown_3fb8c;
+    v->band_rects[0]=g_220f0[0];v->band_rects[1]=g_220f0[1];v->band_active=g_eng3_unknown_3fb8c;
     v->backdrop_kind=g_eng3_after_draw_4064c==eng3_16c40?1:g_eng3_after_draw_4064c==eng3_071a0?2:0;
     {unsigned i;for(i=0;i<32;i++){
         uint16_t key=g_sprite_clut_cache[i][1];v->palette_cache.keys[i]=key;
