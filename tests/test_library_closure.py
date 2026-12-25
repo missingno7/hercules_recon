@@ -74,6 +74,7 @@ class Build:
 
     def __init__(self, block=(0x1100, 0x2000)):
         self.memory, self.imports, self.block = bytearray(b'\xcc' * 0x1000 + b'\xcc' * 0x1000 + b'\x11' * 0x100 + bytes(0xf00)), {}, block
+        self.fixups = None      # a stripped image; a dict {rva: type} stands for a DLL
 
     def put(self, at, code, *fields):
         self.memory[at:at + len(code)] = code
@@ -84,7 +85,7 @@ class Build:
 
     def image(self):
         return lc.Image(bytes(self.memory), [(0x1000, 0x2000, 0x2000, True), (0x2000, 0x3000, 0x2100, False)],
-                        self.imports, BASE, self.block)
+                        self.imports, BASE, self.block, self.fixups)
 
     def certify(self, blobs, *names):
         return lc.certify(lc.Archives(blobs), self.image(), names)
@@ -255,6 +256,32 @@ class ClosureTests(unittest.TestCase):
         claims, _ = Build().put(0x1100, LEAF_A + LEAF_B).certify({'l': archive(('ab', obj))}, '_a', '_b')
         self.assertEqual([(claims[n]['rva'], claims[n]['size']) for n in ('_a', '_b')], [(0x1100, 8), (0x1108, 8)])
 
+    def test_kept_loader_fixups_must_be_the_absolute_fields(self):
+        blobs = {'l': archive(('r', member('_r', LOAD, [(3, 1, 6)], ['_v'])),
+                              ('v', coff([(b'.bss', 8, 0xc0000080, [])], [('_v', 0, 1, 0, 2)])))}
+
+        def build(fixups):
+            made = Build().put(0x1100, LOAD, (3, 0x2200, 6))
+            made.fixups = fixups
+            return made.certify(blobs, '_r')
+        self.assertEqual(build(None)[0]['_r']['rva'], 0x1100)                       # stripped image: nothing to compare
+        self.assertEqual(build({0x1103: 3, 0x10fc: 3, 0x110c: 3})[0]['_r']['rva'], 0x1100)     # neighbours do not touch it
+        for wrong in ({}, {0x1104: 3}, {0x1103: 3, 0x1109: 3}, {0x1103: 3, 0x10fd: 3}, {0x1103: 2},
+                      {0x1103: 3, 0x2200: 3}, {0x1103: 3, 0x2207: 3}):
+            with self.assertRaises(ValueError, msg=str(wrong)):
+                build(wrong)
+
+    def test_common_with_a_loader_fixup_is_refuted(self):
+        blobs = {'l': archive(('r', member('_r', LOAD, [(3, 1, 6)], symbols=[('_v', 4, 0, 0, 2)])))}
+        for fixups, good in (({0x1103: 3}, True), ({0x1103: 3, 0x2202: 3}, False)):
+            made = Build().put(0x1100, LOAD, (3, 0x2200, 6))
+            made.fixups = fixups
+            if good:
+                self.assertEqual(made.certify(blobs, '_r')[0]['_r']['rva'], 0x1100)
+            else:
+                with self.assertRaises(ValueError):
+                    made.certify(blobs, '_r')
+
     def test_malformed_members_are_errors(self):
         good = member('_a', LEAF_A)
         with self.assertRaises(ValueError):
@@ -283,6 +310,31 @@ class RecordedDocument(unittest.TestCase):
         bad = lc.Image(bytes(broken), loaded.sections, loaded.imports, loaded.base)
         with self.assertRaises(ValueError):
             lc.Resolver(archives, bad).resolve('??3@YAXPAX@Z')
+
+
+class ModuleDocuments(unittest.TestCase):
+    """The DLL documents are small enough to be derived again here; HERCULES.EXE has its own test above."""
+
+    def test_recorded_dll_claims_are_derived_again(self):
+        for name in ('eng1', 'eng3', 'title'):
+            path = ROOT / ('evidence/library_closure_%s.json' % name)
+            if not (ROOT / lc.MODULES[name.upper() + '.DLL'][0]).exists() or not lc.RTM.exists():
+                self.skipTest('needs the original modules and the pinned toolchain')
+            module, document = lc.rederived(path, ROOT)
+            self.assertEqual(module, name.upper() + '.DLL')
+            self.assertFalse(document['union']['open_comdats'])
+
+    def test_one_moved_loader_fixup_refutes_a_dll_claim(self):
+        target, _, block = lc.MODULES['ENG1.DLL']
+        if not (ROOT / target).exists() or not lc.RTM.exists():
+            self.skipTest('needs the original module and the pinned toolchain')
+        image, archives = lc.Image.load(ROOT / target, block), lc.Archives.load()
+        placed = lc.Resolver(archives, image).resolve('_sprintf')[1].placed
+        inside = next(f for key, at in placed.items() for f in image.touching(at, archives.members[key[:2]].sections[key[2] - 1].size))
+        moved = {f + (f == inside): kind for f, kind in image.fixups.items()}
+        broken = lc.Image(image.memory, image.sections, image.imports, image.base, block, moved)
+        with self.assertRaises(ValueError):
+            lc.certify(archives, broken, ['_sprintf'])
 
 
 if __name__ == '__main__':

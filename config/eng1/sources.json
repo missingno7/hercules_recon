@@ -6105,44 +6105,6 @@
         "reason": "Native 0x5c70 consumes an integer palette row (shift by nine). Select the correct production declaration while preserving the separately pinned legacy g_player_flag proof profile. See evidence/F1_eng1_dependency_families_2026_12_01.json"
       }
     ],
-    "src/eng1/actor_effects_0ef10.c": [
-      {
-        "before": "/* ENG1.DLL 0xef10..0xf380: actor z query / water reflection handlers (ENG1 counterparts of ENG3 0x15340,",
-        "after": "#include \"actor_pipeline_storage.h\"\n\n/* ENG1.DLL 0xef10..0xf380: actor z query / water reflection handlers (ENG1 counterparts of ENG3 0x15340,",
-        "count": 1,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      },
-      {
-        "before": "g_pipeline_dword_716a8",
-        "after": "(*(short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x268])",
-        "count": 2,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      },
-      {
-        "before": "g_pipeline_dword_71718",
-        "after": "(*(long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x2d8])",
-        "count": 2,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      },
-      {
-        "before": "extern short (*(short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x268]);",
-        "after": "extern short g_pipeline_dword_716a8;",
-        "count": 1,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      },
-      {
-        "before": "extern long (*(long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x2d8]);",
-        "after": "extern long g_pipeline_dword_71718;",
-        "count": 1,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      },
-      {
-        "before": "extern unsigned short g_eng1_setup_word_718e0;",
-        "after": "#define g_eng1_setup_word_718e0 (g_actor_pipeline_storage_71440.word_cells[0x4a0 / 2])",
-        "count": 1,
-        "reason": "Use the existing WORD view at RVA 0x71440+0x4a0=0x718e0 in the measured 0x8c0-byte loader-zero owner; no data owner or extent changes. See evidence/eng1_actor_pipeline_storage.json and evidence/F1_round2_initialization_boundaries_2026_12_01.json."
-      }
-    ],
     "src/eng1/actor_unit_282e0.cpp": [
       {
         "before": "g_actor_worklist_714c0",

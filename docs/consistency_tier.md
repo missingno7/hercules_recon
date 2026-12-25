@@ -135,6 +135,13 @@ For each module separately, a CONSISTENT row satisfies all of the following.
    - the callee must be instruction-equal at the referenced entry, in code;
    - otherwise an accepted *function* binding must name that entry.
 
+   A member of the pinned toolchain's libraries (`_sprintf`, `__allmul`) has no row. Its entry comes
+   from the closure documents of `scripts/library_closure.py` (one per linked block of each module),
+   which every run derives again from the archives and the original image. A document whose
+   derivation differs fails the run. Such an entry stands like an accepted *function* binding: it
+   never overrides one, a different address is a conflict, and a name that a compiled unit defines is
+   never taken from a library.
+
    An unrecorded callee, or an address recorded under another name, fails.
 6. **Grade.**
    - Accepted rows vote only when they pass every rule above themselves. The report lists tier failures

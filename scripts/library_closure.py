@@ -1,4 +1,4 @@
-"""Identities of statically linked library functions in the relocation-stripped HERCULES.EXE.
+"""Identities of statically linked library functions in HERCULES.EXE and in the engine DLLs.
 
 A *claim* says: the public archive symbol N of the pinned VC5 RTM libraries is at RVA A. It is issued only when
 
@@ -14,8 +14,10 @@ A *claim* says: the public archive symbol N of the pinned VC5 RTM libraries is a
 3. UNIQUENESS BOTH WAYS. Exactly one placement of N survives, and no other public function of the pinned archives
    survives at A (twins such as fread/fwrite or CMapPtrToPtr/CMapPtrToWord differ only in what they reference).
 
-Because no base relocations exist the image does not say which words are addresses; the archive does. Each field is
+HERCULES.EXE has no base relocations, so the image does not say which words are addresses; the archive does. Each field is
 declared by the archive's own COFF relocation table and its value is checked, so a literal cannot pass as an address.
+A DLL keeps its base relocations. There the loader fixups that touch a placed section must also be exactly the section's
+own DIR32 fields: a missing, extra or shifted fixup refutes the placement.
 
 Open edges. The linker keeps the first copy of a select-any COMDAT, so an inline MFC function that a game object also
 emitted may be the game's copy. Such an edge is allowed only for a select-any COMDAT function outside the library block, every edge to that
@@ -24,6 +26,7 @@ never used to choose between placements. The document proves entry identity and 
 """
 import argparse
 import collections
+from bisect import bisect_left
 import functools
 import hashlib
 import json
@@ -39,10 +42,18 @@ PROFILE = 'vc5-library-closure-v1'
 TARGET = 'work/discs/pc_install/HERCULES.EXE'
 TARGET_SHA = '587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
 BLOCK = (0x10a20, 0x2ddbe)      # import thunks, LIBCMT, NAFXCW, CTL3D32S: everything after the last game object
+# module: (original, SHA-256, library block). A document names its module by the original's path.
+MODULES = {
+    'HERCULES.EXE': (TARGET, TARGET_SHA, BLOCK),
+    'ENG1.DLL': ('assets/pc/HERCULES/ENG1.DLL', '01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757', (0x464e0, 0x4bedc)),
+    'ENG3.DLL': ('assets/pc/HERCULES/ENG3.DLL', 'aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7', (0x2a210, 0x31c0c)),
+    'TITLE.DLL': ('assets/pc/HERCULES/TITLE.DLL', 'b17a37fb1bd5002c54cedb6dba1509bc1ca2d8483fa9724d8e4ade04fe79188b', (0x1d7b0, 0x20cef)),
+}
 CODE_LIBS = ('lib/libcmt.lib', 'mfc/lib/nafxcw.lib', 'lib/ctl3d32s.lib')
 IMPORT_LIBS = tuple('lib/%s.lib' % n for n in ('kernel32', 'user32', 'gdi32', 'advapi32', 'comdlg32', 'winspool',
                                                'shell32', 'comctl32', 'ddraw', 'dsound', 'winmm'))
 DIR32, REL32 = 6, 20
+HIGHLOW = 3
 CODE, UNINIT, COMDAT, SELECT_ANY = 0x20, 0x80, 0x1000, 2
 sha = lambda b: hashlib.sha256(b).hexdigest()  # noqa: E731
 
@@ -143,17 +154,21 @@ class Archives:
 
 
 class Image:
-    """Loaded form of one PE file: file-backed bytes, zero tails and the import table."""
+    """Loaded form of one PE file: file-backed bytes, zero tails, the import table and, if kept, the loader fixups.
 
-    def __init__(self, memory, sections, imports, base, block=BLOCK):
+    ``fixups`` maps the RVA of every base relocation to its type; None means that the file has none (stripped)."""
+
+    def __init__(self, memory, sections, imports, base, block=BLOCK, fixups=None):
         self.memory, self.sections, self.imports, self.base, self.block = memory, sections, imports, base, block
+        self.fixups, self.fixed = fixups, sorted(fixups or ())
 
     @classmethod
     def load(cls, path, block=BLOCK):
         from pe import PE
         pe = PE(path)
+        fixups = None
         if pe.pe.OPTIONAL_HEADER.DATA_DIRECTORY[5].Size:
-            raise ValueError('This profile is for a relocation-stripped image')
+            fixups = {e.rva: e.type for b in pe.pe.DIRECTORY_ENTRY_BASERELOC for e in b.entries if e.type}
         memory = bytearray(pe.pe.OPTIONAL_HEADER.SizeOfImage)
         sections = []
         for s in pe.sections:
@@ -162,7 +177,11 @@ class Image:
             sections.append((at, at + s['virtual_size'], at + backed, bool(s['characteristics'] & 0x20000000)))
         imports = {i.address - pe.image_base: (m.dll.decode().lower(), i.name.decode() if i.name else i.ordinal)
                    for m in pe.pe.DIRECTORY_ENTRY_IMPORT for i in m.imports}
-        return cls(bytes(memory), sections, imports, pe.image_base, block)
+        return cls(bytes(memory), sections, imports, pe.image_base, block, fixups)
+
+    def touching(self, at, size):
+        """Loader fixups whose four bytes intersect [at, at + size)."""
+        return self.fixed[bisect_left(self.fixed, at - 3):bisect_left(self.fixed, at + size)]
 
     def fits(self, section, at):
         """Whether one complete archive section can be at RVA ``at``; its relocation fields are not looked at here."""
@@ -285,7 +304,9 @@ class Closure:
             key = self.queue.popleft()
             member, at = self.archives.members[key[:2]], self.placed[key]
             section = member.sections[key[2] - 1]
+            addresses = set()
             if not section.data:
+                self.check_fixups(member, section, at, addresses)
                 continue
             for offset, index, kind in section.relocs:
                 symbol = member.symbols[index]
@@ -298,6 +319,7 @@ class Closure:
                         raise Refuted('Absolute symbol value differs: ' + why)
                     continue
                 if kind == DIR32:
+                    addresses.add(at + offset)
                     dest = (word - addend - base) & 0xffffffff
                 elif kind == REL32:
                     dest = (at + offset + 4 + word - addend) & 0xffffffff
@@ -321,8 +343,20 @@ class Closure:
                         self.external(default['name'], dest, why)
                 else:
                     self.external(name, dest, why)
+            self.check_fixups(member, section, at, addresses)
+        for name, size in self.commons.items():
+            if self.image.touching(self.symbols[name], size):
+                raise Refuted('COMMON %s carries loader fixups' % name)
         self.disjoint()
         return self
+
+    def check_fixups(self, member, section, at, addresses):
+        """In an image that keeps its base relocations they must be exactly the section's own absolute fields."""
+        if self.image.fixups is None:
+            return
+        native = self.image.touching(at, section.size)
+        if set(native) != addresses or any(self.image.fixups[f] != HIGHLOW for f in native):
+            raise Refuted('Loader fixups of %s at %#x are not its absolute fields' % (member.name, at))
 
     def disjoint(self):
         spans = [(at, at + self.section(key).size, key) for key, at in self.placed.items()]
@@ -469,31 +503,57 @@ def certify(archives, image, names):
                         block=[lo, hi], block_bytes_proved=len(covered))
 
 
-def document(archives, image, names, target_sha):
+def document(archives, image, names, target_sha, target=TARGET):
     claims, union = certify(archives, image, names)
-    return dict(schema=1, profile=PROFILE, target=TARGET, target_sha256=target_sha,
+    kind = 'relocation-stripped image' if image.fixups is None else 'image, loader fixups included'
+    return dict(schema=1, profile=PROFILE, target=target, target_sha256=target_sha,
                 archives={'msvc5_rtm/' + n: s for n, s in archives.pins.items()},
-                scope='Entry RVA and extent of public library functions in the relocation-stripped image; '
+                scope='Entry RVA and extent of public library functions in the ' + kind + '; '
                       'see scripts/library_closure.py for the exact rule. No claim about callers or game storage.',
                 claims=claims, union=union)
+
+
+def derive(module, names, root=ROOT, archives=None):
+    """A fresh document of one module for exactly these names, from the pinned original and archives."""
+    target, digest, block = MODULES[module]
+    path = Path(root) / target
+    if sha(path.read_bytes()) != digest:
+        raise ValueError(module + ' differs from the pinned original')
+    return document(archives or Archives.load(), Image.load(path, block), names, digest, target)
+
+
+def module_of(document):
+    module = next((m for m, (target, _, _) in MODULES.items() if target == document.get('target')), None)
+    if module is None or document.get('profile') != PROFILE or not document.get('claims'):
+        raise ValueError('Not a library closure document')
+    return module
+
+
+def rederived(path, root=ROOT, archives=None):
+    """(module, document) of a recorded file after a complete fresh derivation gave the same document."""
+    old = json.loads(Path(path).read_bytes())
+    module = module_of(old)
+    if json.loads(json.dumps(derive(module, list(old['claims']), root, archives))) != old:
+        raise ValueError('Library closure document differs from a fresh derivation: %s' % path)
+    return module, old
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('names', nargs='*', help='public symbols; with --check the names of the document are used')
+    parser.add_argument('--module', choices=sorted(MODULES), default='HERCULES.EXE', help='with --check the document names it')
     parser.add_argument('--check', type=Path, help='recompute this document and require equality')
     parser.add_argument('--out', type=Path)
     parser.add_argument('--original-root', type=Path, default=ROOT)
     args = parser.parse_args()
-    path = args.original_root / TARGET
-    if sha(path.read_bytes()) != TARGET_SHA:
-        raise SystemExit('HERCULES.EXE differs from the pinned original')
-    old = json.loads(args.check.read_bytes()) if args.check else None
-    result = document(Archives.load(), Image.load(path), list(old['claims']) if old else args.names, TARGET_SHA)
-    if old is not None:
-        if json.loads(json.dumps(result)) != old:
-            raise SystemExit('Library closure document differs from a fresh derivation')
-        print('OK', len(old['claims']), 'claims')
+    old = None
+    try:
+        if args.check:
+            _, old = rederived(args.check, args.original_root)
+            print('OK', len(old['claims']), 'claims')
+        result = old or derive(args.module, args.names, args.original_root)
+    except ValueError as error:
+        raise SystemExit(str(error))
     text = json.dumps(result, indent=1, sort_keys=True) + '\n'
     if args.out:
         args.out.write_bytes(text.encode())

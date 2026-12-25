@@ -21,6 +21,7 @@ import hashlib
 import json
 import re
 import struct
+import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from itertools import combinations
@@ -33,11 +34,20 @@ from env import ROOT  # noqa: E402
 from coff import COFF  # noqa: E402
 from cv4_sizes import data_sizes  # noqa: E402
 from masked import DIR32, REL32, _compare_section  # noqa: E402
+import library_closure  # noqa: E402
 from match import compile_source  # noqa: E402
 from pe import PE  # noqa: E402
 
 ACCEPTED = {'FUNCTION_MATCH', 'FUNCTION_MATCH_RELOCATED', 'LINKED_MATCH'}
 DEBT = ROOT / 'evidence/consistency_debt.json'
+# Entry addresses of public functions of the pinned libraries. Every run derives each document again.
+LIBRARIES = {
+    'evidence/velocity_y_refsx_library_closure.json': 'HERCULES.EXE',
+    'evidence/library_closure_exe_audio.json': 'HERCULES.EXE',
+    'evidence/library_closure_eng1.json': 'ENG1.DLL',
+    'evidence/library_closure_eng3.json': 'ENG3.DLL',
+    'evidence/library_closure_title.json': 'TITLE.DLL',
+}
 MEM_EXECUTE = 0x20000000
 HIGHLOW = 3
 CNT_CODE, CNT_UNINITIALIZED = 0x20, 0x80
@@ -544,6 +554,7 @@ class Evidence:
         self.anchor_conflicts = {}           # key -> typed conflict, raw bindings and resolved alias owner
         self.opaque_pins = []                # (reservation key, RVA, size) without a trusted symbolic key
         self.starts = {}                     # (module, rva) -> id of a recorded row
+        self.library = {}                    # external key -> entry of a proved library function
         self.scope = {}                      # provenance of the definition inventory
 
 
@@ -765,6 +776,15 @@ def evaluate(evidence):
 
     raw_pins = {key: anchor_record(evidence, key) for key in evidence.anchors
                 if key not in evidence.anchor_conflicts}
+    # A proved library function has the standing of an accepted function binding. It never overrides one.
+    library = set()
+    for key, entry in evidence.library.items():
+        pin = raw_pins.get(key)
+        if pin and (pin['rva'], pin['kind']) != (entry, 'function'):
+            problem(key, 'accepted binding contradicts the library member', 'address')
+        elif pin is None and key not in evidence.anchor_conflicts:
+            raw_pins[key] = dict(rva=entry, size=0, kind='function', alias_of=None)
+            library.add(key)
     owners = {}
     pin_records = raw_pins | evidence.anchor_conflicts
     for key in pin_records:
@@ -846,6 +866,8 @@ def evaluate(evidence):
                 problem(key, 'several addresses', 'address')
                 continue
             canonical[key] = entry
+            if key in library and not defs and (key[0], entry) in evidence.starts:
+                problem(key, 'callee recorded under another name', 'conflict')
             if image.zone(entry, 1) != 'code':
                 problem(key, 'callee outside code')
             elif defs:
@@ -1113,6 +1135,36 @@ def accepted_anchors(ledger, scope, owner_scope=None, member_layouts=None):
     return out, conflicts, unresolved, sorted(reservations, key=str)
 
 
+def checked_library(path, module):
+    """(module, document) of a library document after a separate process derived the same document again."""
+    path = ROOT / path
+    recorded = path.read_bytes()
+    check = subprocess.run([sys.executable, '-B', library_closure.__file__, '--check', str(path),
+                            '--original-root', str(ROOT)], capture_output=True, text=True)
+    if check.returncode or path.read_bytes() != recorded:
+        raise ValueError('%s: %s' % (path, check.stderr.strip() or 'changed during the check'))
+    document = json.loads(recorded)
+    if library_closure.module_of(document) != module:
+        raise ValueError('%s does not describe %s' % (path, module))
+    return module, document
+
+
+def library_entries(documents):
+    """{(module, name): entry} of proved library functions; one name has one entry."""
+    out = {}
+    for module, document in documents:
+        for name, claim in document['claims'].items():
+            if out.setdefault((module, name), claim['rva']) != claim['rva']:
+                raise ValueError('Library documents disagree on ' + name)
+    return out
+
+
+def defined_functions(unit):
+    """External functions this object defines itself; LINK takes them before any library member."""
+    return {s['name'] for s in unit.coff.symbols.values()
+            if s['storage'] == EXTERNAL and s['section'] > 0 and s['type'] & 0x20}
+
+
 def compile_unit(source, flags):
     """Build the comparison object and a separate CodeView type sidecar."""
     obj, _ = compile_source(ROOT / source, [*flags, '/Falisting.asm'])
@@ -1291,6 +1343,7 @@ def gather(jobs=8, modules=None):
         return unit_definitions(module, source, flags, unit), (source, origin, 'checked')
 
     with ThreadPoolExecutor(jobs) as pool:
+        derived = [pool.submit(checked_library, path, module) for path, module in LIBRARIES.items() if module in images]
         compiled = dict(zip(profiles, pool.map(compile_profile, profiles)))
         results = list(pool.map(work, groups.items()))
         data = list(pool.map(work_data, owners))
@@ -1331,7 +1384,17 @@ def gather(jobs=8, modules=None):
 
     evidence.anchors, evidence.anchor_conflicts, unresolved, evidence.opaque_pins = accepted_anchors(
         ledger, lambda row, name: linkage.get(row['id'], {}).get(name), owner_scope, member_layouts)
-    evidence.scope = dict(complete_owner_members={r: row['member_bindings'] for r, row in evidence.rows.items() if row.get('member_bindings')},
+    own = collections.defaultdict(set)
+    for module, source, flags in {*((Path(r['target']).name, s, f) for (s, f), members in groups.items() for r in members),
+                                  *((module, source, flags) for module, source, flags, _ in owners)}:
+        if isinstance(compiled[source, flags], Unit):
+            own[module] |= defined_functions(compiled[source, flags])
+    proved = library_entries(d.result() for d in derived)
+    evidence.library = {key: entry for key, entry in proved.items() if key[1] not in own[key[0]]}
+
+    evidence.scope = dict(library_functions=sorted('%s %#x' % (label(k), v) for k, v in evidence.library.items()),
+                          library_functions_defined_by_a_unit=sorted(label(k) for k in proved.keys() - evidence.library.keys()),
+                          complete_owner_members={r: row['member_bindings'] for r, row in evidence.rows.items() if row.get('member_bindings')},
                           complete_owner_layouts=[dict(source=i['source'].relative_to(ROOT).as_posix(), layout=i['layout']) for i in interfaces],
                           compile_failures=sorted(failed),
                           debug_failures=[dict(source=source, flags=flags, reason=unit.debug_error)
