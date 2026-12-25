@@ -17,7 +17,7 @@ from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
 from unit_parts import part
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--source',type=Path,default=part('src/pc/host_music.c'));parser.add_argument('--data',type=Path,default=ROOT/'src/pc/host_music_storage.c')
+parser.add_argument('--source',type=Path,default=part('src/pc/host_music.c'));parser.add_argument('--data',type=Path,default=part('src/pc/host_music_storage.c'))
 parser.add_argument('--paths-source',type=Path,default=part('src/pc/host_music_paths.c'));parser.add_argument('--paths-definition',type=Path,default=ROOT/'evidence/host_music_paths_data.json')
 parser.add_argument('--sfx-source',type=Path,default=part('src/pc/host_sfx.c'))
 parser.add_argument('--pool-source',type=Path,default=part('src/pc/host_pool_repaired.c'))
@@ -58,7 +58,7 @@ def build(source,data,out):
  verify_toolchain(DEFAULT_TOOLCHAIN);out.mkdir(parents=True,exist_ok=True)
  assert sha(ORACLE)=='587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
  runtime=Path('C:/tools/hercules/renderer-oracle-python/unicorn/lib/unicorn.dll');assert sha(runtime)=='010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1'
- files=[source,part('src/pc/host_file_callbacks.c'),part('src/pc/host_file_prepare.c'),ROOT/'src/pc/interface_callbacks.c',ROOT/'src/pc/host_diagnostic.c',ROOT/'src/pc/host_zero_callback.c',part('src/pc/exe_helpers.c'),data,part('src/pc/host_resource_storage.c')]
+ files=[source,part('src/pc/host_file_callbacks.c'),part('src/pc/host_file_prepare.c'),part('src/pc/interface_callbacks.c'),ROOT/'src/pc/host_diagnostic.c',part('src/pc/host_zero_callback.c'),part('src/pc/exe_helpers.c'),data,part('src/pc/host_resource_storage.c')]
  files.extend([part('src/pc/host_pool_shrink.c'),args.pool_source.resolve(),part('src/pc/host_pool_storage.c'),part('src/pc/host_pool_shrink_format.c')])
  files.append(args.sfx_source.resolve())
  files.extend([ROOT/p for p in archive_pipeline.SOURCE_FILES])

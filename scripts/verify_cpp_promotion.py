@@ -365,14 +365,14 @@ def test_header_mutation(*, nested: bool, after_journal: bool = False):
 def test_self_contained_c_compatibility():
     temp = private_temp("c-compatible-")
     root = Path(temp.name)
-    source = root / "src/pc/packet_command_setters.c"
+    source = root / "src/pc/u0a3a0_gpu.c"
     source.parent.mkdir(parents=True)
-    canonical_source = ROOT / "src/pc/packet_command_setters.c"
+    canonical_source = ROOT / "src/pc/u0a3a0_gpu.c"
     source_bytes = canonical_source.read_bytes()
     source.write_bytes(source_bytes)
     original_state = json.loads((ROOT / "recovery.json").read_text(encoding="utf-8"))
     rows = [row for row in original_state["functions"]
-            if row["source"] == "src/pc/packet_command_setters.c" and row["status"] == "FUNCTION_MATCH"]
+            if row["id"].startswith("exe.host_packet_command_") and row["status"] == "FUNCTION_MATCH"]
     ids = [row["id"] for row in rows]
     state = {"schema_version": 1, "functions": rows}
     state_path = root / "recovery.json"

@@ -21,7 +21,7 @@ replay_status=dispatch_both(args,'host_cd_play_differential.json')
 if replay_status is not None:raise SystemExit(replay_status)
 OUT=args.output.resolve();assert OUT.is_relative_to((ROOT/'work').resolve());OUT.mkdir(parents=True,exist_ok=True)
 compiler=ReplayToolchain(args.compiler,OUT/'compiler');compile_source=compiler.compile_source
-SOURCE=ROOT/'src/pc/host_cd_play.c';ORACLE=args.native_exe.resolve()
+SOURCE=part('src/pc/host_cd_play.c');ORACLE=args.native_exe.resolve()
 ORACLE_SHA='587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();pack=lambda v:struct.pack('<I',v&0xffffffff)
 PROFILE={'play':('_host_cd_play_9e60',0x9e60,256),'timer':('_host_timing_service_409cd0',0x9cd0,144),'cleanup':('_cleanup_native_9e10',0x9e10,80),'readiness':('_cleanup_native_9c30',0x9c30,160)}
@@ -47,7 +47,7 @@ def members(data):
         yield index,payload;position=start+size+(size&1);index+=1
 def build():
     assert sha(ORACLE)==ORACLE_SHA;tool=verify_toolchain(DEFAULT_TOOLCHAIN)
-    files=[SOURCE,*[ROOT/p for p in ['src/pc/host_cd_timer.c','src/pc/mci_storage.c',part('src/pc/audio_cleanup_dependencies.c'),'src/pc/mci_readiness.cpp',part('src/shared/registry_storage.c'),part('src/pc/graphics_storage.cpp'),part('src/pc/sound_bank_storage.cpp')]]]
+    files=[SOURCE,*[ROOT/p for p in [part('src/pc/host_cd_timer.c'),part('src/pc/mci_storage.c'),part('src/pc/audio_cleanup_dependencies.c'),'src/pc/mci_readiness.cpp',part('src/shared/registry_storage.c'),part('src/pc/graphics_storage.cpp'),part('src/pc/sound_bank_storage.cpp')]]]
     libraries=[DEFAULT_TOOLCHAIN/'lib'/p for p in ['libcmt.lib','winmm.lib','kernel32.lib','user32.lib']]
     map_path=Path('D:/Prog/hercules_recon/work/library_map/library_map.json')
     watched=[*files,*libraries,ORACLE,map_path,Path(__file__),*[ROOT/p for p in ['scripts/coff.py','scripts/match.py','scripts/masked.py','scripts/pe.py','scripts/env.py','toolchains/manifest.json']],DEFAULT_TOOLCHAIN/'include/mmsystem.h']

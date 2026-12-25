@@ -35,7 +35,7 @@ def maps(path):
     return {m.group(1):int(m.group(2),16)for l in path.read_text(errors='replace').splitlines()if (m:=pat.match(l))}
 def build():
     assert sha(ORACLE)==ORACLE_SHA;verify_toolchain(DEFAULT_TOOLCHAIN)
-    files=[SOURCE,*[ROOT/p for p in [part('src/pc/host_pool_repaired.c'),part('src/pc/host_pool_lifecycle_repaired.c'),part('src/pc/host_pool_counts.c'),part('src/pc/pool_reverse_copy.c'),part('src/pc/host_pool_storage.c'),'src/pc/host_callback_protocol.c','src/pc/host_callback_storage.c','src/pc/host_zero_callback.c','src/pc/interface_callbacks.c','src/pc/host_diagnostic.c']]]
+    files=[SOURCE,*[ROOT/p for p in [part('src/pc/host_pool_repaired.c'),part('src/pc/host_pool_lifecycle_repaired.c'),part('src/pc/host_pool_counts.c'),part('src/pc/pool_reverse_copy.c'),part('src/pc/host_pool_storage.c'),part('src/pc/host_callback_protocol.c'),part('src/pc/host_callback_storage.c'),part('src/pc/host_zero_callback.c'),part('src/pc/interface_callbacks.c'),'src/pc/host_diagnostic.c']]]
     watched=[*files,*[ROOT/p for p in ['src/shared/engine_interface.h','src/shared/resource_context.h','src/pc/host_callback_protocol_externs.h','toolchains/manifest.json','scripts/coff.py','scripts/match.py','scripts/masked.py','scripts/pooled_literals.py']],ORACLE,Path(__file__).resolve()]
     before={str(p):sha(p)for p in watched}
     h=os.path.relpath(ROOT/'src/shared/engine_interface.h',OUT).replace('\\','/')

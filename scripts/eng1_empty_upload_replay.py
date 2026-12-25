@@ -9,6 +9,7 @@ from coff import COFF
 from pe import PE
 import unicorn as ux
 from unicorn.x86_const import *
+from unit_parts import part
 ROOT=Path.cwd(); MEM=0x62000000; SP=MEM+0x8000; STOP=MEM+0xf000
 pack=lambda n:struct.pack('<I',n&0xffffffff)
 
@@ -33,7 +34,7 @@ extern void port_renderer_upload_rect(void *,unsigned long *);
         '_arena':MEM+0x3000,'_arena_bytes':MEM+0x3004,'_unsupported_service_exit':MEM+0x3008,
         '_upload_rect_supported':STOP+0x100,'_stop_host':STOP+0x200,'_memcpy':STOP+0x300}
     for source,name,addr in [(fixture,'_upload_title_rect',0x70000000),
-                            (ROOT/'src/pc/host_gpu_0a3a0.c','_host_0a710',0x70010000)]:
+                            (part('src/pc/host_gpu_0a3a0.c'),'_host_0a710',0x70010000)]:
         obj,_=c.compile_source(source,['/O2']);co=COFF(obj);key=(str(source),('/O2',));objects[key]=co
         row=dict(id=name,symbol=name,source=str(source),flags=['/O2']);rows.append(row)
         funcs[name]=(addr,co.function(name));symbols[name]=addr

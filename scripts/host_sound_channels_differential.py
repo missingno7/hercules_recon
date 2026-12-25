@@ -65,7 +65,7 @@ def build():
     storage = part('src/pc/host_sound_channel_storage.cpp')
     files = [source, storage, *[ROOT/p for p in [
         part('src/pc/host_warm_delivery.cpp'), part('src/pc/host_warm_delivery_storage.cpp'),
-        'src/pc/host_callback_storage.c', part('src/pc/sound_bank_storage.cpp'),
+        part('src/pc/host_callback_storage.c'), part('src/pc/sound_bank_storage.cpp'),
         part('src/shared/registry_storage.c'), part('src/pc/audio_bank_release.cpp'),
         part('src/pc/audio_small_helpers.c'), part('src/pc/audio_gain_storage.c')]]]
     watched = [*files, ORACLE, Path(__file__), ROOT/'src/pc/host_warm_delivery.h',

@@ -120,6 +120,16 @@ class UnitPartTests(unittest.TestCase):
         self.assertIn('#define g_first g_exe_1000\n', parts.part('src/pc/old.c', self.root).read_text('utf-8'))
         self.assertNotIn('#define g_first', parts.part('src/pc/cells.c', self.root).read_text('utf-8'))
 
+    def test_a_shared_string_stays_the_literal_of_the_fragment(self):
+        (self.root / 'src/pc/u2.c').write_text('extern char g_mode[];     /* "rb" of the file unit */\nchar *mode(void)\n{\n    return g_mode;\n}\n', 'utf-8')
+        (self.root / 'src/pc/u3.c').write_text('char *use(void)\n{\n    return 0;\n}\n\nchar g_mode[] = "rb";\n', 'utf-8')
+        self.table(old_c=[dict(file='src/pc/u2.c', functions=['mode'])], cells_c=[dict(file='src/pc/u3.c', cells=['g_mode'])])
+        path = self.root / parts.TABLE
+        path.write_text(json.dumps(dict(json.loads(path.read_text('utf-8')), literals=dict(g_mode='"rb"'))), 'utf-8')
+        text = parts.part('src/pc/old.c', self.root).read_text('utf-8')
+        self.assertEqual((text.count('g_mode'), text.count('return "rb";')), (0, 1))
+        self.assertIn('char g_mode[] = "rb";', parts.part('src/pc/cells.c', self.root).read_text('utf-8'))      # its owner
+
     def test_every_entry_of_the_repository_table_resolves(self):
         for name, items in parts.table().items():
             with self.subTest(name):

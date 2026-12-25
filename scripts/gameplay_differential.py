@@ -87,7 +87,7 @@ LIMITS = [
 # out-parameter (e.g. a zero high byte) would otherwise be left as stale original-frame residue.
 # symbol -> {argument index: bytes written}; widths are evidence, not a width heuristic:
 #   title_0c800 = host interface slot 19 (g_engine_interface.opaque_174[19], +0x1c0):
-#   port host_0b4a0 does `*out = g_host_gte.mac0` (long, src/pc/host_gte_0b2f0.c) and the original
+#   port host_0b4a0 does `*out = g_host_gte.mac0` (long, src/pc/u0b2f0_gte.c) and the original
 #   HERCULES.EXE 0xb4a0 is `mov eax,[esp+4]; mov ecx,[0xa8e758]; mov [eax],ecx; ret` (one dword store).
 FULL_OUT_PARAMS = {"title_0c800": {0: 4}}
 

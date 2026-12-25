@@ -51,7 +51,7 @@ def build(source,out,open_close_source=None):
  assert sha(ORACLE)=='587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
  runtime=Path('C:/tools/hercules/renderer-oracle-python/unicorn/lib/unicorn.dll')
  assert sha(runtime)=='010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1'
- paths=[source,open_close_source or args.open_close_source.resolve(),part('src/pc/host_sector_io.c'),part('src/pc/host_file_prepare.c'),ROOT/'src/pc/interface_callbacks.c',ROOT/'src/pc/host_diagnostic.c',part('src/pc/host_resource_storage.c')]
+ paths=[source,open_close_source or args.open_close_source.resolve(),part('src/pc/host_sector_io.c'),part('src/pc/host_file_prepare.c'),part('src/pc/interface_callbacks.c'),ROOT/'src/pc/host_diagnostic.c',part('src/pc/host_resource_storage.c')]
  watched={Path(__file__),ORACLE,runtime,ROOT/'recovery.json',ROOT/'toolchains/manifest.json'}
  for p in paths:watched.update(context_files(p))
  for name in ['match.py','masked.py','coff.py','pe.py','env.py','title_behavioral.py','pooled_literals.py']:watched.add(ROOT/'scripts'/name)

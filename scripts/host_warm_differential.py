@@ -69,12 +69,12 @@ def put(uc, addr, value):
 
 def compile_inputs():
     from title_behavioral import context_files
-    source_paths = [SRC, ROOT / 'src/pc/host_callback_protocol.c', part('src/pc/host_warm_delivery_storage.cpp'), part('src/pc/sound_bank_storage.cpp'), part('src/shared/registry_storage.c')]
+    source_paths = [SRC, part('src/pc/host_callback_protocol.c'), part('src/pc/host_warm_delivery_storage.cpp'), part('src/pc/sound_bank_storage.cpp'), part('src/shared/registry_storage.c')]
     paths = {p for source in source_paths for p in context_files(source)} | {ORACLE, Path(__file__).resolve(), ROOT / 'toolchains/manifest.json', ROOT / 'scripts/eng1_data_evidence.py'}
     before = {p: digest(p.read_bytes()) for p in sorted(paths)}
     assert before[ORACLE] == '587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
     obj, cmd = compile_source(SRC, ['/O2'])
-    peer, peer_cmd = compile_source(ROOT / 'src/pc/host_callback_protocol.c', ['/O2'])
+    peer, peer_cmd = compile_source(part('src/pc/host_callback_protocol.c'), ['/O2'])
     assert all(digest(p.read_bytes()) == h for p, h in before.items())
     comparisons = []
     for name, rva, size in FUNCTIONS:

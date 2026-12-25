@@ -88,7 +88,7 @@ This covers the recovered producer frontier, not a census of every reachable lev
 <a id="o01"></a>
 ### O01 — MIXED: Ascending OT traversal and reverse prepend ties
 
-Sources: EXE `host_0ac60` RVA `0xac60`, [src/pc/host_gpu_0a3a0.c:180](../src/pc/host_gpu_0a3a0.c#L180); EXE `frame_chain_write` RVA `0xac20`, [src/pc/frame_chain_write.c:2](../src/pc/frame_chain_write.c#L2).
+Sources: EXE `host_0ac60` RVA `0xac60`, [src/pc/u0a3a0_gpu.c:317](../src/pc/u0a3a0_gpu.c#L317); EXE `frame_chain_write` RVA `0xac20`, [src/pc/u0a3a0_gpu.c:248](../src/pc/u0a3a0_gpu.c#L248).
 
 **Mechanism.** AC20 builds forward sentinels. AC60 walks low addresses to high, following live links; new packets prepend, so equal buckets consume newest first. ENG3 has 0x800 heads; ENG1/TITLE 0x500.
 
@@ -169,7 +169,7 @@ Related evidence: [src/eng3/level_config_data_39870.c](../src/eng3/level_config_
 <a id="o06"></a>
 ### O06 — MIXED: Conditional backdrop bands and live-head insertion
 
-Sources: ENG3 `eng3_16c40` RVA `0x16c40`, [src/eng3/handlers_16240.cpp:731](../src/eng3/handlers_16240.cpp#L731); EXE `host_callback_ac50` RVA `0xac50`, [src/pc/host_callback_leaves.c:9](../src/pc/host_callback_leaves.c#L9).
+Sources: ENG3 `eng3_16c40` RVA `0x16c40`, [src/eng3/handlers_16240.cpp:731](../src/eng3/handlers_16240.cpp#L731); EXE `host_callback_ac50` RVA `0xac50`, [src/pc/u0a3a0_gpu.c:275](../src/pc/u0a3a0_gpu.c#L275).
 
 **Mechanism.** When 0x3fb8c is nonzero, rectangle packets use 0x35110/0x35118, bounded vertical endpoints and bucket-1 backdrop pieces. At original 0x16d41/0x16d49 and 0x16dec/0x16df4, AC50 receives the VALUE of ot[3]/ot[2], not their address. AC50 inserts through that address token.
 
@@ -384,7 +384,7 @@ Related evidence: [renderer_contract/eng3_handlers.md](../renderer_contract/eng3
 <a id="o19"></a>
 ### O19 — REQUIRED: Semitransparency and zero-source cutouts
 
-Sources: ENG3 `eng3_23b00` RVA `0x23b00`, [src/eng3/render_unit_22f00.cpp:779](../src/eng3/render_unit_22f00.cpp#L779); ENG3 `eng3_23440` RVA `0x23440`, [src/eng3/render_unit_22f00.cpp:457](../src/eng3/render_unit_22f00.cpp#L457); ENG3 `eng3_206f0` RVA `0x206f0`, [src/eng3/track_unit_20010.cpp:601](../src/eng3/track_unit_20010.cpp#L601); EXE `host_0ac60` RVA `0xac60`, [src/pc/host_gpu_0a3a0.c:180](../src/pc/host_gpu_0a3a0.c#L180).
+Sources: ENG3 `eng3_23b00` RVA `0x23b00`, [src/eng3/render_unit_22f00.cpp:779](../src/eng3/render_unit_22f00.cpp#L779); ENG3 `eng3_23440` RVA `0x23440`, [src/eng3/render_unit_22f00.cpp:457](../src/eng3/render_unit_22f00.cpp#L457); ENG3 `eng3_206f0` RVA `0x206f0`, [src/eng3/track_unit_20010.cpp:601](../src/eng3/track_unit_20010.cpp#L601); EXE `host_0ac60` RVA `0xac60`, [src/pc/u0a3a0_gpu.c:317](../src/pc/u0a3a0_gpu.c#L317).
 
 **Mechanism.** Actor flag 4 selects 0x2e vs 0x2c; flags&3 select tpage blend bits 5..6. Track face bit 0x20 selects blended FT4/GT4. Sprite HUD mode 4 selects 0x66. Host consumes destination-dependent indexed lookup blends; zero sampled source skips stores, while shade-to-zero is not identical to transparent source.
 
@@ -450,7 +450,7 @@ Related evidence: [renderer_contract/palette.md](../renderer_contract/palette.md
 <a id="o23"></a>
 ### O23 — REQUIRED: OT state packets and live callback ordering
 
-Sources: EXE `host_0ac60` RVA `0xac60`, [src/pc/host_gpu_0a3a0.c:180](../src/pc/host_gpu_0a3a0.c#L180); EXE `host_0a8f0` RVA `0xa8f0`, [src/pc/host_gpu_0a3a0.c:106](../src/pc/host_gpu_0a3a0.c#L106).
+Sources: EXE `host_0ac60` RVA `0xac60`, [src/pc/u0a3a0_gpu.c:317](../src/pc/u0a3a0_gpu.c#L317); EXE `host_0a8f0` RVA `0xa8f0`, [src/pc/u0a3a0_gpu.c:202](../src/pc/u0a3a0_gpu.c#L202).
 
 **Mechanism.** E1 changes page/blend state; F3 changes drawing area; command 01 invokes A8F0 VRAM move and may synchronously service BD80. AC60 reloads a callback-mutated next link at 0xaca2. Tag 0x68 refreshes group-0x60 page state but does not rasterize a tile on this PC consumer.
 
@@ -467,7 +467,7 @@ Related evidence: [renderer_contract/composition_ordering.md](../renderer_contra
 <a id="o24"></a>
 ### O24 — REQUIRED: Frame clear, remap and presentation order
 
-Sources: EXE `host_0ac60` RVA `0xac60`, [src/pc/host_gpu_0a3a0.c:180](../src/pc/host_gpu_0a3a0.c#L180); EXE `graphics_native_069a0` RVA `0x69a0`, [src/pc/u06440_graphics.cpp:235](../src/pc/u06440_graphics.cpp#L235).
+Sources: EXE `host_0ac60` RVA `0xac60`, [src/pc/u0a3a0_gpu.c:317](../src/pc/u0a3a0_gpu.c#L317); EXE `graphics_native_069a0` RVA `0x69a0`, [src/pc/u06440_graphics.cpp:236](../src/pc/u06440_graphics.cpp#L236).
 
 **Mechanism.** AC60 optionally clears, locks, traverses, requests 70C0(0xff) remap, unlocks and presents, then BD80. 69A0 palette application unlocks/clears/presents before applying palette entries. Remap has a guard and can skip pixel work.
 
@@ -484,7 +484,7 @@ Related evidence: [renderer_contract/composition_ordering.md](../renderer_contra
 <a id="o25"></a>
 ### O25 — REQUIRED: Catch-up draw suppression is not object visibility
 
-Sources: EXE `host_0ac60` RVA `0xac60`, [src/pc/host_gpu_0a3a0.c:180](../src/pc/host_gpu_0a3a0.c#L180).
+Sources: EXE `host_0ac60` RVA `0xac60`, [src/pc/u0a3a0_gpu.c:317](../src/pc/u0a3a0_gpu.c#L317).
 
 **Mechanism.** Host BA01FC skips pixel services/presentation but does not skip OT traversal and callbacks. Source port passes suppression through the classic renderer seam.
 
@@ -582,7 +582,7 @@ Related evidence: [src/title/seq1.c](../src/title/seq1.c).
 <a id="o31"></a>
 ### O31 — REQUIRED: Movies and independent desktop/backbuffer text
 
-Sources: EXE `host_05450` RVA `0x5450`, [src/pc/u05350_platform.cpp:91](../src/pc/u05350_platform.cpp#L91); EXE `host_06440` RVA `0x6440`, [src/pc/u06440_graphics.cpp:57](../src/pc/u06440_graphics.cpp#L57).
+Sources: EXE `host_05450` RVA `0x5450`, [src/pc/u05350_platform.cpp:92](../src/pc/u05350_platform.cpp#L92); EXE `host_06440` RVA `0x6440`, [src/pc/u06440_graphics.cpp:58](../src/pc/u06440_graphics.cpp#L58).
 
 **Mechanism.** Movie slot148/EXE5450 copies decoded indexed rows directly into the locked view after palette operations, then presents; later restores palette. Slot149/EXE6440 TextOutA targets GetDC(NULL) in windowed mode or attached backbuffer DC fullscreen. These bypass the OT.
 
@@ -616,7 +616,7 @@ Related evidence: [renderer_contract/temporal_state.md](../renderer_contract/tem
 <a id="o33"></a>
 ### O33 — APPROXIMATION: GTE integer projection, single-point clamp and coordinate narrowing
 
-Sources: EXE `host_0b320` RVA `0xb320`, [src/pc/host_gte_0b2f0.c:42](../src/pc/host_gte_0b2f0.c#L42); EXE `host_0b740` RVA `0xb740`, [src/pc/host_gte_0b2f0.c:165](../src/pc/host_gte_0b2f0.c#L165).
+Sources: EXE `host_0b320` RVA `0xb320`, [src/pc/u0b2f0_gte.c:50](../src/pc/u0b2f0_gte.c#L50); EXE `host_0b740` RVA `0xb740`, [src/pc/u0b2f0_gte.c:173](../src/pc/u0b2f0_gte.c#L173).
 
 **Mechanism.** Original GTE converts transformed coordinates to integer/WORD outputs; batch and single-point arithmetic differ, including the single-point small-Z clamp versus unclamped batch projection. Downstream NCLIP and screen gates operate on these rounded results.
 
