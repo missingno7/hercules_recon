@@ -59,26 +59,26 @@ typedef char actor_pipeline_lifetime_is_at_ec[
 
 /* Actor pool pointer owners and word configuration cells are supplied by the
  * existing pool/configuration providers. The declarations below are views. */
-extern void *g_normal_actor_pool;
-extern void *g_middle_actor_pool;
-extern void *g_alternate_actor_pool;
-extern unsigned short g_configuration_word_71378;
-extern unsigned short g_configuration_word_713a8;
-extern unsigned short g_configuration_word_713aa;
-extern unsigned short g_configuration_word_713a0;
-extern unsigned short g_configuration_word_7138c;
-extern unsigned short g_configuration_word_713b6;
-extern unsigned short g_configuration_word_713c4;
-extern unsigned short g_configuration_word_713b8;
-extern unsigned short g_configuration_word_71430;
-extern unsigned short g_configuration_word_713b4;
-extern unsigned short g_configuration_word_713ba;
-extern unsigned short g_configuration_word_71432;
+extern void *g_title_frame_main_pool;
+extern void *g_2df4c;
+extern void *g_2dfa0;
+extern unsigned short g_low_normal_start;
+extern unsigned short g_object_normal_split;
+extern unsigned short g_middle_low_base;
+extern unsigned short g_pool_middle_high_base;
+extern unsigned short g_title_alternate_low_start;
+extern unsigned short g_title_object_alternate_high_start;
+extern unsigned short g_actor_normal_low_cursor;
+extern unsigned short g_title_actor_middle_low_cursor;
+extern unsigned short g_pool_alternate_low_cursor;
+extern unsigned short g_object_normal_capacity;
+extern unsigned short g_pool_config_alternate_capacity;
+extern unsigned short g_actor_middle_capacity;
 
 /* The callback cells are pointer-valued views over the measured DWORD cells. */
-extern ActorPipelineCallback12 *g_configuration_dword_71370;
-extern ActorPipelineCallback8 *g_configuration_dword_7137c;
-extern ActorPipelineCallback8 *g_configuration_dword_7139c;
+extern ActorPipelineCallback12 *g_title_object_normal_callbacks;
+extern ActorPipelineCallback8 *g_middle_dispatch;
+extern ActorPipelineCallback8 *g_pool_alternate_dispatch;
 
 /* These native count-and-pointer lanes are 1-based: [0] is the current count,
  * and the first appended actor pointer is stored in [1]. Their capacities
@@ -134,12 +134,12 @@ extern int __cdecl release_actor(ActorPipelineView *);
 extern void __cdecl reset_normal_actor_pool(void);
 extern void __cdecl reset_middle_actor_pool(void);
 extern void __cdecl reset_alternate_actor_pool(void);
-extern void __cdecl eng1_call_274e0(void);
+extern void __cdecl initialize_normal_actor_pool(void);
 extern void __cdecl eng1_call_1fdf0(void);
 extern void __cdecl reset_command_table(void);
 extern void __cdecl initialize_pending_action_groups(void);
-extern void __cdecl eng1_call_279f0(void);
-extern void __cdecl eng1_call_27fa0(void);
+extern void __cdecl initialize_middle_actor_pool(void);
+extern void __cdecl initialize_alternate_actor_pool(void);
 extern void __cdecl eng1_call_01e50(void);
 extern void __cdecl eng1_call_12960(void);
 extern void __cdecl eng1_call_26040(void);
@@ -157,12 +157,12 @@ void __cdecl dispatch_local_255f0(void)
 {
     g_pipeline_dword_71844 = 0;
     g_pipeline_word_713ae = 0;
-    eng1_call_274e0();
+    initialize_normal_actor_pool();
     eng1_call_1fdf0();
     reset_command_table();
     initialize_pending_action_groups();
-    eng1_call_279f0();
-    eng1_call_27fa0();
+    initialize_middle_actor_pool();
+    initialize_alternate_actor_pool();
 }
 
 /* ENG1 RVA 0x25620. Clear the observed per-frame actor/work-list cells, invoke
@@ -199,9 +199,9 @@ void __cdecl engine_shutdown(void)
     reset_normal_actor_pool();
     reset_middle_actor_pool();
     reset_alternate_actor_pool();
-    g_configuration_word_713c4 = g_configuration_word_71378;
-    g_configuration_word_713b8 = g_configuration_word_713aa;
-    g_configuration_word_71430 = g_configuration_word_7138c;
+    g_actor_normal_low_cursor = g_low_normal_start;
+    g_title_actor_middle_low_cursor = g_middle_low_base;
+    g_pool_alternate_low_cursor = g_title_alternate_low_start;
 }
 
 /* ENG1 RVA 0x256e0. Visit alternate, middle, normal scan windows. Capture
@@ -215,26 +215,26 @@ void __cdecl dispatch_local_256e0(void)
     unsigned short flags;
     ActorPipelineView *actor;
 
-    index = g_configuration_word_7138c;
-    while (index < g_configuration_word_713b6) {
-        actor = (ActorPipelineView *)((unsigned char *)g_alternate_actor_pool +
+    index = g_title_alternate_low_start;
+    while (index < g_title_object_alternate_high_start) {
+        actor = (ActorPipelineView *)((unsigned char *)g_2dfa0 +
                                       index * 0x94UL);
         kind = actor->kind_02e;
         if (kind != 0) {
             flags = *(unsigned short *)((unsigned char *)actor + 0x50);
             if (flags & 4UL) {
                 if (flags & 1UL)
-                    g_configuration_dword_7139c[kind & 0x0fffU].slot_004(actor);
+                    g_pool_alternate_dispatch[kind & 0x0fffU].slot_004(actor);
                 if (flags & 2UL)
-                    g_configuration_dword_7139c[kind & 0x0fffU].slot_004(actor);
+                    g_pool_alternate_dispatch[kind & 0x0fffU].slot_004(actor);
             }
         }
         ++index;
     }
 
-    index = g_configuration_word_713aa;
-    while (index < g_configuration_word_713a0) {
-        actor = (ActorPipelineView *)((unsigned char *)g_middle_actor_pool +
+    index = g_middle_low_base;
+    while (index < g_pool_middle_high_base) {
+        actor = (ActorPipelineView *)((unsigned char *)g_2df4c +
                                       index * 0xecUL);
         kind = actor->kind_02e;
         if (kind != 0) {
@@ -247,17 +247,17 @@ void __cdecl dispatch_local_256e0(void)
                         (unsigned long)actor->y_004;
                 }
                 if (flags & 1UL)
-                    g_configuration_dword_7137c[kind & 0x0fffU].slot_004(actor);
+                    g_middle_dispatch[kind & 0x0fffU].slot_004(actor);
                 if (flags & 2UL)
-                    g_configuration_dword_7137c[kind & 0x0fffU].slot_004(actor);
+                    g_middle_dispatch[kind & 0x0fffU].slot_004(actor);
             }
         }
         ++index;
     }
 
-    index = g_configuration_word_71378;
-    while (index < g_configuration_word_713a8) {
-        actor = (ActorPipelineView *)((unsigned char *)g_normal_actor_pool +
+    index = g_low_normal_start;
+    while (index < g_object_normal_split) {
+        actor = (ActorPipelineView *)((unsigned char *)g_title_frame_main_pool +
                                       index * 0x134UL);
         kind = actor->kind_02e;
         if (kind != 0) {
@@ -272,9 +272,9 @@ void __cdecl dispatch_local_256e0(void)
                         (unsigned long)actor->z_008;
                 }
                 if (flags & 1UL)
-                    g_configuration_dword_71370[kind].slot_004(actor);
+                    g_title_object_normal_callbacks[kind].slot_004(actor);
                 if (flags & 2UL)
-                    g_configuration_dword_71370[kind].slot_008(actor);
+                    g_title_object_normal_callbacks[kind].slot_008(actor);
             }
         }
         ++index;
@@ -299,7 +299,7 @@ void __cdecl dispatch_local_258e0(void)
     ResourceCallbackContext *context;
 
     g_pipeline_dword_71840 = 0;
-    actor = (ActorPipelineView *)g_normal_actor_pool;
+    actor = (ActorPipelineView *)g_title_frame_main_pool;
     g_pipeline_word_71bc4 = (unsigned short)(actor->z_008 >> 16);
     g_pipeline_word_71c5c = (unsigned short)(actor->z_008 >> 16);
 
@@ -337,9 +337,9 @@ void __cdecl dispatch_local_258e0(void)
             *((unsigned char *)&g_actor_resources[resource_index].residency_state);
     }
 
-    index = g_configuration_word_7138c;
-    while (index < g_configuration_word_713b6) {
-        actor = (ActorPipelineView *)((unsigned char *)g_alternate_actor_pool +
+    index = g_title_alternate_low_start;
+    while (index < g_title_object_alternate_high_start) {
+        actor = (ActorPipelineView *)((unsigned char *)g_2dfa0 +
                                       index * 0x94UL);
         kind = actor->kind_02e;
         if (kind != 0) {
@@ -358,15 +358,15 @@ void __cdecl dispatch_local_258e0(void)
                         (unsigned long)actor;
                 }
                 if (flags & 1UL)
-                    g_configuration_dword_7139c[kind & 0x01ffU].slot_004(actor);
+                    g_pool_alternate_dispatch[kind & 0x01ffU].slot_004(actor);
             }
         }
         ++index;
     }
 
     index = 0;
-    while (index < g_configuration_word_713a0) {
-        actor = (ActorPipelineView *)((unsigned char *)g_middle_actor_pool +
+    while (index < g_pool_middle_high_base) {
+        actor = (ActorPipelineView *)((unsigned char *)g_2df4c +
                                       index * 0xecUL);
         kind = actor->kind_02e;
         if (kind != 0) {
@@ -401,15 +401,15 @@ void __cdecl dispatch_local_258e0(void)
                         (unsigned long)actor;
                 }
                 if (flags & 1UL)
-                    g_configuration_dword_7137c[kind & 0x01ffU].slot_004(actor);
+                    g_middle_dispatch[kind & 0x01ffU].slot_004(actor);
             }
         }
         ++index;
     }
 
-    index = g_configuration_word_71378;
-    while (index < g_configuration_word_713a8) {
-        actor = (ActorPipelineView *)((unsigned char *)g_normal_actor_pool +
+    index = g_low_normal_start;
+    while (index < g_object_normal_split) {
+        actor = (ActorPipelineView *)((unsigned char *)g_title_frame_main_pool +
                                       index * 0x134UL);
         kind = actor->kind_02e;
         if (kind != 0) {
@@ -466,7 +466,7 @@ void __cdecl dispatch_local_258e0(void)
                         (unsigned long)actor;
                 }
                 if (flags & 1UL)
-                    g_configuration_dword_71370[kind & 0xffffU].slot_004(actor);
+                    g_title_object_normal_callbacks[kind & 0xffffU].slot_004(actor);
             }
         }
         ++index;
@@ -502,10 +502,10 @@ void __cdecl dispatch_local_25d00(void)
     if (g_pipeline_word_71376 != 0)
         --g_pipeline_word_71376;
 
-    index = g_configuration_word_713aa;
-    count = g_configuration_word_713a0;
+    index = g_middle_low_base;
+    count = g_pool_middle_high_base;
     while (index < count) {
-        actor = (ActorPipelineView *)((unsigned char *)g_middle_actor_pool +
+        actor = (ActorPipelineView *)((unsigned char *)g_2df4c +
                                       index * 0xecUL);
         kind = actor->kind_02e & 0x3fffU;
         if (kind != 0 && kind < 10) {
@@ -516,35 +516,35 @@ void __cdecl dispatch_local_25d00(void)
         ++index;
     }
 
-    index = g_configuration_word_71378;
-    while (index < g_configuration_word_713a8) {
-        actor = (ActorPipelineView *)((unsigned char *)g_normal_actor_pool +
+    index = g_low_normal_start;
+    while (index < g_object_normal_split) {
+        actor = (ActorPipelineView *)((unsigned char *)g_title_frame_main_pool +
                                       index * 0x134UL);
         kind = actor->kind_02e;
         if (kind != 0) {
             low_flags = *((unsigned char *)actor + 0x50);
             if (low_flags & 2U)
-                g_configuration_dword_71370[kind].slot_008(actor);
+                g_title_object_normal_callbacks[kind].slot_008(actor);
         }
         ++index;
     }
 
-    index = g_configuration_word_713aa;
-    while (index < g_configuration_word_713a0) {
-        actor = (ActorPipelineView *)((unsigned char *)g_middle_actor_pool +
+    index = g_middle_low_base;
+    while (index < g_pool_middle_high_base) {
+        actor = (ActorPipelineView *)((unsigned char *)g_2df4c +
                                       index * 0xecUL);
         kind = actor->kind_02e;
         if (kind != 0) {
             low_flags = *((unsigned char *)actor + 0x50);
             if (low_flags & 2U)
-                g_configuration_dword_7137c[kind & 0x01ffU].slot_004(actor);
+                g_middle_dispatch[kind & 0x01ffU].slot_004(actor);
         }
         ++index;
     }
 
-    index = g_configuration_word_7138c;
-    while (index < g_configuration_word_713b6) {
-        actor = (ActorPipelineView *)((unsigned char *)g_alternate_actor_pool +
+    index = g_title_alternate_low_start;
+    while (index < g_title_object_alternate_high_start) {
+        actor = (ActorPipelineView *)((unsigned char *)g_2dfa0 +
                                       index * 0x94UL);
         kind = actor->kind_02e;
         if (kind != 0) {
@@ -556,7 +556,7 @@ void __cdecl dispatch_local_25d00(void)
             }
             low_flags = *((unsigned char *)actor + 0x50);
             if (low_flags & 2U)
-                g_configuration_dword_7139c[kind & 0x01ffU].slot_004(actor);
+                g_pool_alternate_dispatch[kind & 0x01ffU].slot_004(actor);
         }
         ++index;
     }
@@ -565,14 +565,14 @@ void __cdecl dispatch_local_25d00(void)
     while (index < g_actor_worklist_71ce0[0]) {
         actor = (ActorPipelineView *)g_actor_worklist_71ce0[index + 1];
         kind = actor->kind_02e;
-        g_configuration_dword_7139c[kind & 0x01ffU].slot_004(actor);
+        g_pool_alternate_dispatch[kind & 0x01ffU].slot_004(actor);
         ++index;
     }
 
     actor = g_pipeline_actor_7200c;
     kind = actor->kind_02e;
     if (kind != 0)
-        g_configuration_dword_71370[kind].slot_008(actor);
+        g_title_object_normal_callbacks[kind].slot_008(actor);
 
     level = (signed char)g_engine_interface.context_004->unknown_000[0];
     if (level != 9)
@@ -587,20 +587,20 @@ void __cdecl dispatch_local_25d00(void)
     mode_row += level * 28 + 3;
     mode = *mode_row;
     if (mode != 0) {
-        actor = (ActorPipelineView *)g_normal_actor_pool;
-        for (index = 0; index < g_configuration_word_713b4; ++index) {
+        actor = (ActorPipelineView *)g_title_frame_main_pool;
+        for (index = 0; index < g_object_normal_capacity; ++index) {
             actor->x_000 = (long)((((unsigned long)actor->x_000 - 0x400000UL) &
                                     0x0fffffffUL) + 0x400000UL);
             actor = (ActorPipelineView *)((unsigned char *)actor + 0x134);
         }
-        actor = (ActorPipelineView *)g_middle_actor_pool;
-        for (index = 0; index < g_configuration_word_71432; ++index) {
+        actor = (ActorPipelineView *)g_2df4c;
+        for (index = 0; index < g_actor_middle_capacity; ++index) {
             actor->x_000 = (long)((((unsigned long)actor->x_000 - 0x400000UL) &
                                     0x0fffffffUL) + 0x400000UL);
             actor = (ActorPipelineView *)((unsigned char *)actor + 0xec);
         }
-        actor = (ActorPipelineView *)g_alternate_actor_pool;
-        for (index = 0; index < g_configuration_word_713ba; ++index) {
+        actor = (ActorPipelineView *)g_2dfa0;
+        for (index = 0; index < g_pool_config_alternate_capacity; ++index) {
             actor->x_000 = (long)((((unsigned long)actor->x_000 - 0x400000UL) &
                                     0x0fffffffUL) + 0x400000UL);
             actor = (ActorPipelineView *)((unsigned char *)actor + 0x94);
@@ -645,11 +645,11 @@ void __cdecl dispatch_local_262a0(void)
         record_type = *(unsigned short *)(record + 0x10);
         record_type &= 0x7000U;
         if (record_type == 0)
-            eng1_call_270c0(record, 0);
+            place_normal_actor(record, 0);
         else if (record_type == 0x4000U)
-            eng1_call_27720(record, 0);
+            place_middle_actor(record, 0);
         else if (record_type == 0x2000U)
-            eng1_call_27c40(record, 0);
+            place_alternate_actor(record, 0);
     }
 
     /* Native reloads both row pointer and count after first-pass callbacks. */
@@ -676,10 +676,10 @@ void __cdecl dispatch_local_262a0(void)
         record_type = *(unsigned short *)(record + 0x10);
         record_type &= 0x7000U;
         if (record_type == 0)
-            eng1_call_270c0(record, 0);
+            place_normal_actor(record, 0);
         else if (record_type == 0x4000U)
-            eng1_call_27720(record, 0);
+            place_middle_actor(record, 0);
         else if (record_type == 0x2000U)
-            eng1_call_27c40(record, 0);
+            place_alternate_actor(record, 0);
     }
 }

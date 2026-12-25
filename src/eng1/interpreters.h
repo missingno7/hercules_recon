@@ -108,7 +108,7 @@ extern int __cdecl remove_actor(Actor *);
 extern int __cdecl wrapped_ratio(int, int, int);
 extern void __cdecl play_sound(unsigned short, Actor *);
 extern unsigned int __cdecl random_limit(int);
-extern unsigned long g_configuration_dword_71384;
+extern unsigned long g_config_fn_34;
 
 /* Native entries 0x27410 and 0x27450 remain separate semantic dependencies:
  * the first marks the resource owner then calls remove_actor; the second only

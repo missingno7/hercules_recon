@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "family": "eoB_eng3_10df0_rng_order",
-  "scope": "Finite eng3.eng3_10df0 single pending actor path. The native entry consumes one initial 0x10000 random_limit response, then eight groups of Z-positive (0x20), Z-negative (0x20), and Y (0x80) draws before each create_eng3_middle_actor call. Distinct bounded responses expose the Z expression order in factory arguments and call order. vec_diff_fixed_1420 supplies d0=d1=d2=0; create_eng3_middle_actor returns null so its initializer behavior is excluded. Attached actors are declared because the native branch marks them before clearing pending pointers. All later direct dependencies are stubbed without gameplay effects; no other state/path is claimed.",
+  "scope": "Finite eng3.eng3_10df0 single pending actor path. The native entry consumes one initial 0x10000 random_limit response, then eight groups of Z-positive (0x20), Z-negative (0x20), and Y (0x80) draws before each spawn_middle call. Distinct bounded responses expose the Z expression order in factory arguments and call order. vec_diff_fixed_1420 supplies d0=d1=d2=0; spawn_middle returns null so its initializer behavior is excluded. Attached actors are declared because the native branch marks them before clearing pending pointers. All later direct dependencies are stubbed without gameplay effects; no other state/path is claimed.",
   "functions": [
     "eng3.eng3_10df0"
   ],
@@ -136,7 +136,7 @@
       ]
     },
     {
-      "name": "g_eng3_game_40b8c",
+      "name": "g_title_object_normal_callbacks",
       "size": 4,
       "kind": "global",
       "writable": false,
@@ -150,7 +150,7 @@
       ]
     },
     {
-      "name": "g_eng3_host_40bb4",
+      "name": "g_pool_alternate_dispatch",
       "size": 4,
       "kind": "global",
       "writable": false,
@@ -164,7 +164,7 @@
       ]
     },
     {
-      "name": "g_eng3_middle_actions_40b98",
+      "name": "g_middle_dispatch",
       "size": 4,
       "kind": "global",
       "writable": false,
@@ -222,9 +222,9 @@
   ],
   "bindings": {
     "_g_focus": "$g_focus",
-    "_g_eng3_game_40b8c": "$g_eng3_game_40b8c",
-    "_g_eng3_host_40bb4": "$g_eng3_host_40bb4",
-    "_g_eng3_middle_actions_40b98": "$g_eng3_middle_actions_40b98",
+    "_g_title_object_normal_callbacks": "$g_title_object_normal_callbacks",
+    "_g_pool_alternate_dispatch": "$g_pool_alternate_dispatch",
+    "_g_middle_dispatch": "$g_middle_dispatch",
     "_g_eng3_mode_41cb4": "$g_eng3_mode_41cb4",
     "_g_eng3_script_35be8": "$g_eng3_script_35be8",
     "___security_cookie": "$security_cookie"
@@ -335,7 +335,7 @@
         "2": 12
       }
     },
-    "create_eng3_kind_actor": {
+    "spawn_kind": {
       "args": [
         "u32",
         "u32",
@@ -343,7 +343,7 @@
         "u32"
       ],
       "symbols": [
-        "_create_eng3_kind_actor"
+        "_spawn_kind"
       ],
       "rva": "0x1d670",
       "responses": [
@@ -352,7 +352,7 @@
         }
       ]
     },
-    "create_eng3_middle_actor": {
+    "spawn_middle": {
       "args": [
         "u32",
         "u32",
@@ -360,7 +360,7 @@
         "u32"
       ],
       "symbols": [
-        "_create_eng3_middle_actor"
+        "_spawn_middle"
       ],
       "rva": "0x1d110",
       "responses": [
@@ -530,7 +530,7 @@
       ],
       "rva": "0x19200"
     },
-    "title_08a50": {
+    "spawn_normal": {
       "args": [
         "u32",
         "u32",
@@ -538,7 +538,7 @@
         "u32"
       ],
       "symbols": [
-        "_title_08a50"
+        "_spawn_normal"
       ],
       "rva": "0x1cb00"
     },
@@ -699,12 +699,12 @@
             ]
           }
         ],
-        "create_eng3_kind_actor": [
+        "spawn_kind": [
           {
             "eax": 0
           }
         ],
-        "create_eng3_middle_actor": [
+        "spawn_middle": [
           {
             "eax": 0
           },

@@ -51,7 +51,7 @@ static unsigned int last_slot;
 static uintptr_t last_return_address;
 
 #ifndef HERCULES_ENG3_DIAGNOSTIC
-extern Actor *g_normal_actor_pool;
+extern Actor *g_title_frame_main_pool;
 extern long g_player_cruise_707e8;
 extern long g_camera_x_70ca0;
 
@@ -59,7 +59,7 @@ __declspec(dllexport) bool __cdecl eng1_diag_training_state(Eng1TrainingState *s
 {
     /* ENG1 0x374c0 selects the pool's first actor as the player. Read the
      * integral actor view and camera cell used by camera.c (0x2fb70). */
-    const Actor *actor = g_normal_actor_pool;
+    const Actor *actor = g_title_frame_main_pool;
     if (!actor)
         return false;
     *state = (Eng1TrainingState){
@@ -93,16 +93,16 @@ static void trace_actor(const char *pool, unsigned int id, const void *object,
 __declspec(dllexport) void __cdecl eng1_diag_trace_actors(unsigned long tick)
 {
     fprintf(stderr, "oracle actors tick=%lu camera_x=%ld\n", tick, g_camera_x_70ca0);
-    for (unsigned int i = g_configuration_word_71378; i < g_configuration_word_713a8; ++i) {
-        const Actor *actor = &g_normal_actor_pool[i];
+    for (unsigned int i = g_low_normal_start; i < g_object_normal_split; ++i) {
+        const Actor *actor = &g_title_frame_main_pool[i];
         trace_actor("normal", i, actor, actor->kind, actor->x, actor->y, actor->z, actor->flags);
     }
-    for (unsigned int i = g_configuration_word_713aa; i < g_configuration_word_713a0; ++i) {
-        const MiddleActor *actor = &g_middle_actor_pool[i];
+    for (unsigned int i = g_middle_low_base; i < g_pool_middle_high_base; ++i) {
+        const MiddleActor *actor = &g_2df4c[i];
         trace_actor("middle", i, actor, actor->kind, actor->x, actor->y, actor->z, actor->flags);
     }
-    for (unsigned int i = g_configuration_word_7138c; i < g_configuration_word_713b6; ++i) {
-        const AltActor *actor = &g_alternate_actor_pool[i];
+    for (unsigned int i = g_title_alternate_low_start; i < g_title_object_alternate_high_start; ++i) {
+        const AltActor *actor = &g_2dfa0[i];
         trace_actor("alternate", i, actor, actor->kind, actor->x, actor->y, actor->z, actor->flags);
     }
     if (g_kind_info[0].owner) {

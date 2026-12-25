@@ -11,7 +11,7 @@ typedef unsigned short u16;
 typedef unsigned long u32;
 typedef u32 (__cdecl *NativeContinuation)(void);
 
-extern void *g_normal_actor_pool;
+extern void *g_title_frame_main_pool;
 extern u8 *g_collision_context;
 extern unsigned short eng1_sim_state_72108;
 extern u32 __cdecl dispatch_local_15d00(void);
@@ -111,7 +111,7 @@ u32 __cdecl dispatch_local_30010(long x, long y, long z, unsigned short flags)
     query_args[2] = z; query_args[3] = flags;
     ++event_count;
     if (query_actor_replacement != 0)
-        g_normal_actor_pool = query_actor_replacement;
+        g_title_frame_main_pool = query_actor_replacement;
     return 0;
 }
 void *__cdecl spawn_at_group_300c0(long x, long y, long z, unsigned short operand, long zero)
@@ -139,7 +139,7 @@ unsigned int __cdecl random_limit(int limit)
     ++random_calls;
     ++event_count;
     if (random_actor_replacement != 0)
-        g_normal_actor_pool = random_actor_replacement;
+        g_title_frame_main_pool = random_actor_replacement;
     return 2U;
 }
 void __cdecl title_0c4f0(unsigned long value)
@@ -185,7 +185,7 @@ static void differential_default_prefix(void)
     *(void **)(void *)native_cell(0x72860) = native_actor;
     *(void **)(void *)native_cell(0x7217c) = native_collision;
     *(void **)(void *)native_cell(0x70f24) = native_context;
-    g_normal_actor_pool = source_actor;
+    g_title_frame_main_pool = source_actor;
     g_collision_context = source_collision;
     g_engine_interface.context_004 = (ResourceCallbackContext *)(void *)source_context;
     *(u32 *)(void *)native_cell(0x7201c) = 0;
@@ -237,7 +237,7 @@ static void source_spy_callback_order(void)
     actor[0x94] = 0;
     *(void **)(void *)(actor + 0x64) =
         (u8 *)&g_eng1_simulation_lookup_owner_537e0 + 0x40;
-    g_normal_actor_pool = actor;
+    g_title_frame_main_pool = actor;
     g_collision_context = collision;
     g_engine_interface.context_004 = (ResourceCallbackContext *)(void *)context;
     eng1_sim_state_72108 = 0;
@@ -293,7 +293,7 @@ static void differential_alternate_program_prefix(void)
     *(u32 *)(void *)(native_actor + 0x64) = (u32)(void *)native_program;
     *(void **)(void *)(source_actor + 0x64) = source_program;
     *(void **)(void *)native_cell(0x72860) = native_actor;
-    g_normal_actor_pool = source_actor;
+    g_title_frame_main_pool = source_actor;
     *(u32 *)(void *)native_cell(0x6ef88) = 1UL;
     g_eng1_setup_dword_6ef88 = 1UL;
 
@@ -356,7 +356,7 @@ static void differential_minus_45_collision_byte_alias(void)
     *(u32 *)(void *)native_cell(0x72860) = (u32)(void *)native_actor;
     *(u32 *)(void *)native_cell(0x7217c) = (u32)(void *)native_collision;
     *(u32 *)(void *)native_cell(0x6efa0) = initial_global;
-    g_normal_actor_pool = source_actor;
+    g_title_frame_main_pool = source_actor;
     g_collision_context = source_collision;
     g_eng1_setup_dword_6efa0 = initial_global;
     *(void **)(void *)(native_actor + 0x64) = native_cell(0x53830);
@@ -431,7 +431,7 @@ static void differential_collision_program_operand(
     *(void **)(void *)(source_collision + 0x64) = source_program + 0x78;
     *(u32 *)(void *)native_cell(0x72860) = (u32)(void *)native_actor;
     *(u32 *)(void *)native_cell(0x7217c) = (u32)(void *)native_collision;
-    g_normal_actor_pool = source_actor;
+    g_title_frame_main_pool = source_actor;
     g_collision_context = source_collision;
     memcpy(source_saved, source_record, sizeof(source_saved));
     set_native_record(0x53830UL, opcode, 2U, native_saved);
@@ -482,7 +482,7 @@ static void timer_short_circuit(void)
     *(void **)(void *)native_cell(0x72860) = native_actor;
     *(void **)(void *)native_cell(0x7217c) = native_collision;
     *(void **)(void *)native_cell(0x70f24) = native_context;
-    g_normal_actor_pool = source_actor;
+    g_title_frame_main_pool = source_actor;
     g_collision_context = source_collision;
     g_engine_interface.context_004 =
         (ResourceCallbackContext *)(void *)source_context;

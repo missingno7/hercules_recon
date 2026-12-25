@@ -1,6 +1,70 @@
 #include <stdio.h>
 #include <string.h>
-#include "../src/shared/remove_actor.c"
+
+/* Harness view of the actor records: the fields the fixtures read and write. The tested functions
+ * are compiled from src/shared/actor_pools.cpp. */
+typedef struct Actor Actor;
+typedef struct Sidecar Sidecar;
+typedef struct KindInfo KindInfo;
+
+struct Actor {
+    long x, y, z;
+    unsigned char unknown_00c[0x1c - 0x0c];
+    unsigned char sidecar_value;
+    unsigned char unknown_01d[0x2a - 0x1d];
+    short sidecar_word;
+    unsigned char unknown_02c[2];
+    unsigned short kind;
+    unsigned char unknown_030[0x38 - 0x30];
+    unsigned short profile;
+    unsigned char unknown_03a[0x50 - 0x3a];
+    unsigned long flags, render_flags;
+    Sidecar *owner_context;
+    unsigned char unknown_05c[0x120 - 0x05c];
+    void *pending_action;
+    unsigned char unknown_124[4];
+    unsigned short **command;
+};
+
+struct Sidecar {
+    long x, y, z;
+    unsigned short flags;
+    short field_00e;
+};
+
+struct KindInfo {
+    unsigned long sidecar_offset;
+    unsigned long unknown;
+};
+
+typedef char actor_kind_offset[(unsigned long)&(((Actor *)0)->kind) == 0x2e ? 1 : -1];
+typedef char actor_profile_offset[(unsigned long)&(((Actor *)0)->profile) == 0x38 ? 1 : -1];
+typedef char actor_flags_offset[(unsigned long)&(((Actor *)0)->flags) == 0x50 ? 1 : -1];
+typedef char actor_context_offset[(unsigned long)&(((Actor *)0)->owner_context) == 0x58 ? 1 : -1];
+typedef char actor_pending_action_offset[(unsigned long)&(((Actor *)0)->pending_action) == 0x120 ? 1 : -1];
+typedef char actor_command_offset[(unsigned long)&(((Actor *)0)->command) == 0x128 ? 1 : -1];
+typedef char sidecar_flags_offset[(unsigned long)&(((Sidecar *)0)->flags) == 0x0c ? 1 : -1];
+typedef char sidecar_word_offset[(unsigned long)&(((Sidecar *)0)->field_00e) == 0x0e ? 1 : -1];
+
+extern KindInfo g_kind_info[];
+extern signed char g_special_frame_index;
+extern int remove_actor_variant(Actor *);
+extern int release_actor(Actor *);
+extern void clear_actor(Actor *);
+extern void clear_command_high_bit(Actor *);
+extern void detach_child(Actor *);
+extern void detach_attachment(Actor *);
+extern void detach_buffer(Actor *);
+extern void unlink_12c(Actor *);
+extern void unlink_0e4(Actor *);
+extern void hide_and_unlink(Actor *);
+extern void release_pending_action(void *);
+
+int remove_actor(Actor *p);
+int remove_actor_variant(Actor *p);
+int __cdecl remove_actor_preserving_resource(Actor *actor);
+void __cdecl mark_actor_resource_for_release(Actor *actor);
+
 
 enum {
     EV_PENDING = 1, EV_CLEAR_COMMAND, EV_ATTACHMENT, EV_CHILD, EV_BUFFER,
@@ -8,8 +72,8 @@ enum {
 };
 
 KindInfo g_kind_info[8];
-signed char g_active_category_70cfe;
-#define g_special_kind g_active_category_70cfe
+signed char g_special_frame_index;
+#define g_special_kind g_special_frame_index
 static int events[32];
 static int event_count;
 static int checks;

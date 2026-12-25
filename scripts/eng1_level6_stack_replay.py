@@ -34,7 +34,7 @@ def build(out,kind):
   for sy in co.symbols.values():
    if sy['section']>0 and sy['name'].startswith('??_C@'):
     va=0x71000000+len(readonly)*0x1000;symbols[sy['name']]=va;readonly[sy['name']]=(va,co.sections[sy['section']-1]['data'][sy['value']:])
- aliases={'_g_engine_interface':0x70f20,'_g_normal_actor_pool':0x72860,'_g_middle_actor_pool':0x73494,'_g_alternate_actor_pool':0x734e0,'_g_collision_context':0x7217c,'_eng1_profile_rows_5df08':0x5df08,'_actor_bounds_2a880':0x2a880,'_g_level_profiles_5df08':0x5df08,'_eng1_color_grid_update_5a60':0x5a60,'_eng1_incomplete_behavior':0x70000,'_eng1_native_dep_020b50':0x20b50,'_eng1_native_dep_0299d0':0x299d0}
+ aliases={'_g_engine_interface':0x70f20,'_g_title_frame_main_pool':0x72860,'_g_2df4c':0x73494,'_g_2dfa0':0x734e0,'_g_collision_context':0x7217c,'_eng1_profile_rows_5df08':0x5df08,'_actor_bounds_2a880':0x2a880,'_g_level_profiles_5df08':0x5df08,'_eng1_color_grid_update_5a60':0x5a60,'_eng1_incomplete_behavior':0x70000,'_eng1_native_dep_020b50':0x20b50,'_eng1_native_dep_0299d0':0x299d0}
  for co in objects.values():
   for s in co.symbols.values():
    name=s['name']

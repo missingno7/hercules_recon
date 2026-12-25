@@ -32,14 +32,14 @@ typedef struct PairActor {
 
 extern unsigned char *g_eng1_setup_pointer_72018,*g_eng1_setup_pointer_72164;
 extern unsigned char *g_collision_context;
-extern void *g_normal_actor_pool;
+extern void *g_title_frame_main_pool;
 extern unsigned short g_eng1_config_word_pool_55478[96];
 void reset_frame_state(void *);
 int eng1_interpret_word_stream(void *);
-void remove_middle_actor(void *);
+int remove_actor_variant(void *);
 
 #define COLLISION ((PairActor *)g_collision_context)
-#define NORMAL ((PairActor *)g_normal_actor_pool)
+#define NORMAL ((PairActor *)g_title_frame_main_pool)
 typedef char pair_view[(offsetof(PairActor,w2e)==0x2e &&
     offsetof(PairActor,w3e)==0x3e && offsetof(PairActor,d64)==0x64 &&
     offsetof(PairActor,b94)==0x94)?1:-1];
@@ -47,8 +47,8 @@ typedef char pair_view[(offsetof(PairActor,w2e)==0x2e &&
 void eng1_native_code_target_001a280(void)
 {
     if (((PairActor *)g_eng1_setup_pointer_72018)->w2e != 0) {
-        remove_middle_actor(g_eng1_setup_pointer_72018);
-        remove_middle_actor(g_eng1_setup_pointer_72164);
+        remove_actor_variant(g_eng1_setup_pointer_72018);
+        remove_actor_variant(g_eng1_setup_pointer_72164);
     }
 }
 
@@ -109,7 +109,6 @@ void __cdecl eng1_native_code_target_001a3e0(void)
 }
 
 /* Native ENG1 0x1a410: conditionally unlink the setup actor and its sound id. */
-extern int remove_actor_variant(PairActor *actor);
 extern void RemoveFxIdLinks_7f8e(unsigned short id, void *owner);
 
 void eng1_native_code_target_001a410(void)
@@ -140,7 +139,7 @@ extern unsigned short g_eng1_weapon_angle_71fd0, g_eng1_weapon_trail_71fd2;
 extern unsigned short g_eng1_weapon_angles_71fe0[];
 extern long g_camera_z_offset_70d18;
 extern short g_sine_table_5a848[];
-extern unsigned short *g_configuration_dword_713bc;
+extern unsigned short *g_actor_config_44;
 extern void *eng1_native_code_target_002aea0(void *, int, int);
 extern unsigned char eng1_native_code_target_002b5e0(void *, void *, unsigned char);
 extern int eng1_29f50(void *);
@@ -367,7 +366,7 @@ void eng1_native_code_target_01a5a0(PairActor *p)
     }
     for (i = 0; i < ((PairActor *)g_eng1_setup_pointer_72020)->w36; ++i) {
         PairActor *normal = NORMAL;
-        unsigned short hit = g_configuration_dword_713bc[dispatch_local_2a170(
+        unsigned short hit = g_actor_config_44[dispatch_local_2a170(
             ((normal->b94 ? -0x20 : 0x10) + bounds[i].hi[0]) << 16,
             bounds[i].hi[1] << 16,
             bounds[i].hi[2] << 16, 0)];

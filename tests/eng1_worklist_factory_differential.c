@@ -148,9 +148,9 @@ static void seed_native_cells(int family)
 
 static void seed_source_cells(int family)
 {
-    g_normal_actor_pool = (ActorNormal *)normal_pool.bytes;
-    g_middle_actor_pool = (ActorMiddle *)middle_pool.bytes;
-    g_alternate_actor_pool = (ActorCore *)alternate_pool.bytes;
+    g_title_frame_main_pool = (ActorNormal *)normal_pool.bytes;
+    g_2df4c = (ActorMiddle *)middle_pool.bytes;
+    g_2dfa0 = (ActorCore *)alternate_pool.bytes;
     g_kind_info[0].owner = worklist_row.bytes;
     g_kind_info[0].count = 1;
     g_normal_cursor_alternate = 0;
@@ -273,9 +273,9 @@ static void *__cdecl invoke_native(int family, void *record)
 
 static void *__cdecl invoke_source(int family, void *record)
 {
-    if (family == 0) return eng1_call_270c0((Eng1ForestRecord20 *)record, 0);
-    if (family == 1) return eng1_call_27720((Eng1ForestRecord20 *)record, 0);
-    return eng1_call_27c40((Eng1ForestRecord20 *)record, 0);
+    if (family == 0) return place_normal_actor((Eng1ForestRecord20 *)record, 0);
+    if (family == 1) return place_middle_actor((Eng1ForestRecord20 *)record, 0);
+    return place_alternate_actor((Eng1ForestRecord20 *)record, 0);
 }
 
 static void successful_case(int family, const char *name)

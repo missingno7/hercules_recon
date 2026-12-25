@@ -1169,7 +1169,7 @@ void title_04410(TitleObject *p)
     p->unknown_044 = p->unknown_022;
 }
 
-void title_04610(TitleObject *p);
+void clear_actor(TitleObject *p);
 int title_04b70(int idx, int flag);
 void title_04f00(int i);
 void title_0c690(void *p, int n);
@@ -1232,7 +1232,7 @@ void title_04470(TitleObject *p, int count, int stride)
                     }
                 }
             } else {
-                title_04610(p);
+                clear_actor(p);
             }
         }
         p->unknown_01f = 1;
@@ -1243,7 +1243,7 @@ void title_04470(TitleObject *p, int count, int stride)
 /* ---- MASKED EQUAL functions, ascending RVA ---- */
 /* f_4610 */
 /* Duplicate retained for proof; canonical provider: src/shared/clear_actor.c. */
-void title_04610(TitleObject *p)
+void clear_actor(TitleObject *p)
 {
     unsigned int f = p->unknown_054;
     if (f & 0x10000800)
@@ -1253,7 +1253,7 @@ void title_04610(TitleObject *p)
     if (f & 0x800000) {
         TitleObject *q = p->unknown_060;
         if (q) {
-            title_04610(q);
+            clear_actor(q);
             title_047a0(q);
         }
     }

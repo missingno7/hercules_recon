@@ -50,7 +50,7 @@ typedef struct PlayerContext {
 } PlayerContext;
 typedef struct PlayerInterface { long signature; PlayerContext *context; } PlayerInterface;
 
-extern void *g_normal_actor_pool;
+extern void *g_title_frame_main_pool;
 extern PlayerCommand g_eng1_image_53930[79], g_eng1_program_pair_53c40[32];
 extern PlayerCommand g_eng1_image_53f20[], g_eng1_image_54018[], g_eng1_image_54078[];
 extern PlayerCommand g_eng1_image_541b0[], g_eng1_image_541d8[], g_eng1_image_54470[];
@@ -74,11 +74,11 @@ unsigned long __cdecl dispatch_local_15d00(void)
     PlayerActor *actor, *child;
     PlayerCommand *program;
     long index;
-    --((PlayerActor *)g_normal_actor_pool)->ticks;
-    if (((PlayerActor *)g_normal_actor_pool)->ticks >= 0) return 0;
+    --((PlayerActor *)g_title_frame_main_pool)->ticks;
+    if (((PlayerActor *)g_title_frame_main_pool)->ticks >= 0) return 0;
     do {
-        ++((PlayerActor *)g_normal_actor_pool)->phase;
-        actor = ((PlayerActor *)g_normal_actor_pool);
+        ++((PlayerActor *)g_title_frame_main_pool)->phase;
+        actor = ((PlayerActor *)g_title_frame_main_pool);
         index = actor->phase;
         program = actor->program;
         command = program[index].opcode;
@@ -87,33 +87,33 @@ unsigned long __cdecl dispatch_local_15d00(void)
             if (!(((PlayerContext *)g_engine_interface.context_004)->held & 0x40)) {
                 actor->program = program + index + 1;
             }
-            ((PlayerActor *)g_normal_actor_pool)->phase = -1;
+            ((PlayerActor *)g_title_frame_main_pool)->phase = -1;
             break;
         case -12:
             if (!(((PlayerContext *)g_engine_interface.context_004)->held & 0x10)) {
                 actor->program = program + index + 1;
             }
-            ((PlayerActor *)g_normal_actor_pool)->phase = -1;
+            ((PlayerActor *)g_title_frame_main_pool)->phase = -1;
             break;
         case -2:
             actor->program = program + index + 1;
         case -1:
-            ((PlayerActor *)g_normal_actor_pool)->phase = -1;
+            ((PlayerActor *)g_title_frame_main_pool)->phase = -1;
             break;
         case -27:
             /* Native15d9a..15dbe /161f3: a held key only restarts phase.
              * It must not also reset the tick counter here. */
             if (!(((PlayerContext *)g_engine_interface.context_004)->held & ((PlayerContext *)g_engine_interface.context_004)->key_6c))
                 actor->program = program + index + 1;
-            ((PlayerActor *)g_normal_actor_pool)->phase = -1;
+            ((PlayerActor *)g_title_frame_main_pool)->phase = -1;
             break;
         case -39:
             if (!(((PlayerContext *)g_engine_interface.context_004)->held & ((PlayerContext *)g_engine_interface.context_004)->key_6c) ||
                 g_eng1_setup_byte_6efb4 != 2) {
                 eng1_sim_state_72108 = 0x2e;
                 actor->program = g_eng1_image_541d8;
-                ((PlayerActor *)g_normal_actor_pool)->ticks = -1;
-                ((PlayerActor *)g_normal_actor_pool)->phase = -1;
+                ((PlayerActor *)g_title_frame_main_pool)->ticks = -1;
+                ((PlayerActor *)g_title_frame_main_pool)->phase = -1;
                 dispatch_local_15d00();
             }
             break;
@@ -136,20 +136,20 @@ unsigned long __cdecl dispatch_local_15d00(void)
                     selector += random_limit(20);
                 }
                 switch (selector) {
-                case 0: ((PlayerActor *)g_normal_actor_pool)->program = ((PlayerCommand *)((unsigned char *)&g_eng1_simulation_lookup_owner_537e0 + 0xf0)); break;
-                case 1: ((PlayerActor *)g_normal_actor_pool)->program = g_eng1_image_53930; break;
-                case 2: ((PlayerActor *)g_normal_actor_pool)->program = ((PlayerCommand *)((unsigned char *)&g_eng1_simulation_lookup_owner_537e0 + 0x98)); break;
-                default: ((PlayerActor *)g_normal_actor_pool)->program = ((PlayerCommand *)((unsigned char *)&g_eng1_simulation_lookup_owner_537e0 + 0x50)); break;
+                case 0: ((PlayerActor *)g_title_frame_main_pool)->program = ((PlayerCommand *)((unsigned char *)&g_eng1_simulation_lookup_owner_537e0 + 0xf0)); break;
+                case 1: ((PlayerActor *)g_title_frame_main_pool)->program = g_eng1_image_53930; break;
+                case 2: ((PlayerActor *)g_title_frame_main_pool)->program = ((PlayerCommand *)((unsigned char *)&g_eng1_simulation_lookup_owner_537e0 + 0x98)); break;
+                default: ((PlayerActor *)g_title_frame_main_pool)->program = ((PlayerCommand *)((unsigned char *)&g_eng1_simulation_lookup_owner_537e0 + 0x50)); break;
                 }
             } else actor->program = (g_eng1_image_53930 + 56);
-            ((PlayerActor *)g_normal_actor_pool)->phase = -1;
-            ((PlayerActor *)g_normal_actor_pool)->ticks = -1;
+            ((PlayerActor *)g_title_frame_main_pool)->phase = -1;
+            ((PlayerActor *)g_title_frame_main_pool)->ticks = -1;
             break;
         case -8:
             if (program != ((PlayerCommand *)((unsigned char *)&g_eng1_simulation_lookup_owner_537e0 + 0x50))) actor->parameter = 2;
-            ((PlayerActor *)g_normal_actor_pool)->program = ((PlayerCommand *)((unsigned char *)&g_eng1_simulation_lookup_owner_537e0 + 0x40));
-            ((PlayerActor *)g_normal_actor_pool)->phase = -1;
-            ((PlayerActor *)g_normal_actor_pool)->ticks = -1;
+            ((PlayerActor *)g_title_frame_main_pool)->program = ((PlayerCommand *)((unsigned char *)&g_eng1_simulation_lookup_owner_537e0 + 0x40));
+            ((PlayerActor *)g_title_frame_main_pool)->phase = -1;
+            ((PlayerActor *)g_title_frame_main_pool)->ticks = -1;
             break;
         case -10:
             g_dispatch_key_7286c = 0xf8;
@@ -179,7 +179,7 @@ unsigned long __cdecl dispatch_local_15d00(void)
         case -23:
             {
             PlayerActor *parent = (PlayerActor *)g_collision_context;
-            PlayerActor *normal = (PlayerActor *)g_normal_actor_pool;
+            PlayerActor *normal = (PlayerActor *)g_title_frame_main_pool;
             unsigned long child_flags;
             unsigned short child_sprite;
             unsigned char child_facing;
@@ -213,16 +213,16 @@ unsigned long __cdecl dispatch_local_15d00(void)
             if ((!eng1_sim_state_72110 && (((PlayerContext *)g_engine_interface.context_004)->held & 0x80) && !actor->facing) ||
                 ((((PlayerContext *)g_engine_interface.context_004)->held & 0x20) && actor->facing)) {
                 actor->program = g_eng1_image_54890;
-                ((PlayerActor *)g_normal_actor_pool)->ticks = -1;
-                ((PlayerActor *)g_normal_actor_pool)->phase = -1;
+                ((PlayerActor *)g_title_frame_main_pool)->ticks = -1;
+                ((PlayerActor *)g_title_frame_main_pool)->phase = -1;
             }
             break;
         case -48:
             if (!eng1_sim_state_72110 && !((((PlayerContext *)g_engine_interface.context_004)->held & 0x80) && actor->facing) &&
                 !((((PlayerContext *)g_engine_interface.context_004)->held & 0x20) && !actor->facing)) {
                 actor->program = g_eng1_image_54850;
-                ((PlayerActor *)g_normal_actor_pool)->ticks = -1;
-                ((PlayerActor *)g_normal_actor_pool)->phase = -1;
+                ((PlayerActor *)g_title_frame_main_pool)->ticks = -1;
+                ((PlayerActor *)g_title_frame_main_pool)->phase = -1;
             }
             break;
         case -30:
@@ -237,8 +237,8 @@ unsigned long __cdecl dispatch_local_15d00(void)
                 }
             } else {
                 actor->program = g_eng1_image_54018;
-                ((PlayerActor *)g_normal_actor_pool)->ticks = -1;
-                ((PlayerActor *)g_normal_actor_pool)->phase = -1;
+                ((PlayerActor *)g_title_frame_main_pool)->ticks = -1;
+                ((PlayerActor *)g_title_frame_main_pool)->phase = -1;
                 RemoveFxIdLinks_7f8e(0x15, ((PlayerActor *)g_collision_context));
             }
             break;
@@ -247,37 +247,37 @@ unsigned long __cdecl dispatch_local_15d00(void)
                 ((PlayerActor *)g_collision_context)->render_flags &= ~0x800000;
                 g_eng1_setup_word_6ef7c = 0;
                 eng1_sim_state_72108 = 0x2e;
-                ((PlayerActor *)g_normal_actor_pool)->program = g_eng1_image_541b0;
-                ((PlayerActor *)g_normal_actor_pool)->ticks = -1;
-                ((PlayerActor *)g_normal_actor_pool)->phase = -1;
+                ((PlayerActor *)g_title_frame_main_pool)->program = g_eng1_image_541b0;
+                ((PlayerActor *)g_title_frame_main_pool)->ticks = -1;
+                ((PlayerActor *)g_title_frame_main_pool)->phase = -1;
             }
             break;
         case -32:
             if (!(((PlayerContext *)g_engine_interface.context_004)->held & ((PlayerContext *)g_engine_interface.context_004)->key_6c)) {
                 eng1_sim_state_72108 = 0x2e;
                 actor->program = g_eng1_image_54470;
-                ((PlayerActor *)g_normal_actor_pool)->ticks = -1;
-                ((PlayerActor *)g_normal_actor_pool)->phase = -1;
+                ((PlayerActor *)g_title_frame_main_pool)->ticks = -1;
+                ((PlayerActor *)g_title_frame_main_pool)->phase = -1;
             }
             break;
         case -33:
             if (((PlayerContext *)g_engine_interface.context_004)->held & ((PlayerContext *)g_engine_interface.context_004)->key_70) {
                 eng1_sim_state_72108 = 0xe;
-                ((PlayerActor *)g_normal_actor_pool)->program = g_eng1_image_54078;
-                ((PlayerActor *)g_normal_actor_pool)->ticks = -1;
-                ((PlayerActor *)g_normal_actor_pool)->phase = -1;
+                ((PlayerActor *)g_title_frame_main_pool)->program = g_eng1_image_54078;
+                ((PlayerActor *)g_title_frame_main_pool)->ticks = -1;
+                ((PlayerActor *)g_title_frame_main_pool)->phase = -1;
             } else {
                 if (!(((PlayerContext *)g_engine_interface.context_004)->held & 0x40))
-                    ((PlayerActor *)g_normal_actor_pool)->program = program + index + 1;
-                ((PlayerActor *)g_normal_actor_pool)->phase = -1;
+                    ((PlayerActor *)g_title_frame_main_pool)->program = program + index + 1;
+                ((PlayerActor *)g_title_frame_main_pool)->phase = -1;
             }
             break;
         case -34:
             if (((PlayerContext *)g_engine_interface.context_004)->held & 0x40) {
                 eng1_sim_state_72108 = 0xb;
                 actor->program = g_eng1_image_547e8;
-                ((PlayerActor *)g_normal_actor_pool)->ticks = -1;
-                ((PlayerActor *)g_normal_actor_pool)->phase = -1;
+                ((PlayerActor *)g_title_frame_main_pool)->ticks = -1;
+                ((PlayerActor *)g_title_frame_main_pool)->phase = -1;
                 dispatch_local_15d00();
             } else dispatch_local_16790();
             break;
@@ -286,8 +286,8 @@ unsigned long __cdecl dispatch_local_15d00(void)
                 if (!(((PlayerContext *)g_engine_interface.context_004)->held & 0xa0)) {
                     eng1_sim_state_72108 = 0x29;
                     actor->program = g_eng1_image_53f20;
-                    ((PlayerActor *)g_normal_actor_pool)->ticks = -1;
-                    ((PlayerActor *)g_normal_actor_pool)->phase = -1;
+                    ((PlayerActor *)g_title_frame_main_pool)->ticks = -1;
+                    ((PlayerActor *)g_title_frame_main_pool)->phase = -1;
                     dispatch_local_15d00();
                 } else dispatch_local_16790();
             }
@@ -326,7 +326,7 @@ unsigned long __cdecl dispatch_local_15d00(void)
                 if ((child->sprite == 0x1df || child->sprite == 0x1e0) &&
                     (((PlayerContext *)g_engine_interface.context_004)->level == 3 || ((PlayerContext *)g_engine_interface.context_004)->level == 1) &&
                     g_eng1_setup_word_718e0 &&
-                    (short)(((PlayerActor *)g_normal_actor_pool)->y >> 16) > g_eng1_setup_word_718e0 - 8)
+                    (short)(((PlayerActor *)g_title_frame_main_pool)->y >> 16) > g_eng1_setup_word_718e0 - 8)
                     ((PlayerActor *)g_collision_context)->render_flags &= ~0x800000;
             }
             break;
@@ -345,8 +345,8 @@ unsigned long __cdecl dispatch_local_15d00(void)
         case -3: return 1;
         }
     } while (command < 0);
-    ((PlayerActor *)g_normal_actor_pool)->sprite = command;
-    ((PlayerActor *)g_normal_actor_pool)->ticks = ((PlayerActor *)g_normal_actor_pool)->program[((PlayerActor *)g_normal_actor_pool)->phase].operand;
+    ((PlayerActor *)g_title_frame_main_pool)->sprite = command;
+    ((PlayerActor *)g_title_frame_main_pool)->ticks = ((PlayerActor *)g_title_frame_main_pool)->program[((PlayerActor *)g_title_frame_main_pool)->phase].operand;
     return 0;
 }
 

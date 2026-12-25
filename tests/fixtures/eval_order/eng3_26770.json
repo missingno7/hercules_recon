@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "family": "eoB_eng3_26770_rng_order",
-  "scope": "Finite eng3.eng3_26770 five-child path. The differential boundary compares the full parent and five child actors, factory arguments, indirect game callback calls, and all RNG calls. vec_diff_fixed_1420 is a synthetic fixed vector (d0=0,d1=0x20,d2=0); title_08a50 returns five distinct declared child actors; game.method_2c4 has no state effect. Equal bounded values in the coordinate RNG pairs isolate the target velocity pair, whose responses are distinct (negative then positive). Other branches and factory/callback behavior are out of scope.",
+  "scope": "Finite eng3.eng3_26770 five-child path. The differential boundary compares the full parent and five child actors, factory arguments, indirect game callback calls, and all RNG calls. vec_diff_fixed_1420 is a synthetic fixed vector (d0=0,d1=0x20,d2=0); spawn_normal returns five distinct declared child actors; game.method_2c4 has no state effect. Equal bounded values in the coordinate RNG pairs isolate the target velocity pair, whose responses are distinct (negative then positive). Other branches and factory/callback behavior are out of scope.",
   "functions": [
     "eng3.eng3_26770"
   ],
@@ -123,7 +123,7 @@
       ]
     },
     {
-      "name": "g_eng3_game_40b8c",
+      "name": "g_title_object_normal_callbacks",
       "size": 4,
       "kind": "global",
       "writable": false,
@@ -165,7 +165,7 @@
       ]
     },
     {
-      "name": "g_eng3_host_40bb4",
+      "name": "g_pool_alternate_dispatch",
       "rva": "0x40bb4",
       "size": 4,
       "kind": "global",
@@ -179,7 +179,7 @@
       ]
     },
     {
-      "name": "g_eng3_middle_actions_40b98",
+      "name": "g_middle_dispatch",
       "rva": "0x40b98",
       "size": 4,
       "kind": "global",
@@ -195,11 +195,11 @@
   ],
   "bindings": {
     "_g_focus": "$g_focus",
-    "_g_eng3_game_40b8c": "$g_eng3_game_40b8c",
+    "_g_title_object_normal_callbacks": "$g_title_object_normal_callbacks",
     "_g_eng3_mode_41cb4": "$g_eng3_mode_41cb4",
     "___security_cookie": "$security_cookie",
-    "_g_eng3_host_40bb4": "$g_eng3_host_40bb4",
-    "_g_eng3_middle_actions_40b98": "$g_eng3_middle_actions_40b98"
+    "_g_pool_alternate_dispatch": "$g_pool_alternate_dispatch",
+    "_g_middle_dispatch": "$g_middle_dispatch"
   },
   "stubs": {
     "security_check_cookie": {
@@ -257,7 +257,7 @@
         "2": 12
       }
     },
-    "title_08a50": {
+    "spawn_normal": {
       "args": [
         "u32",
         "u32",
@@ -265,7 +265,7 @@
         "u32"
       ],
       "symbols": [
-        "_title_08a50"
+        "_spawn_normal"
       ],
       "rva": "0x1cb00",
       "responses": [
@@ -476,7 +476,7 @@
       ],
       "rva": "0x19200"
     },
-    "create_eng3_kind_actor": {
+    "spawn_kind": {
       "args": [
         "u32",
         "u32",
@@ -484,11 +484,11 @@
         "u32"
       ],
       "symbols": [
-        "_create_eng3_kind_actor"
+        "_spawn_kind"
       ],
       "rva": "0x1d670"
     },
-    "create_eng3_middle_actor": {
+    "spawn_middle": {
       "args": [
         "u32",
         "u32",
@@ -496,7 +496,7 @@
         "u32"
       ],
       "symbols": [
-        "_create_eng3_middle_actor"
+        "_spawn_middle"
       ],
       "rva": "0x1d110"
     },
@@ -690,7 +690,7 @@
             "eax": 16
           }
         ],
-        "title_08a50": [
+        "spawn_normal": [
           {
             "eax": 1342242816
           },

@@ -975,8 +975,8 @@ typedef struct CollisionActor {
     long unknown_000, unknown_004, z_008;
 } CollisionActor;
 typedef void (*CollisionAction)(int arg);
-extern unsigned short *g_configuration_dword_713bc;
-extern CollisionAction *g_configuration_dword_713c0;
+extern unsigned short *g_actor_config_44;
+extern CollisionAction *g_sprite_pool_value_38;
 extern CollisionActor *g_native_pointer_7217c;
 #include "actor_pipeline_storage.h"
 #define g_pipeline_word_71c5c \
@@ -991,9 +991,9 @@ void eng1_2ff50(int index)
     int w;
     short lo, hi;
 
-    w = g_configuration_dword_713bc[index];
+    w = g_actor_config_44[index];
     if (w & 0x8000) {
-        g_configuration_dword_713c0[(w >> 8) & 0x7f](w & 0xff);
+        g_sprite_pool_value_38[(w >> 8) & 0x7f](w & 0xff);
         return;
     }
     if (w & 0x10) {

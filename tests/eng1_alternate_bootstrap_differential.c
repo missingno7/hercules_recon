@@ -3,13 +3,13 @@
 #include <stdio.h>
 #include <string.h>
 #include "../src/eng1/simulation_data_owners.h"
-extern void *g_alternate_actor_pool;
+extern void *g_2dfa0;
 extern void __cdecl eng1_call_12960(void);
 extern unsigned long g_eng1_call_12960_dword_52b50[8];
 /* Link-only allocator cells; the actual initializer never accesses them. */
-unsigned short g_normal_cursor_primary,g_normal_limit_primary,g_normal_limit_wrap;
+unsigned short g_normal_cursor_primary,g_object_normal_capacity,g_normal_limit_wrap;
 unsigned short g_normal_cursor_alternate,g_normal_limit_wrap_start;
-unsigned short g_alternate_cursor_primary,g_alternate_limit_primary,g_alternate_limit_wrap;
+unsigned short g_alternate_cursor_primary,g_pool_config_alternate_capacity,g_alternate_limit_wrap;
 unsigned short g_alternate_cursor_alternate,g_alternate_limit_wrap_start;
 #define POOL_BYTES 0x5c8U
 static union { unsigned long align; unsigned char bytes[POOL_BYTES+16]; } native_pool,source_pool;
@@ -25,7 +25,7 @@ int main(int argc,char **argv) {
     unsigned short old_word[8],source_word[8];
     unsigned int scenario,i;
     void (__cdecl *entry)(void);
-    if(argc==3) {g_alternate_actor_pool=0;eng1_call_12960();return 4;}
+    if(argc==3) {g_2dfa0=0;eng1_call_12960();return 4;}
     if(argc!=2)return 2;
     dll=LoadLibraryA(argv[1]);if(!dll)return 3;
     base=(unsigned char *)(void *)dll;
@@ -47,7 +47,7 @@ int main(int argc,char **argv) {
             *(unsigned short *)(void *)(base+0x52b70UL+i*4U)=eng1_native_data_target_0052b70[i].value=word;
         }
         *(unsigned long *)(void *)(base+0x734e0UL)=(unsigned long)(void *)native_pool.bytes;
-        g_alternate_actor_pool=source_pool.bytes;
+        g_2dfa0=source_pool.bytes;
         entry();eng1_call_12960();
         check(!memcmp(native_pool.bytes,source_pool.bytes,POOL_BYTES+16U),"full pool and canaries");
         for(i=0;i<0x128U;++i)

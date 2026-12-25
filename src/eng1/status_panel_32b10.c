@@ -110,7 +110,7 @@ extern long g_eng1_setup_dword_72188;
 extern unsigned short g_boss_state_6ffda;
 extern Actor *g_native_pointer_7217c;
 extern long g_level_actors_6fe78[];
-extern unsigned short *g_configuration_dword_713bc;
+extern unsigned short *g_actor_config_44;
 extern void *g_level_images_5e678[];
 extern unsigned short g_level_word_pool_554f0[];
 extern unsigned char g_level_entries_5e688[];
@@ -587,7 +587,7 @@ void eng1_33830(Actor *p)
             p->x = p->saved_x;
             p->y = p->saved_y;
             select_frame(p, 8);
-        } else if ((w = g_configuration_dword_713bc[dispatch_local_2a170(
+        } else if ((w = g_actor_config_44[dispatch_local_2a170(
                        p->x + (p->direction_x ? -0xa0000 : 0xa0000), p->y,
                        (p->z + 0x400000) & 0xf800000, p->profile)]) & 0x26) {
             p->x = p->saved_x;
@@ -680,7 +680,7 @@ void eng1_33990(Actor *p)
             break;
         }
         step = p->direction_x ? -0x100000 : 0x100000;
-        w = g_configuration_dword_713bc[dispatch_local_2a170(p->x + step, p->y, p->z, p->profile)];
+        w = g_actor_config_44[dispatch_local_2a170(p->x + step, p->y, p->z, p->profile)];
         if (w & 7) {
             p->x = p->saved_x;
             p->y = p->saved_y;
@@ -902,8 +902,8 @@ SpawnRecord g_spawn_records_5ff60[16] = {
     { 16, -68, -12, 16427, 191, 255, 255 },
     { 0, 0, 0, 0, 0, 0, 0 }
 };
-extern Callback8 *g_configuration_dword_7137c;
-extern unsigned short g_debris_sounds_5febc[];
+extern Callback8 *g_middle_dispatch;
+extern unsigned short g_debris_sounds_60020[];
 unsigned int dispatch_engine_2c470(void);
 void RemoveFxLinks_7ef6(Actor *p);
 void apply_frame_motion_3d(Actor *p);
@@ -929,7 +929,7 @@ void append_chain(Actor *owner, Actor *p);
 int eng1_02500(Actor *p, void *descriptor);
 void eng1_02920(Actor *p, int width);
 void eng1_02a80(Actor *p, int y);
-Actor *spawn_middle_277e0(long x, long y, long z, unsigned short kind);
+Actor *spawn_middle(long x, long y, long z, unsigned short kind);
 void attach_actor(Actor *p, int tag);
 int eng1_30050(long x, long y, long z);
 unsigned int dispatch_local_30010(long x, long y, long z, unsigned short mask);
@@ -1130,7 +1130,7 @@ void eng1_34210(Actor *p)
             p->x = p->saved_x;
             p->y = p->saved_y;
             select_frame(p, 8);
-        } else if (((w = g_configuration_dword_713bc[dispatch_local_2a170(p->x + (p->direction_x ? -0x180000 : 0x180000), p->y,
+        } else if (((w = g_actor_config_44[dispatch_local_2a170(p->x + (p->direction_x ? -0x180000 : 0x180000), p->y,
                                                               (p->z + 0x400000) & 0xf800000, p->profile)]) & 6)) {
             p->x = p->saved_x;
             p->y = p->saved_y;
@@ -1196,7 +1196,7 @@ void eng1_343e0(Actor *p)
             p->x = p->saved_x;
             p->y = p->saved_y;
             select_frame(p, 3);
-        } else if ((d = g_configuration_dword_713bc[dispatch_local_2a170(
+        } else if ((d = g_actor_config_44[dispatch_local_2a170(
                        p->x + (p->direction_x ? -0x180000 : 0x180000), p->y,
                        (p->z + 0x400000) & 0xf800000, p->profile)]) & 7) {
             p->x = p->saved_x;
@@ -1357,7 +1357,7 @@ void eng1_34910(Actor *p)
             p->x = p->saved_x;
             p->y = p->saved_y;
             select_frame(p, 0xc);
-        } else if (((w = g_configuration_dword_713bc[dispatch_local_2a170(p->x + (p->direction_x ? -0x180000 : 0x180000), p->y,
+        } else if (((w = g_actor_config_44[dispatch_local_2a170(p->x + (p->direction_x ? -0x180000 : 0x180000), p->y,
                                                               p->z, p->profile)]) & 7)) {
             p->x = p->saved_x;
             p->y = p->saved_y;
@@ -1500,7 +1500,7 @@ void eng1_34d00(Actor *p)
         apply_frame_motion_2d(p);
         eng1_interpret_signed_pairs(p);
         if (!eng1_29c20(p) ||
-            ((w = g_configuration_dword_713bc[dispatch_local_2a170(p->x + (p->direction_x ? -0x100000 : 0x100000), p->y,
+            ((w = g_actor_config_44[dispatch_local_2a170(p->x + (p->direction_x ? -0x100000 : 0x100000), p->y,
                                                               (p->z + 0x400000) & 0xf800000, p->profile)]) & 6)) {
             p->x = p->saved_x;
             p->y = p->saved_y;
@@ -1542,7 +1542,7 @@ void eng1_34e20(Actor *p)
         case 12:
             eng1_29c20(p);
             if (p->z > p->limit_0e0) {
-                w = g_configuration_dword_713bc[dispatch_local_2a170(p->x, p->y, p->z, p->profile)];
+                w = g_actor_config_44[dispatch_local_2a170(p->x, p->y, p->z, p->profile)];
                 if (w & 0x10) {
                     p->limit_0e0 += 0x800000;
                     break;
@@ -1557,7 +1557,7 @@ void eng1_34e20(Actor *p)
         case 11:
             eng1_29c20(p);
             if (p->z < p->limit_0e0) {
-                w = g_configuration_dword_713bc[dispatch_local_2a170(p->x, p->y, p->z, p->profile)];
+                w = g_actor_config_44[dispatch_local_2a170(p->x, p->y, p->z, p->profile)];
                 if (w & 0x20) {
                     p->limit_0e0 -= 0x800000;
                     break;
@@ -1582,7 +1582,7 @@ void eng1_34e20(Actor *p)
                 select_frame(p, 0x16);
                 break;
             }
-            w = g_configuration_dword_713bc[dispatch_local_2a170(p->x + (p->direction_x ? -0x100000 : 0x100000), p->y,
+            w = g_actor_config_44[dispatch_local_2a170(p->x + (p->direction_x ? -0x100000 : 0x100000), p->y,
                                                                  p->z, p->profile)];
             if (w & 2) {
                 p->state = 3;
@@ -1609,7 +1609,7 @@ void eng1_350a0(Actor *p)
     if (p->state == 1 || p->state == 2) {
         cell = dispatch_local_2a170(p->x, p->y, p->z, p->profile);
         if (cell != 0) {
-            w = g_configuration_dword_713bc[cell];
+            w = g_actor_config_44[cell];
             if (p->direction_x) {
                 if (w & 0x20) {
                     p->state = 0xb;
@@ -1632,7 +1632,7 @@ void eng1_350a0(Actor *p)
     }
     cell = dispatch_local_2a170(p->x, p->y, p->z, p->profile);
     if (cell != 0) {
-        w = g_configuration_dword_713bc[cell];
+        w = g_actor_config_44[cell];
         if (p->direction_x) {
             if (w & 0x20) {
                 select_frame(p, 0x10);
@@ -1733,7 +1733,7 @@ void eng1_352f0(Actor *p)
                 p->x = p->saved_x;
                 p->y = p->saved_y;
                 select_frame(p, 1);
-            } else if ((w = g_configuration_dword_713bc[dispatch_local_2a170(p->x, p->y, p->z, p->profile)]) & 2) {
+            } else if ((w = g_actor_config_44[dispatch_local_2a170(p->x, p->y, p->z, p->profile)]) & 2) {
                 p->x = p->saved_x;
                 p->y = p->saved_y;
                 select_frame(p, 1);
@@ -1916,9 +1916,9 @@ void eng1_35590(Actor *p)
             eng1_131c0(x, y - 0x200000, z, n - 1);
         }
         for (r = g_spawn_records_5ff60; (kind = r->kind) != 0; r++) {
-            child = spawn_middle_277e0((r->x << 16) + x, (r->y << 16) + y, (r->z << 16) + z, kind);
+            child = spawn_middle((r->x << 16) + x, (r->y << 16) + y, (r->z << 16) + z, kind);
             if (child != 0) {
-                g_configuration_dword_7137c[kind & 0x1ff].initialize(child);
+                g_middle_dispatch[kind & 0x1ff].initialize(child);
                 child->sprite = r->sprite;
                 child->direction_x = r->direction;
                 if (child->direction_x == 0x69) {
@@ -1957,7 +1957,7 @@ void eng1_35b20(Actor *p)
 
     p->angle_74 = 0x400 - ((p->x >> 13) & 0x3ff);
     if ((eng1_2bd20(p) & 1) && p->state < random_limit(3) + 1) {
-        play_sound(g_debris_sounds_5febc[p->sprite], p);
+        play_sound(g_debris_sounds_60020[p->sprite - 178], p);
         p->state++;
     }
     step = 8;

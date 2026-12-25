@@ -1,21 +1,21 @@
 #include <stdio.h>
 #include <string.h>
-#include "../src/eng3/actor_pools.c"
+#include "actor_pool_view.h"
 
 static ActorNormal normal_pool[8];
 static ActorCore alternate_pool[8];
-ActorNormal *g_normal_actor_pool = normal_pool;
-ActorCore *g_alternate_actor_pool = alternate_pool;
-unsigned short g_normal_cursor_primary;
-unsigned short g_normal_limit_primary;
-unsigned short g_normal_limit_wrap;
-unsigned short g_normal_cursor_alternate;
-unsigned short g_normal_limit_wrap_start;
-unsigned short g_alternate_cursor_primary;
-unsigned short g_alternate_limit_primary;
-unsigned short g_alternate_limit_wrap;
-unsigned short g_alternate_cursor_alternate;
-unsigned short g_alternate_limit_wrap_start;
+ActorNormal *g_title_frame_main_pool = normal_pool;
+ActorCore *g_2dfa0 = alternate_pool;
+unsigned short g_sprite_next_high_normal;
+unsigned short g_object_normal_capacity;
+unsigned short g_object_normal_split;
+unsigned short g_actor_normal_low_cursor;
+unsigned short g_low_normal_start;
+unsigned short g_pool_high_alt_cursor;
+unsigned short g_pool_config_alternate_capacity;
+unsigned short g_title_object_alternate_high_start;
+unsigned short g_pool_alternate_low_cursor;
+unsigned short g_title_alternate_low_start;
 
 static unsigned long checks;
 static unsigned long failures;
@@ -86,11 +86,11 @@ static void reset_normal(unsigned short free_a, unsigned short free_b)
         normal_pool[i].base.base.kind = 1;
     normal_pool[free_a].base.base.kind = 0;
     normal_pool[free_b].base.base.kind = 0;
-    g_normal_cursor_primary = 2;
-    g_normal_limit_primary = 4;
-    g_normal_limit_wrap = 4;
-    g_normal_cursor_alternate = 5;
-    g_normal_limit_wrap_start = 4;
+    g_sprite_next_high_normal = 2;
+    g_object_normal_capacity = 4;
+    g_object_normal_split = 4;
+    g_actor_normal_low_cursor = 5;
+    g_low_normal_start = 4;
 }
 
 static void reset_alternate(unsigned short free_a, unsigned short free_b)
@@ -101,11 +101,11 @@ static void reset_alternate(unsigned short free_a, unsigned short free_b)
         alternate_pool[i].kind = 1;
     alternate_pool[free_a].kind = 0;
     alternate_pool[free_b].kind = 0;
-    g_alternate_cursor_primary = 2;
-    g_alternate_limit_primary = 4;
-    g_alternate_limit_wrap = 4;
-    g_alternate_cursor_alternate = 5;
-    g_alternate_limit_wrap_start = 4;
+    g_pool_high_alt_cursor = 2;
+    g_pool_config_alternate_capacity = 4;
+    g_title_object_alternate_high_start = 4;
+    g_pool_alternate_low_cursor = 5;
+    g_title_alternate_low_start = 4;
 }
 
 static void test_allocators(void)
@@ -122,14 +122,14 @@ static void test_allocators(void)
         alternate_result = allocate_alternate_actor((ActorKind)word);
         if (word & 0x8000) {
             expect(normal_result == &normal_pool[3], "normal bit15 primary allocation");
-            expect(g_normal_cursor_primary == 3 && g_normal_cursor_alternate == 5, "normal primary cursor update");
+            expect(g_sprite_next_high_normal == 3 && g_actor_normal_low_cursor == 5, "normal primary cursor update");
             expect(alternate_result == &alternate_pool[3], "alternate bit15 primary allocation");
-            expect(g_alternate_cursor_primary == 3 && g_alternate_cursor_alternate == 5, "alternate primary cursor update");
+            expect(g_pool_high_alt_cursor == 3 && g_pool_alternate_low_cursor == 5, "alternate primary cursor update");
         } else {
             expect(normal_result == &normal_pool[4], "normal clear-bit wrap allocation");
-            expect(g_normal_cursor_primary == 2 && g_normal_cursor_alternate == 4, "normal wrap cursor update");
+            expect(g_sprite_next_high_normal == 2 && g_actor_normal_low_cursor == 4, "normal wrap cursor update");
             expect(alternate_result == &alternate_pool[4], "alternate clear-bit wrap allocation");
-            expect(g_alternate_cursor_primary == 2 && g_alternate_cursor_alternate == 4, "alternate wrap cursor update");
+            expect(g_pool_high_alt_cursor == 2 && g_pool_alternate_low_cursor == 4, "alternate wrap cursor update");
         }
     }
 
@@ -148,19 +148,19 @@ static void test_allocators(void)
         normal_pool[i].base.base.kind = 1;
         alternate_pool[i].kind = 1;
     }
-    g_normal_cursor_primary = 2; g_normal_limit_primary = 4; g_normal_limit_wrap = 4;
-    g_normal_cursor_alternate = 5; g_normal_limit_wrap_start = 5;
-    g_alternate_cursor_primary = 2; g_alternate_limit_primary = 4; g_alternate_limit_wrap = 4;
-    g_alternate_cursor_alternate = 5; g_alternate_limit_wrap_start = 5;
-    expect(allocate_normal_actor(0x8000) == 0 && g_normal_cursor_primary == 2, "normal primary count-bound failure");
-    expect(allocate_normal_actor(0x0000) == 0 && g_normal_cursor_alternate == 5, "normal wrap count-bound failure");
-    expect(allocate_alternate_actor(0x8000) == 0 && g_alternate_cursor_primary == 2, "alternate primary count-bound failure");
-    expect(allocate_alternate_actor(0x0000) == 0 && g_alternate_cursor_alternate == 5, "alternate wrap count-bound failure");
+    g_sprite_next_high_normal = 2; g_object_normal_capacity = 4; g_object_normal_split = 4;
+    g_actor_normal_low_cursor = 5; g_low_normal_start = 5;
+    g_pool_high_alt_cursor = 2; g_pool_config_alternate_capacity = 4; g_title_object_alternate_high_start = 4;
+    g_pool_alternate_low_cursor = 5; g_title_alternate_low_start = 5;
+    expect(allocate_normal_actor(0x8000) == 0 && g_sprite_next_high_normal == 2, "normal primary count-bound failure");
+    expect(allocate_normal_actor(0x0000) == 0 && g_actor_normal_low_cursor == 5, "normal wrap count-bound failure");
+    expect(allocate_alternate_actor(0x8000) == 0 && g_pool_high_alt_cursor == 2, "alternate primary count-bound failure");
+    expect(allocate_alternate_actor(0x0000) == 0 && g_pool_alternate_low_cursor == 5, "alternate wrap count-bound failure");
 
-    g_normal_cursor_primary = 6; g_normal_limit_primary = 6; g_normal_limit_wrap = 6;
-    g_normal_cursor_alternate = 6; g_normal_limit_wrap_start = 6;
-    g_alternate_cursor_primary = 6; g_alternate_limit_primary = 6; g_alternate_limit_wrap = 6;
-    g_alternate_cursor_alternate = 6; g_alternate_limit_wrap_start = 6;
+    g_sprite_next_high_normal = 6; g_object_normal_capacity = 6; g_object_normal_split = 6;
+    g_actor_normal_low_cursor = 6; g_low_normal_start = 6;
+    g_pool_high_alt_cursor = 6; g_pool_config_alternate_capacity = 6; g_title_object_alternate_high_start = 6;
+    g_pool_alternate_low_cursor = 6; g_title_alternate_low_start = 6;
     expect(allocate_normal_actor(0x8000) == 0, "normal empty primary interval");
     expect(allocate_normal_actor(0x0000) == 0, "normal empty alternate interval");
     expect(allocate_alternate_actor(0x8000) == 0, "alternate empty primary interval");

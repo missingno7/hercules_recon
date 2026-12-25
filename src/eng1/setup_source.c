@@ -27,8 +27,8 @@ typedef char eng1_setup_descriptor_row_is_24[
 typedef char eng1_setup_long_is_32[(sizeof(unsigned long) == 4) ? 1 : -1];
 typedef char eng1_setup_pointer_is_32[(sizeof(void *) == 4) ? 1 : -1];
 
-extern void *g_normal_actor_pool;        /* native 0x72860 */
-extern void *g_middle_actor_pool;                  /* native 0x73494 */
+extern void *g_title_frame_main_pool;        /* native 0x72860 */
+extern void *g_2df4c;                  /* native 0x73494 */
 extern void __cdecl initialize_middle_actor(void *actor);
 extern void __cdecl initialize_normal_actor(void *actor);
 extern void *__cdecl attach_actor(void *actor, int kind); /* native 0x27cd0 */
@@ -51,8 +51,8 @@ extern void __cdecl eng1_374c0(void);
  * this path leaves it at 1 and does not reenter 0x16790. */
 void __cdecl dispatch_local_19440(void)
 {
-    --*(unsigned long *)(void *)((eng1_setup_u8 *)g_normal_actor_pool + 0x108);
-    if (*(unsigned long *)(void *)((eng1_setup_u8 *)g_normal_actor_pool + 0x108) == 0)
+    --*(unsigned long *)(void *)((eng1_setup_u8 *)g_title_frame_main_pool + 0x108);
+    if (*(unsigned long *)(void *)((eng1_setup_u8 *)g_title_frame_main_pool + 0x108) == 0)
         dispatch_local_16790();
     eng1_native_code_target_0015d00();
     eng1_native_code_target_002a290(g_collision_context);
@@ -94,19 +94,19 @@ void __cdecl dispatch_local_16790(void)
     if (eng1_sim_state_72110) {
         if (!g_eng1_setup_dword_7201c) { eng1_18f60(); return; }
         eng1_sim_state_72108 = 0x2f;
-        ((PlayerActor *)g_normal_actor_pool)->program = (PlayerCommand *)g_eng1_setup_program_54558;
-        ((PlayerActor *)g_normal_actor_pool)->ticks = -1;
-        ((PlayerActor *)g_normal_actor_pool)->phase = -1;
+        ((PlayerActor *)g_title_frame_main_pool)->program = (PlayerCommand *)g_eng1_setup_program_54558;
+        ((PlayerActor *)g_title_frame_main_pool)->ticks = -1;
+        ((PlayerActor *)g_title_frame_main_pool)->phase = -1;
         eng1_native_code_target_0015d00();
         return;
     }
     eng1_sim_state_72108 = 0;
-    ((PlayerActor *)g_normal_actor_pool)->program = (PlayerCommand *)((unsigned char *)&g_eng1_simulation_lookup_owner_537e0 + 0x40);
-    ((PlayerActor *)g_normal_actor_pool)->ticks = -1;
-    ((PlayerActor *)g_normal_actor_pool)->phase = -1;
+    ((PlayerActor *)g_title_frame_main_pool)->program = (PlayerCommand *)((unsigned char *)&g_eng1_simulation_lookup_owner_537e0 + 0x40);
+    ((PlayerActor *)g_title_frame_main_pool)->ticks = -1;
+    ((PlayerActor *)g_title_frame_main_pool)->phase = -1;
     eng1_native_code_target_0015d00();
-    ((PlayerActor *)g_normal_actor_pool)->parameter = 2;
-    ((PlayerActor *)g_normal_actor_pool)->facing_z = 0xff;
+    ((PlayerActor *)g_title_frame_main_pool)->parameter = 2;
+    ((PlayerActor *)g_title_frame_main_pool)->facing_z = 0xff;
 }
 
 typedef struct Eng1SetupContext {   /* view of g_engine_interface.context_004 */
@@ -145,7 +145,7 @@ void __cdecl dispatch_local_15090(void)
 
 #include "setup_handler_assignments.inc"
 
-    actor_at_entry = (eng1_setup_u8 *)g_normal_actor_pool;
+    actor_at_entry = (eng1_setup_u8 *)g_title_frame_main_pool;
 
     setup_context()->value_022 = 0;
     setup_context()->value_024 = 0x80;
@@ -167,7 +167,7 @@ void __cdecl dispatch_local_15090(void)
     g_eng1_setup_byte_72010 = 0;
     dispatch_local_11fc0();
 
-    g_eng1_setup_pointer_72020 = (eng1_setup_u8 *)g_middle_actor_pool;
+    g_eng1_setup_pointer_72020 = (eng1_setup_u8 *)g_2df4c;
     g_eng1_setup_pointer_72018 = g_eng1_setup_pointer_72020 + 0xec;
     g_eng1_setup_pointer_72164 = g_eng1_setup_pointer_72020 + 0x1d8;
     initialize_middle_actor(g_eng1_setup_pointer_72020);
@@ -185,7 +185,7 @@ void __cdecl dispatch_local_15090(void)
 
     g_eng1_setup_dword_72118 = 0;
     g_eng1_setup_dword_72120 = 0;
-    ((PlayerActor *)g_normal_actor_pool)->lifetime = 0;
+    ((PlayerActor *)g_title_frame_main_pool)->lifetime = 0;
     g_eng1_setup_word_6ef74 = 0;
     g_eng1_setup_word_6ef78 = 0;
     g_eng1_setup_dword_7211c = 0;
@@ -197,14 +197,14 @@ void __cdecl dispatch_local_15090(void)
     g_eng1_setup_word_6ef90 = 0;
     g_eng1_setup_word_6ef94 = 0;
     g_eng1_setup_dword_6efa0 = 0;
-    ((PlayerActor *)g_normal_actor_pool)->parameter = 0;
+    ((PlayerActor *)g_title_frame_main_pool)->parameter = 0;
     g_eng1_setup_dword_7216c = 0;
     g_eng1_setup_dword_6efac = 0;
     g_resource_transition_ticks_6efb0 = 0;
     g_eng1_setup_byte_6efb4 = 0;
     setup_context()->unknown_005 = 0;
     setup_context()->paused_004 = 0;
-    actor = (eng1_setup_u8 *)g_normal_actor_pool;
+    actor = (eng1_setup_u8 *)g_title_frame_main_pool;
     g_eng1_setup_word_72158 = 0;
     g_eng1_setup_dword_72114 = 0;
     g_eng1_setup_dword_6efa8 = 0;
@@ -250,11 +250,11 @@ void __cdecl dispatch_local_15090(void)
         g_eng1_setup_word_718e0 = 0x2e1;
 
     *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)g_collision_context + 0x2e) = 1;
-    ((PlayerActor *)g_normal_actor_pool)->category = 1;
+    ((PlayerActor *)g_title_frame_main_pool)->category = 1;
     dispatch_local_16790();
 
     eng1_sim_state_72108 = 10;
-    *(unsigned long *)(void *)((eng1_setup_u8 *)g_normal_actor_pool + 0x108) = 2;
+    *(unsigned long *)(void *)((eng1_setup_u8 *)g_title_frame_main_pool + 0x108) = 2;
     category = setup_context()->level;
     ((eng1_setup_u8 *)g_collision_context)[0x1c] =
         g_eng1_setup_categories_55278[HERC_PORT_INDEX(eng1_15090_category, category)][0];

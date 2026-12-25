@@ -48,18 +48,10 @@ typedef struct ClusterGroup {
 } ClusterGroup;
 typedef struct ClusterState { long state,index; ClusterActor *target; } ClusterState;
 typedef struct ClusterCallbacks { void (*slot[160])(ClusterActor *); } ClusterCallbacks;
-/* The selected name is the normal-pool pointer cell at RVA 0x72860.
- * actor_region.h declares that cell as Actor *. Keep ClusterActor as a
- * consumer view: its indexed reads have the native 0x134 stride. The
- * unselected spelling below remains the recorded historical reference name. */
-#ifdef g_frame_owner_72860
+/* The normal actor pool (ENG1 0x72860), read through this unit's view of an actor. */
 struct Actor;
-extern struct Actor *g_normal_actor_pool;
-#undef g_frame_owner_72860
-#define g_frame_owner_72860 ((ClusterActor *)g_normal_actor_pool)
-#else
-extern ClusterActor *g_frame_owner_72860;
-#endif
+extern struct Actor *g_title_frame_main_pool;
+#define CLUSTER_POOL ((ClusterActor *)g_title_frame_main_pool)
 extern ClusterActor *g_cluster_actor_6fe3c,*g_cluster_origin_6fe24;
 extern ClusterGroup g_cluster_groups_6fd00[];
 extern ClusterState g_cluster_left_6fdf0,g_cluster_right_6fdfc;
@@ -67,7 +59,7 @@ extern long g_cluster_count_6fe20,g_cluster_hit_6fe10,g_cluster_timer_6fe2c;
 extern long g_cluster_once_6fe14,g_cluster_choice_6fe18,g_cluster_last_6fe54;
 extern long g_cluster_tick_6fe30,g_cluster_sounds_6fe50;
 extern long g_cluster_effect_6fde0,g_cluster_bosses_6fde8,g_cluster_last_6fe58;
-extern unsigned short g_configuration_word_713b4;
+extern unsigned short g_object_normal_capacity;
 extern long g_camera_x_70ca0,g_camera_prior_x_70cc4;
 extern long g_boss_threshold_72184,g_eng1_setup_dword_72014,g_eng1_setup_dword_72110;
 extern short *g_sine_table_70f34;

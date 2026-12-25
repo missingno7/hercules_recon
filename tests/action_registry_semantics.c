@@ -2,8 +2,8 @@
 #include <string.h>
 #include "../src/shared/action_registry.c"
 
-unsigned short g_configuration_word_71380;
-PendingActionGroup *pending_action_group_table[16];
+unsigned short g_obj_action_group_count;
+PendingActionGroup *g_sprite_action_groups[16];
 
 typedef union TestGroupStorage TestGroupStorage;
 union TestGroupStorage {
@@ -35,8 +35,8 @@ static PendingActionGroup *as_group(TestGroupStorage *p)
 static void clear_world(void)
 {
     int i;
-    g_configuration_word_71380 = 0;
-    for (i = 0; i < 16; ++i) pending_action_group_table[i] = 0;
+    g_obj_action_group_count = 0;
+    for (i = 0; i < 16; ++i) g_sprite_action_groups[i] = 0;
     observed_group = 0;
     expected_call_limit = 0;
     callback_count = 0;
@@ -79,9 +79,9 @@ int remove_actor_variant(void *actor)
         if (n == callback_mutate_after && observed_group)
             observed_group->count = callback_new_count;
         if (n == 0 && callback_replace_slot >= 0)
-            pending_action_group_table[callback_replace_slot] = callback_replacement;
+            g_sprite_action_groups[callback_replace_slot] = callback_replacement;
         if (n == 0 && callback_registry_count >= 0)
-            g_configuration_word_71380 = (unsigned short)callback_registry_count;
+            g_obj_action_group_count = (unsigned short)callback_registry_count;
     }
     ++callback_count;
     return 7;
@@ -95,13 +95,13 @@ int main(void)
 
     clear_world();
     memset(slots, 0, sizeof(slots));
-    g_configuration_word_71380 = 3;
+    g_obj_action_group_count = 3;
     slots[0].count = 2;
     slots[1].count = -1;
     slots[2].count = -1;
-    pending_action_group_table[0] = as_group(&slots[0]);
-    pending_action_group_table[1] = as_group(&slots[1]);
-    pending_action_group_table[2] = as_group(&slots[2]);
+    g_sprite_action_groups[0] = as_group(&slots[0]);
+    g_sprite_action_groups[1] = as_group(&slots[1]);
+    g_sprite_action_groups[2] = as_group(&slots[2]);
     result = acquire_pending_action_group();
     CHECK(result == as_group(&slots[1]));
     CHECK(slots[1].count == 0);
@@ -109,30 +109,30 @@ int main(void)
 
     clear_world();
     memset(slots, 0, sizeof(slots));
-    g_configuration_word_71380 = 2;
+    g_obj_action_group_count = 2;
     slots[0].count = 0;
     slots[1].count = 3;
-    pending_action_group_table[0] = as_group(&slots[0]);
-    pending_action_group_table[1] = as_group(&slots[1]);
+    g_sprite_action_groups[0] = as_group(&slots[0]);
+    g_sprite_action_groups[1] = as_group(&slots[1]);
     CHECK(acquire_pending_action_group() == 0);
     CHECK(slots[0].count == 0 && slots[1].count == 3);
 
     clear_world();
     memset(slots, 0, sizeof(slots));
-    g_configuration_word_71380 = 3;
+    g_obj_action_group_count = 3;
     slots[0].count = 1;
     slots[1].count = -1;
     slots[2].count = -1;
-    pending_action_group_table[0] = as_group(&slots[0]);
-    pending_action_group_table[1] = as_group(&slots[1]);
-    pending_action_group_table[2] = as_group(&slots[2]);
+    g_sprite_action_groups[0] = as_group(&slots[0]);
+    g_sprite_action_groups[1] = as_group(&slots[1]);
+    g_sprite_action_groups[2] = as_group(&slots[2]);
     result = acquire_pending_action_group();
     CHECK(result == as_group(&slots[1]) && slots[1].count == 0);
     slots[1].count = 2;
     slots[1].entries[1] = &item_a;
     slots[1].entries[2] = &item_b;
-    g_configuration_word_71380 = 1;
-    pending_action_group_table[0] = result;
+    g_obj_action_group_count = 1;
+    g_sprite_action_groups[0] = result;
     expected_items[0] = &item_a;
     expected_items[1] = &item_b;
     expected_counts[0] = 2;
@@ -150,11 +150,11 @@ int main(void)
     slots[0].entries[1] = &item_a;
     slots[0].entries[2] = &item_b;
     slots[0].entries[3] = &item_c;
-    g_configuration_word_71380 = 4;
-    pending_action_group_table[0] = as_group(&slots[1]);
-    pending_action_group_table[1] = as_group(&slots[0]);
-    pending_action_group_table[2] = as_group(&slots[0]);
-    pending_action_group_table[3] = as_group(&slots[2]);
+    g_obj_action_group_count = 4;
+    g_sprite_action_groups[0] = as_group(&slots[1]);
+    g_sprite_action_groups[1] = as_group(&slots[0]);
+    g_sprite_action_groups[2] = as_group(&slots[0]);
+    g_sprite_action_groups[3] = as_group(&slots[2]);
     expected_items[0] = &item_a;
     expected_items[1] = &item_b;
     expected_items[2] = &item_c;
@@ -165,7 +165,7 @@ int main(void)
     release_pending_action(as_group(&slots[0]));
     check_callbacks(3);
     CHECK(slots[0].count == -1);
-    CHECK(pending_action_group_table[1] == pending_action_group_table[2]);
+    CHECK(g_sprite_action_groups[1] == g_sprite_action_groups[2]);
 
     clear_world();
     memset(slots, 0, sizeof(slots));
@@ -174,9 +174,9 @@ int main(void)
     slots[0].entries[2] = &item_b;
     slots[1].count = 0;
     slots[2].count = 0;
-    g_configuration_word_71380 = 2;
-    pending_action_group_table[0] = as_group(&slots[1]);
-    pending_action_group_table[1] = as_group(&slots[2]);
+    g_obj_action_group_count = 2;
+    g_sprite_action_groups[0] = as_group(&slots[1]);
+    g_sprite_action_groups[1] = as_group(&slots[2]);
     expect_callbacks(as_group(&slots[0]), 0);
     release_pending_action(as_group(&slots[0]));
     check_callbacks(0);
@@ -184,9 +184,9 @@ int main(void)
 
     clear_world();
     memset(slots, 0, sizeof(slots));
-    g_configuration_word_71380 = 1;
+    g_obj_action_group_count = 1;
     slots[0].count = -1;
-    pending_action_group_table[0] = as_group(&slots[0]);
+    g_sprite_action_groups[0] = as_group(&slots[0]);
     expect_callbacks(as_group(&slots[0]), 0);
     release_pending_action(as_group(&slots[0]));
     check_callbacks(0);
@@ -194,9 +194,9 @@ int main(void)
 
     clear_world();
     memset(slots, 0, sizeof(slots));
-    g_configuration_word_71380 = 1;
+    g_obj_action_group_count = 1;
     slots[0].count = 0;
-    pending_action_group_table[0] = as_group(&slots[0]);
+    g_sprite_action_groups[0] = as_group(&slots[0]);
     expect_callbacks(as_group(&slots[0]), 0);
     release_pending_action(as_group(&slots[0]));
     check_callbacks(0);
@@ -204,9 +204,9 @@ int main(void)
 
     clear_world();
     memset(slots, 0, sizeof(slots));
-    g_configuration_word_71380 = 1;
+    g_obj_action_group_count = 1;
     slots[0].count = -2;
-    pending_action_group_table[0] = as_group(&slots[0]);
+    g_sprite_action_groups[0] = as_group(&slots[0]);
     expect_callbacks(as_group(&slots[0]), 0);
     release_pending_action(as_group(&slots[0]));
     check_callbacks(0);
@@ -214,12 +214,12 @@ int main(void)
 
     clear_world();
     memset(slots, 0, sizeof(slots));
-    g_configuration_word_71380 = 1;
+    g_obj_action_group_count = 1;
     slots[0].count = 3;
     slots[0].entries[1] = &item_a;
     slots[0].entries[2] = &item_b;
     slots[0].entries[3] = &item_c;
-    pending_action_group_table[0] = as_group(&slots[0]);
+    g_sprite_action_groups[0] = as_group(&slots[0]);
     expected_items[0] = &item_a;
     expected_counts[0] = 3;
     expect_callbacks(as_group(&slots[0]), 1);
@@ -231,12 +231,12 @@ int main(void)
 
     clear_world();
     memset(slots, 0, sizeof(slots));
-    g_configuration_word_71380 = 1;
+    g_obj_action_group_count = 1;
     slots[0].count = 1;
     slots[0].entries[1] = &item_a;
     slots[0].entries[2] = &item_b;
     slots[0].entries[3] = &item_c;
-    pending_action_group_table[0] = as_group(&slots[0]);
+    g_sprite_action_groups[0] = as_group(&slots[0]);
     expected_items[0] = &item_a;
     expected_items[1] = &item_b;
     expected_items[2] = &item_c;
@@ -255,11 +255,11 @@ int main(void)
      * each location independently; they do not assert production aliasing. */
     clear_world();
     memset(slots, 0, sizeof(slots));
-    g_configuration_word_71380 = 1;
+    g_obj_action_group_count = 1;
     slots[0].count = 1;
     slots[0].entries[1] = &item_a;
     slots[1].count = 7;
-    pending_action_group_table[0] = as_group(&slots[0]);
+    g_sprite_action_groups[0] = as_group(&slots[0]);
     expected_items[0] = &item_a;
     expected_counts[0] = 1;
     expect_callbacks(as_group(&slots[0]), 1);
@@ -272,11 +272,11 @@ int main(void)
 
     clear_world();
     memset(slots, 0, sizeof(slots));
-    g_configuration_word_71380 = 2;
+    g_obj_action_group_count = 2;
     slots[0].count = 1;
     slots[0].entries[1] = &item_a;
-    pending_action_group_table[0] = as_group(&slots[0]);
-    pending_action_group_table[1] = as_group(&slots[0]);
+    g_sprite_action_groups[0] = as_group(&slots[0]);
+    g_sprite_action_groups[1] = as_group(&slots[0]);
     expected_items[0] = &item_a;
     expected_counts[0] = 1;
     expect_callbacks(as_group(&slots[0]), 1);
@@ -284,7 +284,7 @@ int main(void)
     release_pending_action(as_group(&slots[0]));
     check_callbacks(1);
     CHECK(slots[0].count == -1);
-    CHECK(g_configuration_word_71380 == 0);
+    CHECK(g_obj_action_group_count == 0);
 
     printf("%d checks; %d failures\n", checks, failures);
     return failures ? 1 : 0;

@@ -10,15 +10,15 @@
 EngineInterface g_engine_interface;
 ENG1ActorPipelineStorage71440 g_actor_pipeline_storage_71440;
 ActorResource g_actor_resources[81];
-void *g_normal_actor_pool,*g_middle_actor_pool,*g_alternate_actor_pool;
-ActorPipelineCallback12 *g_configuration_dword_71370;
-ActorPipelineCallback8 *g_configuration_dword_7137c,*g_configuration_dword_7139c;
-unsigned short g_configuration_word_71378,g_configuration_word_713a8;
-unsigned short g_configuration_word_713aa,g_configuration_word_713a0;
-unsigned short g_configuration_word_7138c,g_configuration_word_713b6;
-unsigned short g_configuration_word_713c4,g_configuration_word_713b8;
-unsigned short g_configuration_word_71430,g_configuration_word_713b4;
-unsigned short g_configuration_word_713ba,g_configuration_word_71432;
+void *g_title_frame_main_pool,*g_2df4c,*g_2dfa0;
+ActorPipelineCallback12 *g_title_object_normal_callbacks;
+ActorPipelineCallback8 *g_middle_dispatch,*g_pool_alternate_dispatch;
+unsigned short g_low_normal_start,g_object_normal_split;
+unsigned short g_middle_low_base,g_pool_middle_high_base;
+unsigned short g_title_alternate_low_start,g_title_object_alternate_high_start;
+unsigned short g_actor_normal_low_cursor,g_title_actor_middle_low_cursor;
+unsigned short g_pool_alternate_low_cursor,g_object_normal_capacity;
+unsigned short g_pool_config_alternate_capacity,g_actor_middle_capacity;
 unsigned short g_pipeline_word_713ae,g_pipeline_word_71376;
 unsigned short g_pipeline_word_6fec0,g_pipeline_word_6fec4;
 ActorPipelineView *g_pipeline_actor_7200c;
@@ -53,12 +53,12 @@ int __cdecl remove_actor_variant(ActorPipelineView *p){(void)p;++unexpected_call
 int __cdecl release_actor(ActorPipelineView *p){(void)p;++unexpected_calls;return 0;}
 /* The historical linker retains sibling-function dependencies in this unit.
  * These explicit test spies must remain uncalled by the selected258e0 path. */
-void __cdecl eng1_call_27fa0(void){++unexpected_calls;}
-void __cdecl eng1_call_279f0(void){++unexpected_calls;}
+void __cdecl initialize_alternate_actor_pool(void){++unexpected_calls;}
+void __cdecl initialize_middle_actor_pool(void){++unexpected_calls;}
 void __cdecl initialize_pending_action_groups(void){++unexpected_calls;}
 void __cdecl reset_command_table(void){++unexpected_calls;}
 void __cdecl eng1_call_1fdf0(void){++unexpected_calls;}
-void __cdecl eng1_call_274e0(void){++unexpected_calls;}
+void __cdecl initialize_normal_actor_pool(void){++unexpected_calls;}
 void __cdecl dispatch_local_1fd20(void){++unexpected_calls;}
 void __cdecl eng1_call_26040(void){++unexpected_calls;}
 void __cdecl eng1_call_12960(void){++unexpected_calls;}
@@ -72,9 +72,9 @@ unsigned short __cdecl eng1_call_2a880(ActorPipelineView *p,void *q,unsigned lon
  if(checking25d00){check((void *)p==collision_actor,"source collision actor reloaded");check(q==(bounds_calls?g_pipeline_actor_slots_71440:collision_actor+0x88),"correct query output");check(n==(unsigned long)bounds_calls+1,"query mode");++bounds_calls;}
  else ++unexpected_calls;return 0;
 }
-ActorCore *__cdecl eng1_call_27c40(Eng1ForestRecord20 *p,unsigned long n){(void)p;(void)n;++unexpected_calls;return 0;}
-ActorMiddle *__cdecl eng1_call_27720(Eng1ForestRecord20 *p,unsigned long n){(void)p;(void)n;++unexpected_calls;return 0;}
-ActorNormal *__cdecl eng1_call_270c0(Eng1ForestRecord20 *p,unsigned long n){(void)p;(void)n;++unexpected_calls;return 0;}
+ActorCore *__cdecl place_alternate_actor(Eng1ForestRecord20 *p,unsigned long n){(void)p;(void)n;++unexpected_calls;return 0;}
+ActorMiddle *__cdecl place_middle_actor(Eng1ForestRecord20 *p,unsigned long n){(void)p;(void)n;++unexpected_calls;return 0;}
+ActorNormal *__cdecl place_normal_actor(Eng1ForestRecord20 *p,unsigned long n){(void)p;(void)n;++unexpected_calls;return 0;}
 
 typedef struct SectionSnapshot {unsigned long rva,size,flags;unsigned char *initial,*before;} SectionSnapshot;
 static SectionSnapshot sections[16];static int section_count;
@@ -128,9 +128,9 @@ static void bind_case(unsigned long tick,long z)
     memset(source_context,0x3c,sizeof source_context);memcpy(native_context,source_context,sizeof source_context);
     scontext->tick_038=tick;ncontext->tick_038=tick;
     g_engine_interface.context_004=scontext;*(void **)cell(0x70f24)=ncontext;
-    g_normal_actor_pool=source_pool+16;*(void **)cell(0x72860)=native_pool+16;
-    g_middle_actor_pool=g_alternate_actor_pool=0;*(unsigned long *)cell(0x73494)=0;*(unsigned long *)cell(0x734e0)=0;
-    g_configuration_word_71378=g_configuration_word_713a8=g_configuration_word_713aa=g_configuration_word_713a0=g_configuration_word_7138c=g_configuration_word_713b6=0;
+    g_title_frame_main_pool=source_pool+16;*(void **)cell(0x72860)=native_pool+16;
+    g_2df4c=g_2dfa0=0;*(unsigned long *)cell(0x73494)=0;*(unsigned long *)cell(0x734e0)=0;
+    g_low_normal_start=g_object_normal_split=g_middle_low_base=g_pool_middle_high_base=g_title_alternate_low_start=g_title_object_alternate_high_start=0;
     *(unsigned short *)cell(0x71378)=0;*(unsigned short *)cell(0x713a8)=0;
     *(unsigned short *)cell(0x713aa)=0;*(unsigned short *)cell(0x713a0)=0;
     *(unsigned short *)cell(0x7138c)=0;*(unsigned short *)cell(0x713b6)=0;
@@ -174,7 +174,7 @@ static void run_reset(unsigned long count)
     g_pipeline_actor_7200c=(ActorPipelineView *)(source_pool+16);*(void **)cell(0x7200c)=native_pool+16;
     g_actor_pipeline_storage_71440.dword_cells[0x6a0/4]=count;
     memcpy(cell(0x71440),&g_actor_pipeline_storage_71440,sizeof g_actor_pipeline_storage_71440);
-    g_configuration_word_713b4=g_configuration_word_71432=g_configuration_word_713ba=0;
+    g_object_normal_capacity=g_actor_middle_capacity=g_pool_config_alternate_capacity=0;
     *(unsigned short *)cell(0x713b4)=*(unsigned short *)cell(0x71432)=*(unsigned short *)cell(0x713ba)=0;
     g_pipeline_word_71376=17;*(unsigned short *)cell(0x71376)=17;
     g_pipeline_word_6fec0=g_pipeline_word_6fec4=0xffff;

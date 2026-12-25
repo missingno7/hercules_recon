@@ -14,7 +14,7 @@ void title_04b70(int c, int d);
 void title_04ea0(int a);
 void title_05e90(void (*fn)(void *), int n);
 void title_05f10(TitleProc *req);
-void title_09350(void *block);
+void release_actor(void *block);
 void title_0c330(void *p);
 void title_0c450(void **out, int size, int flags);
 void title_0c6d0(int a);
@@ -134,15 +134,15 @@ void title_128e0(TitleProc *self)
         title_12dc0();
         if (seq10_phase == 0x0c) {
             if (seq10_main_sprite != 0) {
-                title_09350(seq10_main_sprite);
+                release_actor(seq10_main_sprite);
                 seq10_main_sprite = 0;
             }
             if (seq10_echo_obj != 0) {
-                title_09350(seq10_echo_obj);
+                release_actor(seq10_echo_obj);
                 seq10_echo_obj = 0;
             }
             if (seq10_anim_obj != 0) {
-                title_09350(seq10_anim_obj);
+                release_actor(seq10_anim_obj);
                 seq10_anim_obj = 0;
             }
             title_04ea0(0x0f);

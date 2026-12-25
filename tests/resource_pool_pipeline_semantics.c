@@ -19,7 +19,7 @@ EngineInterface g_engine_interface;
 u8 g_packed_byte_70cf0;
 u8 g_packed_byte_70cf1;
 u8 g_packed_byte_70cf2;
-signed char g_active_category_70cfe;
+signed char g_special_frame_index;
 u8 g_mode_table_value_70d00;
 signed char g_active_row_70d01;
 short g_selected_width_70d12;
@@ -91,7 +91,7 @@ static int reference_setup(void)
     context.unknown_000[0] = 1;
     g_engine_interface.context_004 = &context;
     g_resource_root = blob;
-    g_active_category_70cfe = 0;
+    g_special_frame_index = 0;
     g_active_row_70d01 = 0;
     g_mode_lookup_5df0b[28] = 0xa5;
 
@@ -161,7 +161,7 @@ static int reference_setup(void)
     *(s16 *)(row_block + 2) = 1;
     *(s16 *)(row_block + 4) = 3;
     *(s16 *)(row_block + 6) = 4;
-    g_active_category_70cfe = 1;
+    g_special_frame_index = 1;
     g_active_row_70d01 = 2;
     g_allocated_row_slots_71e40[10] = row_block;
     g_resource_root = 0;

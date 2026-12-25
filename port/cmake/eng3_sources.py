@@ -31,7 +31,10 @@ def main(root, output, probe_overlay=None):
     config = json.loads((root / "config/eng3/sources.json").read_bytes())
     sources = {row["source"] for row in ledger if row["id"].startswith("eng3.")
                and row["source"].startswith("src/eng3/")}
-    sources.update(row["source"] for row in config["functions"])
+    # Units that ENG3 shares with the other modules are compiled in ENG3's form.
+    shared_units = {row["source"]: row["flags"] for row in ledger if row["id"].startswith("eng3.")
+                    and row["source"].startswith("src/shared/") and "/DHERCULES_ENGINE3" in row["flags"]}
+    sources.update(row["source"] for row in config["functions"] if row["source"] not in shared_units)
     replacements = {}
     headers = {}
     shared = {}
@@ -111,12 +114,25 @@ void title_0ca00(void);
         paths.append(path)
     paths.extend(shared)
     dependencies.update(shared)
+    from eng3_behavioral import project
+
+    views = {}
+    for source in sorted(shared_units):
+        path = root / source
+        dependencies.add(path)
+        view = output / source.replace("/", "__")
+        write_changed(view, f'#line 1 "{path.as_posix()}"\n' + project(path.read_text(encoding="utf-8"), source, config))
+        views[view] = path.parent
+        paths.append(view)
     include = ["set(eng3_sources"] + [f'    "{path.as_posix()}"' for path in paths] + [")"]
     for path, (optimization, engine3_define, source_dir) in shared.items():
         definitions = " COMPILE_DEFINITIONS ENGINE3" if engine3_define else ""
         include.append(f'set_source_files_properties("{path.as_posix()}" PROPERTIES '
                        f'COMPILE_OPTIONS "{optimization}"{definitions} '
                        f'INCLUDE_DIRECTORIES "{source_dir.as_posix()}")')
+    for view, source_dir in views.items():
+        include.append(f'set_source_files_properties("{view.as_posix()}" PROPERTIES '
+                       f'COMPILE_DEFINITIONS HERCULES_ENGINE3 INCLUDE_DIRECTORIES "{source_dir.as_posix()}")')
     if probe_overlay:
         dependencies.add(probe_overlay)
     for path in sorted(dependencies):

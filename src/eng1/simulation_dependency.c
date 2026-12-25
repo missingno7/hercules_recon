@@ -15,7 +15,7 @@ typedef unsigned long sim_u32;
 
 typedef char simulation_u32_is_four[(sizeof(sim_u32) == 4) ? 1 : -1];
 
-extern void *g_alternate_actor_pool;
+extern void *g_2dfa0;
 extern ActorResource g_actor_resources[];
 extern sim_u32 eng1_sim_state_72174;
 extern sim_u32 eng1_sim_state_72104;

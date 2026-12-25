@@ -5,7 +5,6 @@
  */
 #include "configuration_control_cells.h"
 #include "data_layouts.h"
-#include "../shared/frame_configuration_row.h"
 
 typedef unsigned char eng1_u8;
 typedef unsigned short eng1_u16;
@@ -19,47 +18,15 @@ extern unsigned char eng1_frame_target_01efa0[];
 extern unsigned char eng1_frame_target_036c40[];
 extern unsigned char eng1_frame_target_03c600[];
 extern unsigned char eng1_frame_target_042320[];
-extern unsigned char eng1_frame_target_04dcf8[];
-extern unsigned char eng1_frame_target_04e268[];
-extern unsigned char eng1_frame_target_04e680[];
-extern unsigned char eng1_frame_target_04e8c8[];
-extern unsigned char eng1_frame_target_04eb10[];
-extern unsigned char eng1_frame_target_04ec50[];
-extern unsigned char eng1_frame_target_04ed90[];
-extern unsigned char eng1_frame_target_04eda8[];
-extern unsigned char eng1_frame_target_04edd0[];
-extern unsigned char eng1_frame_target_04ede8[];
-extern unsigned char eng1_frame_target_04f1e0[];
 extern unsigned char eng1_frame_target_04f220[];
 extern unsigned char eng1_frame_target_04f258[];
 extern unsigned char eng1_frame_target_04f260[];
 extern unsigned char eng1_frame_target_04f350[];
 extern unsigned char eng1_frame_target_04f358[];
 extern unsigned char eng1_frame_target_04f360[];
-extern unsigned char eng1_frame_target_057bb0[];
-extern unsigned char eng1_frame_target_057f10[];
-extern unsigned char eng1_frame_target_058198[];
-extern unsigned char eng1_frame_target_0582e0[];
-extern unsigned char eng1_frame_target_058428[];
-extern unsigned char eng1_frame_target_0585c0[];
-extern unsigned char eng1_frame_target_058758[];
-extern unsigned char eng1_frame_target_058770[];
-extern unsigned char eng1_frame_target_058788[];
-extern unsigned char eng1_frame_target_0587a0[];
-extern unsigned char eng1_frame_target_058830[];
 extern unsigned char eng1_frame_target_058860[];
 extern unsigned char eng1_frame_target_058870[];
 extern unsigned char eng1_frame_target_058878[];
-extern unsigned char eng1_frame_target_0593c0[];
-extern unsigned char eng1_frame_target_059720[];
-extern unsigned char eng1_frame_target_0599a8[];
-extern unsigned char eng1_frame_target_059af8[];
-extern unsigned char eng1_frame_target_059c48[];
-extern unsigned char eng1_frame_target_059de8[];
-extern unsigned char eng1_frame_target_059f88[];
-extern unsigned char eng1_frame_target_059fa0[];
-extern unsigned char eng1_frame_target_059fc0[];
-extern unsigned char eng1_frame_target_059fd8[];
 extern unsigned char eng1_frame_target_05a018[];
 extern unsigned char eng1_frame_target_05a028[];
 extern unsigned char eng1_frame_target_05a030[];
@@ -72,16 +39,6 @@ extern unsigned char eng1_frame_target_05a7fc[];
 extern unsigned char eng1_frame_target_05a808[];
 extern unsigned char eng1_frame_target_05a814[];
 extern unsigned char eng1_frame_target_05a824[];
-extern unsigned char eng1_frame_target_05c408[];
-extern unsigned char eng1_frame_target_05c688[];
-extern unsigned char eng1_frame_target_05c868[];
-extern unsigned char eng1_frame_target_05c9a8[];
-extern unsigned char eng1_frame_target_05cae8[];
-extern unsigned char eng1_frame_target_05cc28[];
-extern unsigned char eng1_frame_target_05cd68[];
-extern unsigned char eng1_frame_target_05cd80[];
-extern unsigned char eng1_frame_target_05cd98[];
-extern unsigned char eng1_frame_target_05cdb0[];
 extern unsigned char eng1_frame_target_05cdec[];
 extern unsigned char eng1_frame_target_05cdf4[];
 extern unsigned char eng1_frame_target_05cdf8[];
@@ -95,84 +52,23 @@ extern unsigned char eng1_frame_target_05e214[];
 extern unsigned char eng1_frame_target_05e21c[];
 extern unsigned char eng1_frame_target_05e224[];
 extern unsigned char eng1_frame_target_05e22c[];
-extern unsigned char eng1_frame_target_0602c8[];
-extern unsigned char eng1_frame_target_060778[];
-extern unsigned char eng1_frame_target_060b00[];
-extern unsigned char eng1_frame_target_060c70[];
-extern unsigned char eng1_frame_target_060de0[];
-extern unsigned char eng1_frame_target_060f58[];
-extern unsigned char eng1_frame_target_0610d0[];
-extern unsigned char eng1_frame_target_0610e8[];
-extern unsigned char eng1_frame_target_061118[];
-extern unsigned char eng1_frame_target_061130[];
-extern unsigned char eng1_frame_target_0616f8[];
 extern unsigned char eng1_frame_target_061738[];
 extern unsigned char eng1_frame_target_061778[];
 extern unsigned char eng1_frame_target_061780[];
-extern unsigned char eng1_frame_target_061840[];
-extern unsigned char eng1_frame_target_061f80[];
-extern unsigned char eng1_frame_target_062638[];
-extern unsigned char eng1_frame_target_062790[];
-extern unsigned char eng1_frame_target_062920[];
-extern unsigned char eng1_frame_target_062a60[];
-extern unsigned char eng1_frame_target_062ba0[];
-extern unsigned char eng1_frame_target_062bb8[];
-extern unsigned char eng1_frame_target_062be0[];
-extern unsigned char eng1_frame_target_062bf8[];
-extern unsigned char eng1_frame_target_0630a8[];
 extern unsigned char eng1_frame_target_0630e4[];
 extern unsigned char eng1_frame_target_0630f8[];
 extern unsigned char eng1_frame_target_063108[];
-extern unsigned char eng1_frame_target_067118[];
-extern unsigned char eng1_frame_target_067608[];
-extern unsigned char eng1_frame_target_0679c0[];
-extern unsigned char eng1_frame_target_067bd0[];
-extern unsigned char eng1_frame_target_067de0[];
-extern unsigned char eng1_frame_target_067f80[];
-extern unsigned char eng1_frame_target_068120[];
-extern unsigned char eng1_frame_target_068138[];
-extern unsigned char eng1_frame_target_068158[];
-extern unsigned char eng1_frame_target_068170[];
-extern unsigned char eng1_frame_target_068590[];
 extern unsigned char eng1_frame_target_0685d8[];
 extern unsigned char eng1_frame_target_0685f8[];
 extern unsigned char eng1_frame_target_068600[];
-extern unsigned char eng1_frame_target_06a6b8[];
-extern unsigned char eng1_frame_target_06a968[];
-extern unsigned char eng1_frame_target_06ab70[];
-extern unsigned char eng1_frame_target_06acb0[];
-extern unsigned char eng1_frame_target_06adf0[];
-extern unsigned char eng1_frame_target_06af60[];
-extern unsigned char eng1_frame_target_06b0d0[];
-extern unsigned char eng1_frame_target_06b0e8[];
-extern unsigned char eng1_frame_target_06b100[];
-extern unsigned char eng1_frame_target_06b118[];
 extern unsigned char eng1_frame_target_06b158[];
 extern unsigned char eng1_frame_target_06b168[];
 extern unsigned char eng1_frame_target_06b178[];
-extern unsigned char eng1_frame_target_06fe60[];
-extern unsigned char eng1_frame_target_06ff90[];
-extern unsigned char eng1_frame_target_0702a8[];
 
 #include "pointee_views.h"
 #include "descriptor_pointees.inc"
 #include "frame_data_callback_records.inc"
 #include "frame_data_asset_flag_tables.inc"
-#include "config_root_views.inc"
-
-typedef char eng1_configuration_row72_size[(sizeof(ConfigurationRow72) == 72) ? 1 : -1];
-ConfigurationRow72 g_configuration_rows_68af0[9] = {
-    { 0x0000U, 0x0014U, 0x003cU, 0x0028U, 0x0002U, 0x0003U, 0x0002U, 0x0014U, 0x003cU, 0x0028U, 0x001eU, 0x0004U, (eng1_u32)&eng1_frame_target_05c408[0], (eng1_u32)&eng1_frame_target_05c688[0], (eng1_u32)&eng1_frame_target_05c868[0], (eng1_u32)&eng1_frame_target_05c9a8[0], (eng1_u32)&eng1_frame_target_05cae8[0], (eng1_u32)&eng1_frame_target_05cc28[0], (eng1_u32)&eng1_frame_target_05cd68[0], (eng1_u32)&eng1_frame_target_05cd80[0], (eng1_u32)&eng1_frame_target_05cd98[0], 0x00000000UL, (eng1_u32)&eng1_frame_target_06ff90[0], (eng1_u32)&eng1_frame_target_05cdb0[0] }, /* row 0 */
-    { 0x0001U, 0x003cU, 0x0078U, 0x0062U, 0x0002U, 0x0003U, 0x000aU, 0x003cU, 0x0078U, 0x0062U, 0x0014U, 0x0008U, (eng1_u32)&eng1_frame_target_067118[0], (eng1_u32)&eng1_frame_target_067608[0], (eng1_u32)&eng1_frame_target_0679c0[0], (eng1_u32)&eng1_frame_target_067bd0[0], (eng1_u32)&eng1_frame_target_067de0[0], (eng1_u32)&eng1_frame_target_067f80[0], (eng1_u32)&eng1_frame_target_068120[0], (eng1_u32)&eng1_frame_target_068138[0], (eng1_u32)&eng1_frame_target_068158[0], 0x00000000UL, (eng1_u32)&eng1_frame_target_068170[0], (eng1_u32)&eng1_frame_target_068590[0] }, /* row 1 */
-    { 0x0003U, 0x003cU, 0x0050U, 0x004cU, 0x0002U, 0x0003U, 0x000aU, 0x003cU, 0x0050U, 0x004cU, 0x0018U, 0x0008U, (eng1_u32)&eng1_frame_target_04dcf8[0], (eng1_u32)&eng1_frame_target_04e268[0], (eng1_u32)&eng1_frame_target_04e680[0], (eng1_u32)&eng1_frame_target_04e8c8[0], (eng1_u32)&eng1_frame_target_04eb10[0], (eng1_u32)&eng1_frame_target_04ec50[0], (eng1_u32)&eng1_frame_target_04ed90[0], (eng1_u32)&eng1_frame_target_04eda8[0], (eng1_u32)&eng1_frame_target_04edd0[0], 0x00000000UL, (eng1_u32)&eng1_frame_target_04ede8[0], (eng1_u32)&eng1_frame_target_04f1e0[0] }, /* row 2 */
-    { 0x0005U, 0x0032U, 0x0050U, 0x006eU, 0x0002U, 0x0003U, 0x000aU, 0x0032U, 0x0050U, 0x006cU, 0x001eU, 0x0002U, (eng1_u32)&eng1_frame_target_0602c8[0], (eng1_u32)&eng1_frame_target_060778[0], (eng1_u32)&eng1_frame_target_060b00[0], (eng1_u32)&eng1_frame_target_060c70[0], (eng1_u32)&eng1_frame_target_060de0[0], (eng1_u32)&eng1_frame_target_060f58[0], (eng1_u32)&eng1_frame_target_0610d0[0], (eng1_u32)&eng1_frame_target_0610e8[0], (eng1_u32)&eng1_frame_target_061118[0], 0x00000000UL, (eng1_u32)&eng1_frame_target_061130[0], (eng1_u32)&eng1_frame_target_0616f8[0] }, /* row 3 */
-    { 0x0006U, 0x0026U, 0x0064U, 0x0060U, 0x0003U, 0x0003U, 0x000aU, 0x0026U, 0x0016U, 0x0054U, 0x000cU, 0x0014U, (eng1_u32)&eng1_frame_target_057bb0[0], (eng1_u32)&eng1_frame_target_057f10[0], (eng1_u32)&eng1_frame_target_058198[0], (eng1_u32)&eng1_frame_target_0582e0[0], (eng1_u32)&eng1_frame_target_058428[0], (eng1_u32)&eng1_frame_target_0585c0[0], (eng1_u32)&eng1_frame_target_058758[0], (eng1_u32)&eng1_frame_target_058770[0], (eng1_u32)&eng1_frame_target_058788[0], 0x00000000UL, (eng1_u32)&eng1_frame_target_0587a0[0], (eng1_u32)&eng1_frame_target_058830[0] }, /* row 4 */
-    { 0x0007U, 0x0050U, 0x0028U, 0x0094U, 0x0002U, 0x0003U, 0x000aU, 0x0050U, 0x0028U, 0x0080U, 0x001eU, 0x000cU, (eng1_u32)&eng1_frame_target_0593c0[0], (eng1_u32)&eng1_frame_target_059720[0], (eng1_u32)&eng1_frame_target_0599a8[0], (eng1_u32)&eng1_frame_target_059af8[0], (eng1_u32)&eng1_frame_target_059c48[0], (eng1_u32)&eng1_frame_target_059de8[0], (eng1_u32)&eng1_frame_target_059f88[0], (eng1_u32)&eng1_frame_target_059fa0[0], (eng1_u32)&eng1_frame_target_059fc0[0], 0x00000000UL, (eng1_u32)&eng1_frame_target_06fe60[0], (eng1_u32)&eng1_frame_target_059fd8[0] }, /* row 5 */
-    { 0x0009U, 0x003cU, 0x0028U, 0x0029U, 0x0002U, 0x0005U, 0x0002U, 0x003cU, 0x0028U, 0x0028U, 0x000cU, 0x0014U, (eng1_u32)&eng1_frame_target_061840[0], (eng1_u32)&eng1_frame_target_061f80[0], (eng1_u32)&eng1_frame_target_062638[0], (eng1_u32)&eng1_frame_target_062790[0], (eng1_u32)&eng1_frame_target_062920[0], (eng1_u32)&eng1_frame_target_062a60[0], (eng1_u32)&eng1_frame_target_062ba0[0], (eng1_u32)&eng1_frame_target_062bb8[0], (eng1_u32)&eng1_frame_target_062be0[0], 0x00000000UL, (eng1_u32)&eng1_frame_target_062bf8[0], (eng1_u32)&eng1_frame_target_0630a8[0] }, /* row 6 */
-    { 0x000bU, 0x0014U, 0x003cU, 0x0094U, 0x0002U, 0x0003U, 0x000aU, 0x0014U, 0x003cU, 0x0080U, 0x001eU, 0x0004U, (eng1_u32)&eng1_frame_target_06a6b8[0], (eng1_u32)&eng1_frame_target_06a968[0], (eng1_u32)&eng1_frame_target_06ab70[0], (eng1_u32)&eng1_frame_target_06acb0[0], (eng1_u32)&eng1_frame_target_06adf0[0], (eng1_u32)&eng1_frame_target_06af60[0], (eng1_u32)&eng1_frame_target_06b0d0[0], (eng1_u32)&eng1_frame_target_06b0e8[0], (eng1_u32)&eng1_frame_target_06b100[0], 0x00000000UL, (eng1_u32)&eng1_frame_target_0702a8[0], (eng1_u32)&eng1_frame_target_06b118[0] }, /* row 7 */
-    { 0x03e7U, 0x000aU, 0x000aU, 0x000aU, 0x0002U, 0x0002U, 0x0002U, 0x000aU, 0x000aU, 0x000aU, 0x0001U, 0x0001U, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x00000000UL, 0, 0 }, /* row 8 */
-};
-/* Exact nine-row prefix through ID=999 sentinel; not full table capacity. */
 
 typedef char eng1_descriptor_row_size[(sizeof(Eng1FrameDescriptorRow24) == 24) ? 1 : -1];
 Eng1FrameDescriptorRow24 eng1_descriptor_rows_5a690[12] = {
@@ -218,20 +114,20 @@ eng1_u8 *g_dispatch_frame_current_71ec4;
 eng1_u8 *g_dispatch_frame_base_71ec8;
 
 /* Selected byte 71860 is owned by actor_pipeline_storage_71440. */
-eng1_u16 g_configuration_word_713b4, g_configuration_word_71432, g_configuration_word_713ba;
-eng1_u16 g_configuration_word_71378, g_configuration_word_713c4;
-eng1_u16 g_configuration_word_713aa, g_configuration_word_713b8;
-eng1_u16 g_configuration_word_7138c, g_configuration_word_71430;
-eng1_u16 g_configuration_word_713a8, g_configuration_word_71308;
-eng1_u16 g_configuration_word_713a0, g_configuration_word_713ac;
-eng1_u16 g_configuration_word_713b6, g_configuration_word_71374;
-eng1_u16 g_configuration_word_71394, g_configuration_word_71380;
-eng1_u32 g_configuration_dword_71388, g_configuration_dword_71370;
-eng1_u32 g_configuration_dword_71390, g_configuration_dword_7137c;
-eng1_u32 g_configuration_dword_713a4, g_configuration_dword_7139c;
-eng1_u32 g_configuration_dword_713b0, g_configuration_dword_71384;
-eng1_u32 g_configuration_dword_713c0, g_configuration_dword_71398;
-eng1_u32 g_configuration_dword_713bc;
+eng1_u16 g_object_normal_capacity, g_actor_middle_capacity, g_pool_config_alternate_capacity;
+eng1_u16 g_low_normal_start, g_actor_normal_low_cursor;
+eng1_u16 g_middle_low_base, g_title_actor_middle_low_cursor;
+eng1_u16 g_title_alternate_low_start, g_pool_alternate_low_cursor;
+eng1_u16 g_object_normal_split, g_sprite_next_high_normal;
+eng1_u16 g_pool_middle_high_base, g_actor_high_middle_cursor;
+eng1_u16 g_title_object_alternate_high_start, g_pool_high_alt_cursor;
+eng1_u16 g_object_pool_value_14, g_obj_action_group_count;
+eng1_u32 g_actor_pool_normal_kinds, g_title_object_normal_callbacks;
+eng1_u32 g_actor_pool_middle_types, g_middle_dispatch;
+eng1_u32 g_object_alternate_kinds, g_pool_alternate_dispatch;
+eng1_u32 g_object_config_value_30, g_config_fn_34;
+eng1_u32 g_sprite_pool_value_38, g_actor_spatial_types;
+eng1_u32 g_actor_config_44;
 eng1_u32 g_context_default_dword_721a8, g_context_default_dword_72190;
 
 /* Frame allocation owner/pointer cells. The actor-pool cells at 0x72860,

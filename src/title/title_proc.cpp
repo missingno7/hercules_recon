@@ -184,7 +184,7 @@ void title_164b0(TitleProc *p);
 int title_0c4b0(int a);
 void title_0c3b0(void);
 void title_01dd0(void);
-void title_095d0(void);
+void configure_actor_pools(void);
 void title_1d380(void);
 void title_085b0(void);
 void title_1d590(void);
@@ -227,7 +227,7 @@ void title_05fb0(void)
         title_0c4b0(0);
         title_0c3b0();
         title_01dd0();
-        title_095d0();
+        configure_actor_pools();
         title_1d380();
         title_085b0();
         CTX->unknown_03c = g_2a244;

@@ -187,10 +187,10 @@ extern EngineInterfaceView g_engine_interface;
 extern unsigned char g_cold_start_state_bytes_70820[0x1c];
 extern Actor *g_native_pointer_7217c;
 extern Actor *g_frame_global_734f4;
-extern Actor *g_frame_owner_72860;
-extern MiddleSlot *g_middle_actor_pool;
+extern Actor *g_title_frame_main_pool;
+extern MiddleSlot *g_2df4c;
 extern Actor *g_eng1_setup_pointer_72020;
-extern ActorKindCallbacks *g_configuration_dword_71370;
+extern ActorKindCallbacks *g_title_object_normal_callbacks;
 extern DescriptorRow eng1_descriptor_rows_5a690[];
 extern unsigned long eng1_sim_state_72110;
 extern unsigned short eng1_sim_state_72108;
@@ -200,7 +200,7 @@ extern short g_camera_adjust_x_70d02, g_camera_adjust_y_70d04;
 extern long g_camera_x_70ca0, g_camera_y_70ca4, g_camera_z_70ca8;
 extern long g_camera_center_x_70cdc, g_camera_center_y_70ce0, g_camera_focal_70ce4;
 extern unsigned char g_camera_iterations_70cfd;
-extern unsigned char g_active_category_70cfe;
+extern unsigned char g_special_frame_index;
 extern short g_camera_depth_low_70d0c, g_camera_depth_high_70d0e;
 extern unsigned short g_camera_flags_70d10;
 extern long g_camera_z_base_70d1c;
@@ -683,9 +683,9 @@ void eng1_36cb0(Actor *p)
 
 void eng1_36ce0(Actor *p)
 {
-    p->x = g_frame_owner_72860->x;
-    p->y = g_frame_owner_72860->y;
-    if (g_frame_owner_72860->state != 0x38) {
+    p->x = g_title_frame_main_pool->x;
+    p->y = g_title_frame_main_pool->y;
+    if (g_title_frame_main_pool->state != 0x38) {
         eng1_interpret_signed_pairs(p);
     }
 }
@@ -765,7 +765,7 @@ void eng1_36e90(Actor *p)
         a = spawn_normal((g_burst_records_632b8[i].x << 16) + x, (g_burst_records_632b8[i].y << 16) + y,
                          (g_burst_records_632b8[i].z << 16) + z, g_burst_records_632b8[i].kind);
         if (a != 0) {
-            g_configuration_dword_71370[0x3a].init(a);
+            g_title_object_normal_callbacks[0x3a].init(a);
             a->state = 2;
             select_frame(a, i & 7);
             eng1_interpret_signed_pairs(a);
@@ -779,7 +779,7 @@ void eng1_36e90(Actor *p)
         a = spawn_normal((g_burst_records_632b8[i].x << 17) + x, (g_burst_records_632b8[i].y << 17) + y,
                          (g_burst_records_632b8[i].z << 17) + z, g_burst_records_632b8[i].kind);
         if (a != 0) {
-            g_configuration_dword_71370[0x3a].init(a);
+            g_title_object_normal_callbacks[0x3a].init(a);
             a->state = 0x2e;
             select_frame(a, i & 7);
             eng1_interpret_signed_pairs(a);
@@ -794,12 +794,12 @@ void eng1_36e90(Actor *p)
 
 void eng1_37080(void)
 {
-    if (eng1_sim_state_72110 == 0 && g_frame_owner_72860->state != 0x23 &&
+    if (eng1_sim_state_72110 == 0 && g_title_frame_main_pool->state != 0x23 &&
         g_engine_interface.context_004->state_003 != 1) {
         g_engine_interface.context_004->energy_024[0] = 0;
-        play_sound(0x601c, g_frame_owner_72860);
-        g_frame_owner_72860->state = 0x23;
-        g_frame_owner_72860->unknown_108 = 3;
+        play_sound(0x601c, g_title_frame_main_pool);
+        g_title_frame_main_pool->state = 0x23;
+        g_title_frame_main_pool->unknown_108 = 3;
         g_engine_interface.context_004->sublevel_001 = g_engine_interface.context_004->next_002;
         eng1_sim_state_72110++;
         g_engine_interface.context_004->unknown_005 = 1;
@@ -812,8 +812,8 @@ void eng1_37080(void)
         if (g_engine_interface.context_004->lives_00c <= 0) {
             g_engine_interface.context_004->state_003 = 1;
         }
-        select_frame(g_frame_owner_72860, 8);
-        eng1_interpret_signed_pairs(g_frame_owner_72860);
+        select_frame(g_title_frame_main_pool, 8);
+        eng1_interpret_signed_pairs(g_title_frame_main_pool);
         g_player_glow_707dc->image_064 = g_player_program_634b0;
         reset_frame_state(g_player_glow_707dc);
         g_player_trail_707fc->image_064 = g_player_program_634d8;
@@ -842,9 +842,9 @@ void eng1_371a0(void)
 
 void eng1_37230(void)
 {
-    g_frame_owner_72860->state = 2;
-    select_frame(g_frame_owner_72860, 0);
-    eng1_interpret_signed_pairs(g_frame_owner_72860);
+    g_title_frame_main_pool->state = 2;
+    select_frame(g_title_frame_main_pool, 0);
+    eng1_interpret_signed_pairs(g_title_frame_main_pool);
     g_player_glow_707dc->image_064 = g_eng1_flag_program_063318;
     reset_frame_state(g_player_glow_707dc);
     eng1_interpret_word_stream(g_player_glow_707dc);
@@ -855,10 +855,10 @@ void eng1_37230(void)
 
 void eng1_372b0(void)
 {
-    g_frame_owner_72860->state = 2;
-    select_frame(g_frame_owner_72860, 0);
-    eng1_interpret_signed_pairs(g_frame_owner_72860);
-    g_frame_owner_72860->unknown_032 = g_player_trail_707fc->unknown_032 - 1;
+    g_title_frame_main_pool->state = 2;
+    select_frame(g_title_frame_main_pool, 0);
+    eng1_interpret_signed_pairs(g_title_frame_main_pool);
+    g_title_frame_main_pool->unknown_032 = g_player_trail_707fc->unknown_032 - 1;
 }
 
 void eng1_37300(Actor *p)
@@ -868,9 +868,9 @@ void eng1_37300(Actor *p)
     } else {
         p->image_064 = g_eng1_flag_program_063338;
     }
-    p->x = g_frame_owner_72860->x;
-    p->y = g_frame_owner_72860->y;
-    p->z = g_frame_owner_72860->z;
+    p->x = g_title_frame_main_pool->x;
+    p->y = g_title_frame_main_pool->y;
+    p->z = g_title_frame_main_pool->z;
     p->scale = 0x100;
     p->category = 0x30;
     reset_frame_state(p);
@@ -884,10 +884,10 @@ void eng1_37300(Actor *p)
 
 void eng1_37390(Actor *p)
 {
-    p->x = g_frame_owner_72860->x;
-    p->y = g_frame_owner_72860->y;
-    p->z = g_frame_owner_72860->z;
-    if (g_frame_owner_72860->state == 0x23) {
+    p->x = g_title_frame_main_pool->x;
+    p->y = g_title_frame_main_pool->y;
+    p->z = g_title_frame_main_pool->z;
+    if (g_title_frame_main_pool->state == 0x23) {
         if (eng1_interpret_word_stream(p)) {
             g_player_glow_707dc->image_064 = g_player_program_634e0;
             reset_frame_state(g_player_glow_707dc);
@@ -900,12 +900,12 @@ void eng1_37390(Actor *p)
 
 void eng1_37400(Actor *p)
 {
-    p->x = g_frame_owner_72860->x;
-    p->y = g_frame_owner_72860->y;
-    p->z = g_frame_owner_72860->z;
+    p->x = g_title_frame_main_pool->x;
+    p->y = g_title_frame_main_pool->y;
+    p->z = g_title_frame_main_pool->z;
     p->render_flags |= 0x2000;
-    p->unknown_03e = g_frame_owner_72860->screen_z - 2;
-    if (g_frame_owner_72860->state != 0x23) {
+    p->unknown_03e = g_title_frame_main_pool->screen_z - 2;
+    if (g_title_frame_main_pool->state != 0x23) {
         eng1_interpret_word_stream(p);
     }
 }
@@ -927,7 +927,7 @@ void eng1_374c0(void)
     void *palette;
     Actor *a;
 
-    player = g_frame_owner_72860;
+    player = g_title_frame_main_pool;
     eng1_sim_state_72110 = 0;
     g_eng1_setup_dword_6ef88 = 0;
     g_eng1_setup_word_6ef8c = 0;
@@ -943,7 +943,7 @@ void eng1_374c0(void)
     g_eng1_setup_word_72158 = 0;
     g_eng1_setup_dword_72114 = 0;
     g_native_pointer_7217c->kind = 1;
-    g_frame_owner_72860->category = 1;
+    g_title_frame_main_pool->category = 1;
     g_eng1_setup_byte_72011 = 0;
     g_eng1_setup_dword_7201c = 0;
     g_eng1_setup_dword_72180 = g_native_pointer_7217c->motion_x_target;
@@ -965,7 +965,7 @@ void eng1_374c0(void)
     g_camera_x_70ca0 = start->x;
     g_camera_y_70ca4 = start->y;
     g_camera_z_70ca8 = 0;
-    g_active_category_70cfe = 0;
+    g_special_frame_index = 0;
     g_camera_adjust_x_70d02 = 0x3c;
     g_camera_adjust_y_70d04 = -0x40;
     g_camera_center_x_70cdc = 0xa0;
@@ -975,18 +975,18 @@ void eng1_374c0(void)
     g_camera_iterations_70cfd = 2;
     g_camera_flags_70d10 = 0x5e;
     g_eng1_setup_word_718e0 = 0;
-    g_eng1_setup_pointer_72020 = (Actor *)&g_middle_actor_pool[0];
+    g_eng1_setup_pointer_72020 = (Actor *)&g_2df4c[0];
     g_player_flag_707f8 = 0;
-    g_player_glow_707dc = (Actor *)&g_middle_actor_pool[3];
-    g_player_trail_707fc = (Actor *)&g_middle_actor_pool[4];
-    g_frame_owner_72860->render_flags |= 0xc000000;
+    g_player_glow_707dc = (Actor *)&g_2df4c[3];
+    g_player_trail_707fc = (Actor *)&g_2df4c[4];
+    g_title_frame_main_pool->render_flags |= 0xc000000;
     eng1_sim_state_72108 = 0x28;
-    g_frame_owner_72860->image_064 = g_player_program_633e8;
-    g_frame_owner_72860->unknown_030 = -1;
-    g_frame_owner_72860->unknown_032 = -1;
+    g_title_frame_main_pool->image_064 = g_player_program_633e8;
+    g_title_frame_main_pool->unknown_030 = -1;
+    g_title_frame_main_pool->unknown_032 = -1;
     dispatch_local_15d00();
     g_native_pointer_7217c->category = 0x30;
-    g_frame_owner_72860->unknown_110 = g_player_table_63530;
+    g_title_frame_main_pool->unknown_110 = g_player_table_63530;
     eng1_37230();
     eng1_37460();
     if (g_engine_interface.context_004->next_002 == 2) {
@@ -1004,7 +1004,7 @@ void eng1_374c0(void)
         a->render_flags |= 0x4000605;
         a->category = 0x30;
         a->sprite = 0;
-        g_frame_owner_72860->render_flags &= ~0x800000;
+        g_title_frame_main_pool->render_flags &= ~0x800000;
     }
 }
 
@@ -1012,21 +1012,21 @@ void eng1_37770(void)
 {
     short bounds[8];
 
-    dispatch_local_20ea0(bounds, 1, 8, g_frame_owner_72860->x >> 16);
-    if (g_frame_owner_72860->y > (bounds[2] - 0x40) << 16) {
-        g_frame_owner_72860->y = (bounds[2] - 0x40) << 16;
+    dispatch_local_20ea0(bounds, 1, 8, g_title_frame_main_pool->x >> 16);
+    if (g_title_frame_main_pool->y > (bounds[2] - 0x40) << 16) {
+        g_title_frame_main_pool->y = (bounds[2] - 0x40) << 16;
     }
-    dispatch_local_20ea0(bounds, 0, 8, g_frame_owner_72860->x >> 16);
-    if (g_frame_owner_72860->y < bounds[0] << 16) {
-        g_frame_owner_72860->y = bounds[0] << 16;
+    dispatch_local_20ea0(bounds, 0, 8, g_title_frame_main_pool->x >> 16);
+    if (g_title_frame_main_pool->y < bounds[0] << 16) {
+        g_title_frame_main_pool->y = bounds[0] << 16;
     }
 }
 
 void eng1_377f0(void)
 {
-    if (g_frame_owner_72860->state == 0x23 && g_frame_owner_72860->unknown_114 != 8) {
-        g_frame_owner_72860->x -= 0x20000;
-        g_frame_owner_72860->y += 0x30000;
+    if (g_title_frame_main_pool->state == 0x23 && g_title_frame_main_pool->unknown_114 != 8) {
+        g_title_frame_main_pool->x -= 0x20000;
+        g_title_frame_main_pool->y += 0x30000;
         return;
     }
     if ((g_engine_interface.context_004->held_05c & 0x40) && g_native_pointer_7217c->motion_y_velocity < 0x78000) {
@@ -1082,8 +1082,8 @@ void eng1_379e0(void)
         g_player_grace_6fff0--;
     }
     eng1_377f0();
-    done = eng1_interpret_signed_pairs(g_frame_owner_72860);
-    switch (g_frame_owner_72860->state) {
+    done = eng1_interpret_signed_pairs(g_title_frame_main_pool);
+    switch (g_title_frame_main_pool->state) {
     case 0x24:
         if (done) {
             eng1_37230();
@@ -1092,7 +1092,7 @@ void eng1_379e0(void)
         break;
     case 0x23:
         if (done) {
-            if (g_frame_owner_72860->unknown_108 == 2) {
+            if (g_title_frame_main_pool->unknown_108 == 2) {
                 g_dispatch_key_7286c = 0xf8;
                 g_dispatch_setting_4d858 = 0x80;
                 g_dispatch_word_6ee80 = 0;
@@ -1100,7 +1100,7 @@ void eng1_379e0(void)
                 g_engine_interface.context_004->unknown_1b30 = 4;
                 fx_clear_all_8117();
             }
-            if (g_frame_owner_72860->unknown_108-- <= 0) {
+            if (g_title_frame_main_pool->unknown_108-- <= 0) {
                 if (g_engine_interface.context_004->lives_00c == 0) {
                     g_engine_interface.context_004->state_003 = 0x22;
                 } else {
@@ -1113,28 +1113,28 @@ void eng1_379e0(void)
         if (g_engine_interface.context_004->fire_mask_06c & g_engine_interface.context_004->held_05c) {
             switch (g_eng1_setup_byte_6efb4) {
             case 0:
-                select_frame(g_frame_owner_72860, 2);
-                eng1_interpret_signed_pairs(g_frame_owner_72860);
-                g_frame_owner_72860->state = 0x48;
+                select_frame(g_title_frame_main_pool, 2);
+                eng1_interpret_signed_pairs(g_title_frame_main_pool);
+                g_title_frame_main_pool->state = 0x48;
                 break;
             case 1:
-                select_frame(g_frame_owner_72860, 3);
-                eng1_interpret_signed_pairs(g_frame_owner_72860);
-                g_frame_owner_72860->state = 0x49;
+                select_frame(g_title_frame_main_pool, 3);
+                eng1_interpret_signed_pairs(g_title_frame_main_pool);
+                g_title_frame_main_pool->state = 0x49;
                 break;
             case 2:
-                select_frame(g_frame_owner_72860, 6);
-                eng1_interpret_signed_pairs(g_frame_owner_72860);
-                g_frame_owner_72860->state = 0x4c;
+                select_frame(g_title_frame_main_pool, 6);
+                eng1_interpret_signed_pairs(g_title_frame_main_pool);
+                g_title_frame_main_pool->state = 0x4c;
                 break;
             }
         }
         break;
     case 0x49:
         if (done) {
-            select_frame(g_frame_owner_72860, 4);
-            eng1_interpret_signed_pairs(g_frame_owner_72860);
-            g_frame_owner_72860->state = 0x4a;
+            select_frame(g_title_frame_main_pool, 4);
+            eng1_interpret_signed_pairs(g_title_frame_main_pool);
+            g_title_frame_main_pool->state = 0x4a;
             eng1_native_code_target_001a3e0();
             eng1_371a0();
         }
@@ -1144,9 +1144,9 @@ void eng1_379e0(void)
             g_eng1_setup_byte_6efb4 == 1) {
             eng1_371a0();
         } else {
-            select_frame(g_frame_owner_72860, 5);
-            eng1_interpret_signed_pairs(g_frame_owner_72860);
-            g_frame_owner_72860->state = 0x4b;
+            select_frame(g_title_frame_main_pool, 5);
+            eng1_interpret_signed_pairs(g_title_frame_main_pool);
+            g_title_frame_main_pool->state = 0x4b;
             eng1_native_code_target_001a410();
         }
         break;
@@ -1158,22 +1158,22 @@ void eng1_379e0(void)
         break;
     case 0x4c:
         if (done) {
-            select_frame(g_frame_owner_72860, 7);
-            eng1_interpret_signed_pairs(g_frame_owner_72860);
-            g_frame_owner_72860->state = 0x4d;
-            spawn_at_group_300c0(g_frame_owner_72860->x + 0x200000, g_frame_owner_72860->y + 0x140000,
-                                 g_frame_owner_72860->z, 0x4005, 0);
+            select_frame(g_title_frame_main_pool, 7);
+            eng1_interpret_signed_pairs(g_title_frame_main_pool);
+            g_title_frame_main_pool->state = 0x4d;
+            spawn_at_group_300c0(g_title_frame_main_pool->x + 0x200000, g_title_frame_main_pool->y + 0x140000,
+                                 g_title_frame_main_pool->z, 0x4005, 0);
         }
         break;
     case 0x4d:
         if (done) {
-            select_frame(g_frame_owner_72860, 5);
-            eng1_interpret_signed_pairs(g_frame_owner_72860);
-            g_frame_owner_72860->state = 0x4b;
+            select_frame(g_title_frame_main_pool, 5);
+            eng1_interpret_signed_pairs(g_title_frame_main_pool);
+            g_title_frame_main_pool->state = 0x4b;
         }
         break;
     }
-    if (g_frame_owner_72860->state != 0x23) {
+    if (g_title_frame_main_pool->state != 0x23) {
         if ((g_engine_interface.context_004->pressed_064 & 0x400) && (g_engine_interface.context_004->cheats_030 & 0x4000)) {
             eng1_sim_state_72110 = 0;
             eng1_37080();
@@ -1219,8 +1219,8 @@ void eng1_37e30(int damage)
 {
     if (eng1_sim_state_72110 == 0 && !(g_engine_interface.context_004->cheats_030 & 2) && g_player_grace_6fff0 <= 0) {
         eng1_native_code_target_001a410();
-        g_frame_owner_72860->render_flags &= ~0x800000;
-        if (g_frame_owner_72860->state != 0x24 && g_frame_owner_72860->state != 0x23) {
+        g_title_frame_main_pool->render_flags &= ~0x800000;
+        if (g_title_frame_main_pool->state != 0x24 && g_title_frame_main_pool->state != 0x23) {
             if (damage > 7) {
                 g_engine_interface.context_004->energy_024[0]--;
             } else {
@@ -1232,13 +1232,13 @@ void eng1_37e30(int damage)
                 return;
             }
             if (random_limit(0x8000) & 0x4000) {
-                play_sound(0x6279, g_frame_owner_72860);
+                play_sound(0x6279, g_title_frame_main_pool);
             } else {
-                play_sound(0x6278, g_frame_owner_72860);
+                play_sound(0x6278, g_title_frame_main_pool);
             }
-            g_frame_owner_72860->state = 0x24;
-            select_frame(g_frame_owner_72860, 1);
-            eng1_interpret_signed_pairs(g_frame_owner_72860);
+            g_title_frame_main_pool->state = 0x24;
+            select_frame(g_title_frame_main_pool, 1);
+            eng1_interpret_signed_pairs(g_title_frame_main_pool);
             g_player_glow_707dc->image_064 = g_player_program_63350;
             reset_frame_state(g_player_glow_707dc);
             eng1_interpret_word_stream(g_player_glow_707dc);
@@ -1251,7 +1251,7 @@ void eng1_37e30(int damage)
 
 void eng1_37f80(void)
 {
-    play_sound(0x6010, g_frame_owner_72860);
+    play_sound(0x6010, g_title_frame_main_pool);
 }
 
 void eng1_37fa0(Actor *p)
@@ -1294,7 +1294,7 @@ typedef struct SpawnOffset {        /* 16-byte local spawn table entry (0x38b30)
     long x_velocity, y_velocity;
 } SpawnOffset;
 
-extern unsigned short *g_configuration_dword_713bc;
+extern unsigned short *g_actor_config_44;
 extern long g_camera_x_70ca0;
 extern long g_camera_offset_y_70cbc;
 extern long g_camera_shake_638f8[];
@@ -1357,7 +1357,7 @@ void eng1_38100(Actor *p)
         } else if (p->unknown_032 == 8 && p->unknown_030 == 1) {
             a = spawn_normal(p->x + 0x100000, p->y - 0x600000, p->z, 0x39);
             if (a != 0) {
-                g_configuration_dword_71370[0x39].init(a);
+                g_title_object_normal_callbacks[0x39].init(a);
             }
         }
         break;
@@ -1562,7 +1562,7 @@ void eng1_38880(Actor *p)
         a = spawn_normal((g_burst_records_63c80[i].x << 16) + x, (g_burst_records_63c80[i].y << 16) + y,
                          (g_burst_records_63c80[i].z << 16) + z, g_burst_records_63c80[i].kind);
         if (a != 0) {
-            g_configuration_dword_71370[0x68].init(a);
+            g_title_object_normal_callbacks[0x68].init(a);
             select_frame(a, frame & 3);
             eng1_interpret_signed_pairs(a);
             frame++;
@@ -1585,7 +1585,7 @@ void eng1_38950(Actor *p)
 
 void eng1_389c0(Actor *p)
 {
-    if (p->unknown_108 == 0 && g_frame_owner_72860->y - p->y < 0x200000) {
+    if (p->unknown_108 == 0 && g_title_frame_main_pool->y - p->y < 0x200000) {
         p->unknown_108 = 1;
         switch (random_limit(0x30) >> 4) {
         case 0:
@@ -1618,7 +1618,7 @@ void eng1_389c0(Actor *p)
         eng1_38880(p);
         return;
     }
-    if (p->y - g_frame_owner_72860->y > 0x2000000) {
+    if (p->y - g_title_frame_main_pool->y > 0x2000000) {
         remove_actor(p);
     }
 }
@@ -1677,12 +1677,12 @@ void eng1_38b30(Actor *p)
             a = spawn_normal(p->x + offsets[i].x, p->y + offsets[i].y / 4, p->z, 0x53);
         }
         if (a != 0) {
-            g_configuration_dword_71370[0x52].init(a);
+            g_title_object_normal_callbacks[0x52].init(a);
             a->motion_x_velocity = offsets[i].x_velocity;
             a->motion_y_velocity = offsets[i].y_velocity;
         }
     }
-    if (g_frame_owner_72860->x - p->x > 0x1300000) {
+    if (g_title_frame_main_pool->x - p->x > 0x1300000) {
         remove_actor(p);
     }
 }
@@ -1785,17 +1785,17 @@ void eng1_38f50(Actor *p)
         g_player_flag_707f4 = g_camera_x_70ca0;
         a = spawn_normal(p->x, p->y, p->z, 0x31);
         if (a != 0) {
-            g_configuration_dword_71370[0x31].init(a);
+            g_title_object_normal_callbacks[0x31].init(a);
             a->x = 0x500000;
         }
         a = spawn_normal(p->x, p->y, p->z, 0x31);
         if (a != 0) {
-            g_configuration_dword_71370[0x31].init(a);
+            g_title_object_normal_callbacks[0x31].init(a);
             a->x = 0xf60000;
         }
         a = spawn_normal(p->x, p->y, p->z, 0x31);
         if (a != 0) {
-            g_configuration_dword_71370[0x31].init(a);
+            g_title_object_normal_callbacks[0x31].init(a);
             a->x = 0xa80000;
             a->y -= 0xa0000;
             a->scale = 0x180;
@@ -1822,19 +1822,19 @@ void eng1_39090(Actor *p)
         } else if (p->unknown_032 == 0xd) {
             a = spawn_normal(p->x, p->y - 0x2e0000, 0, 0x33);
             if (a != 0) {
-                g_configuration_dword_71370[0x33].init(a);
+                g_title_object_normal_callbacks[0x33].init(a);
             }
             a = spawn_normal(p->x, p->y - 0x320000, 0, 0x33);
             if (a != 0) {
-                g_configuration_dword_71370[0x33].init(a);
+                g_title_object_normal_callbacks[0x33].init(a);
             }
             a = spawn_normal(p->x, p->y - 0x340000, 0, 0x33);
             if (a != 0) {
-                g_configuration_dword_71370[0x33].init(a);
+                g_title_object_normal_callbacks[0x33].init(a);
             }
             a = spawn_normal(p->x, p->y - 0x360000, 0, 0x33);
             if (a != 0) {
-                g_configuration_dword_71370[0x33].init(a);
+                g_title_object_normal_callbacks[0x33].init(a);
             }
         }
         break;
@@ -1852,13 +1852,13 @@ void eng1_39090(Actor *p)
         } else if ((n & 7) == 0 && n < 0x90) {
             a = spawn_normal(0x1400000, (0x12c - n) << 16, g_burst_origin_707e4->z, 0x56);
             if (a != 0) {
-                g_configuration_dword_71370[0x56].init(a);
+                g_title_object_normal_callbacks[0x56].init(a);
             }
             if ((n & 1) == 0) {
                 if (random_limit(0x8000) < 0x4000) {
-                    play_sound(0x6a4c, g_frame_owner_72860);
+                    play_sound(0x6a4c, g_title_frame_main_pool);
                 } else {
-                    play_sound(0x6a4d, g_frame_owner_72860);
+                    play_sound(0x6a4d, g_title_frame_main_pool);
                 }
             }
         }
@@ -1926,13 +1926,13 @@ void eng1_39460(Actor *p)
     p->render_flags |= 5;
     switch (random_limit(0x80) >> 4) {
     case 0:
-        play_sound(0x6a49, g_frame_owner_72860);
+        play_sound(0x6a49, g_title_frame_main_pool);
         break;
     case 1:
-        play_sound(0x6a4a, g_frame_owner_72860);
+        play_sound(0x6a4a, g_title_frame_main_pool);
         break;
     case 2:
-        play_sound(0x6a4b, g_frame_owner_72860);
+        play_sound(0x6a4b, g_title_frame_main_pool);
         break;
     }
 }
@@ -1952,19 +1952,19 @@ void eng1_39530(Actor *p)
     if (p->direction_x == 0) {
         p->x += p->motion_x_velocity;
         if (actor_bounds_2a880(p, &b, 1) &&
-            g_configuration_dword_713bc[(unsigned short)dispatch_local_2a170(b.max_x << 16, p->y, p->z, p->profile)] & 2) {
+            g_actor_config_44[(unsigned short)dispatch_local_2a170(b.max_x << 16, p->y, p->z, p->profile)] & 2) {
             p->x -= p->motion_x_velocity;
         }
     } else {
         p->x -= p->motion_x_velocity;
         if (actor_bounds_2a880(p, &b, 1) &&
-            g_configuration_dword_713bc[(unsigned short)dispatch_local_2a170(b.min_x << 16, p->y, p->z, p->profile)] & 2) {
+            g_actor_config_44[(unsigned short)dispatch_local_2a170(b.min_x << 16, p->y, p->z, p->profile)] & 2) {
             p->x += p->motion_x_velocity;
         }
     }
     p->z -= 0x20000;
-    if (p->z < g_frame_owner_72860->z) {
-        p->z = g_frame_owner_72860->z;
+    if (p->z < g_title_frame_main_pool->z) {
+        p->z = g_title_frame_main_pool->z;
     }
     eng1_interpret_signed_pairs(p);
     if (eng1_2a710(&g_native_pointer_7217c->bounds, p)) {
@@ -2007,13 +2007,13 @@ void eng1_39750(Actor *p)
     if (p->direction_x == 0) {
         p->x += p->motion_x_velocity;
         if (actor_bounds_2a880(p, &b, 1) &&
-            g_configuration_dword_713bc[(unsigned short)dispatch_local_2a170(b.max_x << 16, p->y, p->z, p->profile)] & 2) {
+            g_actor_config_44[(unsigned short)dispatch_local_2a170(b.max_x << 16, p->y, p->z, p->profile)] & 2) {
             p->x -= p->motion_x_velocity;
         }
     } else {
         p->x -= p->motion_x_velocity;
         if (actor_bounds_2a880(p, &b, 1) &&
-            g_configuration_dword_713bc[(unsigned short)dispatch_local_2a170(b.min_x << 16, p->y, p->z, p->profile)] & 2) {
+            g_actor_config_44[(unsigned short)dispatch_local_2a170(b.min_x << 16, p->y, p->z, p->profile)] & 2) {
             p->x += p->motion_x_velocity;
         }
     }
@@ -2041,14 +2041,14 @@ void eng1_398b0(Actor *p)
 
     p->x -= 0x20000;
     p->angle_74 -= 8;
-    p->unknown_03e = g_frame_owner_72860->unknown_03e - 4;
-    p->z = g_frame_owner_72860->z;
-    p->unknown_03e = g_frame_owner_72860->screen_z;
+    p->unknown_03e = g_title_frame_main_pool->unknown_03e - 4;
+    p->z = g_title_frame_main_pool->z;
+    p->unknown_03e = g_title_frame_main_pool->screen_z;
     eng1_interpret_word_stream(p);
     angle = p->angle_74 & 0x3ff;
-    dx = (g_sine_table_5a848[angle & 0x3ff] * 0xb400 / 0x100 >> 16) + (p->x >> 16) - g_frame_owner_72860->screen_x;
+    dx = (g_sine_table_5a848[angle & 0x3ff] * 0xb400 / 0x100 >> 16) + (p->x >> 16) - g_title_frame_main_pool->screen_x;
     dy = (-g_sine_table_5a848[(angle + 0x100) & 0x3ff] * 0xb400 / 0x100 >> 16) + (p->y >> 16) -
-         g_frame_owner_72860->screen_y;
+         g_title_frame_main_pool->screen_y;
     if (dy * dy + dx * dx < 0x9c4) {
         eng1_37e30(2);
     }
@@ -2062,7 +2062,7 @@ void eng1_399c0(Actor *p)
     p->x = 0x12c0000;
     p->y = 0xaa0000;
     p->unknown_108 = 0;
-    play_sound(0x6a4e, g_frame_owner_72860);
+    play_sound(0x6a4e, g_title_frame_main_pool);
 }
 
 void eng1_399f0(Actor *p)
@@ -2077,7 +2077,7 @@ void eng1_399f0(Actor *p)
     if (p->unknown_108 < 0x64 && (p->unknown_108 & 7) == 0) {
         a = spawn_normal(p->x + 0x300000, p->y, p->z, 0x34);
         if (a != 0) {
-            g_configuration_dword_71370[0x34].init(a);
+            g_title_object_normal_callbacks[0x34].init(a);
             a->render_flags |= 0x80000;
         }
     }
@@ -2088,13 +2088,13 @@ void eng1_39a70(Actor *p)
     Actor *a;
 
     if ((g_engine_interface.context_004->tick_038 & 0x1f) == 0) {
-        a = spawn_normal(g_frame_owner_72860->x + 0x400000, g_frame_owner_72860->y + 0x800000,
-                         g_frame_owner_72860->z + 0x800000, 0x32);
+        a = spawn_normal(g_title_frame_main_pool->x + 0x400000, g_title_frame_main_pool->y + 0x800000,
+                         g_title_frame_main_pool->z + 0x800000, 0x32);
         if (a != 0) {
-            g_configuration_dword_71370[0x32].init(a);
+            g_title_object_normal_callbacks[0x32].init(a);
         }
     }
-    if (g_frame_owner_72860->x - p->x > 0x1000000) {
+    if (g_title_frame_main_pool->x - p->x > 0x1000000) {
         remove_actor(p);
     }
 }
@@ -2128,11 +2128,11 @@ void eng1_39b60(Actor *p, unsigned short facing)
     x = p->x;
     y = p->y;
     z = p->z;
-    play_sound(0x6a4e, g_frame_owner_72860);
+    play_sound(0x6a4e, g_title_frame_main_pool);
     for (i = 0; i < 3; i++) {
         a = spawn_normal(x, y, z, 0x3d);
         if (a != 0) {
-            g_configuration_dword_71370[0x3d].init(a);
+            g_title_object_normal_callbacks[0x3d].init(a);
             y -= 0x500000;
             a->direction_x = direction;
             a->render_flags = (a->render_flags & ~0x10) | (direction & 0x10);

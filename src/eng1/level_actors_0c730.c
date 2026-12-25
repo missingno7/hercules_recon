@@ -214,11 +214,11 @@ typedef struct EngineInterfaceHead { unsigned long signature; EngineContext *con
 
 extern EngineInterfaceHead g_engine_interface;
 extern KindInfo g_kind_info[];
-extern Actor *g_normal_actor_pool;
+extern Actor *g_title_frame_main_pool;
 extern Actor *g_collision_context;
-extern unsigned short *g_configuration_dword_713bc;
-extern Callback12 *g_configuration_dword_71370;
-extern Callback8 *g_configuration_dword_7137c;
+extern unsigned short *g_actor_config_44;
+extern Callback12 *g_title_object_normal_callbacks;
+extern Callback8 *g_middle_dispatch;
 /* Incomplete WORD view of the existing actor-pipeline backing storage. */
 extern unsigned short g_actor_pipeline_storage_71440[];
 
@@ -254,7 +254,7 @@ extern int eng1_26e90(Actor *, int, int);
 extern Actor *spawn_normal(long, long, long, int);
 extern int remove_actor(Actor *);
 extern void remove_actor_preserving_resource(Actor *);
-extern Actor *spawn_middle_277e0(long, long, long, unsigned short);
+extern Actor *spawn_middle(long, long, long, unsigned short);
 extern int remove_actor_variant(Actor *);
 extern void attach_actor(Actor *, int);
 extern int eng1_interpret_signed_pairs(Actor *);
@@ -272,7 +272,7 @@ extern int eng1_2a9e0(Actor *, int);
 extern int eng1_native_code_target_002aa30(Actor *, int, int);
 extern unsigned int random_limit(int);
 extern Actor *g_frame_global_734f4;
-extern Callback8 *g_configuration_dword_7139c;
+extern Callback8 *g_pool_alternate_dispatch;
 extern unsigned short g_eng1_collision_map_04f1e0[];
 extern unsigned short g_eng1_setup_word_72012;
 extern unsigned short g_native_word_72168;
@@ -604,14 +604,14 @@ static __inline int walk_x_blocked(Actor *p, Bounds *b)
     if (!p->direction_x) {
         p->x += p->motion_x.velocity;
         if (actor_bounds_2a880(p, b, 1) &&
-            g_configuration_dword_713bc[(unsigned short)dispatch_local_2a170(b->max_x << 16, p->y, p->z, p->profile)] & 2) {
+            g_actor_config_44[(unsigned short)dispatch_local_2a170(b->max_x << 16, p->y, p->z, p->profile)] & 2) {
             p->x -= p->motion_x.velocity;
             return 1;
         }
     } else {
         p->x -= p->motion_x.velocity;
         if (actor_bounds_2a880(p, b, 1) &&
-            g_configuration_dword_713bc[(unsigned short)dispatch_local_2a170(b->min_x << 16, p->y, p->z, p->profile)] & 2) {
+            g_actor_config_44[(unsigned short)dispatch_local_2a170(b->min_x << 16, p->y, p->z, p->profile)] & 2) {
             p->x += p->motion_x.velocity;
             return 1;
         }
@@ -627,14 +627,14 @@ void eng1_0c730(Actor *p)
 
     p->state = 0x52;
     p->counter = 0x3c;
-    q = spawn_normal(g_normal_actor_pool->x + 0x1400000, p->y, p->z, 0x2f);
+    q = spawn_normal(g_title_frame_main_pool->x + 0x1400000, p->y, p->z, 0x2f);
     if (q)
-        g_configuration_dword_71370[47].initialize(q);
+        g_title_object_normal_callbacks[47].initialize(q);
 }
 
 void eng1_native_code_target_00c780(Actor *p)
 {
-    if (!eng1_native_cell_06ef10 && p->x >= g_normal_actor_pool->x) {
+    if (!eng1_native_cell_06ef10 && p->x >= g_title_frame_main_pool->x) {
         eng1_native_cell_06ef10 = 0xffffffff;
         if (!g_eng1_dword_6ef14) {
             p->state = 0x37;
@@ -651,7 +651,7 @@ void eng1_native_code_target_00c7e0(Actor *p)
     long dx;
 
     dbg_printf("BensMusicControl here\n");
-    dx = p->x - g_normal_actor_pool->x;
+    dx = p->x - g_title_frame_main_pool->x;
     switch (p->state) {
     case 0x37:
         if (dx > 0x2000000) {
@@ -696,7 +696,7 @@ void eng1_native_code_target_00c8c0(Actor *p)
     advance_frame(p);
     p->direction_x = 0xff;
     p->render_flags |= 0x10;
-    p->z = g_normal_actor_pool->z - 0x140000;
+    p->z = g_title_frame_main_pool->z - 0x140000;
     p->flags |= 0x20000;
     p->render_flags |= 5;
 }
@@ -723,7 +723,7 @@ void eng1_native_code_target_00c940(Actor *p)
     walk_x_blocked(p, &b);
     eng1_interpret_word_stream(p);
     if (eng1_29e20(p) || p->y > g_actor_pipeline_storage_71440[0x4a0 / 2] << 16) {
-        if (g_normal_actor_pool->y - p->y > 0x400000) {
+        if (g_title_frame_main_pool->y - p->y > 0x400000) {
             remove_actor_variant(p);
             return;
         }
@@ -731,7 +731,7 @@ void eng1_native_code_target_00c940(Actor *p)
             kind = ((signed char)~g_engine_interface.context->tick_038 & 1) | 0x48;
             q = spawn_normal(p->x, g_actor_pipeline_storage_71440[0x4a0 / 2] << 16, p->z, kind);
             if (q) {
-                g_configuration_dword_71370[kind & 0x1ff].initialize(q);
+                g_title_object_normal_callbacks[kind & 0x1ff].initialize(q);
                 q->scale = 0x80;
             }
             remove_actor_variant(p);
@@ -787,7 +787,7 @@ void eng1_native_code_target_00cc30(Actor *p)
         p->y += p->motion_y.velocity;
         walk_x_blocked(p, &b);
         if (eng1_29e20(p)) {
-            if (g_normal_actor_pool->y - p->y > 0x400000) {
+            if (g_title_frame_main_pool->y - p->y > 0x400000) {
                 remove_actor_variant(p);
                 return;
             }
@@ -821,10 +821,10 @@ void eng1_0cdd0(Actor *p)
     Actor *q;
 
     for (i = 0; i < 24; i++) {
-        q = spawn_middle_277e0(((g_debris_records_50f60 + 0)[i].x << 16) + x, ((g_debris_records_50f60 + 0)[i].y << 16) + y,
+        q = spawn_middle(((g_debris_records_50f60 + 0)[i].x << 16) + x, ((g_debris_records_50f60 + 0)[i].y << 16) + y,
                                ((g_debris_records_50f60 + 0)[i].z << 16) + z, (g_debris_records_50f60 + 0)[i].kind);
         if (q) {
-            g_configuration_dword_7137c[40].initialize(q);
+            g_middle_dispatch[40].initialize(q);
             q->direction_x = 0;
             q->motion_x.velocity = (random_limit(0xa00) - 0x500) << 8;
             q->motion_y.velocity = (-random_limit(0x600) - 0x200) << 8;
@@ -843,10 +843,10 @@ void eng1_0ceb0(Actor *p)
     Actor *q;
 
     for (i = 0; i < 24; i++) {
-        q = spawn_middle_277e0(((g_debris_records_50f60 + 24)[i].x << 16) + x, ((g_debris_records_50f60 + 24)[i].y << 16) + y,
+        q = spawn_middle(((g_debris_records_50f60 + 24)[i].x << 16) + x, ((g_debris_records_50f60 + 24)[i].y << 16) + y,
                                ((g_debris_records_50f60 + 24)[i].z << 16) + z, (g_debris_records_50f60 + 24)[i].kind);
         if (q) {
-            g_configuration_dword_7137c[40].initialize(q);
+            g_middle_dispatch[40].initialize(q);
             q->state = 0x3e;
             q->direction_x = 0;
             q->motion_x.velocity = (random_limit(0xa00) - 0x500) << 8;
@@ -867,10 +867,10 @@ void eng1_0cfb0(Actor *p)
 
     play_sound(0xcc, 0);
     for (i = 0; i < 12; i++) {
-        q = spawn_middle_277e0(((g_debris_records_50f60 + 48)[i].x << 16) + x, ((g_debris_records_50f60 + 48)[i].y << 16) + y,
+        q = spawn_middle(((g_debris_records_50f60 + 48)[i].x << 16) + x, ((g_debris_records_50f60 + 48)[i].y << 16) + y,
                                ((g_debris_records_50f60 + 48)[i].z << 16) + z, (g_debris_records_50f60 + 48)[i].kind);
         if (q) {
-            g_configuration_dword_7137c[40].initialize(q);
+            g_middle_dispatch[40].initialize(q);
             q->state = 0x3e;
             q->direction_x = 0;
             q->motion_x.velocity = (random_limit(0xa00) - 0x500) << 8;
@@ -890,10 +890,10 @@ void eng1_0d0c0(Actor *p)
     Actor *q;
 
     for (i = 0; i < 10; i++) {
-        q = spawn_middle_277e0(((g_debris_records_50f60 + 60)[i].x << 16) + x, ((g_debris_records_50f60 + 60)[i].y << 16) + y,
+        q = spawn_middle(((g_debris_records_50f60 + 60)[i].x << 16) + x, ((g_debris_records_50f60 + 60)[i].y << 16) + y,
                                ((g_debris_records_50f60 + 60)[i].z << 16) + z, (g_debris_records_50f60 + 60)[i].kind);
         if (q) {
-            g_configuration_dword_7137c[56].initialize(q);
+            g_middle_dispatch[56].initialize(q);
             q->direction_x = 0;
             q->motion_x.velocity = (random_limit(0x200) - 0x100) << 8;
             q->motion_y.velocity = random_limit(0x200) << 8;
@@ -1041,9 +1041,9 @@ void eng1_0d560(Actor *p)
         eng1_interpret_signed_pairs(p);
         return;
     }
-    dx = p->x - g_normal_actor_pool->x;
+    dx = p->x - g_title_frame_main_pool->x;
     distance = dx < 0 ? -dx : dx;
-    lanes = p->lane - g_normal_actor_pool->lane;
+    lanes = p->lane - g_title_frame_main_pool->lane;
     if (distance <= 0xb40000 && !lanes) {
         if ((dx < 0 && p->direction_x == 0xff) || (dx > 0 && !p->direction_x)) {
             select_frame(p, 1);
@@ -1201,9 +1201,9 @@ void eng1_0dcb0(Actor *p)
 
 void eng1_0dd10(Actor *p)
 {
-    long dx = p->x - g_normal_actor_pool->x;
+    long dx = p->x - g_title_frame_main_pool->x;
     long distance = dx < 0 ? -dx : dx;
-    long lanes = p->lane - g_normal_actor_pool->lane;
+    long lanes = p->lane - g_title_frame_main_pool->lane;
 
     if (distance > 0xb40000 || lanes) {
         p->state = 0x0b;
@@ -1728,7 +1728,7 @@ void eng1_native_code_target_00f4f0(Actor *p)
         case 2:
         case 12:
             if (p->z > p->unknown_0e0) {
-                tile = g_configuration_dword_713bc[dispatch_local_2a170(p->x, p->y, plane, p->profile)];
+                tile = g_actor_config_44[dispatch_local_2a170(p->x, p->y, plane, p->profile)];
                 if (tile & 0x10) {
                     p->unknown_0e0 += 0x800000;
                 } else {
@@ -1742,7 +1742,7 @@ void eng1_native_code_target_00f4f0(Actor *p)
         case 1:
         case 11:
             if (p->z < p->unknown_0e0) {
-                tile = g_configuration_dword_713bc[dispatch_local_2a170(p->x, p->y, plane, p->profile)];
+                tile = g_actor_config_44[dispatch_local_2a170(p->x, p->y, plane, p->profile)];
                 if (tile & 0x20) {
                     p->unknown_0e0 -= 0x800000;
                 } else {
@@ -1756,12 +1756,12 @@ void eng1_native_code_target_00f4f0(Actor *p)
         case 3:
             break;
         default:
-            tile = g_configuration_dword_713bc[dispatch_local_2a170(p->x + (p->direction_x ? -0x180000 : 0x180000),
+            tile = g_actor_config_44[dispatch_local_2a170(p->x + (p->direction_x ? -0x180000 : 0x180000),
                                                                     p->y - 0x100000, plane, p->profile)];
             if (tile & 3) {
                 select_frame(p, 9);
             } else {
-                tile = g_configuration_dword_713bc[dispatch_local_2a170(p->x, p->y, plane, p->profile)];
+                tile = g_actor_config_44[dispatch_local_2a170(p->x, p->y, plane, p->profile)];
                 if (tile & 0xc0)
                     select_frame(p, 0x1b);
             }
@@ -1803,7 +1803,7 @@ void eng1_native_code_target_00f770(Actor *p)
     }
     cell = dispatch_local_2a170(p->x, p->y, plane, p->profile);
     if (cell) {
-        tile = g_configuration_dword_713bc[cell];
+        tile = g_actor_config_44[cell];
         if (p->direction_x) {
             if (tile & 0x20) {
                 select_frame(p, 0x12);
@@ -1927,15 +1927,15 @@ void eng1_native_code_target_00fa00(Actor *p)
                                                p->z + (p->spawns[i].z << 16), kind);
                                 if (r) {
                                     r->state = p->spawns[i].state;
-                                    g_configuration_dword_7139c[kind & 0x1ff].initialize(r);
+                                    g_pool_alternate_dispatch[kind & 0x1ff].initialize(r);
                                 }
                             }
                             if (kind & 0x4000) {
-                                r = spawn_middle_277e0(p->x + (p->spawns[i].x << 16), p->y + (p->spawns[i].y << 16),
+                                r = spawn_middle(p->x + (p->spawns[i].x << 16), p->y + (p->spawns[i].y << 16),
                                                        p->z + (p->spawns[i].z << 16), kind);
                                 if (r) {
                                     r->state = p->spawns[i].state;
-                                    g_configuration_dword_7137c[kind & 0x1ff].initialize(r);
+                                    g_middle_dispatch[kind & 0x1ff].initialize(r);
                                     r->frame_command = p->spawns[i].frame;
                                 }
                             }

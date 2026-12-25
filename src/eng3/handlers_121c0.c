@@ -104,10 +104,10 @@ struct Eng3Host {
 };
 
 extern KindInfo g_kind_info[];
-extern KindAction *g_eng3_middle_actions_40b98;
+extern KindAction *g_middle_dispatch;
 extern Actor *g_focus;
-extern Eng3Game *g_eng3_game_40b8c;
-extern Eng3Host *g_eng3_host_40bb4;
+extern Eng3Game *g_title_object_normal_callbacks;
+extern Eng3Host *g_pool_alternate_dispatch;
 extern unsigned char g_engine_interface[];
 #define g_eng3_table_407b4 (*(short **)((char *)&g_engine_interface + 0x14))
 extern short g_eng3_mode_41cb4;
@@ -121,11 +121,11 @@ extern void eng3_15340(Actor *);
 extern void eng3_16550(Actor *);
 extern void eng3_19200(void);
 extern int eng3_1b920(Actor *, int);
-extern Actor *title_08a50(long, long, long, int);
+extern Actor *spawn_normal(long, long, long, int);
 extern void remove_actor(Actor *);
-extern Actor *create_eng3_middle_actor(long, long, long, unsigned long);
+extern Actor *spawn_middle(long, long, long, unsigned long);
 extern Actor *attach_actor(Actor *, int);
-extern Actor *create_eng3_kind_actor(long, long, long, int);
+extern Actor *spawn_kind(long, long, long, int);
 extern int eng3_1dbc0(Actor *);
 extern void select_frame(Actor *, int);
 extern void eng3_1eeb0(Actor *);
@@ -187,14 +187,14 @@ void eng3_12250(Actor *o)
     }
     home = (long *)(o->owner_context + g_kind_info[o->profile].sidecar_offset);
     if (o->state & 8) {
-        o->unknown_118 = title_08a50(o->x, o->y, o->z, 0x38);
+        o->unknown_118 = spawn_normal(o->x, o->y, o->z, 0x38);
         if (o->unknown_118) {
-            g_eng3_game_40b8c->method_2a0(o->unknown_118);
+            g_title_object_normal_callbacks->method_2a0(o->unknown_118);
             o->unknown_118->profile = o->profile;
         }
-        o->Aux3Ptr = title_08a50(o->x, o->y - 0x12e0000, o->z, 0x41);
+        o->Aux3Ptr = spawn_normal(o->x, o->y - 0x12e0000, o->z, 0x41);
         if (o->Aux3Ptr) {
-            g_eng3_game_40b8c->method_30c(o->Aux3Ptr);
+            g_title_object_normal_callbacks->method_30c(o->Aux3Ptr);
             ((Actor *)o->Aux3Ptr)->profile = o->profile;
         }
         o->state = 2;
@@ -679,15 +679,15 @@ void eng3_133b0(Actor *o)
 
     if (o->unknown_98) {
         play_sound(0x28a6, o);
-        o->unknown_118 = title_08a50(o->x, o->y, o->z - 0x100000, 0x4a);
+        o->unknown_118 = spawn_normal(o->x, o->y, o->z - 0x100000, 0x4a);
         if (o->unknown_118) {
-            g_eng3_game_40b8c->method_378(o->unknown_118);
+            g_title_object_normal_callbacks->method_378(o->unknown_118);
             o->unknown_118->profile = o->profile;
             o->unknown_118->render_flags |= 0x10;
         }
-        o->Aux3Ptr = title_08a50(o->x, o->y, o->z + 0x100000, 0x4a);
+        o->Aux3Ptr = spawn_normal(o->x, o->y, o->z + 0x100000, 0x4a);
         if (o->Aux3Ptr) {
-            g_eng3_game_40b8c->method_378(o->Aux3Ptr);
+            g_title_object_normal_callbacks->method_378(o->Aux3Ptr);
             ((Actor *)o->Aux3Ptr)->profile = o->profile;
         }
         o->unknown_98 = 0;
@@ -724,13 +724,13 @@ void eng3_133b0(Actor *o)
         ((Actor *)o->Aux3Ptr)->unknown_e0 = 1;
         o->Aux3Ptr = 0;
         o->unknown_118 = 0;
-        g_eng3_host_40bb4->method_b0(create_eng3_kind_actor(o->x - 0x400000, o->y + 0x80000, o->z, 0x2016));
+        g_pool_alternate_dispatch->method_b0(spawn_kind(o->x - 0x400000, o->y + 0x80000, o->z, 0x2016));
         for (j = 0; j < 8; j++) {
             /* ENG3 0x1360c/0x1361b draw Z+ then Z-; 0x13633 draws Y.
              * VC5 evaluates the accepted expression in that order. Other
              * compilers need statements to avoid reversing the Z operands. */
 #if HERC_VC5
-            created = create_eng3_middle_actor(o->x, o->y - (random_limit(0x80) << 16),
+            created = spawn_middle(o->x, o->y - (random_limit(0x80) << 16),
                                                o->z + ((random_limit(0x20) << 16) - (random_limit(0x20) << 16)),
                                                0x4001);
 #else
@@ -741,9 +741,9 @@ void eng3_133b0(Actor *o)
             spread -= random_limit(0x20) << 16;
             spawn_z = o->z + spread;
             y_offset = random_limit(0x80) << 16;
-            created = create_eng3_middle_actor(o->x, o->y - y_offset, spawn_z, 0x4001);
+            created = spawn_middle(o->x, o->y - y_offset, spawn_z, 0x4001);
 #endif
-            g_eng3_middle_actions_40b98[1].init(created);
+            g_middle_dispatch[1].init(created);
             created->category = 3;
             created->unknown_b8 = created->unknown_bc = (eng3_01010(4) + 0x10) << 16;
             created->unknown_c4 = 0x28000;
@@ -816,37 +816,37 @@ void eng3_13860(Actor *o)
 
     eng3_08120(1, 0, 1);
     if (o->state & 8) {
-        c = title_08a50(o->x, o->y, o->z, 0x45);
+        c = spawn_normal(o->x, o->y, o->z, 0x45);
         if (c) {
-            g_eng3_game_40b8c->method_33c(c);
+            g_title_object_normal_callbacks->method_33c(c);
             c->unknown_118 = o;
             c->script = g_eng3_script_355d0;
             c->phase = 0;
         }
-        c = title_08a50(o->x, o->y, o->z, 0x45);
+        c = spawn_normal(o->x, o->y, o->z, 0x45);
         if (c) {
-            g_eng3_game_40b8c->method_33c(c);
+            g_title_object_normal_callbacks->method_33c(c);
             c->unknown_118 = o;
             c->z -= 0x800000;
             c->y -= 0x400000;
         }
-        c = title_08a50(o->x, o->y, o->z, 0x45);
+        c = spawn_normal(o->x, o->y, o->z, 0x45);
         if (c) {
-            g_eng3_game_40b8c->method_33c(c);
+            g_title_object_normal_callbacks->method_33c(c);
             c->unknown_118 = o;
             c->z -= 0x1000000;
             c->y -= 0x800000;
         }
-        c = title_08a50(o->x, o->y, o->z, 0x45);
+        c = spawn_normal(o->x, o->y, o->z, 0x45);
         if (c) {
-            g_eng3_game_40b8c->method_33c(c);
+            g_title_object_normal_callbacks->method_33c(c);
             c->unknown_118 = o;
             c->z -= 0x1800000;
             c->y -= 0xc40000;
         }
-        c = title_08a50(o->x, o->y, o->z, 0x45);
+        c = spawn_normal(o->x, o->y, o->z, 0x45);
         if (c) {
-            g_eng3_game_40b8c->method_33c(c);
+            g_title_object_normal_callbacks->method_33c(c);
             c->unknown_118 = o;
             c->z -= 0x2000000;
             c->y -= 0x1000000;
@@ -854,9 +854,9 @@ void eng3_13860(Actor *o)
         o->state = 2;
     }
     if (o->state & 4) {
-        c = title_08a50(o->x, o->y, o->z, 0x45);
+        c = spawn_normal(o->x, o->y, o->z, 0x45);
         if (c) {
-            g_eng3_game_40b8c->method_33c(c);
+            g_title_object_normal_callbacks->method_33c(c);
             c->unknown_118 = o;
         }
         o->state = 2;
@@ -1007,11 +1007,11 @@ void eng3_13ea0(Actor *o)
 
     vec_diff_fixed_1420((const int *)o, (const int *)g_focus, d);
     if (o->unknown_98) {
-        o->unknown_118 = title_08a50(o->x, o->y, o->z, 0x38);
-        g_eng3_game_40b8c->method_2a0(o->unknown_118);
+        o->unknown_118 = spawn_normal(o->x, o->y, o->z, 0x38);
+        g_title_object_normal_callbacks->method_2a0(o->unknown_118);
         o->unknown_118->profile = o->profile;
-        o->Aux3Ptr = title_08a50(o->x, o->y + 0x340000, o->z + 0x80000, 0x41);
-        g_eng3_game_40b8c->method_30c(o->Aux3Ptr);
+        o->Aux3Ptr = spawn_normal(o->x, o->y + 0x340000, o->z + 0x80000, 0x41);
+        g_title_object_normal_callbacks->method_30c(o->Aux3Ptr);
         ((Actor *)o->Aux3Ptr)->profile = o->profile;
         ((Actor *)o->Aux3Ptr)->sprite = 0x27c;
         ((Actor *)o->Aux3Ptr)->scale -= 0x40;

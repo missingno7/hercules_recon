@@ -15,7 +15,7 @@ extern eng1_sim_u32 eng1_sim_state_72110;
 extern eng1_sim_u32 eng1_sim_state_72170;
 extern eng1_sim_u16 eng1_sim_state_72108;
 extern eng1_sim_u16 eng1_sim_state_6feb4;
-extern void *g_normal_actor_pool;
+extern void *g_title_frame_main_pool;
 
 /* Separate unresolved behavioral dependencies; do not replace with no-ops. */
 extern void __cdecl eng1_native_code_target_0015780(void); /* RVA 0x15780 */
@@ -91,7 +91,7 @@ void __cdecl dispatch_local_156a0(void)
     eng1_sim_state_6feb4 = 0;
     if ((((PlayerContext *)g_engine_interface.context_004)->flags & 0x8000) &&
         (((PlayerContext *)g_engine_interface.context_004)->held & 0xa000) == 0xa000)
-        ((PlayerActor *)g_normal_actor_pool)->z = (((PlayerActor *)g_normal_actor_pool)->z + 0x400000) & 0xff800000;
+        ((PlayerActor *)g_title_frame_main_pool)->z = (((PlayerActor *)g_title_frame_main_pool)->z + 0x400000) & 0xff800000;
     dispatch_local_12620();
 }
 
@@ -133,14 +133,14 @@ void __cdecl eng1_native_code_target_0015780(void)
     }
     if (((PlayerActor *)g_collision_context)->lifetime) --((PlayerActor *)g_collision_context)->lifetime;
     else ((PlayerActor *)g_collision_context)->lifetime_flag = 0;
-    eng1_2ff50(dispatch_local_2a170(((PlayerActor *)g_normal_actor_pool)->x, ((PlayerActor *)g_normal_actor_pool)->y,
+    eng1_2ff50(dispatch_local_2a170(((PlayerActor *)g_title_frame_main_pool)->x, ((PlayerActor *)g_title_frame_main_pool)->y,
         ((PlayerActor *)g_collision_context)->z, ((PlayerActor *)g_collision_context)->profile));
     if (g_eng1_setup_word_6ef8c) --g_eng1_setup_word_6ef8c;
     if (g_eng1_setup_dword_6ef88) {
         ((PlayerActor *)g_collision_context)->render_flags &= ~0x80000000;
         eng1_sim_state_6feb4 = 0;
     } else ((PlayerActor *)g_collision_context)->render_flags |= 0x80000000;
-    ((PlayerActor *)g_collision_context)->depth = ((((PlayerActor *)g_normal_actor_pool)->z >> 16) + 0x40) >> 7;
+    ((PlayerActor *)g_collision_context)->depth = ((((PlayerActor *)g_title_frame_main_pool)->z >> 16) + 0x40) >> 7;
     g_eng1_setup_clear_72140[0] = 5;
     if (((PlayerContext *)g_engine_interface.context_004)->flags & 0x20) g_eng1_setup_clear_72140[1] = 5;
     if (((PlayerContext *)g_engine_interface.context_004)->flags & 0x40) g_eng1_setup_clear_72140[2] = 5;
@@ -158,7 +158,7 @@ void __cdecl eng1_native_code_target_0015780(void)
         ((PlayerActor *)g_collision_context)->render_flags &= ~3;
         ((PlayerActor *)g_collision_context)->render_flags |= 4;
         ((PlayerActor *)g_collision_context)->alpha = g_eng1_alpha_552a8[g_eng1_setup_dword_6ef64 & 15];
-        ((PlayerActor *)g_normal_actor_pool)->lifetime = 0;
+        ((PlayerActor *)g_title_frame_main_pool)->lifetime = 0;
         if (g_eng1_setup_clear_72140[4] == 0) {
             --((PlayerContext *)g_engine_interface.context_004)->energy[4];
             if (((PlayerContext *)g_engine_interface.context_004)->energy[4] <= 0) {
@@ -167,9 +167,9 @@ void __cdecl eng1_native_code_target_0015780(void)
                 dispatch_local_15670();
             }
         }
-    } else if (((PlayerActor *)g_normal_actor_pool)->lifetime) {
+    } else if (((PlayerActor *)g_title_frame_main_pool)->lifetime) {
         g_eng1_setup_dword_72008 = 0;
-        --((PlayerActor *)g_normal_actor_pool)->lifetime;
+        --((PlayerActor *)g_title_frame_main_pool)->lifetime;
         ((PlayerActor *)g_collision_context)->render_flags &= ~3;
         ((PlayerActor *)g_collision_context)->render_flags |= 5;
         alpha = ((PlayerActor *)g_collision_context)->alpha = g_eng1_alpha_552d0[(unsigned short)*(unsigned long *)&g_eng1_setup_word_6ef94];
@@ -211,18 +211,18 @@ void __cdecl eng1_native_code_target_0015780(void)
         else if (((PlayerContext *)g_engine_interface.context_004)->held & 0x300) {
             ((PlayerActor *)g_collision_context)->render_flags &= ~0x800000;
             eng1_sim_state_72108 = 0x1b;
-            ((PlayerActor *)g_normal_actor_pool)->sprite = 1;
-            ((PlayerActor *)g_normal_actor_pool)->category = 1;
+            ((PlayerActor *)g_title_frame_main_pool)->sprite = 1;
+            ((PlayerActor *)g_title_frame_main_pool)->category = 1;
             g_eng1_setup_dword_7201c = 0;
             g_eng1_setup_word_72158 = 0;
             g_eng1_setup_dword_72160 = (((PlayerContext *)g_engine_interface.context_004)->held & 0x100) ? 0x80000 : 0x200000;
-            ((PlayerActor *)g_normal_actor_pool)->velocity_y = g_eng1_setup_dword_72160;
-            ((PlayerActor *)g_normal_actor_pool)->velocity_x = g_eng1_setup_dword_72160;
-            ((PlayerActor *)g_normal_actor_pool)->motion_y = 0;
-            ((PlayerActor *)g_normal_actor_pool)->motion_x = 0;
-            ((PlayerActor *)g_normal_actor_pool)->rate_y = 0x10000;
-            ((PlayerActor *)g_normal_actor_pool)->rate_x = 0x10000;
-            unlink_0e4(((PlayerActor *)g_normal_actor_pool));
+            ((PlayerActor *)g_title_frame_main_pool)->velocity_y = g_eng1_setup_dword_72160;
+            ((PlayerActor *)g_title_frame_main_pool)->velocity_x = g_eng1_setup_dword_72160;
+            ((PlayerActor *)g_title_frame_main_pool)->motion_y = 0;
+            ((PlayerActor *)g_title_frame_main_pool)->motion_x = 0;
+            ((PlayerActor *)g_title_frame_main_pool)->rate_y = 0x10000;
+            ((PlayerActor *)g_title_frame_main_pool)->rate_x = 0x10000;
+            unlink_0e4(((PlayerActor *)g_title_frame_main_pool));
             eng1_native_code_target_001a410();
             return;
         }
@@ -235,10 +235,10 @@ void __cdecl eng1_native_code_target_0015780(void)
     }
     if (!eng1_sim_state_72110 && !eng1_18c50() && !(((PlayerContext *)g_engine_interface.context_004)->flags & 1))
         eng1_sim_state_72110 = 1;
-    ((PlayerActor *)g_normal_actor_pool)->prev_x = ((PlayerActor *)g_normal_actor_pool)->x;
-    ((PlayerActor *)g_normal_actor_pool)->prev_y = ((PlayerActor *)g_normal_actor_pool)->y;
-    ((PlayerActor *)g_normal_actor_pool)->prev_z = ((PlayerActor *)g_normal_actor_pool)->z;
-    g_eng1_setup_dword_72180 = ((PlayerActor *)g_normal_actor_pool)->velocity_x;
+    ((PlayerActor *)g_title_frame_main_pool)->prev_x = ((PlayerActor *)g_title_frame_main_pool)->x;
+    ((PlayerActor *)g_title_frame_main_pool)->prev_y = ((PlayerActor *)g_title_frame_main_pool)->y;
+    ((PlayerActor *)g_title_frame_main_pool)->prev_z = ((PlayerActor *)g_title_frame_main_pool)->z;
+    g_eng1_setup_dword_72180 = ((PlayerActor *)g_title_frame_main_pool)->velocity_x;
     g_eng1_setup_handlers_72040[eng1_sim_state_72108 & 0x7fff]();
 }
 

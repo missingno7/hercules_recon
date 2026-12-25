@@ -86,7 +86,7 @@ typedef char eng1_callback_actor_offsets_are_measured[
 
 /* Only the observed prefix/count and indexed access widths are established. */
 #include "actor_pipeline_storage.h"
-extern eng1_u32 g_configuration_dword_713bc;
+extern eng1_u32 g_actor_config_44;
 extern eng1_u16 g_native_word_72168;
 extern eng1_u8 g_actor_state_map_004d6ec[8];
 extern Eng1CallbackActor *g_native_pointer_7217c;
@@ -270,7 +270,7 @@ void __cdecl eng1_native_code_target_0010f0(Eng1CallbackActor *actor)
             movement_delta = -0x300000L;
         else
             movement_delta = 0x300000L;
-        collision = ((eng1_u16 *)(unsigned long)g_configuration_dword_713bc)[
+        collision = ((eng1_u16 *)(unsigned long)g_actor_config_44)[
             dispatch_local_2a170(actor->x_000 + movement_delta,
                 actor->y_004, actor->z_008, actor->word_038)];
         if (((eng1_u16)collision & 0x00c2) != 0) {
@@ -365,7 +365,7 @@ void __cdecl eng1_native_code_target_0013c0(Eng1CallbackActor *actor)
             movement_delta = -0x300000L;
         else
             movement_delta = 0x300000L;
-        collision = ((eng1_u16 *)(unsigned long)g_configuration_dword_713bc)[
+        collision = ((eng1_u16 *)(unsigned long)g_actor_config_44)[
             dispatch_local_2a170(actor->x_000 + movement_delta,
                 actor->y_004, actor->z_008, actor->word_038)];
         if (((eng1_u16)collision & 0x00c2) != 0) {
@@ -439,7 +439,7 @@ void __cdecl eng1_native_code_target_0015e0(Eng1CallbackActor *actor)
         movement_delta = 0x300000;
     else
         movement_delta = -0x300000;
-    collision = (unsigned short)((eng1_u16 *)g_configuration_dword_713bc)[
+    collision = (unsigned short)((eng1_u16 *)g_actor_config_44)[
         dispatch_local_2a170(actor->x_000 + movement_delta,
             actor->y_004, actor->z_008, actor->word_038)];
     collision &= 0xc2;
@@ -515,7 +515,7 @@ void __cdecl eng1_native_code_target_001910(Eng1CallbackActor *actor)
 
     distance = ((long)actor->x_000 - g_native_pointer_7217c->x_000) >> 16;
     movement_delta = actor->byte_094 ? 0x300000 : -0x300000;
-    collision = (unsigned short)((eng1_u16 *)g_configuration_dword_713bc)[
+    collision = (unsigned short)((eng1_u16 *)g_actor_config_44)[
         dispatch_local_2a170(actor->x_000 + movement_delta,
             actor->y_004, actor->z_008, actor->word_038)];
     collision &= 0xc2;

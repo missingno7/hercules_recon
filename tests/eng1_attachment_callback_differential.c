@@ -41,17 +41,17 @@ struct ActorLinkProbe {
     ActorLinkProbe *attachment_05c;
 };
 
-ActorNormal *g_normal_actor_pool;
-ActorCore *g_alternate_actor_pool;
-unsigned short g_normal_cursor_primary, g_normal_limit_primary;
+ActorNormal *g_title_frame_main_pool;
+ActorCore *g_2dfa0;
+unsigned short g_normal_cursor_primary, g_object_normal_capacity;
 unsigned short g_normal_limit_wrap, g_normal_cursor_alternate;
 unsigned short g_normal_limit_wrap_start;
-unsigned short g_alternate_cursor_primary, g_alternate_limit_primary;
+unsigned short g_alternate_cursor_primary, g_pool_config_alternate_capacity;
 unsigned short g_alternate_limit_wrap, g_alternate_cursor_alternate;
 unsigned short g_alternate_limit_wrap_start;
-unsigned long g_configuration_dword_71388;
-unsigned long g_configuration_dword_713a4;
-FixtureAltCallbackRecord *g_configuration_dword_7139c;
+unsigned long g_actor_pool_normal_kinds;
+unsigned long g_object_alternate_kinds;
+FixtureAltCallbackRecord *g_pool_alternate_dispatch;
 long g_busy, g_countdown;
 EngineInterface g_engine_interface;
 FxSoundRecordView g_engine_fx_records[24];
@@ -192,12 +192,12 @@ static void seed_source(int allocation_enabled, unsigned short saved_state,
     memset(callbacks, 0, sizeof(callbacks));
     callbacks[0x22].initialize = attached_actor_probe;
 
-    g_alternate_actor_pool = (ActorCore *)source_pool.bytes;
+    g_2dfa0 = (ActorCore *)source_pool.bytes;
     g_alternate_cursor_alternate = 0;
     g_alternate_limit_wrap = allocation_enabled ? 2U : 0U;
     g_alternate_limit_wrap_start = 0;
-    g_configuration_dword_713a4 = (unsigned long)assets;
-    g_configuration_dword_7139c = callbacks;
+    g_object_alternate_kinds = (unsigned long)assets;
+    g_pool_alternate_dispatch = callbacks;
     current_parent = parent;
     current_saved_state = saved_state;
     current_side = 0;

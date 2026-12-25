@@ -31,13 +31,8 @@ OWNER_DECLARATIONS = {
     ),
     "src/eng1/player_modes_remaining.c": (
         ("extern ModeActor *g_native_pointer_7217c;", "", 1),
-        ("extern ModeActor *g_frame_owner_72860;", "", 1),
     ),
     "src/eng1/actor_pair_animation.c": (
-        ("extern int remove_actor_variant(PairActor *actor);", "", 1),
-    ),
-    "src/eng1/boss_unit_24090.c": (
-        ('#include "cluster_view.h"', '#include "cluster_view_native.h"', 1),
     ),
     "src/eng1/cluster_storage.c": (
         ('#include "cluster_view.h"', "typedef struct ClusterActor ClusterActor;", 1),
@@ -164,7 +159,7 @@ def main(root, output, mingw, l1_selection=None, probe_overlay=None, alternate_p
         sources.pop(obsolete, None)
         for unit, names in {
             "src/eng1/spatial_query_family_1a9b0.c": {"eng1_26de0"},
-            "src/eng1/worklist_factories.c": {"eng1_call_270c0", "eng1_call_27c40"},
+            "src/eng1/worklist_factories.c": {"place_normal_actor", "place_alternate_actor"},
         }.items():
             choices = {entry["function"]: entry for entry in l1["omit_functions"][unit]}
             omissions = config["omit_functions"].setdefault(unit, [])
@@ -175,6 +170,12 @@ def main(root, output, mingw, l1_selection=None, probe_overlay=None, alternate_p
         raise ValueError("unexpected ENG1 provider in the active selection")
     output.mkdir(parents=True, exist_ok=True)
     lines = ["set(eng1_sources)"]
+    # A unit that several modules share selects its ENG1 variant by the profile of its functions. CMake keeps
+    # definitions per file, so ENG1 compiles its own view of such a unit.
+    defines = {}
+    for row in ledger["functions"]:
+        if Path(row["target"]).name.upper() == "ENG1.DLL":
+            defines.setdefault(row["source"], {f[2:] for f in row["flags"] if f.startswith("/D")})
     overlay = {}
     overlay_headers = set()
     canonical_edits = config.get("source_adaptations", {})
@@ -217,14 +218,6 @@ def main(root, output, mingw, l1_selection=None, probe_overlay=None, alternate_p
             raise ValueError("review the active status panel source selection before using its parallel probe")
         omissions[fixture] = [entry for entry in omissions[fixture] if entry["function"] != function]
         omissions.setdefault(preferred, []).append({"function": function})
-    cluster = root / "src/eng1/cluster_view.h"
-    text = cluster.read_text(encoding="utf-8")
-    declaration = "extern ClusterActor *g_frame_owner_72860;"
-    if text.count(declaration) != 1:
-        raise ValueError("review changed cluster pool alias declaration")
-    write_changed(output / "cluster_view_native.h", text.replace(
-        declaration, "#undef g_frame_owner_72860\n#define g_frame_owner_72860 ((ClusterActor *)g_normal_actor_pool)"))
-    lines.append(f'set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "{cluster.as_posix()}")')
     if "src/eng1/train_effect_data.c" in sources:
         train_header = root / "src/eng1/train_effect_data.h"
         text = train_header.read_text(encoding="utf-8")
@@ -245,14 +238,10 @@ def main(root, output, mingw, l1_selection=None, probe_overlay=None, alternate_p
         omissions = config.get("omit_functions", {}).get(source, ())
         extensions = config.get("unit_extensions", {}).get(source, ())
         declarations = OWNER_DECLARATIONS.get(source, ())
-        if source == "src/eng1/boss_unit_24090.c" and any(
-                edit["before"] == '#include "cluster_view.h"' and
-                edit["after"] == '#include "boss_cluster_data_view.h"' for edit in edits):
-            declarations = ()  # L1's source selection already opens the compatible owner view.
         if mingw:
             declarations += GNU_DECLARATIONS.get(source, ())
         borrowed = shared_omissions.get(source, ())
-        if edits or omissions or extensions or declarations or candidate or borrowed or (section_image and source in IMAGE_GUARDS):
+        if edits or omissions or extensions or declarations or candidate or borrowed or defines.get(source) or (section_image and source in IMAGE_GUARDS):
             input_path = candidate or path
             text = input_path.read_text(encoding="utf-8")
             for entry in omissions:
@@ -308,6 +297,9 @@ def main(root, output, mingw, l1_selection=None, probe_overlay=None, alternate_p
             lines.append(f'set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "{input_path.as_posix()}")')
             path = native
         lines.append(f'list(APPEND eng1_sources "{path.as_posix()}")')
+        if defines.get(source):
+            lines.append(f'set_source_files_properties("{path.as_posix()}" PROPERTIES '
+                         f'COMPILE_DEFINITIONS "{";".join(sorted(defines[source]))}")')
     for view, donor in shared:
         lines.append(f'list(APPEND eng1_sources "{view.as_posix()}")')
         lines.append(f'set_source_files_properties("{view.as_posix()}" PROPERTIES INCLUDE_DIRECTORIES "{donor.parent.as_posix()}")')

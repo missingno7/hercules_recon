@@ -1,0 +1,696 @@
+{
+ "schema": 1,
+ "profile": "reviewed-row-moves-v1",
+ "reason": "The actor pools are one unit that TITLE, ENG1 and ENG3 link (src/shared/actor_pools.cpp): TITLE 0x8900..0x976f, ENG1 0x26f70..0x282df and ENG3 0x1c8a0..0x1db7f are this file in order. Every function keeps its bytes, relocations and target addresses; only the source that provides it, its unit profile and the one name of each function and cell change.",
+ "moves": {
+  "title.unlink_12c": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/title/r097f0.c",
+   "from_symbol": "_unlink_12c",
+   "to_symbol": "_unlink_12c"
+  },
+  "title.clear_command_high_bit": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/title/r097f0.c",
+   "from_symbol": "_clear_command_high_bit",
+   "to_symbol": "_clear_command_high_bit"
+  },
+  "eng1.initialize_middle_actor": {
+   "from_source": "src/eng1/actor_middle_init.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_initialize_middle_actor",
+   "to_symbol": "_initialize_middle_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng3.initialize_alternate_actor": {
+   "from_source": "src/eng3/actor_pools.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_initialize_alternate_actor",
+   "to_symbol": "_initialize_alternate_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.reset_eng3_middle_actor": {
+   "from_source": "src/eng3/actor_middle_reset.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_reset_eng3_middle_actor",
+   "to_symbol": "_initialize_middle_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng1.remove_actor_variant": {
+   "from_source": "src/shared/remove_actor.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_remove_actor_variant",
+   "to_symbol": "_remove_actor_variant",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng3.remove_actor": {
+   "from_source": "src/shared/remove_actor.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_remove_actor",
+   "to_symbol": "_remove_actor"
+  },
+  "eng3.remove_actor_variant": {
+   "from_source": "src/shared/remove_actor.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_remove_actor_variant",
+   "to_symbol": "_remove_actor_variant"
+  },
+  "eng1.release_actor": {
+   "from_source": "src/shared/release_actor_repaired.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_release_actor",
+   "to_symbol": "_release_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng3.release_actor": {
+   "from_source": "src/shared/release_actor_repaired.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_release_actor",
+   "to_symbol": "_release_actor"
+  },
+  "eng3.process_middle_actor_pool": {
+   "from_source": "src/eng3/actor_middle_pool_driver.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_eng3_process_middle_actor_pool",
+   "to_symbol": "_reset_middle_actor_pool",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng1.reset_normal_actor_pool": {
+   "from_source": "src/shared/actor_pool_reset_repaired.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_reset_normal_actor_pool",
+   "to_symbol": "_reset_normal_actor_pool",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.reset_middle_actor_pool": {
+   "from_source": "src/shared/actor_pool_reset_repaired.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_reset_middle_actor_pool",
+   "to_symbol": "_reset_middle_actor_pool",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.reset_alternate_actor_pool": {
+   "from_source": "src/shared/actor_pool_reset_repaired.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_reset_alternate_actor_pool",
+   "to_symbol": "_reset_alternate_actor_pool",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng3.shared_1cdc0": {
+   "from_source": "src/shared/actor_pool_reset_repaired.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_reset_normal_actor_pool",
+   "to_symbol": "_reset_normal_actor_pool",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.shared_1d810": {
+   "from_source": "src/shared/actor_pool_reset_repaired.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_reset_alternate_actor_pool",
+   "to_symbol": "_reset_alternate_actor_pool",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng1.attach_actor": {
+   "from_source": "src/eng1/actor_links.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_attach_actor",
+   "to_symbol": "_attach_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "title.08cd0": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_08cd0",
+   "to_symbol": "_initialize_normal_actor"
+  },
+  "title.090f0": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_090f0",
+   "to_symbol": "_initialize_middle_actor"
+  },
+  "title.094c0": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_094c0",
+   "to_symbol": "_initialize_alternate_actor"
+  },
+  "title.08900": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_08900",
+   "to_symbol": "_allocate_normal_actor"
+  },
+  "title.08a50": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_08a50",
+   "to_symbol": "_spawn_normal"
+  },
+  "title.08c90": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_08c90",
+   "to_symbol": "_initialize_normal_actor_pool"
+  },
+  "title.08d80": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_08d80",
+   "to_symbol": "_allocate_middle_actor"
+  },
+  "title.08ed0": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_08ed0",
+   "to_symbol": "_spawn_middle"
+  },
+  "title.091a0": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_091a0",
+   "to_symbol": "_allocate_alternate_actor"
+  },
+  "title.092e0": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_092e0",
+   "to_symbol": "_spawn_kind"
+  },
+  "title.09480": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_09480",
+   "to_symbol": "_initialize_alternate_actor_pool"
+  },
+  "eng1.shared_27520": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_08cd0",
+   "to_symbol": "_initialize_normal_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng3.shared_1c8a0": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_08900",
+   "to_symbol": "_allocate_normal_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.shared_1cb00": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_08a50",
+   "to_symbol": "_spawn_normal",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.shared_1ce10": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_08c90",
+   "to_symbol": "_initialize_normal_actor_pool",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.shared_1ce50": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_08cd0",
+   "to_symbol": "_initialize_normal_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.shared_1cf00": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_08d80",
+   "to_symbol": "_allocate_middle_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.shared_1d320": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_09090",
+   "to_symbol": "_initialize_middle_actor_pool",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.shared_1d430": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_091a0",
+   "to_symbol": "_allocate_alternate_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.shared_1d860": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_09480",
+   "to_symbol": "_initialize_alternate_actor_pool",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng1.resource_action_dispatch": {
+   "from_source": "src/eng1/resource_action_masks.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_eng1_native_code_target_028290",
+   "to_symbol": "_dispatch_resource_action",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.allocate_normal_actor": {
+   "from_source": "src/eng1/actor_pool_allocators.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_allocate_normal_actor",
+   "to_symbol": "_allocate_normal_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.allocate_alternate_actor": {
+   "from_source": "src/eng1/actor_pool_allocators.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_allocate_alternate_actor",
+   "to_symbol": "_allocate_alternate_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.initialize_alternate_actor": {
+   "from_source": "src/eng1/actor_base_init.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_initialize_alternate_actor",
+   "to_symbol": "_initialize_alternate_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.initialize_normal_pool": {
+   "from_source": "src/eng1/pool_startup.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_eng1_call_274e0",
+   "to_symbol": "_initialize_normal_actor_pool",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.initialize_middle_pool": {
+   "from_source": "src/eng1/pool_startup.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_eng1_call_279f0",
+   "to_symbol": "_initialize_middle_actor_pool",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.initialize_alternate_pool": {
+   "from_source": "src/eng1/pool_startup.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_eng1_call_27fa0",
+   "to_symbol": "_initialize_alternate_actor_pool",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.spawn_normal": {
+   "from_source": "src/eng1/coordinate_factories.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_spawn_normal",
+   "to_symbol": "_spawn_normal",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.spawn_kind": {
+   "from_source": "src/eng1/coordinate_factories.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_spawn_kind",
+   "to_symbol": "_spawn_kind",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.allocate_middle_actor": {
+   "from_source": "src/eng1/middle_actor_factory.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_allocate_middle_actor",
+   "to_symbol": "_allocate_middle_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.spawn_middle_277e0": {
+   "from_source": "src/eng1/middle_actor_factory.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_spawn_middle_277e0",
+   "to_symbol": "_spawn_middle",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.action_spawn_27d40": {
+   "from_source": "src/eng1/actor_links.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_action_spawn_27d40",
+   "to_symbol": "_action_spawn_27d40",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.remove_actor_preserving_resource": {
+   "from_source": "src/shared/remove_actor.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_remove_actor_preserving_resource",
+   "to_symbol": "_remove_actor_preserving_resource",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.mark_actor_resource_for_release": {
+   "from_source": "src/shared/remove_actor.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_mark_actor_resource_for_release",
+   "to_symbol": "_mark_actor_resource_for_release",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng3.remove_actor_preserving_resource": {
+   "from_source": "src/shared/remove_actor.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_remove_actor_preserving_resource",
+   "to_symbol": "_remove_actor_preserving_resource",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.mark_actor_resource_for_release": {
+   "from_source": "src/shared/remove_actor.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_mark_actor_resource_for_release",
+   "to_symbol": "_mark_actor_resource_for_release",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng1.call_27c40": {
+   "from_source": "src/eng1/actor_pool_allocators.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_eng1_call_27c40",
+   "to_symbol": "_place_alternate_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.remove_actor": {
+   "from_source": "src/shared/remove_actor.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_remove_actor",
+   "to_symbol": "_remove_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.frame_configuration_280f0": {
+   "from_source": "src/shared/frame_configuration.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_frame_configuration_280f0",
+   "to_symbol": "_configure_actor_pools",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng3.create_kind_actor": {
+   "from_source": "src/eng3/actor_kind_create.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_create_eng3_kind_actor",
+   "to_symbol": "_spawn_kind",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.create_middle_actor": {
+   "from_source": "src/eng3/actor_middle_create.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_create_eng3_middle_actor",
+   "to_symbol": "_spawn_middle",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.1d050": {
+   "from_source": "src/eng3/forest_record_actions_1c9f0.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_eng3_1d050",
+   "to_symbol": "_place_middle_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.shared_1d600": {
+   "from_source": "src/eng1/actor_links.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_attach_actor",
+   "to_symbol": "_attach_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng1.eng1_call_270c0": {
+   "from_source": "src/eng1/actor_pool_allocators.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_eng1_call_270c0",
+   "to_symbol": "_place_normal_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng1.eng1_call_27720": {
+   "from_source": "src/eng1/middle_actor_factory.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_eng1_call_27720",
+   "to_symbol": "_place_middle_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE1"
+   ]
+  },
+  "eng3.1d570": {
+   "from_source": "src/eng3/forest_record_actions_1c9f0.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_eng3_1d570",
+   "to_symbol": "_place_alternate_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.1db50": {
+   "from_source": "src/eng3/forest_record_actions_1c9f0.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_eng3_1db50",
+   "to_symbol": "_dispatch_resource_action",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.1c9f0": {
+   "from_source": "src/eng3/forest_record_actions_1c9f0.c",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_eng3_1c9f0",
+   "to_symbol": "_place_normal_actor",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "eng3.shared_1d9b0": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_095d0",
+   "to_symbol": "_configure_actor_pools",
+   "to_flags": [
+    "/O2",
+    "/DHERCULES_ENGINE3"
+   ]
+  },
+  "title.08ae0": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_08ae0",
+   "to_symbol": "_remove_actor"
+  },
+  "title.08f50": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_08f50",
+   "to_symbol": "_remove_actor_variant"
+  },
+  "title.09090": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_09090",
+   "to_symbol": "_initialize_middle_actor_pool"
+  },
+  "title.09350": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_09350",
+   "to_symbol": "_release_actor"
+  },
+  "title.095d0": {
+   "from_source": "src/title/u06bb0.cpp",
+   "to_source": "src/shared/actor_pools.cpp",
+   "from_symbol": "_title_095d0",
+   "to_symbol": "_configure_actor_pools"
+  },
+  "title.097f0": {
+   "from_source": "src/title/r097f0.c",
+   "to_source": "src/title/r097f0.c",
+   "from_symbol": "_title_097f0",
+   "to_symbol": "_detach_attachment"
+  },
+  "title.09830": {
+   "from_source": "src/title/r097f0.c",
+   "to_source": "src/title/r097f0.c",
+   "from_symbol": "_title_09830",
+   "to_symbol": "_detach_child"
+  },
+  "title.09870": {
+   "from_source": "src/title/r097f0.c",
+   "to_source": "src/title/r097f0.c",
+   "from_symbol": "_title_09870",
+   "to_symbol": "_detach_buffer"
+  },
+  "title.098f0": {
+   "from_source": "src/title/r097f0.c",
+   "to_source": "src/title/r097f0.c",
+   "from_symbol": "_title_098f0",
+   "to_symbol": "_hide_and_unlink"
+  },
+  "title.04610": {
+   "from_source": "src/title/u02b70.c",
+   "to_source": "src/title/u02b70.c",
+   "from_symbol": "_title_04610",
+   "to_symbol": "_clear_actor"
+  }
+ },
+ "created_sources": {
+  "src/eng1/debris_sounds_60020_data.c": "52699990559e5a73403335b79beadf723a53344f9a5e9f367720821736b6f02d",
+  "src/eng1/object_config_rows_68af0.c": "6af3233116565208d47b7de733fb146a90e97b87b29fd7747ad4673cd8bc8e22",
+  "src/shared/actor_pools.cpp": "6f49d863847a5a7c3f508e9c51686cd89e0cea9e7adc335d53dad23e193c1903",
+  "src/shared/actor_types.h": "b074dad7094ab3724e252eefead9be6d8092169b964c09974a3563f1966b76ac",
+  "src/shared/object_config_types.h": "0219e12ffb621c9efb72ad39ef37587e8bbb5b60e4b518a509181fb1606a7857"
+ },
+ "removed_sources": {
+  "src/shared/remove_actor.c": "a852a2fe2ca795016206777fc4a37bff7b54708432b3113300d4830d033e0a60",
+  "src/shared/actor_pool_reset_repaired.c": "b7f0717c28b06c5e5296a7f24de69c2609ad9e3c7e8e27d7d53cf4f773e1814a",
+  "src/eng3/forest_record_actions_1c9f0.c": "4b17884b811d82544654a3ac7f40f7710bbcb9ba6ff1732f4db8a9f1310b0234",
+  "src/eng3/actor_middle_create.c": "6de85ec240160f8c6a47054e26c79fad5b9f2bb90ba82c506af5ccefe4450f78",
+  "src/eng3/actor_middle_pool_driver.c": "684244f38db23d97f7c49f041829f033f50f3c9a1ccd1aa85296598c6aa71698",
+  "src/eng3/actor_middle_reset.c": "1b93063e4ee221e0f78b5aceb5e1d72d930fd46c7ccf80ccab11724747ea64c8",
+  "src/eng3/actor_kind_create.c": "790d3017461ec716760921d9c4f04413d411d16cc16a643550dc4e86ac177f00",
+  "src/shared/release_actor_repaired.c": "c0794c102349f5ae5d5cce08d2deae376cc153cc312a7dde729a68840f070147",
+  "src/eng3/actor_pools.c": "c5831366ef3343b8310ba84c57d55850db1d5cc4914603e17a6115c062bc5a7d",
+  "src/eng1/actor_pool_allocators.c": "e16b74a5f092e7274395e919955fb0e35338ece2135deb5db7b8deaac34d6c0a",
+  "src/eng1/coordinate_factories.cpp": "469680b5aa7d7abc4146d0a38b57d6a2373368bd43ca548f1b3e5ca3d8fba28d",
+  "src/eng1/pool_startup.c": "50df44b03f102c2b63a857f68e60134698ecfb4fe066bd3ba19a44d2310e787c",
+  "src/eng1/middle_actor_factory.cpp": "6e7906931a70bf83798b2dcc62ee9310939282ac26812118b2f26c236261c14c",
+  "src/eng1/actor_middle_init.c": "98bc9f988e6285924438f2501adbdfc86c6e38c8462ca3ec4c8e0940a4567dc0",
+  "src/eng1/actor_base_init.c": "d89198c74856308f2ed9c120f6a9536f4f8aaec46ce07cbddc5777a87cd91f3b",
+  "src/shared/frame_configuration.c": "9c6a89a838cde1c698e993548687f32bf324e55f272d8a38743cf21acff2030b",
+  "src/eng1/actor_pool_limit_aliases.h": "cfbbee879ecb0959a099aa5a3cd1e48e4cdbaf7f25864e02282d8801b90d387d",
+  "src/eng1/actor_pool_pointer_owner_alias.h": "a89c3550137fa3bdd527d53c74702500e30d0129a59bcf0ddb6447c0909f8068",
+  "src/eng1/boss_cluster_data_view.h": "d265b33d620aa1c0367834198c6c7f838bc2c5fc74c6ed60deb6737f80ad55e9",
+  "src/eng1/config_root_views.inc": "38813b81af8812225a92ab4a2d91542eaebcd75d5f61c961385d3a6e01e6cbd5",
+  "src/eng1/debris_sounds_5febc_data.c": "c8dab535701b5daa05e367bd5408cfa683b735944cc7d4eb3e85be5271ce2505"
+ },
+ "link_plans": {
+  "config/title/link_plan.json": "88bddd99f061a3a4bfa2a06bcc08e20910b653b35a99fc7774024404332032f4"
+ }
+}

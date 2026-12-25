@@ -35,12 +35,12 @@ typedef char eng1_init_callback_row_is_12[
 typedef char eng1_init_pointer_is_32[(sizeof(void *) == 4) ? 1 : -1];
 typedef char eng1_init_ulong_is_32[(sizeof(eng1_u32) == 4) ? 1 : -1];
 
-extern void *g_normal_actor_pool;
+extern void *g_title_frame_main_pool;
 extern void *g_pipeline_actor_7200c;
 extern long g_camera_x_70ca0;
 extern long g_camera_y_70ca4;
-extern eng1_u32 g_configuration_dword_71370;
-extern ConfigurationRow72 g_configuration_rows_68af0[9];
+extern eng1_u32 g_title_object_normal_callbacks;
+extern ConfigurationRow72 g_26980[9];
 extern Eng1FrameDescriptorRow24 eng1_descriptor_rows_5a690[12];
 extern void __cdecl initialize_normal_actor(void *actor);
 
@@ -74,7 +74,7 @@ static int eng1_call_01e50_known_action_base(unsigned long base)
 
     row = 0;
     while (row < 8U) {
-        if (g_configuration_rows_68af0[row].dword_01c == base)
+        if (g_26980[row].dword_01c == base)
             return 1;
         ++row;
     }

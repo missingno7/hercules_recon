@@ -84,11 +84,11 @@ typedef struct DescriptorRow {
     void *pointer_014;
 } DescriptorRow;
 
-extern void *g_normal_actor_pool;
+extern void *g_title_frame_main_pool;
 extern PipelineActor *g_pipeline_actor_7200c;
 extern long g_camera_x_70ca0;
 extern long g_camera_y_70ca4;
-extern ActorKindCallbacks *g_configuration_dword_71370;
+extern ActorKindCallbacks *g_title_object_normal_callbacks;
 extern DescriptorRow eng1_descriptor_rows_5a690[];
 extern void initialize_normal_actor(PipelineActor *actor);
 
@@ -259,7 +259,7 @@ void eng1_call_01e50(void)
 {
     LevelStart *start;
 
-    g_pipeline_actor_7200c = (PipelineActor *)((u8 *)g_normal_actor_pool + 0x134);
+    g_pipeline_actor_7200c = (PipelineActor *)((u8 *)g_title_frame_main_pool + 0x134);
     initialize_normal_actor(g_pipeline_actor_7200c);
     start = &eng1_descriptor_rows_5a690[g_engine_interface.context->level]
                  .starts[g_engine_interface.context->sublevel];
@@ -271,8 +271,8 @@ void eng1_call_01e50(void)
         g_camera_y_70ca4 = start->y;
         g_pipeline_actor_7200c->kind = start->kind;
         g_pipeline_actor_7200c->category = 1;
-        g_configuration_dword_71370[g_pipeline_actor_7200c->kind & 0x3ff].init(g_pipeline_actor_7200c);
-        g_configuration_dword_71370[g_pipeline_actor_7200c->kind & 0x3ff].start(g_pipeline_actor_7200c);
+        g_title_object_normal_callbacks[g_pipeline_actor_7200c->kind & 0x3ff].init(g_pipeline_actor_7200c);
+        g_title_object_normal_callbacks[g_pipeline_actor_7200c->kind & 0x3ff].start(g_pipeline_actor_7200c);
     }
 }
 

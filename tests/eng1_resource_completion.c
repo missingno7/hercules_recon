@@ -23,7 +23,7 @@ u32 g_frame_global_734f4;
 long g_camera_x_70ca0;
 u8 g_frame_transition_flag_5ce48 = 0xffU;
 signed char g_group_flag_70ecf;
-signed char g_active_category_70cfe;
+signed char g_special_frame_index;
 signed char g_active_row_70d01;
 u8 *g_header_pointer_70d48;
 u8 *g_resource_root;
@@ -216,7 +216,7 @@ unsigned long __cdecl eng1_target_02c400(const char *prefix,
     host_prefix = prefix;
     host_suffix = suffix;
     if (change_category_on_setup)
-        g_active_category_70cfe = 2;
+        g_special_frame_index = 2;
     return 0;
 }
 
@@ -290,7 +290,7 @@ static int test_row_loader_and_callbacks(void)
     reset_spies();
     g_header_pointer_70d48 = row_table;
     g_group_flag_70ecf = 2;
-    g_active_category_70cfe = 1;
+    g_special_frame_index = 1;
     g_active_row_70d01 = -1;
     g_frame_transition_flag_5ce48 = 0xffU;
     g_resource_root = 0;
@@ -336,7 +336,7 @@ static int test_row_loader_and_callbacks(void)
     CHECK(host_suffix == (const char *)(g_frame_setup_callback_58a60 + 8));
     CHECK(host_word_value == 0x1234UL);
     CHECK(host_row_buffer == later_category_buffer && host_load_mode == 0);
-    CHECK(g_active_category_70cfe == 2);
+    CHECK(g_special_frame_index == 2);
     CHECK(g_pending_resource_row_70c50 == 1);
     CHECK((signed char)g_active_row_70d01 == 1);
     CHECK(host_load_count == 0);
@@ -345,7 +345,7 @@ static int test_row_loader_and_callbacks(void)
     memset(row_table, 0, sizeof(row_table));
     reset_spies();
     g_group_flag_70ecf = 3;
-    g_active_category_70cfe = 2;
+    g_special_frame_index = 2;
     g_active_row_70d01 = 0;
     g_frame_transition_flag_5ce48 = 0xffU;
     g_resource_root = 0;
@@ -386,14 +386,14 @@ static int test_row_loader_and_callbacks(void)
     g_frame_global_734f4 = (u32)&actor_x_cell;
     g_frame_transition_flag_5ce48 = 1;
     mutate_transition_on_first_select = 1;
-    g_active_category_70cfe = 0;
+    g_special_frame_index = 0;
     g_active_row_70d01 = 0;
     g_pending_resource_row_70c50 = 1;
     dispatch_local_1fb90();
     CHECK(g_camera_x_70ca0 == 0x0f40L);
     CHECK(actor_x_cell == 0x00400000UL);
     CHECK(select_count == 2 && selected_values[0] == 1 && selected_values[1] == 2);
-    CHECK(g_active_category_70cfe == 1);
+    CHECK(g_special_frame_index == 1);
     CHECK(g_frame_transition_flag_5ce48 == 0xffU);
     CHECK(g_active_row_70d01 == 1);
     CHECK(free_count == 1 && freed_values[0] == async_buffer);

@@ -64,7 +64,7 @@ extern ResourceRebindState g_resource_rebind_state_70d5c;
 typedef char resource_kind_info_is_8[(sizeof(ResourceKindInfo) == 8) ? 1 : -1];
 typedef char resource_kind_info_count_at_4[(offsetof(ResourceKindInfo, count) == 4) ? 1 : -1];
 
-extern PendingActionGroup *pending_action_group_table[20];
+extern PendingActionGroup *g_sprite_action_groups[20];
 extern ResourceKindInfo g_kind_info[1];
 extern ActorResource *g_active_resource_record;
 extern int g_loading_resource;
@@ -76,7 +76,7 @@ extern const char g_provider_bad_id_format[];
 extern unsigned char g_packed_byte_70cf0;
 extern unsigned char g_packed_byte_70cf1;
 extern unsigned char g_packed_byte_70cf2;
-extern signed char g_active_category_70cfe;
+extern signed char g_special_frame_index;
 extern unsigned char g_mode_table_value_70d00;
 extern signed char g_active_row_70d01;
 extern short g_selected_width_70d12;
@@ -117,7 +117,7 @@ extern unsigned char *g_resource_root;
 extern unsigned char *g_allocated_row_slots_71e40[32];
 
 /* Source-level names for independently observed references to shared cells. */
-#define g_special_kind g_active_category_70cfe
+#define g_special_kind g_special_frame_index
 
 /* All names below denote subobjects of the single 70d5c allocation. */
 #define g_root_group_rows_70d5c (g_resource_rebind_state_70d5c.fields.root_group_rows)

@@ -4,8 +4,8 @@
  * See evidence/actor_pool_layout.json and actor_pool_reset_region.json.
  */
 typedef char eng1_actor_pointer_is_four[(sizeof(void *) == 4) ? 1 : -1];
-void *g_normal_actor_pool;
-void *g_middle_actor_pool;
-void *g_alternate_actor_pool;
+void *g_title_frame_main_pool;
+void *g_2df4c;
+void *g_2dfa0;
 /* Native scene-list anchor at6fed8, loader-zero pointer cell. */
 void *g_scene_anchor;

@@ -41,7 +41,7 @@ static void eng1_run_action_callback(Actor *actor, short index)
 {
     Eng1ActorCallback *callbacks;
 
-    callbacks = (Eng1ActorCallback *)(unsigned long)g_configuration_dword_71384;
+    callbacks = (Eng1ActorCallback *)(unsigned long)g_config_fn_34;
     callbacks[index](actor);
 }
 

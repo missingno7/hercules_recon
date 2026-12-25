@@ -324,7 +324,7 @@ Actor *__cdecl eng1_26f20(void *argument)
  * Two indexed extents (22fc0,237b0) are compiler switch tables, not entries. */
 #include "cluster_view.h"
 #include "incomplete.h"
-extern ClusterCallbacks *g_configuration_dword_71370,*g_configuration_dword_7139c;
+extern ClusterCallbacks *g_title_object_normal_callbacks,*g_pool_alternate_dispatch;
 extern ClusterActor *spawn_normal(long,long,long,int);
 extern ClusterActor *spawn_kind(long,long,long,int);
 extern int remove_actor(ClusterActor *);
@@ -383,21 +383,21 @@ void __cdecl eng1_native_code_target_021f60(ClusterActor *p)
     group=g_cluster_actor_6fe3c->group;
     cursor=group+2;
     a=*cursor;
-    a->x=g_frame_owner_72860->x-scroll-0x100000;
+    a->x=CLUSTER_POOL->x-scroll-0x100000;
     a->y=p->y-0x80000;
     a->z=p->z;
     a->sprite=5;
     LinkedSoundFx_6da0(0x1c8,0);
     a=group[5];
-    a->x=g_frame_owner_72860->x-scroll+0x100000;
+    a->x=CLUSTER_POOL->x-scroll+0x100000;
     a->y=p->y-0x80000;
     a->z=p->z;
     a->sprite=5;
     g_cluster_left_6fdf0.state=0;
     g_cluster_left_6fdf0.index=-1;
     g_cluster_right_6fdfc=g_cluster_left_6fdf0;
-    for(i=0;i<g_configuration_word_713b4;++i) {
-        q=g_frame_owner_72860+i;
+    for(i=0;i<g_object_normal_capacity;++i) {
+        q=CLUSTER_POOL+i;
         if(q->kind==0x2d) {
             for(j=0;j<2;++j) {
                 a=cursor[j*3];
@@ -424,7 +424,7 @@ void eng1_native_code_target_0220c0(ClusterActor *p)
         }
     } else {
         a=spawn_normal(0,0x2f00000,0x2780000,0x31);
-        if(a) g_configuration_dword_71370->slot[0x24c/4](a);
+        if(a) g_title_object_normal_callbacks->slot[0x24c/4](a);
     }
     finish_actor(p);
 }
@@ -435,7 +435,7 @@ void eng1_22190(ClusterActor *p)
     ClusterActor *a;
     int i;
     g_cluster_actor_6fe3c=spawn_normal(p->x,p->y,p->z,0x2f);
-    if(g_cluster_actor_6fe3c) g_configuration_dword_71370->slot[0x234/4](g_cluster_actor_6fe3c);
+    if(g_cluster_actor_6fe3c) g_title_object_normal_callbacks->slot[0x234/4](g_cluster_actor_6fe3c);
     if(!g_cluster_actor_6fe3c) return;
     group=acquire_pending_action_group();
     if(!group) return;
@@ -457,7 +457,7 @@ void eng1_22190(ClusterActor *p)
 void eng1_22280(ClusterActor *p)
 {
     ClusterActor **group=g_cluster_actor_6fe3c->group;
-    long x=g_frame_owner_72860->x;
+    long x=CLUSTER_POOL->x;
     ClusterActor *a;
     if(g_cluster_left_6fdf0.state>=0) {
         a=group[1]; a->x=x+0x210000; a->y=0x26f0000; a->z=0x2200000; a->sprite=6;
@@ -585,7 +585,7 @@ void eng1_native_code_target_022dd0(ClusterActor *p)
 ClusterActor *eng1_22fe0(long x,long y,long z,int sprite,int index)
 {
     ClusterActor *p=spawn_normal(x,y,z,0x30);
-    if(p) g_configuration_dword_71370->slot[0x240/4](p);
+    if(p) g_title_object_normal_callbacks->slot[0x240/4](p);
     if(p) {
         p->category=0; p->render_flags=0x90000040;
         p->sprite=sprite; p->index=index;
@@ -604,12 +604,12 @@ void eng1_23040(void)
         g_cluster_groups_6fd00[i].top->scale<<=1;
         g_cluster_groups_6fd00[i].bottom=0; g_cluster_groups_6fd00[i].lower=0; g_cluster_groups_6fd00[i].middle=0; g_cluster_groups_6fd00[i].phase=0;
         g_cluster_groups_6fd00[i].marker=spawn_normal(x,0x2200000,0xe20000,0x2d);
-        if(g_cluster_groups_6fd00[i].marker) g_configuration_dword_71370->slot[0x21c/4](g_cluster_groups_6fd00[i].marker);
+        if(g_cluster_groups_6fd00[i].marker) g_title_object_normal_callbacks->slot[0x21c/4](g_cluster_groups_6fd00[i].marker);
         g_cluster_groups_6fd00[i].marker->index=i;
     }
     for(x=0x200000;x<0x10200000;x+=0x1000000) {
         p=spawn_kind(x,0x2a00000,0x80000,0x2029);
-        if(p) g_configuration_dword_7139c->slot[0x148/4](p);
+        if(p) g_pool_alternate_dispatch->slot[0x148/4](p);
     }
 }
 
@@ -620,14 +620,14 @@ void eng1_native_code_target_023120(ClusterActor *p)
     switch(g_cluster_groups_6fd00[p->index].phase) {
     case 1: case 2: case 3: case 4:
         p->vx=random_limit(5)+7;
-        if(g_frame_owner_72860->x>p->x) p->vx=-p->vx;
+        if(CLUSTER_POOL->x>p->x) p->vx=-p->vx;
         p->vy=-5-random_limit(5); p->vz=-8-random_limit(8); p->phase=0;
         ++g_cluster_groups_6fd00[p->index].phase;
         break;
     case 5: case 6:
         if(!(g_cluster_tick_6fe30&7)) {
             a=spawn_kind(p->x,p->y,p->z,0x202b);
-            if(a) g_configuration_dword_7139c->slot[0x158/4](a);
+            if(a) g_pool_alternate_dispatch->slot[0x158/4](a);
         }
         p->x+=p->vx<<16; p->y+=p->vy<<16; p->z+=p->vz<<16;
         if(p->vy<0x20) ++p->vy;
@@ -635,7 +635,7 @@ void eng1_native_code_target_023120(ClusterActor *p)
         if(p->y>=0x2d00000) {
             for(i=0;i<4-p->phase;++i) {
                 a=spawn_kind(p->x,p->y,p->z,0x202a);
-                if(a) g_configuration_dword_7139c->slot[0x150/4](a);
+                if(a) g_pool_alternate_dispatch->slot[0x150/4](a);
             }
             if(!p->phase) g_cluster_effect_6fde0=3;
             ++p->phase;
@@ -658,7 +658,7 @@ void eng1_native_code_target_023340(ClusterActor *p)
 void eng1_23390(void *owner,long dx,long dy,long dz)
 {
     ClusterActor *p=spawn_normal(g_cluster_origin_6fe24->x+dx,g_cluster_origin_6fe24->y-dy,g_cluster_origin_6fe24->z-dz,0x33);
-    if(p) g_configuration_dword_71370->slot[0x264/4](p);
+    if(p) g_title_object_normal_callbacks->slot[0x264/4](p);
     if(p) {
         p->state=0; p->vx=0;
         if(dx>=0) {p->phase=-1; p->render_flags|=0x10;} else p->phase=1;
@@ -675,7 +675,7 @@ void eng1_native_code_target_023460(ClusterActor *p)
         eng1_native_code_target_00266a0(p,2,0); p->program=0;
     } else {
         a=spawn_kind(p->x,p->y,p->z,0x202c);
-        if(a) g_configuration_dword_7139c->slot[0x160/4](a);
+        if(a) g_pool_alternate_dispatch->slot[0x160/4](a);
         switch(p->state) {
         case 1:
             p->y+=signed_step(p->y,p->vy,2); p->x+=p->vx<<14;
@@ -685,8 +685,8 @@ void eng1_native_code_target_023460(ClusterActor *p)
             p->y=((0x21c-(p->z>>16))<<11)/464;
             p->y=p->vy-(((*(short **)((unsigned char *)&g_engine_interface + 0x14))[(p->y-0x400)&0xfff]*1920)&0xffff0000);
             p->z-=0x100000;
-            if(p->z<=g_frame_owner_72860->z) {
-                p->z=g_frame_owner_72860->z; p->state=1; p->render_flags^=0x10;
+            if(p->z<=CLUSTER_POOL->z) {
+                p->z=CLUSTER_POOL->z; p->state=1; p->render_flags^=0x10;
                 g_cluster_choice_6fe18=random_limit(3);
                 if(g_cluster_choice_6fe18==g_cluster_last_6fe54) {if(--g_cluster_choice_6fe18<0) g_cluster_choice_6fe18=2;}
                 g_cluster_last_6fe54=g_cluster_choice_6fe18;
@@ -822,10 +822,10 @@ int eng1_20250(ClusterActor *actor)
 void eng1_native_code_target_0021050(void)
 {
     g_cluster_unknown_6fe4c=0;g_cluster_unknown_6fe48=0;g_cluster_unknown_6fe44=0;g_cluster_unknown_6fe40=0;
-    g_frame_owner_72860->x=0x3b80000;
-    g_frame_owner_72860->z=0x4c0000;
+    CLUSTER_POOL->x=0x3b80000;
+    CLUSTER_POOL->z=0x4c0000;
     g_cluster_origin_6fe24=spawn_normal(0,0x2f00000,0x2800000,0x2e);
-    if(g_cluster_origin_6fe24)g_configuration_dword_71370->slot[0x228/4](g_cluster_origin_6fe24);
+    if(g_cluster_origin_6fe24)g_title_object_normal_callbacks->slot[0x228/4](g_cluster_origin_6fe24);
     g_cluster_origin_6fe24->sprite=0x3d;
     eng1_22190(g_cluster_origin_6fe24);
     eng1_23040();
@@ -865,13 +865,13 @@ void eng1_native_code_target_0021210(void)
     if(--g_cluster_spawn_timer_6fde4<=0 && g_cluster_count_6fe20>0) {
         g_cluster_spawn_timer_6fde4=random_limit(120)+60;
         if(g_cluster_bosses_6fde8<3) {
-            if(!(g_frame_owner_72860->vx&0xffff0000)) x=eng1_212d0(96,96)>>16;
+            if(!(CLUSTER_POOL->vx&0xffff0000)) x=eng1_212d0(96,96)>>16;
             else {
                 x=random_limit(64)+0x1f0;
-                if(g_frame_owner_72860->direction) x=-x;
+                if(CLUSTER_POOL->direction) x=-x;
             }
-            p=spawn_normal(g_frame_owner_72860->x+(x<<16),0x2e00000,g_frame_owner_72860->z,0x32);
-            if(p) g_configuration_dword_71370->slot[0x258/4](p);
+            p=spawn_normal(CLUSTER_POOL->x+(x<<16),0x2e00000,CLUSTER_POOL->z,0x32);
+            if(p) g_title_object_normal_callbacks->slot[0x258/4](p);
         }
     }
 }
@@ -888,7 +888,7 @@ void eng1_native_code_target_021320(ClusterActor *p)
     --g_countdown;--g_cluster_tick_6fe30;
     eng1_interpret_signed_pairs(p);
     p->render_flags=(p->render_flags&~0x30UL)|(p->direction&0x10);
-    p->x=g_frame_owner_72860->x;
+    p->x=CLUSTER_POOL->x;
     switch(p->state) {
     case 1:eng1_22280(p);break;
     case 2:eng1_21aa0(p);break;
@@ -911,7 +911,7 @@ void eng1_native_code_target_021400(ClusterActor *p)
     int i;
     eng1_interpret_signed_pairs(p);
     p->render_flags=(p->render_flags&~0x30UL)|(p->direction&0x10);
-    p->x=g_frame_owner_72860->x;
+    p->x=CLUSTER_POOL->x;
     switch(p->state) {
     case 0:
         if(g_countdown<=0) {g_countdown=20;++p->state;}
@@ -943,7 +943,7 @@ void eng1_native_code_target_021400(ClusterActor *p)
 void eng1_21590(ClusterActor *p,int factor)
 {
     ClusterActor *a=spawn_kind(p->x+eng1_21630(0x640),p->y-0x800000,p->z-0x100000,0x202a);
-    if(a) g_configuration_dword_7139c->slot[0x150/4](a);
+    if(a) g_pool_alternate_dispatch->slot[0x150/4](a);
     if(a) {
         a->angle=(random_limit(10)-5)*factor;
         a->angle_y=-(random_limit(8)+3)*factor;
@@ -960,14 +960,14 @@ long eng1_21630(int range)
 void eng1_21650(ClusterActor *p,int dx,int dy,int delay)
 {
     ClusterActor *a=spawn_normal((dx<<16)+p->x,(dy<<16)+p->y,p->z,0x35);
-    if(a)g_configuration_dword_71370->slot[0x27c/4](a);
+    if(a)g_title_object_normal_callbacks->slot[0x27c/4](a);
     if(a)a->counter=delay;
 }
 
 void eng1_22440(ClusterActor *p,int index,ClusterState *s)
 {
     ClusterActor **group=g_cluster_actor_6fe3c->group;
-    long x=g_frame_owner_72860->x;
+    long x=CLUSTER_POOL->x;
     ClusterActor *a=group[index],*b,*q;
     int i;
     switch(s->state) {
@@ -975,14 +975,14 @@ void eng1_22440(ClusterActor *p,int index,ClusterState *s)
         if(index<4) a->x+=signed_step(a->x,s->target->x-0x80000,2);
         else a->x+=signed_step(a->x,s->target->x+0x80000,2);
         a->y+=signed_step(a->y,s->target->y,2);
-        a->z+=signed_step(a->z,g_frame_owner_72860->z+0xa40000,2);
+        a->z+=signed_step(a->z,CLUSTER_POOL->z+0xa40000,2);
         b=group[index+1];
         b->x=x-0x1f0000;
         if(index>3) b->x=x+0xcc0000;
         b->y=0x29f0000; b->z=0x2200000;
         if(!(g_cluster_tick_6fe30&1)) {
             q=spawn_kind(b->x,0x29f0000,0x2200000,0x202b);
-            if(q) g_configuration_dword_7139c->slot[0x158/4](q);
+            if(q) g_pool_alternate_dispatch->slot[0x158/4](q);
         }
         if(g_cluster_timer_6fe2c<=0) {
             s->state=-1; select_frame(p,1);
@@ -1000,7 +1000,7 @@ void eng1_22440(ClusterActor *p,int index,ClusterState *s)
                 long dx=eng1_21630(0x20);
                 q=spawn_kind(a->x+dx,a->y+dy,a->z,0x202a);
             }
-            if(q) g_configuration_dword_7139c->slot[0x150/4](q);
+            if(q) g_pool_alternate_dispatch->slot[0x150/4](q);
         }
         if(a->y<0x2400000) {
             s->state=-1;
@@ -1029,7 +1029,7 @@ void eng1_22440(ClusterActor *p,int index,ClusterState *s)
                 remove_actor(b);
                 if(!(s->index&1)) {
                     HERC_PORT_ONLY(require_cluster_group_index(s->index,0x22440UL,0);)
-                    eng1_131c0(g_cluster_groups_6fd00[s->index].bottom->x,g_cluster_groups_6fd00[s->index].bottom->y,g_frame_owner_72860->z,0x289);
+                    eng1_131c0(g_cluster_groups_6fd00[s->index].bottom->x,g_cluster_groups_6fd00[s->index].bottom->y,CLUSTER_POOL->z,0x289);
                 }
                 require_cluster_group_index(s->index,0x22440UL,0);
                 eng1_32130(g_cluster_groups_6fd00[s->index].bottom);
@@ -1042,14 +1042,14 @@ void eng1_22440(ClusterActor *p,int index,ClusterState *s)
         break;
     case 0:
         a->z-=0x200000;
-        for(i=0;i<g_configuration_word_713b4;++i) {
-            q=g_frame_owner_72860;
+        for(i=0;i<g_object_normal_capacity;++i) {
+            q=CLUSTER_POOL;
             switch(q[i].kind) {
             case 0x32:
-                if(a->z<g_frame_owner_72860->z+0x80000 && a->x>=q[i].x-0xf0000 && a->x<=q[i].x+0xf0000) q[i].hits=0;
+                if(a->z<CLUSTER_POOL->z+0x80000 && a->x>=q[i].x-0xf0000 && a->x<=q[i].x+0xf0000) q[i].hits=0;
                 break;
             case 0x30:
-                if(a->z<g_frame_owner_72860->z+0x840000 && a->x>=q[i].x-0x2c0000 && a->x<=q[i].x+0x2c0000) {
+                if(a->z<CLUSTER_POOL->z+0x840000 && a->x>=q[i].x-0x2c0000 && a->x<=q[i].x+0x2c0000) {
                     HERC_PORT_ONLY(require_cluster_group_index(q[i].index,0x22440UL,&g_cluster_groups_6fd00->phase);)
                     if(!g_cluster_groups_6fd00[q[i].index].phase) {
                         s->state=1; s->index=q[i].index;
@@ -1059,7 +1059,7 @@ void eng1_22440(ClusterActor *p,int index,ClusterState *s)
                 }
                 break;
             case 0x2d:
-                if(a->z<g_frame_owner_72860->z+0xa40000 && a->x>=q[i].x-0x200000 && a->x<=q[i].x+0x200000) {
+                if(a->z<CLUSTER_POOL->z+0xa40000 && a->x>=q[i].x-0x200000 && a->x<=q[i].x+0x200000) {
                     HERC_PORT_ONLY(require_cluster_group_index(q[i].index,0x22440UL,&g_cluster_groups_6fd00->phase);)
                     if(g_cluster_groups_6fd00[q[i].index].phase==6) {
                         s->state=2; s->index=q[i].index; s->target=q+i;
@@ -1075,9 +1075,9 @@ void eng1_22440(ClusterActor *p,int index,ClusterState *s)
             if(s->state) break;
         }
         if(!s->state) {
-            for(i=0;i<g_configuration_word_713b4;++i) {
-                q=g_frame_owner_72860;
-                if(q[i].kind==1 && g_frame_owner_72860->y>=0x2d00000 && a->z<g_frame_owner_72860->z+0x80000 && a->x>=q[i].x-0x100000 && a->x<=q[i].x+0x100000) {
+            for(i=0;i<g_object_normal_capacity;++i) {
+                q=CLUSTER_POOL;
+                if(q[i].kind==1 && CLUSTER_POOL->y>=0x2d00000 && a->z<CLUSTER_POOL->z+0x80000 && a->x>=q[i].x-0x100000 && a->x<=q[i].x+0x100000) {
                     RemoveFxIdLinks_7f8e(0x1c7,0);
                     /* Native 22a79..22a87 indexes the eight-record group
                      * table with the player's +0x32 WORD, which is the
@@ -1100,11 +1100,11 @@ void eng1_22440(ClusterActor *p,int index,ClusterState *s)
                 }
             }
         }
-        if(a->z<g_frame_owner_72860->z-0x200000) {RemoveFxIdLinks_7f8e(0x1c7,0); s->state=-1;}
+        if(a->z<CLUSTER_POOL->z-0x200000) {RemoveFxIdLinks_7f8e(0x1c7,0); s->state=-1;}
         break;
     }
     if(!(g_cluster_tick_6fe30&1)) {
         q=spawn_kind(a->x,a->y,a->z+0x60000,0x202b);
-        if(q) g_configuration_dword_7139c->slot[0x158/4](q);
+        if(q) g_pool_alternate_dispatch->slot[0x158/4](q);
     }
 }

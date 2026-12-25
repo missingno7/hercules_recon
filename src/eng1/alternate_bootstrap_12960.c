@@ -5,7 +5,7 @@
 typedef char eng1_call_12960_pointer_is_32[(sizeof(void *) == 4) ? 1 : -1];
 typedef char eng1_call_12960_ulong_is_32[(sizeof(unsigned long) == 4) ? 1 : -1];
 
-extern void *g_alternate_actor_pool;
+extern void *g_2dfa0;
 extern void __cdecl initialize_alternate_actor(void *actor);
 
 /* The native routine reads exactly eight DWORDs from this writable prefix.

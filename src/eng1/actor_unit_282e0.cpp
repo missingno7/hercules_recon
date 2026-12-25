@@ -124,11 +124,11 @@ typedef struct EngineInterfaceHead {
 } EngineInterfaceHead;
 
 extern EngineInterfaceHead g_engine_interface;
-extern Asset8 *g_configuration_dword_71390, *g_configuration_dword_713a4;
-extern Asset16 *g_configuration_dword_71388;
-extern Callback8 *g_configuration_dword_7137c, *g_configuration_dword_7139c;
-extern Callback12 *g_configuration_dword_71370;
-extern ActorCallback *g_configuration_dword_71384;
+extern Asset8 *g_actor_pool_middle_types, *g_object_alternate_kinds;
+extern Asset16 *g_actor_pool_normal_kinds;
+extern Callback8 *g_middle_dispatch, *g_pool_alternate_dispatch;
+extern Callback12 *g_title_object_normal_callbacks;
+extern ActorCallback *g_config_fn_34;
 extern KindInfo g_kind_info[];
 extern long g_actor_worklist_714c0[];
 extern long g_actor_worklist_716c0[];
@@ -271,10 +271,10 @@ int eng1_interpret_signed_pairs(Actor *p)
                 result = 1;
                 break;
             case -10:
-                g_configuration_dword_71384[p->action_callback_index](p);
+                g_config_fn_34[p->action_callback_index](p);
                 break;
             case -11:
-                g_configuration_dword_71384[rec->operand](p);
+                g_config_fn_34[rec->operand](p);
                 break;
             case -12:
                 select_frame(p, rec->operand);
@@ -430,7 +430,7 @@ int eng1_interpret_word_stream(Actor *p)
                 p->frame_ticks = WORD(p);
                 break;
             case -10:
-                g_configuration_dword_71384[p->action_callback_index](p);
+                g_config_fn_34[p->action_callback_index](p);
                 break;
             case -13:
                 if (p->active_step > 0)
@@ -527,10 +527,10 @@ int eng1_interpret_animation_triples(Actor *p)
                 result = 1;
                 break;
             case -10:
-                g_configuration_dword_71384[p->action_callback_index](p);
+                g_config_fn_34[p->action_callback_index](p);
                 break;
             case -11:
-                g_configuration_dword_71384[TRIPLE(p).operand_004](p);
+                g_config_fn_34[TRIPLE(p).operand_004](p);
                 break;
             case -12:
                 select_frame(p, TRIPLE(p).operand_004);
@@ -783,20 +783,20 @@ void change_kind(Actor *p, unsigned short kind)
     if (p->kind & 0x6000) {
         if (p->kind & 0x4000) {
             p->kind = kind;
-            p->category = g_configuration_dword_71390[kind & 0xfff].category;
-            p->image = g_configuration_dword_71390[kind & 0xfff].image;
-            g_configuration_dword_7137c[kind & 0xfff].init(p);
+            p->category = g_actor_pool_middle_types[kind & 0xfff].category;
+            p->image = g_actor_pool_middle_types[kind & 0xfff].image;
+            g_middle_dispatch[kind & 0xfff].init(p);
         } else {
             p->kind = kind;
-            p->category = g_configuration_dword_713a4[kind & 0xfff].category;
-            p->image = g_configuration_dword_713a4[kind & 0xfff].image;
-            g_configuration_dword_7139c[kind & 0xfff].init(p);
+            p->category = g_object_alternate_kinds[kind & 0xfff].category;
+            p->image = g_object_alternate_kinds[kind & 0xfff].image;
+            g_pool_alternate_dispatch[kind & 0xfff].init(p);
         }
     } else {
         p->kind = kind;
-        p->category = g_configuration_dword_71388[kind].category;
-        p->image = g_configuration_dword_71388[kind].image;
-        g_configuration_dword_71370[kind].init(p);
+        p->category = g_actor_pool_normal_kinds[kind].category;
+        p->image = g_actor_pool_normal_kinds[kind].image;
+        g_title_object_normal_callbacks[kind].init(p);
     }
     reset_frame_state(p);
     eng1_interpret_word_stream(p);

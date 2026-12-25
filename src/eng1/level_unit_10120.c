@@ -139,7 +139,7 @@ extern Actor *g_native_pointer_7217c;
     (*(Actor **)((char *)&g_actor_pipeline_storage_71440 + 0x5d8))
 #include "actor_pipeline_storage.h"
 /* Native sound pointer cell 0x71714 is pipeline +0x2d4. */
-extern unsigned short *g_configuration_dword_713bc;
+extern unsigned short *g_actor_config_44;
 extern unsigned short g_native_word_72168;
 extern unsigned short g_boss_state_6ffda;
 extern long g_boss_threshold_72184;
@@ -459,7 +459,7 @@ void eng1_10800(Actor *p)
         p->x = p->saved_x;
         p->y = p->saved_y;
         select_frame(p, 2);
-    } else if (((w = g_configuration_dword_713bc[dispatch_local_2a170(
+    } else if (((w = g_actor_config_44[dispatch_local_2a170(
                 p->x + (p->direction_x ? -0x100000 : 0x100000), p->y,
                 (p->z + 0x400000) & 0xff800000, p->profile)]) & 2)) {
         p->x = p->saved_x;
@@ -975,7 +975,7 @@ void eng1_native_code_target_011690(Actor *p)
                 select_frame(p, 0);
             }
             if (g_eng1_word_6ffdc != 0) {
-                g_configuration_dword_713bc[0x19] = 0;
+                g_actor_config_44[0x19] = 0;
                 p->state = 2;
                 select_frame(p, 5);
             }
@@ -1166,7 +1166,7 @@ void eng1_native_code_target_011df0(Actor *p)
             p->x = p->saved_x;
             p->y = p->saved_y;
             select_frame(p, 2);
-        } else if (((w = g_configuration_dword_713bc[dispatch_local_2a170(
+        } else if (((w = g_actor_config_44[dispatch_local_2a170(
                     p->x + (p->direction_x ? -0x100000 : 0x100000), p->y,
                     (p->z + 0x400000) & 0xff800000, p->profile)]) & 4)) {
             p->x = p->saved_x;

@@ -36,12 +36,12 @@ static u8 ignored_native_values[2][4];
 static unsigned int ignored_native_sizes[2];
 static unsigned int ignored_native_count;
 
-unsigned short pending_action_group_count;
-PendingActionGroup *pending_action_group_table[20];
-unsigned short g_configuration_word_71394;
-unsigned long g_configuration_dword_71370;
-unsigned long g_configuration_dword_7137c;
-unsigned long g_configuration_dword_7139c;
+unsigned short g_obj_action_group_count;
+PendingActionGroup *g_sprite_action_groups[20];
+unsigned short g_object_pool_value_14;
+unsigned long g_title_object_normal_callbacks;
+unsigned long g_middle_dispatch;
+unsigned long g_pool_alternate_dispatch;
 
 extern void __cdecl eng1_native_code_target_03ca80(Actor *actor);
 
@@ -105,7 +105,7 @@ void *__cdecl spawn_normal(long x, long y, long z, unsigned short kind)
     return 0;
 }
 
-void *__cdecl spawn_middle_277e0(long x, long y, long z, unsigned short kind)
+void *__cdecl spawn_middle(long x, long y, long z, unsigned short kind)
 {
     (void)x; (void)y; (void)z; (void)kind;
     ++unexpected_calls;
@@ -357,13 +357,13 @@ static void check_empty_success(unsigned int case_index,
         fail("oracle code bytes changed during empty-success call", case_index);
 
     *(long *)(void *)group_bytes = -1L;
-    pending_action_group_count = 1U;
-    pending_action_group_table[0] =
+    g_obj_action_group_count = 1U;
+    g_sprite_action_groups[0] =
         (PendingActionGroup *)(void *)group_bytes;
-    g_configuration_word_71394 = 4U;
-    g_configuration_dword_71370 = 0UL;
-    g_configuration_dword_7137c = 0UL;
-    g_configuration_dword_7139c = 0UL;
+    g_object_pool_value_14 = 4U;
+    g_title_object_normal_callbacks = 0UL;
+    g_middle_dispatch = 0UL;
+    g_pool_alternate_dispatch = 0UL;
     candidate_target(&candidate_box.actor);
     if (remove_calls != 18 || unexpected_calls != 0)
         fail("empty-success source path made an unexpected helper call",

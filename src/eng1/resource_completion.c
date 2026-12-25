@@ -68,21 +68,21 @@ int __cdecl dispatch_local_1f9e0(int row, int load_mode)
     sector_offset = *(u16 *)(g_header_pointer_70d48 + row * 12);
     sector_count = *(s16 *)(g_header_pointer_70d48 + row * 12 + 2);
 
-    if (g_allocated_row_slots_71e40[row + g_active_category_70cfe * 8] != 0)
-        title_0c330(g_allocated_row_slots_71e40[row + g_active_category_70cfe * 8]);
+    if (g_allocated_row_slots_71e40[row + g_special_frame_index * 8] != 0)
+        title_0c330(g_allocated_row_slots_71e40[row + g_special_frame_index * 8]);
 
     /* The allocator owns this pointer cell and writes its result through it. */
     byte_count = sector_count << 11;
     title_0c450(
-        (void **)&g_allocated_row_slots_71e40[row + g_active_category_70cfe * 8],
+        (void **)&g_allocated_row_slots_71e40[row + g_special_frame_index * 8],
         (byte_count & 0xfffff800UL) + 0x1000UL, 0x20UL);
 
-    if (g_allocated_row_slots_71e40[row + g_active_category_70cfe * 8] == 0) {
+    if (g_allocated_row_slots_71e40[row + g_special_frame_index * 8] == 0) {
         resource_reclaim(0);
         title_0c450(
-            (void **)&g_allocated_row_slots_71e40[row + g_active_category_70cfe * 8],
+            (void **)&g_allocated_row_slots_71e40[row + g_special_frame_index * 8],
             (byte_count & 0xfffff800UL) + 0x1000UL, 0x20UL);
-        if (g_allocated_row_slots_71e40[row + g_active_category_70cfe * 8] == 0)
+        if (g_allocated_row_slots_71e40[row + g_special_frame_index * 8] == 0)
             return 0;
     }
 
@@ -94,7 +94,7 @@ int __cdecl dispatch_local_1f9e0(int row, int load_mode)
             g_eng1_hydra_static_data_588a8.fields.map_filename);
         eng1_target_02c4f0((unsigned long)sector_offset);
         eng1_target_02c480(
-            g_allocated_row_slots_71e40[row + g_active_category_70cfe * 8],
+            g_allocated_row_slots_71e40[row + g_special_frame_index * 8],
             sector_count);
         title_0c300();
         dispatch_local_1fb90();
@@ -108,7 +108,7 @@ int __cdecl dispatch_local_1f9e0(int row, int load_mode)
         (const char *)eng1_descriptor_rows_5a690[
             (signed char)g_engine_interface.context_004->unknown_000[0]].pointer_000,
         g_eng1_hydra_static_data_588a8.fields.map_filename, (int)sector_offset,
-        g_allocated_row_slots_71e40[row + g_active_category_70cfe * 8],
+        g_allocated_row_slots_71e40[row + g_special_frame_index * 8],
         byte_count);
     return 1;
 }
@@ -129,7 +129,7 @@ void __cdecl dispatch_local_1fb90(void)
         g_camera_x_70ca0 -= delta;
         *(long *)g_frame_global_734f4 -= delta << 16;
 
-        g_active_category_70cfe = g_frame_transition_flag_5ce48;
+        g_special_frame_index = g_frame_transition_flag_5ce48;
         resource_select_group(g_frame_transition_flag_5ce48);
         resource_select_group(g_frame_transition_flag_5ce48);
 
@@ -159,7 +159,7 @@ void __cdecl dispatch_local_1fc60(void)
     int row;
     int slot_index;
 
-    category = (int)(signed char)g_active_category_70cfe;
+    category = (int)(signed char)g_special_frame_index;
     row = (int)g_pending_resource_row_70c50;
     slot_index = row + category * 8;
     title_0c330(g_allocated_row_slots_71e40[slot_index]);

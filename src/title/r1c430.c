@@ -25,7 +25,7 @@ int g_2b370 = 0;
 char *g_2674c = "M:\\LANGUAGE\\SRCLANG\\LOADING.DAT";
 extern char g_29128[];
 
-void title_09350(void *block);
+void release_actor(void *block);
 void title_19820(void);
 void title_0c2d0(void);
 void title_0c300(void);

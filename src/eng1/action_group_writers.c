@@ -28,13 +28,13 @@ struct Callback8 {
     long unknown;
 };
 
-extern unsigned short g_configuration_word_71380;
-extern PendingActionGroup *pending_action_group_table[];
-extern unsigned short g_configuration_word_71394;
-extern unsigned long g_configuration_dword_71370;
-#define NORMAL_ACTION_CALLBACKS ((Callback12 *)g_configuration_dword_71370)
-extern unsigned long g_configuration_dword_7139c;
-#define ALTERNATE_ACTION_CALLBACKS ((Callback8 *)g_configuration_dword_7139c)
+extern unsigned short g_obj_action_group_count;
+extern PendingActionGroup *g_sprite_action_groups[];
+extern unsigned short g_object_pool_value_14;
+extern unsigned long g_title_object_normal_callbacks;
+#define NORMAL_ACTION_CALLBACKS ((Callback12 *)g_title_object_normal_callbacks)
+extern unsigned long g_pool_alternate_dispatch;
+#define ALTERNATE_ACTION_CALLBACKS ((Callback8 *)g_pool_alternate_dispatch)
 extern Actor *spawn_normal(long, long, long, int);
 extern Actor *spawn_kind(long, long, long, int);
 
@@ -44,8 +44,8 @@ PendingActionGroup *retire_pending_action_group(PendingActionGroup *group)
     PendingActionGroup *entry;
     PendingActionGroup *result = group;
 
-    for (index = 0; index < g_configuration_word_71380; ++index) {
-        entry = pending_action_group_table[index];
+    for (index = 0; index < g_obj_action_group_count; ++index) {
+        entry = g_sprite_action_groups[index];
         if (entry == group) {
             entry->count = -1;
             result = 0;
@@ -59,7 +59,7 @@ Actor *append_normal_action(PendingActionGroup *group,
 {
     Actor *actor;
 
-    if (group->count < g_configuration_word_71394) {
+    if (group->count < g_object_pool_value_14) {
         actor = spawn_normal(x, y, z, kind);
         if (actor) {
             NORMAL_ACTION_CALLBACKS[kind & 0x1ff].initialize(actor);
@@ -75,7 +75,7 @@ Actor *append_kind_action(PendingActionGroup *group,
 {
     Actor *actor;
 
-    if (group->count < g_configuration_word_71394) {
+    if (group->count < g_object_pool_value_14) {
         actor = spawn_kind(x, y, z, kind);
         if (actor) {
             ALTERNATE_ACTION_CALLBACKS[kind & 0x1ff].initialize(actor);
@@ -106,9 +106,9 @@ struct Actor {
 };
 extern PendingActionGroup *acquire_pending_action_group(void);
 extern void release_pending_action(PendingActionGroup *group);
-extern Actor *spawn_middle_277e0(long x, long y, long z, unsigned short kind);
+extern Actor *spawn_middle(long x, long y, long z, unsigned short kind);
 typedef Actor *(__cdecl *Eng1ShortFactory)(long x, long y, long z, unsigned short kind);
-extern unsigned long g_configuration_dword_7137c;
+extern unsigned long g_middle_dispatch;
 int eng1_native_code_target_002b130(Actor *actor)
 {
     unsigned short kind;
@@ -132,7 +132,7 @@ int eng1_native_code_target_002b130(Actor *actor)
             for (record_index = 0; (kind = records[record_index].kind) != 0; ++record_index) {
 
                 child = 0;
-                if (group->count < (long)g_configuration_word_71394) {
+                if (group->count < (long)g_object_pool_value_14) {
                     class_bits = (unsigned short)(kind & 0x7000U);
                     x = (long)((unsigned long)actor->x +
                         ((unsigned long)(long)records[record_index].x << 16));
@@ -152,11 +152,11 @@ int eng1_native_code_target_002b130(Actor *actor)
                     }
 
                     if (class_bits == 0x4000U) {
-                        child = spawn_middle_277e0(x, y, z, kind);
+                        child = spawn_middle(x, y, z, kind);
                         if (child != 0) {
                             records = (Eng1SpawnRecord *)actor->initial_steps;
                             child->unknown_02a = records[record_index].state;
-                            ((Callback8 *)g_configuration_dword_7137c)
+                            ((Callback8 *)g_middle_dispatch)
                                 [kind & 0x01ffU].initialize(child);
                         }
                     }

@@ -52,8 +52,8 @@ extern Actor *allocate_normal_actor(ActorKind);
 extern Actor *allocate_alternate_actor(ActorKind);
 extern void initialize_normal_actor(Actor *);
 extern void initialize_alternate_actor(Actor *);
-unsigned long g_configuration_dword_71388;
-unsigned long g_configuration_dword_713a4;
+unsigned long g_actor_pool_normal_kinds;
+unsigned long g_object_alternate_kinds;
 
 static NormalFactoryAsset normal_rows[65536];
 static AlternateFactoryAsset alternate_rows[4096];
@@ -116,8 +116,8 @@ void initialize_alternate_actor(Actor *actor)
 
 static void reset_fixture(void)
 {
-    g_configuration_dword_71388 = (unsigned long)normal_rows;
-    g_configuration_dword_713a4 = (unsigned long)alternate_rows;
+    g_actor_pool_normal_kinds = (unsigned long)normal_rows;
+    g_object_alternate_kinds = (unsigned long)alternate_rows;
     memset(&normal_actor, 0, sizeof(normal_actor));
     memset(&alternate_actor, 0, sizeof(alternate_actor));
     memset(normal_trace, 0, sizeof(normal_trace));

@@ -13,7 +13,7 @@ extern "C" {
  * 0x17130 base/index order only in C++; 0x16c40's /2 vs /10 evaluation order only in C).
  * memset in 0x171a0 requires a memory declaration.
  * Type views follow handlers_14190.cpp, widened at unchanged offsets: Actor +0x21, +0x3e, +0x11e,
- * +0x126 and size 0x134 (array stride of g_eng3_actor_42540); LevelContext +0x03..+0x05, +0x0d,
+ * +0x126 and size 0x134 (array stride of g_title_frame_main_pool); LevelContext +0x03..+0x05, +0x0d,
  * +0x10, +0x26..+0x2c, +0x30, +0x38 (tick), +0x65.  Offsets are provisional shared names.
  * Operand/register choices depend on the measured unit context. */
 typedef struct Actor Actor;
@@ -211,12 +211,12 @@ typedef struct FramePos {
 extern EngineInterfaceView g_engine_interface;
 extern KindInfo g_kind_info[];
 extern Actor *g_focus;
-extern Actor *g_eng3_actor_42540;
+extern Actor *g_title_frame_main_pool;
 extern Actor *g_eng3_actor_431d4;
 extern Actor *g_eng3_actor_3fb0c;
 extern Actor *g_eng3_actor_3fb50;
 extern Actor *g_eng3_actor_3fb54;
-extern Eng3Game *g_eng3_game_40b8c;
+extern Eng3Game *g_title_object_normal_callbacks;
 extern Eng3Range *g_eng3_ranges_4078c;
 extern Eng3Buffer *g_eng3_frame_41448;
 extern Eng3Buffer *g_eng3_frame_4144c;
@@ -236,7 +236,7 @@ extern unsigned short g_eng3_water_level_410e0;
 extern short g_eng3_mode_41cb4;
 extern short g_eng3_40b92;
 extern short g_eng3_height_40640;
-extern signed char g_eng3_layer_40638;
+extern signed char g_special_frame_index;
 extern signed char g_eng3_bounds_id_40639;
 extern long g_eng3_unknown_40580;
 extern Eng3View g_eng3_view_405a0;
@@ -302,7 +302,7 @@ extern short g_eng3_41d00;
 extern long g_eng3_41d20[];
 extern short g_eng3_41d48;
 extern int g_eng3_41d50;
-extern long g_eng3_middle_actor_pool;
+extern long g_2df4c;
 
 extern void vec_diff_fixed_1420(const int *, const int *, short *);
 extern void eng3_072a0(int, int, int, int, int, int, int);
@@ -328,8 +328,8 @@ extern void eng3_19c20(void);
 extern long eng3_1b2e0(unsigned short, short, unsigned short, int);
 extern int eng3_1b650(short *, int, int, long);
 extern int eng3_1b920(Actor *, int);
-extern Actor *title_08a50(long, long, long, int);
-extern void title_08cd0(void *);
+extern Actor *spawn_normal(long, long, long, int);
+extern void initialize_normal_actor(void *);
 extern Actor *attach_actor(Actor *, int);
 extern void release_actor(Actor *);
 extern int eng3_1dbc0(Actor *);
@@ -361,7 +361,7 @@ typedef struct ProfileOffset {
     long dx, dy;
 } ProfileOffset;
 extern Actor *g_eng3_actor_3fb48;
-extern void (**g_eng3_callbacks_40ba0)(Actor *);
+extern void (**g_config_fn_34)(Actor *);
 extern DamageRow g_eng3_damage_380a0[];
 extern ProfileOffset g_eng3_offsets_40c40[];
 extern long g_eng3_fade_38148[];
@@ -416,9 +416,9 @@ void eng3_16240(Actor *o)
     o->render_flags = 0x80000000;
     o->unknown_11e = 0;
     g_eng3_mode_41cb4 = 10;
-    g_eng3_actor_42540->image = g_eng3_image_37ca0;
-    g_eng3_actor_42540->ticks = -1;
-    g_eng3_actor_42540->phase = -1;
+    g_title_frame_main_pool->image = g_eng3_image_37ca0;
+    g_title_frame_main_pool->ticks = -1;
+    g_title_frame_main_pool->phase = -1;
     eng3_18370();
     o->unknown_ac = g_focus->unknown_ac;
     o->unknown_a8 = g_focus->unknown_a8;
@@ -806,13 +806,13 @@ void eng3_16f30(void)
     switch (g_eng3_41d50) {
     case 0:
         for (i = 2; i < 10; i++)
-            g_eng3_actor_42540[i].y = 0;
+            g_title_frame_main_pool[i].y = 0;
         return;
     case 1:
         g_eng3_41d50++;
         g_eng3_3fafc = 0x8c;
         for (i = 0; i < 8; i++) {
-            a = &g_eng3_actor_42540[i + 2];
+            a = &g_title_frame_main_pool[i + 2];
             a->y = 0;
             a->state = i * 4;
             a->parameter = 0x320000;
@@ -832,7 +832,7 @@ void eng3_16f30(void)
         g_eng3_41d50++;
         g_eng3_3fafc = 0x64;
         for (i = 0; i < 8; i++) {
-            a = &g_eng3_actor_42540[i + 2];
+            a = &g_title_frame_main_pool[i + 2];
             a->state = i * 4;
             a->parameter = 0;
         }
@@ -843,7 +843,7 @@ void eng3_16f30(void)
         break;
     }
     for (i = 0; i < 8; i++)
-        eng3_17090(&g_eng3_actor_42540[i + 2], i);
+        eng3_17090(&g_title_frame_main_pool[i + 2], i);
 }
 
 void eng3_17090(Actor *a, int i)
@@ -878,8 +878,8 @@ void eng3_17130(void)
     Actor *a;
 
     for (i = 0; i < 8; i++) {
-        a = &g_eng3_actor_42540[i + 2];
-        title_08cd0(a);
+        a = &g_title_frame_main_pool[i + 2];
+        initialize_normal_actor(a);
         a->kind = 6;
         a->render_flags = 0xc0000000;
         a->unknown_3e = 4;
@@ -997,83 +997,83 @@ void eng3_174e0(void)
     if (g_eng3_height_40640 >= g_eng3_3803c)
         g_eng3_height_40640 -= g_eng3_38040;
     if (g_engine_interface.context_004->level == 8) {
-        if (g_eng3_layer_40638 == 0) {
+        if (g_special_frame_index == 0) {
             g_eng3_41c64 = 0;
             g_eng3_41c68 = 1;
         }
-        if (g_eng3_layer_40638 == 1) {
+        if (g_special_frame_index == 1) {
             g_eng3_41c64 = 3;
             g_eng3_41c68 = 4;
         }
-        if (g_eng3_layer_40638 == 2) {
+        if (g_special_frame_index == 2) {
             g_eng3_41c64 = 6;
             g_eng3_41c68 = 7;
         }
     }
     if (g_engine_interface.context_004->level == 2) {
-        if (g_eng3_layer_40638 == 0) {
+        if (g_special_frame_index == 0) {
             g_eng3_41c64 = 0;
             g_eng3_41c68 = 999;
         }
-        if (g_eng3_layer_40638 == 1) {
+        if (g_special_frame_index == 1) {
             g_eng3_41c64 = 1;
             g_eng3_41c68 = 999;
         }
-        if (g_eng3_layer_40638 == 2) {
+        if (g_special_frame_index == 2) {
             g_eng3_41c64 = 2;
             g_eng3_41c68 = 999;
         }
-        if (g_eng3_layer_40638 == 3) {
+        if (g_special_frame_index == 3) {
             g_eng3_41c64 = 3;
             g_eng3_41c68 = 999;
         }
-        if (g_eng3_layer_40638 == 4) {
+        if (g_special_frame_index == 4) {
             g_eng3_41c64 = 4;
             g_eng3_41c68 = 999;
         }
-        if (g_eng3_layer_40638 == 5) {
+        if (g_special_frame_index == 5) {
             g_eng3_41c64 = 5;
             g_eng3_41c68 = 999;
         }
-        if (g_eng3_layer_40638 == 6) {
+        if (g_special_frame_index == 6) {
             g_eng3_41c64 = 6;
             g_eng3_41c68 = 999;
         }
-        if (g_eng3_layer_40638 == 7) {
+        if (g_special_frame_index == 7) {
             g_eng3_41c64 = 7;
             g_eng3_41c68 = 999;
         }
-        if (g_eng3_layer_40638 == 8) {
+        if (g_special_frame_index == 8) {
             g_eng3_41c64 = 7;
             g_eng3_41c68 = 999;
         }
-        if (g_eng3_layer_40638 == 9) {
+        if (g_special_frame_index == 9) {
             g_eng3_41c64 = 7;
             g_eng3_41c68 = 999;
         }
-        if (g_eng3_layer_40638 == 10) {
+        if (g_special_frame_index == 10) {
             g_eng3_41c64 = 7;
             g_eng3_41c68 = 999;
         }
     }
     if (g_engine_interface.context_004->level == 10) {
-        if (g_eng3_layer_40638 == 0) {
+        if (g_special_frame_index == 0) {
             g_eng3_41c64 = 4;
             g_eng3_41c68 = 999;
         }
-        if (g_eng3_layer_40638 == 1) {
+        if (g_special_frame_index == 1) {
             g_eng3_41c64 = 0;
             g_eng3_41c68 = 999;
         }
-        if (g_eng3_layer_40638 == 2) {
+        if (g_special_frame_index == 2) {
             g_eng3_41c64 = 1;
             g_eng3_41c68 = 999;
         }
-        if (g_eng3_layer_40638 == 3) {
+        if (g_special_frame_index == 3) {
             g_eng3_41c64 = 2;
             g_eng3_41c68 = 999;
         }
-        if (g_eng3_layer_40638 == 4) {
+        if (g_special_frame_index == 4) {
             g_eng3_41c64 = 3;
             g_eng3_41c68 = 999;
         }
@@ -1095,7 +1095,7 @@ void eng3_174e0(void)
         g_focus->unknown_ec--;
     else
         g_focus->unknown_ed = 0;
-    eng3_22b30(dispatch_local_2a170(g_eng3_actor_42540->x, g_eng3_actor_42540->y, g_focus->z, g_focus->profile),
+    eng3_22b30(dispatch_local_2a170(g_title_frame_main_pool->x, g_title_frame_main_pool->y, g_focus->z, g_focus->profile),
                g_focus);
     eng3_180e0();
     eng3_19130();
@@ -1120,7 +1120,7 @@ void eng3_174e0(void)
 
 void eng3_178a0(void)
 {
-    g_eng3_actor_42540->category = 1;
+    g_title_frame_main_pool->category = 1;
     g_eng3_mode_handlers_41c80[0] = eng3_18600;
     g_eng3_mode_handlers_41c80[1] = eng3_18950;
     g_eng3_mode_handlers_41c80[2] = eng3_18eb0;
@@ -1145,14 +1145,14 @@ void eng3_178a0(void)
     g_engine_interface.context_004->unknown_04 = 0;
     g_eng3_41d48 = 0;
     g_eng3_41cbc = 0;
-    g_focus = g_eng3_actor_42540;
-    title_08cd0(g_eng3_actor_42540);
+    g_focus = g_title_frame_main_pool;
+    initialize_normal_actor(g_title_frame_main_pool);
     g_eng3_3fb34 = 0;
     g_focus->kind = 1;
-    g_eng3_actor_42540->category = 1;
+    g_title_frame_main_pool->category = 1;
     g_focus->unknown_ee = 0x384;
     g_eng3_mode_handlers_41c80[g_eng3_mode_41cb4 & 0x7fff]();
-    g_eng3_41c74 = g_eng3_middle_actor_pool;
+    g_eng3_41c74 = g_2df4c;
     attach_actor(g_focus, 0x2018);
     g_focus->unknown_dc = 0;
     g_engine_interface.context_004->bar_value_target = 0x80;
@@ -1203,9 +1203,9 @@ void eng3_17ae0(int code)
     case 0x63:
         if (g_focus->y >= 0x7c0000) {
             if (g_focus->unknown_e0 == 0) {
-                g_eng3_actor_3fb50 = &g_eng3_actor_42540[14];
-                title_08cd0(g_eng3_actor_3fb50);
-                g_eng3_game_40b8c->method_2d0(g_eng3_actor_3fb50);
+                g_eng3_actor_3fb50 = &g_title_frame_main_pool[14];
+                initialize_normal_actor(g_eng3_actor_3fb50);
+                g_title_object_normal_callbacks->method_2d0(g_eng3_actor_3fb50);
                 g_eng3_actor_3fb50->x = g_focus->x;
                 g_eng3_actor_3fb50->y = g_focus->y - 0x500000;
                 g_eng3_actor_3fb50->z = g_focus->z;
@@ -1219,9 +1219,9 @@ void eng3_17ae0(int code)
     case 0x77:
         if (g_focus->y >= 0x7c0000) {
             if (g_focus->unknown_e0 == 0) {
-                g_eng3_actor_3fb54 = &g_eng3_actor_42540[14];
-                title_08cd0(g_eng3_actor_3fb54);
-                g_eng3_game_40b8c->method_2d0(g_eng3_actor_3fb54);
+                g_eng3_actor_3fb54 = &g_title_frame_main_pool[14];
+                initialize_normal_actor(g_eng3_actor_3fb54);
+                g_title_object_normal_callbacks->method_2d0(g_eng3_actor_3fb54);
                 g_eng3_actor_3fb54->x = g_focus->x;
                 g_eng3_actor_3fb54->y = g_focus->y - 0x500000;
                 g_eng3_actor_3fb54->z = g_focus->z;
@@ -1236,13 +1236,13 @@ void eng3_17ae0(int code)
         g_focus->unknown_ac = 0x70000;
         g_focus->unknown_a8 = 0x70000;
         if (g_focus->unknown_dc == 0) {
-            g_eng3_game_40b8c->method_54(title_08a50(g_focus->x, g_focus->y, g_focus->z, 7));
+            g_title_object_normal_callbacks->method_54(spawn_normal(g_focus->x, g_focus->y, g_focus->z, 7));
             g_focus->unknown_dc = 1;
         }
         break;
     case 0x75:
         if (g_focus->y >= 0x1f40000 && g_focus->unknown_e0 == 0) {
-            g_eng3_game_40b8c->method_30c(title_08a50(g_focus->x, g_focus->y, g_focus->z, 0x41));
+            g_title_object_normal_callbacks->method_30c(spawn_normal(g_focus->x, g_focus->y, g_focus->z, 0x41));
             g_focus->unknown_e0 = 1;
         }
         break;
@@ -1254,19 +1254,19 @@ void eng3_17ae0(int code)
         break;
     }
     if (g_engine_interface.context_004->level == 8 || g_engine_interface.context_004->level == 10) {
-        if (g_eng3_actor_42540->z < 0)
-            tile = dispatch_local_2a170(g_eng3_actor_42540->x + 0x800000, g_eng3_actor_42540->y,
+        if (g_title_frame_main_pool->z < 0)
+            tile = dispatch_local_2a170(g_title_frame_main_pool->x + 0x800000, g_title_frame_main_pool->y,
                                         g_focus->z - 0x100000, g_focus->profile);
         else
-            tile = dispatch_local_2a170(g_eng3_actor_42540->x + 0x800000, g_eng3_actor_42540->y,
+            tile = dispatch_local_2a170(g_title_frame_main_pool->x + 0x800000, g_title_frame_main_pool->y,
                                         g_focus->z + 0x100000, g_focus->profile);
     }
     if (g_engine_interface.context_004->level == 2) {
-        if (g_eng3_actor_42540->z < 0)
-            tile = dispatch_local_2a170(g_eng3_actor_42540->x + 0x400000, g_eng3_actor_42540->y,
+        if (g_title_frame_main_pool->z < 0)
+            tile = dispatch_local_2a170(g_title_frame_main_pool->x + 0x400000, g_title_frame_main_pool->y,
                                         g_focus->z - 0x40000, g_focus->profile);
         else
-            tile = dispatch_local_2a170(g_eng3_actor_42540->x + 0x400000, g_eng3_actor_42540->y,
+            tile = dispatch_local_2a170(g_title_frame_main_pool->x + 0x400000, g_title_frame_main_pool->y,
                                         g_focus->z + 0x40000, g_focus->profile);
     }
     switch (tile) {
@@ -1313,7 +1313,7 @@ void eng3_17ae0(int code)
         g_eng3_3fb40 = 1;
         break;
     }
-    if (dispatch_local_2a170(g_eng3_actor_42540->x + 0x600000, g_eng3_actor_42540->y, g_focus->z, g_focus->profile)
+    if (dispatch_local_2a170(g_title_frame_main_pool->x + 0x600000, g_title_frame_main_pool->y, g_focus->z, g_focus->profile)
             == 0x73
         && g_focus->y > 0x1c00000) {
         g_focus->unknown_116 = 0x80;
@@ -1321,7 +1321,7 @@ void eng3_17ae0(int code)
             eng3_19200();
     }
     if (g_engine_interface.context_004->level == 8 && g_focus->z < 0) {
-        tile = dispatch_local_2a170(g_eng3_actor_42540->x + 0x800000, g_eng3_actor_42540->y,
+        tile = dispatch_local_2a170(g_title_frame_main_pool->x + 0x800000, g_title_frame_main_pool->y,
                                     g_focus->z + 0x100000, g_focus->profile);
         switch (tile) {
         case 0x5d:
@@ -1363,9 +1363,9 @@ void eng3_180e0(void)
     int tile;
 
     eng3_1a290();
-    g_eng3_actor_42540->prev_x = g_eng3_actor_42540->x;
-    g_eng3_actor_42540->prev_y = g_eng3_actor_42540->y;
-    g_eng3_actor_42540->prev_z = g_eng3_actor_42540->z;
+    g_title_frame_main_pool->prev_x = g_title_frame_main_pool->x;
+    g_title_frame_main_pool->prev_y = g_title_frame_main_pool->y;
+    g_title_frame_main_pool->prev_z = g_title_frame_main_pool->z;
     if (g_eng3_mode_41cb4 != 7) {
         if (g_eng3_mode_41cb4 == 6)
             return;
@@ -1374,22 +1374,22 @@ void eng3_180e0(void)
                 g_eng3_41d48++;
             } else if (g_engine_interface.context_004->held_5c & 0xc00) {
                 g_eng3_mode_41cb4 = 7;
-                g_eng3_actor_42540->sprite = 0x32;
-                g_eng3_actor_42540->category = 1;
+                g_title_frame_main_pool->sprite = 0x32;
+                g_title_frame_main_pool->category = 1;
                 g_eng3_41d48 = 0;
                 g_eng3_41d4c = (g_engine_interface.context_004->held_5c & 0x400) ? 0x100000 : 0x400000;
-                g_eng3_actor_42540->unknown_bc = g_eng3_41d4c;
-                g_eng3_actor_42540->unknown_ac = g_eng3_41d4c;
-                g_eng3_actor_42540->unknown_b8 = 0;
-                g_eng3_actor_42540->unknown_a8 = 0;
-                g_eng3_actor_42540->unknown_c0 = 0x10000;
-                g_eng3_actor_42540->unknown_b0 = 0x10000;
-                unlink_0e4(g_eng3_actor_42540);
+                g_title_frame_main_pool->unknown_bc = g_eng3_41d4c;
+                g_title_frame_main_pool->unknown_ac = g_eng3_41d4c;
+                g_title_frame_main_pool->unknown_b8 = 0;
+                g_title_frame_main_pool->unknown_a8 = 0;
+                g_title_frame_main_pool->unknown_c0 = 0x10000;
+                g_title_frame_main_pool->unknown_b0 = 0x10000;
+                unlink_0e4(g_title_frame_main_pool);
                 return;
             }
         }
     }
-    tile = dispatch_local_2a170(g_eng3_actor_42540->x, g_eng3_actor_42540->y, g_eng3_actor_42540->z, g_focus->profile);
+    tile = dispatch_local_2a170(g_title_frame_main_pool->x, g_title_frame_main_pool->y, g_title_frame_main_pool->z, g_focus->profile);
     eng3_17ae0(tile);
     if (g_eng3_actor_3fb48)
         g_eng3_actor_3fb48->profile = g_focus->profile;
@@ -1423,41 +1423,41 @@ int eng3_18370(void)
 {
     short op;
 
-    if (--g_eng3_actor_42540->ticks >= 0)
+    if (--g_title_frame_main_pool->ticks >= 0)
         return 0;
     do {
-        g_eng3_actor_42540->phase++;
-        op = ((ScriptStep *)g_eng3_actor_42540->image)[g_eng3_actor_42540->phase].op;
+        g_title_frame_main_pool->phase++;
+        op = ((ScriptStep *)g_title_frame_main_pool->image)[g_title_frame_main_pool->phase].op;
         if (op < 0)
         switch (op) {
         case -5:
             if (!(g_engine_interface.context_004->held_5c & 0x40))
-                g_eng3_actor_42540->image = (ScriptStep *)g_eng3_actor_42540->image + g_eng3_actor_42540->phase + 1;
-            g_eng3_actor_42540->phase = -1;
+                g_title_frame_main_pool->image = (ScriptStep *)g_title_frame_main_pool->image + g_title_frame_main_pool->phase + 1;
+            g_title_frame_main_pool->phase = -1;
             break;
         case -9:
             if (g_engine_interface.context_004->held_5c & 0x10)
                 goto restart;
         case -2:
-            g_eng3_actor_42540->image = (ScriptStep *)g_eng3_actor_42540->image + g_eng3_actor_42540->phase + 1;
+            g_title_frame_main_pool->image = (ScriptStep *)g_title_frame_main_pool->image + g_title_frame_main_pool->phase + 1;
         case -1:
         restart:
-            g_eng3_actor_42540->phase = -1;
+            g_title_frame_main_pool->phase = -1;
             break;
         case -4:
-            g_eng3_actor_42540->unknown_94 = ~g_eng3_actor_42540->unknown_94;
-            g_eng3_actor_42540->render_flags = g_eng3_actor_42540->unknown_94 & 0x10
-                                             | g_eng3_actor_42540->render_flags & ~0x10;
-            if (g_eng3_actor_42540->unknown_94) {
-                if ((g_eng3_actor_42540->x & 0xf0000) < 0x50000)
-                    g_eng3_actor_42540->x = g_eng3_actor_42540->x & 0xfff50000 | 0x50000;
+            g_title_frame_main_pool->unknown_94 = ~g_title_frame_main_pool->unknown_94;
+            g_title_frame_main_pool->render_flags = g_title_frame_main_pool->unknown_94 & 0x10
+                                             | g_title_frame_main_pool->render_flags & ~0x10;
+            if (g_title_frame_main_pool->unknown_94) {
+                if ((g_title_frame_main_pool->x & 0xf0000) < 0x50000)
+                    g_title_frame_main_pool->x = g_title_frame_main_pool->x & 0xfff50000 | 0x50000;
             } else {
-                if ((g_eng3_actor_42540->x & 0xf0000) > 0xb0000)
-                    g_eng3_actor_42540->x = g_eng3_actor_42540->x & 0xfffb0000 | 0xb0000;
+                if ((g_title_frame_main_pool->x & 0xf0000) > 0xb0000)
+                    g_title_frame_main_pool->x = g_title_frame_main_pool->x & 0xfffb0000 | 0xb0000;
             }
             break;
         case -6:
-            g_eng3_actor_42540->render_flags ^= 0x10;
+            g_title_frame_main_pool->render_flags ^= 0x10;
             break;
         case -7:
             g_eng3_4254c = 0xf8;
@@ -1473,34 +1473,34 @@ int eng3_18370(void)
             play_sound(((ScriptStep *)g_focus->image)[g_focus->phase * 2 + 1].arg, 0);
             break;
         case -40:
-            play_sound(((ScriptStep *)g_eng3_actor_42540->image)[g_eng3_actor_42540->phase].arg, g_focus);
+            play_sound(((ScriptStep *)g_title_frame_main_pool->image)[g_title_frame_main_pool->phase].arg, g_focus);
             break;
         case -11:
-            g_eng3_callbacks_40ba0[((ScriptStep *)g_focus->image)[g_focus->phase].arg](g_focus);
+            g_config_fn_34[((ScriptStep *)g_focus->image)[g_focus->phase].arg](g_focus);
             break;
         case -3:
             return 1;
         }
     } while (op < 0);
-    g_eng3_actor_42540->sprite = op;
-    g_eng3_actor_42540->ticks = ((ScriptStep *)g_eng3_actor_42540->image)[g_eng3_actor_42540->phase].arg;
-    if (g_eng3_actor_42540->sprite > 0x143)
-        g_eng3_actor_42540->sprite = 0x32;
+    g_title_frame_main_pool->sprite = op;
+    g_title_frame_main_pool->ticks = ((ScriptStep *)g_title_frame_main_pool->image)[g_title_frame_main_pool->phase].arg;
+    if (g_title_frame_main_pool->sprite > 0x143)
+        g_title_frame_main_pool->sprite = 0x32;
     return 0;
 }
 
 void eng3_185c0(void)
 {
     g_eng3_mode_41cb4 = 0;
-    g_eng3_actor_42540->image = g_eng3_image_37df0;
-    g_eng3_actor_42540->ticks = -1;
-    g_eng3_actor_42540->phase = -1;
+    g_title_frame_main_pool->image = g_eng3_image_37df0;
+    g_title_frame_main_pool->ticks = -1;
+    g_title_frame_main_pool->phase = -1;
     eng3_18370();
 }
 
 void eng3_18600(void)
 {
-    if (!eng1_29c20(g_eng3_actor_42540)) {
+    if (!eng1_29c20(g_title_frame_main_pool)) {
         eng3_18f70();
         return;
     }
@@ -1516,12 +1516,12 @@ int eng3_18630(void)
     }
     if (g_engine_interface.context_004->held_5c & 0x10) {
         eng3_18690();
-        g_eng3_actor_42540->unknown_94 = 0;
+        g_title_frame_main_pool->unknown_94 = 0;
         return 1;
     }
     if (g_engine_interface.context_004->held_5c & 0x40) {
         eng3_18690();
-        g_eng3_actor_42540->unknown_94 = 0xff;
+        g_title_frame_main_pool->unknown_94 = 0xff;
         return 1;
     }
     return 0;
@@ -1530,54 +1530,54 @@ int eng3_18630(void)
 void eng3_18690(void)
 {
     g_eng3_mode_41cb4 = 1;
-    g_eng3_actor_42540->image = g_eng3_image_37c38;
-    g_eng3_actor_42540->ticks = -1;
-    g_eng3_actor_42540->phase = -1;
+    g_title_frame_main_pool->image = g_eng3_image_37c38;
+    g_title_frame_main_pool->ticks = -1;
+    g_title_frame_main_pool->phase = -1;
     eng3_18370();
-    g_eng3_actor_42540->unknown_f0 = 0;
-    g_eng3_actor_42540->unknown_f4 = 0;
-    g_eng3_actor_42540->unknown_fc = 0;
-    g_eng3_actor_42540->unknown_100 = 0;
-    g_eng3_actor_42540->unknown_b4 = 0x6000;
-    g_eng3_actor_42540->unknown_a8 = 0xc0000;
-    g_eng3_actor_42540->unknown_b8 = 0;
-    g_eng3_actor_42540->unknown_bc = 0;
-    g_eng3_actor_42540->unknown_c8 = 0;
-    g_eng3_actor_42540->unknown_cc = 0;
-    g_eng3_actor_42540->unknown_d0 = 0;
+    g_title_frame_main_pool->unknown_f0 = 0;
+    g_title_frame_main_pool->unknown_f4 = 0;
+    g_title_frame_main_pool->unknown_fc = 0;
+    g_title_frame_main_pool->unknown_100 = 0;
+    g_title_frame_main_pool->unknown_b4 = 0x6000;
+    g_title_frame_main_pool->unknown_a8 = 0xc0000;
+    g_title_frame_main_pool->unknown_b8 = 0;
+    g_title_frame_main_pool->unknown_bc = 0;
+    g_title_frame_main_pool->unknown_c8 = 0;
+    g_title_frame_main_pool->unknown_cc = 0;
+    g_title_frame_main_pool->unknown_d0 = 0;
     g_focus->unknown_dc = 0;
     g_eng3_3fb24 = 0;
-    g_eng3_actor_42540->unknown_ac = g_eng3_38038;
-    g_eng3_actor_42540->unknown_b0 = 0x60000;
+    g_title_frame_main_pool->unknown_ac = g_eng3_38038;
+    g_title_frame_main_pool->unknown_b0 = 0x60000;
 }
 
 void eng3_18790(void)
 {
     g_eng3_mode_41cb4 = 8;
-    g_eng3_actor_42540->image = g_eng3_image_37fe8;
-    g_eng3_actor_42540->ticks = -1;
-    g_eng3_actor_42540->phase = -1;
+    g_title_frame_main_pool->image = g_eng3_image_37fe8;
+    g_title_frame_main_pool->ticks = -1;
+    g_title_frame_main_pool->phase = -1;
     eng3_18370();
-    g_eng3_actor_42540->unknown_f0 = 0;
-    g_eng3_actor_42540->unknown_f4 = 0;
-    g_eng3_actor_42540->unknown_fc = 0;
-    g_eng3_actor_42540->unknown_100 = 0;
-    g_eng3_actor_42540->unknown_ac = 0x280000;
-    g_eng3_actor_42540->unknown_b0 = 0x6000;
-    g_eng3_actor_42540->unknown_b4 = 0x6000;
-    g_eng3_actor_42540->unknown_a8 = 0xc0000;
-    g_eng3_actor_42540->unknown_b8 = 0;
-    g_eng3_actor_42540->unknown_bc = 0;
-    g_eng3_actor_42540->unknown_c8 = 0;
-    g_eng3_actor_42540->unknown_cc = 0;
-    g_eng3_actor_42540->unknown_d0 = 0;
+    g_title_frame_main_pool->unknown_f0 = 0;
+    g_title_frame_main_pool->unknown_f4 = 0;
+    g_title_frame_main_pool->unknown_fc = 0;
+    g_title_frame_main_pool->unknown_100 = 0;
+    g_title_frame_main_pool->unknown_ac = 0x280000;
+    g_title_frame_main_pool->unknown_b0 = 0x6000;
+    g_title_frame_main_pool->unknown_b4 = 0x6000;
+    g_title_frame_main_pool->unknown_a8 = 0xc0000;
+    g_title_frame_main_pool->unknown_b8 = 0;
+    g_title_frame_main_pool->unknown_bc = 0;
+    g_title_frame_main_pool->unknown_c8 = 0;
+    g_title_frame_main_pool->unknown_cc = 0;
+    g_title_frame_main_pool->unknown_d0 = 0;
     g_focus->unknown_d8 = 8;
 }
 
 void eng3_18880(void)
 {
-    g_eng3_actor_42540->unknown_ac = 0x180000;
-    g_eng3_actor_42540->unknown_b0 = 0x60000;
+    g_title_frame_main_pool->unknown_ac = 0x180000;
+    g_title_frame_main_pool->unknown_b0 = 0x60000;
     eng3_1a110();
     if (g_focus->sprite == 0x4a) {
         if (g_focus->unknown_ee > 0) {
@@ -1592,7 +1592,7 @@ void eng3_18880(void)
             return;
         eng3_19f30();
         eng3_1a070();
-        if (!eng1_29c20(g_eng3_actor_42540))
+        if (!eng1_29c20(g_title_frame_main_pool))
             eng3_18f70();
         eng3_18d00();
         eng3_18370();
@@ -1651,7 +1651,7 @@ void eng3_18950(void)
 moving:
     if (g_eng3_view_angle_40614 <= 0x4e8)
         g_focus->image = g_eng3_image_37c38;
-    g_eng3_actor_42540->unknown_ac = g_eng3_38038;
+    g_title_frame_main_pool->unknown_ac = g_eng3_38038;
     if (g_eng3_3fb20) {
         eng3_18790();
         return;
@@ -1661,25 +1661,25 @@ moving:
     g_eng3_3803c = 0x140;
     if (!g_eng3_3faf0) {
         if (g_engine_interface.context_004->held_5c & 0x10) {
-            g_eng3_actor_42540->unknown_ac = 0x100000;
+            g_title_frame_main_pool->unknown_ac = 0x100000;
             g_focus->image = g_eng3_image_37cd8;
             g_eng3_3803c = 0x168;
         }
         if (g_engine_interface.context_004->held_5c & 0x40) {
-            g_eng3_actor_42540->unknown_ac = -0x40000;
+            g_title_frame_main_pool->unknown_ac = -0x40000;
             g_focus->image = g_eng3_image_37ca0;
             g_eng3_3803c = 0xf0;
             if (g_eng3_height_40640 <= 0xf0)
-                g_eng3_actor_42540->unknown_ac = 0x50000;
+                g_title_frame_main_pool->unknown_ac = 0x50000;
         }
     }
     if (g_engine_interface.context_004->level == 2 && g_focus->y > 0x1e10000)
-        g_eng3_actor_42540->unknown_ac >>= 1;
+        g_title_frame_main_pool->unknown_ac >>= 1;
     if (g_eng3_3fb2c)
-        g_eng3_actor_42540->unknown_ac = g_eng3_38038 >> 1;
+        g_title_frame_main_pool->unknown_ac = g_eng3_38038 >> 1;
     eng3_19f30();
     eng3_1a070();
-    if (!eng1_29c20(g_eng3_actor_42540))
+    if (!eng1_29c20(g_title_frame_main_pool))
         eng3_18f70();
     eng3_18370();
 }
@@ -1687,21 +1687,21 @@ moving:
 void eng3_18bc0(void)
 {
     g_eng3_mode_41cb4 = 10;
-    g_eng3_actor_42540->image = g_eng3_image_37ca0;
-    g_eng3_actor_42540->ticks = -1;
-    g_eng3_actor_42540->phase = -1;
+    g_title_frame_main_pool->image = g_eng3_image_37ca0;
+    g_title_frame_main_pool->ticks = -1;
+    g_title_frame_main_pool->phase = -1;
     eng3_18370();
-    g_eng3_actor_42540->unknown_f0 = 0;
-    g_eng3_actor_42540->unknown_f4 = 0;
-    g_eng3_actor_42540->unknown_fc = 0;
-    g_eng3_actor_42540->unknown_100 = 0;
-    g_eng3_actor_42540->unknown_ac = 0x10000;
-    g_eng3_actor_42540->unknown_a8 = 0x10000;
-    g_eng3_actor_42540->unknown_b8 = 0;
-    g_eng3_actor_42540->unknown_bc = 0;
-    g_eng3_actor_42540->unknown_c8 = 0;
-    g_eng3_actor_42540->unknown_cc = 0;
-    g_eng3_actor_42540->unknown_d0 = 0;
+    g_title_frame_main_pool->unknown_f0 = 0;
+    g_title_frame_main_pool->unknown_f4 = 0;
+    g_title_frame_main_pool->unknown_fc = 0;
+    g_title_frame_main_pool->unknown_100 = 0;
+    g_title_frame_main_pool->unknown_ac = 0x10000;
+    g_title_frame_main_pool->unknown_a8 = 0x10000;
+    g_title_frame_main_pool->unknown_b8 = 0;
+    g_title_frame_main_pool->unknown_bc = 0;
+    g_title_frame_main_pool->unknown_c8 = 0;
+    g_title_frame_main_pool->unknown_cc = 0;
+    g_title_frame_main_pool->unknown_d0 = 0;
     g_focus->unknown_dc = 0;
     g_eng3_3fb24 = 0;
 }
@@ -1709,13 +1709,13 @@ void eng3_18bc0(void)
 void eng3_18c90(void)
 {
     if (g_engine_interface.context_004->level == 2)
-        g_eng3_actor_42540->unknown_ac = 0x10000;
+        g_title_frame_main_pool->unknown_ac = 0x10000;
     if (g_engine_interface.context_004->level == 8)
-        g_eng3_actor_42540->unknown_ac = 0x50000;
+        g_title_frame_main_pool->unknown_ac = 0x50000;
     if (g_engine_interface.context_004->level == 10)
-        g_eng3_actor_42540->unknown_ac = 0x10000;
+        g_title_frame_main_pool->unknown_ac = 0x10000;
     eng3_19f30();
-    if (!eng1_29c20(g_eng3_actor_42540))
+    if (!eng1_29c20(g_title_frame_main_pool))
         eng3_18f70();
     eng3_18370();
 }
@@ -1723,24 +1723,24 @@ void eng3_18c90(void)
 void eng3_18d00(void)
 {
     if (!(g_engine_interface.context_004->held_5c & 0xa0)) {
-        g_eng3_actor_42540->unknown_c8 = 0;
+        g_title_frame_main_pool->unknown_c8 = 0;
         return;
     }
     if (g_engine_interface.context_004->held_5c & 0x80) {
-        g_eng3_actor_42540->unknown_c8 = 0x40000;
-        g_eng3_actor_42540->unknown_cc = 0x40000;
+        g_title_frame_main_pool->unknown_c8 = 0x40000;
+        g_title_frame_main_pool->unknown_cc = 0x40000;
         if (g_eng3_3fb40) {
-            g_eng3_actor_42540->unknown_c8 = 0;
-            g_eng3_actor_42540->unknown_cc = 0;
+            g_title_frame_main_pool->unknown_c8 = 0;
+            g_title_frame_main_pool->unknown_cc = 0;
             g_eng3_3fb40 = 0;
         }
     }
     if (g_engine_interface.context_004->held_5c & 0x20) {
-        g_eng3_actor_42540->unknown_c8 = -0x40000;
-        g_eng3_actor_42540->unknown_cc = -0x40000;
+        g_title_frame_main_pool->unknown_c8 = -0x40000;
+        g_title_frame_main_pool->unknown_cc = -0x40000;
         if (g_eng3_3fb44) {
-            g_eng3_actor_42540->unknown_c8 = 0;
-            g_eng3_actor_42540->unknown_cc = 0;
+            g_title_frame_main_pool->unknown_c8 = 0;
+            g_title_frame_main_pool->unknown_cc = 0;
             g_eng3_3fb44 = 0;
         }
     }
@@ -1758,43 +1758,43 @@ int eng3_18dc0(void)
 void eng3_18de0(void)
 {
     g_eng3_mode_41cb4 = 2;
-    g_eng3_actor_42540->image = g_eng3_image_37e08;
-    g_eng3_actor_42540->ticks = -1;
-    g_eng3_actor_42540->phase = -1;
+    g_title_frame_main_pool->image = g_eng3_image_37e08;
+    g_title_frame_main_pool->ticks = -1;
+    g_title_frame_main_pool->phase = -1;
     eng3_18370();
     if (g_eng3_3fb20) {
         g_eng3_mode_41cb4 = 2;
-        g_eng3_actor_42540->image = g_eng3_image_37fe8;
-        g_eng3_actor_42540->ticks = -1;
-        g_eng3_actor_42540->phase = -1;
+        g_title_frame_main_pool->image = g_eng3_image_37fe8;
+        g_title_frame_main_pool->ticks = -1;
+        g_title_frame_main_pool->phase = -1;
         eng3_18370();
     }
-    g_eng3_actor_42540->unknown_95 = 0xff;
-    g_eng3_actor_42540->unknown_b8 = 0xba000;
-    g_eng3_actor_42540->unknown_c0 = 0x6000;
-    g_eng3_actor_42540->unknown_c4 = 0xa000;
-    g_eng3_actor_42540->unknown_bc = 0x100000;
-    unlink_0e4(g_eng3_actor_42540);
+    g_title_frame_main_pool->unknown_95 = 0xff;
+    g_title_frame_main_pool->unknown_b8 = 0xba000;
+    g_title_frame_main_pool->unknown_c0 = 0x6000;
+    g_title_frame_main_pool->unknown_c4 = 0xa000;
+    g_title_frame_main_pool->unknown_bc = 0x100000;
+    unlink_0e4(g_title_frame_main_pool);
     g_eng3_3fb24 = 1;
 }
 
 void eng3_18eb0(void)
 {
-    g_eng3_actor_42540->unknown_ac -= 0x100;
+    g_title_frame_main_pool->unknown_ac -= 0x100;
     eng3_18370();
     eng3_18d00();
     if (!g_eng3_3faf0 && (g_engine_interface.context_004->held_5c & 0x40)) {
-        g_eng3_actor_42540->unknown_ac = -0x60000;
+        g_title_frame_main_pool->unknown_ac = -0x60000;
         g_eng3_3803c = 0xf0;
         if (g_eng3_height_40640 <= 0xf0)
-            g_eng3_actor_42540->unknown_ac = 0x50000;
+            g_title_frame_main_pool->unknown_ac = 0x50000;
     }
     eng3_19f30();
     eng3_1a070();
     if (!(g_engine_interface.context_004->held_5c & g_engine_interface.context_004->enabled_6e)) {
-        g_eng3_actor_42540->unknown_b8 -= 0x10000;
-        if (g_eng3_actor_42540->unknown_b8 < 0)
-            g_eng3_actor_42540->unknown_b8 = 0;
+        g_title_frame_main_pool->unknown_b8 -= 0x10000;
+        if (g_title_frame_main_pool->unknown_b8 < 0)
+            g_title_frame_main_pool->unknown_b8 = 0;
     }
     eng3_1a180();
     eng3_1ea60(g_focus);
@@ -1803,35 +1803,35 @@ void eng3_18eb0(void)
 void eng3_18f70(void)
 {
     g_eng3_mode_41cb4 = 3;
-    g_eng3_actor_42540->image = g_eng3_image_37e48;
-    g_eng3_actor_42540->ticks = -1;
-    g_eng3_actor_42540->phase = -1;
+    g_title_frame_main_pool->image = g_eng3_image_37e48;
+    g_title_frame_main_pool->ticks = -1;
+    g_title_frame_main_pool->phase = -1;
     eng3_18370();
-    g_eng3_actor_42540->unknown_fc = 0;
-    g_eng3_actor_42540->unknown_100 = 0;
-    g_eng3_actor_42540->unknown_b8 = 0x40000;
-    g_eng3_actor_42540->unknown_bc = 0x100000;
-    g_eng3_actor_42540->unknown_c0 = 0x28000;
-    g_eng3_actor_42540->unknown_95 = 0;
-    g_eng3_actor_42540->unknown_c0 = 0x6000;
-    g_eng3_actor_42540->unknown_c4 = 0xa000;
-    g_eng3_actor_42540->unknown_bc = 0x100000;
+    g_title_frame_main_pool->unknown_fc = 0;
+    g_title_frame_main_pool->unknown_100 = 0;
+    g_title_frame_main_pool->unknown_b8 = 0x40000;
+    g_title_frame_main_pool->unknown_bc = 0x100000;
+    g_title_frame_main_pool->unknown_c0 = 0x28000;
+    g_title_frame_main_pool->unknown_95 = 0;
+    g_title_frame_main_pool->unknown_c0 = 0x6000;
+    g_title_frame_main_pool->unknown_c4 = 0xa000;
+    g_title_frame_main_pool->unknown_bc = 0x100000;
     g_eng3_3fb24 = 1;
 }
 
 void eng3_19030(void)
 {
     if (!g_eng3_3faf0 && (g_engine_interface.context_004->held_5c & 0x40)) {
-        g_eng3_actor_42540->unknown_ac = -0x60000;
+        g_title_frame_main_pool->unknown_ac = -0x60000;
         g_eng3_3803c = 0xf0;
         if (g_eng3_height_40640 <= 0xf0)
-            g_eng3_actor_42540->unknown_ac = 0x50000;
+            g_title_frame_main_pool->unknown_ac = 0x50000;
     }
     eng3_18d00();
     eng3_19f30();
     eng3_1a070();
     eng3_1a180();
-    if (eng3_1eaf0(g_eng3_actor_42540)) {
+    if (eng3_1eaf0(g_title_frame_main_pool)) {
         if (g_eng3_3fb68)
             play_sound(0x6037, g_focus);
         g_eng3_3fb68 = 1;
@@ -1904,23 +1904,23 @@ void eng3_19200(void)
     }
     if (g_focus->unknown_116 == 0x80) {
         g_eng3_mode_41cb4 = 5;
-        g_eng3_actor_42540->image = g_eng3_image_37f50;
-        g_eng3_actor_42540->ticks = -1;
-        g_eng3_actor_42540->phase = -1;
+        g_title_frame_main_pool->image = g_eng3_image_37f50;
+        g_title_frame_main_pool->ticks = -1;
+        g_title_frame_main_pool->phase = -1;
         eng3_18370();
         return;
     }
     if (!g_eng3_3fb24) {
         g_eng3_mode_41cb4 = 5;
-        g_eng3_actor_42540->image = g_eng3_image_37f50;
-        g_eng3_actor_42540->ticks = -1;
-        g_eng3_actor_42540->phase = -1;
+        g_title_frame_main_pool->image = g_eng3_image_37f50;
+        g_title_frame_main_pool->ticks = -1;
+        g_title_frame_main_pool->phase = -1;
         eng3_18370();
     } else {
         g_eng3_mode_41cb4 = 5;
-        g_eng3_actor_42540->image = g_eng3_image_37f88;
-        g_eng3_actor_42540->ticks = -1;
-        g_eng3_actor_42540->phase = -1;
+        g_title_frame_main_pool->image = g_eng3_image_37f88;
+        g_title_frame_main_pool->ticks = -1;
+        g_title_frame_main_pool->phase = -1;
         eng3_18370();
     }
 }
@@ -2075,7 +2075,7 @@ void eng3_195d0(void)
 {
     short d[6];
 
-    eng1_29c20(g_eng3_actor_42540);
+    eng1_29c20(g_title_frame_main_pool);
     eng3_1a110();
     if (g_focus->unknown_ec && g_eng3_3fae4 == 4)
         g_focus->image = g_eng3_image_37fb8;
@@ -2094,7 +2094,7 @@ void eng3_195d0(void)
         }
         break;
     case 4:
-        g_eng3_actor_42540->unknown_ac = 0x80000;
+        g_title_frame_main_pool->unknown_ac = 0x80000;
         eng3_19f30();
         break;
     case 8:
@@ -2117,7 +2117,7 @@ void eng3_195d0(void)
         g_focus->x -= 0x10000;
         break;
     case 0x40:
-        g_eng3_actor_42540->unknown_ac = 0x80000;
+        g_title_frame_main_pool->unknown_ac = 0x80000;
         eng3_19f30();
         break;
     case 0x80:
@@ -2231,15 +2231,15 @@ void eng3_195d0(void)
         }
         break;
     case 0x34:
-        g_eng3_actor_42540->unknown_ac = 0x80000;
+        g_title_frame_main_pool->unknown_ac = 0x80000;
         eng3_19f30();
         break;
     case 0x33:
-        g_eng3_actor_42540->unknown_ac = 0x80000;
+        g_title_frame_main_pool->unknown_ac = 0x80000;
         eng3_19f30();
         break;
     case 0x32:
-        g_eng3_actor_42540->unknown_ac = 0x80000;
+        g_title_frame_main_pool->unknown_ac = 0x80000;
         eng3_19f30();
         break;
     case 0x31:
@@ -2254,19 +2254,19 @@ void eng3_195d0(void)
         }
         break;
     case 0x30:
-        g_eng3_actor_42540->unknown_ac = 0x80000;
+        g_title_frame_main_pool->unknown_ac = 0x80000;
         eng3_19f30();
         break;
     case 0x2f:
-        g_eng3_actor_42540->unknown_ac = 0x80000;
+        g_title_frame_main_pool->unknown_ac = 0x80000;
         eng3_19f30();
         break;
     case 0x2e:
-        g_eng3_actor_42540->unknown_ac = 0x80000;
+        g_title_frame_main_pool->unknown_ac = 0x80000;
         eng3_19f30();
         break;
     case 0x24:
-        g_eng3_actor_42540->unknown_ac = 0x80000;
+        g_title_frame_main_pool->unknown_ac = 0x80000;
         eng3_19f30();
         break;
     case 0x26:
@@ -2276,11 +2276,11 @@ void eng3_195d0(void)
         g_focus->x -= 0x10000;
         break;
     case 0x28:
-        g_eng3_actor_42540->unknown_ac = 0x80000;
+        g_title_frame_main_pool->unknown_ac = 0x80000;
         eng3_19f30();
         break;
     case 0x23:
-        g_eng3_actor_42540->unknown_ac = 0x80000;
+        g_title_frame_main_pool->unknown_ac = 0x80000;
         eng3_19f30();
         break;
     case 0x22:
@@ -2292,11 +2292,11 @@ void eng3_195d0(void)
     }
     if (g_focus->y > 0x2000000)
         g_focus->y = 0x2000000;
-    if (!eng1_29c20(g_eng3_actor_42540)) {
-        g_eng3_actor_42540->unknown_b8 = 0x40000;
-        g_eng3_actor_42540->unknown_bc = 0x80000;
-        g_eng3_actor_42540->unknown_c0 = 0x28000;
-        g_eng3_actor_42540->unknown_95 = 0;
+    if (!eng1_29c20(g_title_frame_main_pool)) {
+        g_title_frame_main_pool->unknown_b8 = 0x40000;
+        g_title_frame_main_pool->unknown_bc = 0x80000;
+        g_title_frame_main_pool->unknown_c0 = 0x28000;
+        g_title_frame_main_pool->unknown_95 = 0;
         eng3_1a180();
     }
     if (eng3_18370() == 1) {
@@ -2324,22 +2324,22 @@ void eng3_19a30(void)
     }
     if (g_engine_interface.context_004->unknown_0c == 0)
         g_engine_interface.context_004->unknown_03 = 1;
-    g_eng3_actor_42540->unknown_ac = 0;
-    g_eng3_actor_42540->unknown_bc = 0;
-    g_eng3_actor_42540->unknown_cc = 0;
-    unlink_0e4(g_eng3_actor_42540);
+    g_title_frame_main_pool->unknown_ac = 0;
+    g_title_frame_main_pool->unknown_bc = 0;
+    g_title_frame_main_pool->unknown_cc = 0;
+    unlink_0e4(g_title_frame_main_pool);
     g_engine_interface.context_004->sublevel = g_engine_interface.context_004->unknown_02;
     g_eng3_mode_41cb4 = 6;
-    g_eng3_actor_42540->image = g_eng3_image_37e58;
-    g_eng3_actor_42540->ticks = -1;
-    g_eng3_actor_42540->phase = -1;
+    g_title_frame_main_pool->image = g_eng3_image_37e58;
+    g_title_frame_main_pool->ticks = -1;
+    g_title_frame_main_pool->phase = -1;
     eng3_18370();
     if (g_focus->unknown_126) {
         g_focus->scale = 0x200;
         g_eng3_mode_41cb4 = 6;
-        g_eng3_actor_42540->image = g_eng3_image_37e98;
-        g_eng3_actor_42540->ticks = -1;
-        g_eng3_actor_42540->phase = -1;
+        g_title_frame_main_pool->image = g_eng3_image_37e98;
+        g_title_frame_main_pool->ticks = -1;
+        g_title_frame_main_pool->phase = -1;
         eng3_18370();
     }
 }
@@ -2377,14 +2377,14 @@ void eng3_19c20(void)
     int i;
 
     g_eng3_mode_41cb4 = 9;
-    g_eng3_actor_42540->image = g_eng3_image_37ea0;
-    g_eng3_actor_42540->ticks = -1;
-    g_eng3_actor_42540->phase = -1;
+    g_title_frame_main_pool->image = g_eng3_image_37ea0;
+    g_title_frame_main_pool->ticks = -1;
+    g_title_frame_main_pool->phase = -1;
     eng3_18370();
     g_engine_interface.context_004->sublevel = g_engine_interface.context_004->unknown_02;
-    g_eng3_actor_42540->unknown_ac = 0;
-    g_eng3_actor_42540->unknown_bc = 0;
-    g_eng3_actor_42540->unknown_cc = 0;
+    g_title_frame_main_pool->unknown_ac = 0;
+    g_title_frame_main_pool->unknown_bc = 0;
+    g_title_frame_main_pool->unknown_cc = 0;
     for (i = 0; i < g_eng3_3fb08 + 1; i++) {
         g_engine_interface.context_004->unknown_16 += g_eng3_offsets_40c40[g_eng3_41cc0[i]].dx;
         g_engine_interface.context_004->unknown_1a += g_eng3_offsets_40c40[g_eng3_41cc0[i]].dy;
@@ -2417,7 +2417,7 @@ void eng3_19d40(void)
         }
     } else if (g_eng3_41d48 > 5) {
         if (!(g_engine_interface.context_004->held_5c & 0xc00)) {
-            if (eng3_1b2e0(g_eng3_actor_42540->x >> 16, g_eng3_actor_42540->y >> 16, g_focus->z >> 16,
+            if (eng3_1b2e0(g_title_frame_main_pool->x >> 16, g_title_frame_main_pool->y >> 16, g_focus->z >> 16,
                            g_focus->profile) & 0xffff)
                 eng3_18f70();
             else
@@ -2431,40 +2431,40 @@ void eng3_19d40(void)
         g_eng3_41d48 = 6;
     }
     if (g_engine_interface.context_004->held_5c & 0x1000) {
-        if (g_eng3_actor_42540->unknown_95 == 0)
-            g_eng3_actor_42540->unknown_b8 = 0;
+        if (g_title_frame_main_pool->unknown_95 == 0)
+            g_title_frame_main_pool->unknown_b8 = 0;
         eng3_19fd0();
-        g_eng3_actor_42540->unknown_95 = 1;
+        g_title_frame_main_pool->unknown_95 = 1;
     } else if (g_engine_interface.context_004->held_5c & 0x4000) {
-        if (g_eng3_actor_42540->unknown_95 != 0)
-            g_eng3_actor_42540->unknown_b8 = 0;
+        if (g_title_frame_main_pool->unknown_95 != 0)
+            g_title_frame_main_pool->unknown_b8 = 0;
         eng3_19fd0();
-        g_eng3_actor_42540->unknown_95 = 0;
+        g_title_frame_main_pool->unknown_95 = 0;
     } else {
-        g_eng3_actor_42540->unknown_b8 = 0;
+        g_title_frame_main_pool->unknown_b8 = 0;
     }
     if (g_engine_interface.context_004->held_5c & 0x40) {
-        if (g_eng3_actor_42540->unknown_94 == 0)
-            g_eng3_actor_42540->unknown_a8 = 0;
+        if (g_title_frame_main_pool->unknown_94 == 0)
+            g_title_frame_main_pool->unknown_a8 = 0;
         eng3_19f30();
-        g_eng3_actor_42540->unknown_94 = 0xff;
-        g_eng3_actor_42540->render_flags = g_eng3_actor_42540->unknown_94 & 0x10
-                                         | g_eng3_actor_42540->render_flags & ~0x10;
-        g_eng3_actor_42540->render_flags |= 0x80000000;
+        g_title_frame_main_pool->unknown_94 = 0xff;
+        g_title_frame_main_pool->render_flags = g_title_frame_main_pool->unknown_94 & 0x10
+                                         | g_title_frame_main_pool->render_flags & ~0x10;
+        g_title_frame_main_pool->render_flags |= 0x80000000;
     } else if (g_engine_interface.context_004->held_5c & 0x10) {
-        if ((g_eng3_actor_42540->unknown_94 & 0x10) == 0x10)
-            g_eng3_actor_42540->unknown_a8 = 0;
+        if ((g_title_frame_main_pool->unknown_94 & 0x10) == 0x10)
+            g_title_frame_main_pool->unknown_a8 = 0;
         eng3_19f30();
-        g_eng3_actor_42540->unknown_94 = 0;
-        g_eng3_actor_42540->render_flags = g_eng3_actor_42540->unknown_94 & 0x10
-                                         | g_eng3_actor_42540->render_flags & ~0x10;
-        g_eng3_actor_42540->render_flags |= 0x80000000;
+        g_title_frame_main_pool->unknown_94 = 0;
+        g_title_frame_main_pool->render_flags = g_title_frame_main_pool->unknown_94 & 0x10
+                                         | g_title_frame_main_pool->render_flags & ~0x10;
+        g_title_frame_main_pool->render_flags |= 0x80000000;
     } else if (g_engine_interface.context_004->held_5c & 0x80) {
         g_focus->z -= 0x40000;
     } else if (g_engine_interface.context_004->held_5c & 0x20) {
         g_focus->z += 0x40000;
     } else {
-        g_eng3_actor_42540->unknown_a8 = 0;
+        g_title_frame_main_pool->unknown_a8 = 0;
     }
 }
 
@@ -2472,42 +2472,42 @@ void eng3_19f30(void)
 {
     long delta;
 
-    if (g_eng3_actor_42540->unknown_a8 != g_eng3_actor_42540->unknown_ac) {
-        if (g_eng3_actor_42540->unknown_a8 > g_eng3_actor_42540->unknown_ac) {
-            g_eng3_actor_42540->unknown_a8 -= g_eng3_actor_42540->unknown_b4;
-            if (g_eng3_actor_42540->unknown_a8 < g_eng3_actor_42540->unknown_ac)
-                g_eng3_actor_42540->unknown_a8 = g_eng3_actor_42540->unknown_ac;
+    if (g_title_frame_main_pool->unknown_a8 != g_title_frame_main_pool->unknown_ac) {
+        if (g_title_frame_main_pool->unknown_a8 > g_title_frame_main_pool->unknown_ac) {
+            g_title_frame_main_pool->unknown_a8 -= g_title_frame_main_pool->unknown_b4;
+            if (g_title_frame_main_pool->unknown_a8 < g_title_frame_main_pool->unknown_ac)
+                g_title_frame_main_pool->unknown_a8 = g_title_frame_main_pool->unknown_ac;
         } else {
-            g_eng3_actor_42540->unknown_a8 += g_eng3_actor_42540->unknown_b0;
-            if (g_eng3_actor_42540->unknown_a8 > g_eng3_actor_42540->unknown_ac)
-                g_eng3_actor_42540->unknown_a8 = g_eng3_actor_42540->unknown_ac;
+            g_title_frame_main_pool->unknown_a8 += g_title_frame_main_pool->unknown_b0;
+            if (g_title_frame_main_pool->unknown_a8 > g_title_frame_main_pool->unknown_ac)
+                g_title_frame_main_pool->unknown_a8 = g_title_frame_main_pool->unknown_ac;
         }
     }
-    if (g_eng3_actor_42540->unknown_94)
-        delta = g_eng3_actor_42540->unknown_f0 - g_eng3_actor_42540->unknown_a8;
+    if (g_title_frame_main_pool->unknown_94)
+        delta = g_title_frame_main_pool->unknown_f0 - g_title_frame_main_pool->unknown_a8;
     else
-        delta = g_eng3_actor_42540->unknown_a8 + g_eng3_actor_42540->unknown_f0;
-    g_eng3_actor_42540->x += delta;
+        delta = g_title_frame_main_pool->unknown_a8 + g_title_frame_main_pool->unknown_f0;
+    g_title_frame_main_pool->x += delta;
     eng3_empty_2390();
 }
 
 void eng3_19fd0(void)
 {
-    if (g_eng3_actor_42540->unknown_b8 != g_eng3_actor_42540->unknown_bc) {
-        if (g_eng3_actor_42540->unknown_b8 > g_eng3_actor_42540->unknown_bc) {
-            g_eng3_actor_42540->unknown_b8 -= g_eng3_actor_42540->unknown_c4;
-            if (g_eng3_actor_42540->unknown_b8 < g_eng3_actor_42540->unknown_bc)
-                g_eng3_actor_42540->unknown_b8 = g_eng3_actor_42540->unknown_bc;
+    if (g_title_frame_main_pool->unknown_b8 != g_title_frame_main_pool->unknown_bc) {
+        if (g_title_frame_main_pool->unknown_b8 > g_title_frame_main_pool->unknown_bc) {
+            g_title_frame_main_pool->unknown_b8 -= g_title_frame_main_pool->unknown_c4;
+            if (g_title_frame_main_pool->unknown_b8 < g_title_frame_main_pool->unknown_bc)
+                g_title_frame_main_pool->unknown_b8 = g_title_frame_main_pool->unknown_bc;
         } else {
-            g_eng3_actor_42540->unknown_b8 += g_eng3_actor_42540->unknown_c0;
-            if (g_eng3_actor_42540->unknown_b8 > g_eng3_actor_42540->unknown_bc)
-                g_eng3_actor_42540->unknown_b8 = g_eng3_actor_42540->unknown_bc;
+            g_title_frame_main_pool->unknown_b8 += g_title_frame_main_pool->unknown_c0;
+            if (g_title_frame_main_pool->unknown_b8 > g_title_frame_main_pool->unknown_bc)
+                g_title_frame_main_pool->unknown_b8 = g_title_frame_main_pool->unknown_bc;
         }
     }
-    if (g_eng3_actor_42540->unknown_95)
-        g_eng3_actor_42540->y -= g_eng3_actor_42540->unknown_b8;
+    if (g_title_frame_main_pool->unknown_95)
+        g_title_frame_main_pool->y -= g_title_frame_main_pool->unknown_b8;
     else
-        g_eng3_actor_42540->y += g_eng3_actor_42540->unknown_b8;
+        g_title_frame_main_pool->y += g_title_frame_main_pool->unknown_b8;
     eng3_1a110();
 }
 
@@ -2618,16 +2618,16 @@ extern unsigned short g_eng3_prev_key_3805c;
 extern unsigned short g_eng3_next_key_38060;
 extern signed char g_eng3_selection_431e4;
 extern int g_eng3_vsync_gate_41444;
-extern Eng3Hooks8 *g_eng3_host_40bb4;
-extern Eng3Hooks8 *g_eng3_middle_actions_40b98;
-extern Eng3Host *g_alternate_actor_pool;
+extern Eng3Hooks8 *g_pool_alternate_dispatch;
+extern Eng3Hooks8 *g_middle_dispatch;
+extern Eng3Host *g_2dfa0;
 extern unsigned char *g_eng3_prims_405c4;
 extern unsigned char *g_2df44;
 extern long *g_eng3_42550;
 extern long *g_eng3_431c8;
 extern unsigned char *g_eng3_map_40790;
 extern unsigned short g_low_normal_start, g_title_alternate_low_start, g_middle_low_base;
-extern unsigned short g_normal_limit_primary, g_alternate_limit_primary, g_eng3_middle_limit_primary;
+extern unsigned short g_object_normal_capacity, g_pool_config_alternate_capacity, g_actor_middle_capacity;
 extern unsigned short g_eng3_40bc6;
 extern int g_eng3_41048;
 extern int g_eng3_41044;
@@ -2730,12 +2730,12 @@ extern void eng3_1c430(void);
 extern void eng3_1c5c0(void);
 extern void eng3_1c720(void);
 extern void reset_normal_actor_pool(void);
-extern void title_08c90(void);
-extern void eng3_process_middle_actor_pool(void);
-extern void title_09090(void);
+extern void initialize_normal_actor_pool(void);
+extern void reset_middle_actor_pool(void);
+extern void initialize_middle_actor_pool(void);
 extern void reset_alternate_actor_pool(void);
-extern void title_09480(void);
-extern void title_095d0(void);
+extern void initialize_alternate_actor_pool(void);
+extern void configure_actor_pools(void);
 extern void eng3_1f1a0(Actor *, Bounds3D *, int);
 extern void initialize_pending_action_groups(void);
 extern void title_0c2d0(void);
@@ -2795,21 +2795,21 @@ void eng3_1bd40(void);
 
 int eng3_1a070(void)
 {
-    if (g_eng3_actor_42540->unknown_c8 != g_eng3_actor_42540->unknown_cc) {
-        if (g_eng3_actor_42540->unknown_c8 > g_eng3_actor_42540->unknown_cc) {
-            g_eng3_actor_42540->unknown_c8 -= g_eng3_actor_42540->unknown_d4;
-            if (g_eng3_actor_42540->unknown_c8 < g_eng3_actor_42540->unknown_cc)
-                g_eng3_actor_42540->unknown_c8 = g_eng3_actor_42540->unknown_cc;
+    if (g_title_frame_main_pool->unknown_c8 != g_title_frame_main_pool->unknown_cc) {
+        if (g_title_frame_main_pool->unknown_c8 > g_title_frame_main_pool->unknown_cc) {
+            g_title_frame_main_pool->unknown_c8 -= g_title_frame_main_pool->unknown_d4;
+            if (g_title_frame_main_pool->unknown_c8 < g_title_frame_main_pool->unknown_cc)
+                g_title_frame_main_pool->unknown_c8 = g_title_frame_main_pool->unknown_cc;
         } else {
-            g_eng3_actor_42540->unknown_c8 += g_eng3_actor_42540->unknown_d0;
-            if (g_eng3_actor_42540->unknown_c8 > g_eng3_actor_42540->unknown_cc)
-                g_eng3_actor_42540->unknown_c8 = g_eng3_actor_42540->unknown_cc;
+            g_title_frame_main_pool->unknown_c8 += g_title_frame_main_pool->unknown_d0;
+            if (g_title_frame_main_pool->unknown_c8 > g_title_frame_main_pool->unknown_cc)
+                g_title_frame_main_pool->unknown_c8 = g_title_frame_main_pool->unknown_cc;
         }
     }
-    if (g_eng3_actor_42540->unknown_96)
-        g_eng3_actor_42540->z += g_eng3_actor_42540->unknown_c8;
+    if (g_title_frame_main_pool->unknown_96)
+        g_title_frame_main_pool->z += g_title_frame_main_pool->unknown_c8;
     else
-        g_eng3_actor_42540->z -= g_eng3_actor_42540->unknown_c8;
+        g_title_frame_main_pool->z -= g_title_frame_main_pool->unknown_c8;
     return 0;
 }
 
@@ -2829,28 +2829,28 @@ void eng3_1a110(void)
 
 void eng3_1a180(void)
 {
-    if (g_eng3_actor_42540->unknown_95) {
-        g_eng3_actor_42540->unknown_b8 -= g_eng3_actor_42540->unknown_c4;
-        if (g_eng3_actor_42540->unknown_b8 < 0) {
-            g_eng3_actor_42540->unknown_b8 = 0;
-            g_eng3_actor_42540->unknown_95 = 0;
-            g_eng3_actor_42540->unknown_bc = 0x100000;
-            g_eng3_actor_42540->unknown_c0 = 0x18000;
+    if (g_title_frame_main_pool->unknown_95) {
+        g_title_frame_main_pool->unknown_b8 -= g_title_frame_main_pool->unknown_c4;
+        if (g_title_frame_main_pool->unknown_b8 < 0) {
+            g_title_frame_main_pool->unknown_b8 = 0;
+            g_title_frame_main_pool->unknown_95 = 0;
+            g_title_frame_main_pool->unknown_bc = 0x100000;
+            g_title_frame_main_pool->unknown_c0 = 0x18000;
             if (g_eng3_mode_41cb4 != 6)
                 g_eng3_mode_41cb4 = 3;
             return;
         }
-        g_eng3_actor_42540->y -= g_eng3_actor_42540->unknown_b8;
+        g_title_frame_main_pool->y -= g_title_frame_main_pool->unknown_b8;
         eng3_1a110();
         return;
     }
-    g_eng3_actor_42540->unknown_b8 += g_eng3_actor_42540->unknown_c0;
-    if (g_eng3_actor_42540->unknown_b8 > g_eng3_actor_42540->unknown_bc)
-        g_eng3_actor_42540->unknown_b8 = g_eng3_actor_42540->unknown_bc;
-    g_eng3_actor_42540->y += g_eng3_actor_42540->unknown_b8;
-    if (g_eng3_actor_42540->y > g_eng3_map_40650.lane_columns_144[g_eng3_layer_40638] << 23) {
-        g_eng3_actor_42540->y = g_eng3_map_40650.lane_columns_144[g_eng3_layer_40638] << 23;
-        g_eng3_actor_42540->unknown_b8 = 0x80000;
+    g_title_frame_main_pool->unknown_b8 += g_title_frame_main_pool->unknown_c0;
+    if (g_title_frame_main_pool->unknown_b8 > g_title_frame_main_pool->unknown_bc)
+        g_title_frame_main_pool->unknown_b8 = g_title_frame_main_pool->unknown_bc;
+    g_title_frame_main_pool->y += g_title_frame_main_pool->unknown_b8;
+    if (g_title_frame_main_pool->y > g_eng3_map_40650.lane_columns_144[g_special_frame_index] << 23) {
+        g_title_frame_main_pool->y = g_eng3_map_40650.lane_columns_144[g_special_frame_index] << 23;
+        g_title_frame_main_pool->unknown_b8 = 0x80000;
         return;
     }
     eng3_1a110();
@@ -2858,7 +2858,7 @@ void eng3_1a180(void)
 
 void eng3_1a290(void)
 {
-    eng3_22b90(g_eng3_actor_42540->x, g_eng3_actor_42540->y, g_eng3_actor_42540->z, 1);
+    eng3_22b90(g_title_frame_main_pool->x, g_title_frame_main_pool->y, g_title_frame_main_pool->z, 1);
     if (g_eng3_mode_41cb4 != 0 && g_eng3_mode_41cb4 != 5)
         g_eng3_3fba0 = 0;
     if ((unsigned short)(g_eng3_prev_key_3805c & g_engine_interface.context_004->pressed_5e)) {
@@ -2879,10 +2879,10 @@ void eng3_1a320(void)
 
 void eng3_1a330(void)
 {
-    title_095d0();
-    title_0c450((void **)&g_eng3_actor_42540, 0x134 * g_normal_limit_primary, 16);
-    title_0c450((void **)&g_eng3_middle_actor_pool, 0xec * g_eng3_middle_limit_primary + 0x134, 16);
-    title_0c450((void **)&g_alternate_actor_pool, 0x94 * g_alternate_limit_primary + 0x134, 16);
+    configure_actor_pools();
+    title_0c450((void **)&g_title_frame_main_pool, 0x134 * g_object_normal_capacity, 16);
+    title_0c450((void **)&g_2df4c, 0xec * g_actor_middle_capacity + 0x134, 16);
+    title_0c450((void **)&g_2dfa0, 0x94 * g_pool_config_alternate_capacity + 0x134, 16);
     title_0c880();
     title_0c450((void **)&g_eng3_frame_4144c, 0x4110, 16);
     title_0c450((void **)&g_eng3_prims_405c4,
@@ -2894,7 +2894,7 @@ void eng3_1a330(void)
     memset(g_eng3_431c8, 0, 0x300);
     title_04760();
     eng3_16ea0();
-    g_eng3_layer_40638 = 1;
+    g_special_frame_index = 1;
 }
 
 void eng3_1a460(void)
@@ -2911,12 +2911,12 @@ void eng3_1a460(void)
     }
     title_0c6d0(0);
     dispatch_engine_2cc30(0);
-    if (g_eng3_actor_42540)
-        title_0c330(g_eng3_actor_42540);
-    if (g_eng3_middle_actor_pool)
-        title_0c330((void *)g_eng3_middle_actor_pool);
-    if (g_alternate_actor_pool)
-        title_0c330(g_alternate_actor_pool);
+    if (g_title_frame_main_pool)
+        title_0c330(g_title_frame_main_pool);
+    if (g_2df4c)
+        title_0c330((void *)g_2df4c);
+    if (g_2dfa0)
+        title_0c330(g_2dfa0);
     if (g_eng3_prims_405c4)
         title_0c330(g_eng3_prims_405c4);
     if (g_eng3_frame_4144c)
@@ -2941,7 +2941,7 @@ void eng3_1a560(void)
     g_eng3_frame_41448 = g_eng3_frame_4144c;
     title_0c670(&g_eng3_clear_rect_381c0, 0, 0, 0);
     g_eng3_after_draw_4064c = g_eng3_levels_39870[g_engine_interface.context_004->level].after_draw_10;
-    g_eng3_actor_431d4 = g_eng3_actor_42540;
+    g_eng3_actor_431d4 = g_title_frame_main_pool;
     eng3_08340(g_eng3_files_38528[g_engine_interface.context_004->level].arg_10,
                g_eng3_files_38528[g_engine_interface.context_004->level]
                    .subs_0c[g_engine_interface.context_004->sublevel].arg_08);
@@ -3496,9 +3496,9 @@ void eng3_1b8f0(void)
     g_eng3_41048 = 0;
     g_eng3_40bc6 = 0;
     initialize_pending_action_groups();
-    title_08c90();
-    title_09090();
-    title_09480();
+    initialize_normal_actor_pool();
+    initialize_middle_actor_pool();
+    initialize_alternate_actor_pool();
 }
 
 int eng3_1b920(Actor *o, int margin)
@@ -3529,7 +3529,7 @@ void eng3_1b9c0(void)
 void engine_shutdown(void)
 {
     reset_normal_actor_pool();
-    eng3_process_middle_actor_pool();
+    reset_middle_actor_pool();
     reset_alternate_actor_pool();
 }
 
@@ -3543,8 +3543,8 @@ void eng3_1b9f0(void)
     unsigned short kind;
 
     g_eng3_41044 = 0;
-    g_eng3_412a4 = g_eng3_actor_42540->z >> 16;
-    g_eng3_412a6 = g_eng3_actor_42540->z >> 16;
+    g_eng3_412a4 = g_title_frame_main_pool->z >> 16;
+    g_eng3_412a6 = g_title_frame_main_pool->z >> 16;
     g_eng3_40dc4 = g_eng3_sine_38688[(g_engine_interface.context_004->tick & 0x7f) << 3] * 64 >> 16;
     g_eng3_40ee4 = g_eng3_sine_38688[((g_engine_interface.context_004->tick + 0x10) << 4) & 0x3ff] * 80 >> 16;
     g_eng3_41380[0] = 0;
@@ -3561,18 +3561,18 @@ void eng3_1b9f0(void)
     g_eng3_411c0[0] = 0;
     g_eng3_41200[0] = 0;
     g_eng3_40e40[0] = 0;
-    for (i = g_title_alternate_low_start; i < g_alternate_limit_primary; i++) {
-        h = &g_alternate_actor_pool[i];
+    for (i = g_title_alternate_low_start; i < g_pool_config_alternate_capacity; i++) {
+        h = &g_2dfa0[i];
         kind = h->kind;
         if (kind) {
             if (h->flags & 0x40)
                 g_eng3_411c0[++g_eng3_411c0[0]] = (long)h;
             if (h->flags & 1)
-                g_eng3_host_40bb4[kind & 0xfff].update(h);
+                g_pool_alternate_dispatch[kind & 0xfff].update(h);
         }
     }
-    for (i = g_middle_low_base; i < g_eng3_middle_limit_primary; i++) {
-        m = &((Eng3Middle *)g_eng3_middle_actor_pool)[i];
+    for (i = g_middle_low_base; i < g_actor_middle_capacity; i++) {
+        m = &((Eng3Middle *)g_2df4c)[i];
         kind = m->kind;
         if (kind) {
             flags = m->flags;
@@ -3585,13 +3585,13 @@ void eng3_1b9f0(void)
             if (flags & 0x100000)
                 g_eng3_41200[++g_eng3_41200[0]] = (long)m;
             if (flags & 1)
-                g_eng3_middle_actions_40b98[kind & 0xfff].update(m);
+                g_middle_dispatch[kind & 0xfff].update(m);
             if (flags & 0x400000)
                 g_eng3_40e40[++g_eng3_40e40[0]] = (long)m;
         }
     }
-    for (i = g_low_normal_start; i < g_normal_limit_primary; i++) {
-        Actor *base = g_eng3_actor_42540;
+    for (i = g_low_normal_start; i < g_object_normal_capacity; i++) {
+        Actor *base = g_title_frame_main_pool;
         a = base + i;
         if (a->kind) {
             flags = a->flags;
@@ -3615,7 +3615,7 @@ void eng3_1b9f0(void)
             if (flags & 0x240000)
                 g_eng3_40d20[++g_eng3_40d20[0]] = (long)a;
             if (flags & 1)
-                ((Eng3Hooks12 *)g_eng3_game_40b8c)[a->kind].update(a);
+                ((Eng3Hooks12 *)g_title_object_normal_callbacks)[a->kind].update(a);
             if (flags & 0x400000)
                 g_eng3_40fa0[++g_eng3_40fa0[0]] = (long)a;
         }
@@ -3638,46 +3638,46 @@ void eng3_1bd40(void)
     g_eng3_3fba4 = 0;
     if (g_eng3_40b92)
         g_eng3_40b92--;
-    for (i = g_title_alternate_low_start; i < g_alternate_limit_primary; i++) {
-        h = &g_alternate_actor_pool[i];
+    for (i = g_title_alternate_low_start; i < g_pool_config_alternate_capacity; i++) {
+        h = &g_2dfa0[i];
         kind = h->kind;
         if (kind) {
             if (h->flags & 0x10000)
                 g_eng3_413a0[++g_eng3_413a0[0]] = (long)h;
             if (h->flags & 2)
-                g_eng3_host_40bb4[kind & 0xfff].update(h);
+                g_pool_alternate_dispatch[kind & 0xfff].update(h);
         }
     }
-    for (i = g_middle_low_base; i < g_eng3_middle_limit_primary; i++) {
-        m = &((Eng3Middle *)g_eng3_middle_actor_pool)[i];
+    for (i = g_middle_low_base; i < g_actor_middle_capacity; i++) {
+        m = &((Eng3Middle *)g_2df4c)[i];
         kind = m->kind;
         if (kind && (m->flags & 2))
-            g_eng3_middle_actions_40b98[kind & 0xfff].update(m);
+            g_middle_dispatch[kind & 0xfff].update(m);
     }
-    for (i = g_low_normal_start; i < g_normal_limit_primary; i++) {
-        a = &g_eng3_actor_42540[i];
+    for (i = g_low_normal_start; i < g_object_normal_capacity; i++) {
+        a = &g_title_frame_main_pool[i];
         kind = a->kind;
         if (kind && (a->flags & 2))
-            ((Eng3Hooks12 *)g_eng3_game_40b8c)[kind].draw(a);
+            ((Eng3Hooks12 *)g_title_object_normal_callbacks)[kind].draw(a);
     }
     for (i = 0; i < g_eng3_413a0[0];) {
         h = (Eng3Host *)g_eng3_413a0[++i];
-        g_eng3_host_40bb4[h->kind & 0xfff].update(h);
+        g_pool_alternate_dispatch[h->kind & 0xfff].update(h);
     }
     a = g_pipeline_actor_7200c;
     kind = a->kind;
     if (kind)
-        ((Eng3Hooks12 *)g_eng3_game_40b8c)[kind].draw(a);
+        ((Eng3Hooks12 *)g_title_object_normal_callbacks)[kind].draw(a);
     eng3_1c5c0();
     if (g_eng3_levels_39870[g_engine_interface.context_004->level].unknown_03) {
-        a = g_eng3_actor_42540;
-        for (i = 0; i < g_normal_limit_primary; i++, a++)
+        a = g_title_frame_main_pool;
+        for (i = 0; i < g_object_normal_capacity; i++, a++)
             a->x = ((a->x - 0x800000) & 0x1fffffff) + 0x800000;
-        m = ((Eng3Middle *)g_eng3_middle_actor_pool);
-        for (i = 0; i < g_eng3_middle_limit_primary; i++, m++)
+        m = ((Eng3Middle *)g_2df4c);
+        for (i = 0; i < g_actor_middle_capacity; i++, m++)
             m->x = ((m->x - 0x800000) & 0x1fffffff) + 0x800000;
-        h = g_alternate_actor_pool;
-        for (i = 0; i < g_alternate_limit_primary; i++, h++)
+        h = g_2dfa0;
+        for (i = 0; i < g_pool_config_alternate_capacity; i++, h++)
             h->x = ((h->x - 0x800000) & 0x1fffffff) + 0x800000;
     }
 }
@@ -3702,10 +3702,10 @@ typedef struct StartPosition {
     unsigned char unknown_06[18];
 } StartPosition;
 /* The pointer at 38534 is +12 in the existing Eng3LevelFile array. */
-extern void eng3_1c9f0(ForestRecord *, int);
-extern void eng3_1d050(ForestRecord *, int);
-extern void eng3_1d570(ForestRecord *, int);
-extern void eng3_1db50(unsigned int);
+extern void place_normal_actor(ForestRecord *, int);
+extern void place_middle_actor(ForestRecord *, int);
+extern void place_alternate_actor(ForestRecord *, int);
+extern void dispatch_resource_action(unsigned int);
 
 void eng3_1c290(void)
 {
@@ -3732,9 +3732,9 @@ void eng3_1c290(void)
         flags = record->flags;
         if ((flags & 0xc800) == 0x800) {
             type = record->kind & 0x7000;
-            if (type == 0) eng3_1c9f0(record, group);
-            if (type == 0x4000) eng3_1d050(record, group);
-            if (type == 0x2000) eng3_1d570(record, group);
+            if (type == 0) place_normal_actor(record, group);
+            if (type == 0x4000) place_middle_actor(record, group);
+            if (type == 0x2000) place_alternate_actor(record, group);
         } else {
             if (flags & 0xc000)
                 continue;
@@ -3742,10 +3742,10 @@ void eng3_1c290(void)
             if (x <= lo || x >= hi)
                 continue;
             type = record->kind & 0x7000;
-            if (type == 0x1000) eng3_1db50(record->kind);
-            if (type == 0) eng3_1c9f0(record, group);
-            if (type == 0x4000) eng3_1d050(record, group);
-            if (type == 0x2000) eng3_1d570(record, group);
+            if (type == 0x1000) dispatch_resource_action(record->kind);
+            if (type == 0) place_normal_actor(record, group);
+            if (type == 0x4000) place_middle_actor(record, group);
+            if (type == 0x2000) place_alternate_actor(record, group);
         }
     }
 }
@@ -3780,10 +3780,10 @@ void eng3_1c430(void)
             if (x <= lo || x <= hi || x >= end)
                 continue;
             type = record->kind & 0x7000;
-            if (type == 0x1000) eng3_1db50(record->kind);
-            if (type == 0) eng3_1c9f0(record, group);
-            if (type == 0x4000) eng3_1d050(record, group);
-            if (type == 0x2000) eng3_1d570(record, group);
+            if (type == 0x1000) dispatch_resource_action(record->kind);
+            if (type == 0) place_normal_actor(record, group);
+            if (type == 0x4000) place_middle_actor(record, group);
+            if (type == 0x2000) place_alternate_actor(record, group);
         }
     }
 }
@@ -3834,7 +3834,7 @@ void eng3_1c5c0(void)
 void eng3_1c720(void)
 {
     StartPosition *pos, *positions;
-    Actor *a = g_eng3_actor_42540;
+    Actor *a = g_title_frame_main_pool;
     positions = (StartPosition *)g_eng3_files_38528[g_engine_interface.context_004->level].subs_0c;
     pos = &positions[g_engine_interface.context_004->sublevel];
     a->x = pos->x << 16;
@@ -3843,7 +3843,7 @@ void eng3_1c720(void)
     g_eng3_camera_x_405e0 = pos->x;
     g_camera_y_70ca4 = pos->y;
     g_eng3_camera_z_405e8 = pos->z << 7;
-    g_eng3_layer_40638 = pos->layer;
+    g_special_frame_index = pos->layer;
     g_focus->profile = pos->layer;
     g_eng3_height_40640 = 0x140;
     g_eng3_focal_40624 = 0x140;

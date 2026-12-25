@@ -1,2 +1,2 @@
 typedef struct Actor Actor;
-Actor *g_eng3_actor_42540;
+Actor *g_title_frame_main_pool;

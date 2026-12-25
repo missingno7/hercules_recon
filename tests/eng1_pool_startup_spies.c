@@ -4,18 +4,18 @@
 typedef char pointer_is_32[(sizeof(void *) == 4) ? 1 : -1];
 typedef char long_is_32[(sizeof(long) == 4) ? 1 : -1];
 
-extern void __cdecl eng1_call_274e0(void);
-extern void __cdecl eng1_call_279f0(void);
-extern void __cdecl eng1_call_27fa0(void);
+extern void __cdecl initialize_normal_actor_pool(void);
+extern void __cdecl initialize_middle_actor_pool(void);
+extern void __cdecl initialize_alternate_actor_pool(void);
 
-void *g_normal_actor_pool;
-void *g_middle_actor_pool;
-void *g_alternate_actor_pool;
-unsigned short g_configuration_word_713b4;
-unsigned short g_configuration_word_71432;
-unsigned short g_configuration_word_713ba;
-unsigned short g_configuration_word_71380;
-PendingActionGroup *pending_action_group_table[20];
+void *g_title_frame_main_pool;
+void *g_2df4c;
+void *g_2dfa0;
+unsigned short g_object_normal_capacity;
+unsigned short g_actor_middle_capacity;
+unsigned short g_pool_config_alternate_capacity;
+unsigned short g_obj_action_group_count;
+PendingActionGroup *g_sprite_action_groups[20];
 
 static unsigned char normal_storage[4 * 0x134];
 static unsigned char middle_storage[4 * 0xec];
@@ -41,8 +41,8 @@ void __cdecl initialize_normal_actor(void *actor)
 {
     record_spy(0x27520UL, actor);
     if (spy_count == 1) {
-        g_normal_actor_pool = normal_storage + 0x134;
-        g_configuration_word_713b4 = 2;
+        g_title_frame_main_pool = normal_storage + 0x134;
+        g_object_normal_capacity = 2;
     }
 }
 
@@ -50,16 +50,16 @@ void __cdecl initialize_middle_actor(void *actor)
 {
     record_spy(0x27a50UL, actor);
     if (spy_count == 3)
-        g_middle_actor_pool = middle_storage + 0xec;
+        g_2df4c = middle_storage + 0xec;
     if (spy_count == 4)
-        g_configuration_word_71432 = 2;
+        g_actor_middle_capacity = 2;
 }
 
 void __cdecl initialize_alternate_actor(void *actor)
 {
     record_spy(0x27fe0UL, actor);
     if (spy_count == 5)
-        g_configuration_word_713ba = 1;
+        g_pool_config_alternate_capacity = 1;
 }
 
 static int expect_spy(unsigned long position, unsigned long tag,
@@ -78,43 +78,43 @@ int main(void)
     unsigned long before;
     unsigned long i;
 
-    g_normal_actor_pool = normal_storage;
-    g_middle_actor_pool = middle_storage;
-    g_alternate_actor_pool = alternate_storage;
+    g_title_frame_main_pool = normal_storage;
+    g_2df4c = middle_storage;
+    g_2dfa0 = alternate_storage;
 
     /* No configured entries means no initializer and no table write. */
-    g_configuration_word_713b4 = 0;
-    g_configuration_word_71432 = 0;
-    g_configuration_word_713ba = 0;
-    g_configuration_word_71380 = 0;
+    g_object_normal_capacity = 0;
+    g_actor_middle_capacity = 0;
+    g_pool_config_alternate_capacity = 0;
+    g_obj_action_group_count = 0;
     group_counts[0] = 0x13579bdfL;
-    pending_action_group_table[0] = (PendingActionGroup *)&group_counts[0];
+    g_sprite_action_groups[0] = (PendingActionGroup *)&group_counts[0];
     before = spy_count;
-    eng1_call_274e0();
-    eng1_call_279f0();
-    eng1_call_27fa0();
+    initialize_normal_actor_pool();
+    initialize_middle_actor_pool();
+    initialize_alternate_actor_pool();
     if (spy_count != before || group_counts[0] != 0x13579bdfL)
         ++fail_count;
 
     /* Each pool sweep sees a WORD-count change made by its initializer before
      * the next comparison, and reloads the same pool base plus its native
      * cumulative byte stride. */
-    g_configuration_word_713b4 = 4;
-    eng1_call_274e0();
+    g_object_normal_capacity = 4;
+    initialize_normal_actor_pool();
     if (spy_count != 2 ||
         !expect_spy(0, 0x27520UL, normal_storage) ||
         !expect_spy(1, 0x27520UL, normal_storage + 0x268))
         ++fail_count;
 
-    g_configuration_word_71432 = 4;
-    g_configuration_word_71380 = 3;
+    g_actor_middle_capacity = 4;
+    g_obj_action_group_count = 3;
     group_counts[0] = 0x12345678L;
     group_counts[1] = 0x23456789L;
     group_counts[2] = 0x3456789aL;
-    pending_action_group_table[0] = (PendingActionGroup *)&group_counts[0];
-    pending_action_group_table[1] = (PendingActionGroup *)&group_counts[1];
-    pending_action_group_table[2] = (PendingActionGroup *)&group_counts[2];
-    eng1_call_279f0();
+    g_sprite_action_groups[0] = (PendingActionGroup *)&group_counts[0];
+    g_sprite_action_groups[1] = (PendingActionGroup *)&group_counts[1];
+    g_sprite_action_groups[2] = (PendingActionGroup *)&group_counts[2];
+    initialize_middle_actor_pool();
     if (spy_count != 4 ||
         !expect_spy(2, 0x27a50UL, middle_storage) ||
         !expect_spy(3, 0x27a50UL, middle_storage + 0x1d8) ||
@@ -122,8 +122,8 @@ int main(void)
         group_counts[2] != -1)
         ++fail_count;
 
-    g_configuration_word_713ba = 4;
-    eng1_call_27fa0();
+    g_pool_config_alternate_capacity = 4;
+    initialize_alternate_actor_pool();
     if (spy_count != 5 ||
         !expect_spy(4, 0x27fe0UL, alternate_storage))
         ++fail_count;
@@ -131,7 +131,7 @@ int main(void)
     /* 0x279f0 writes through each table entry; it leaves the pointer cells
      * intact. The fixture's pointer prefix is the existing owner shape. */
     for (i = 0; i < 3; ++i) {
-        if (pending_action_group_table[i] !=
+        if (g_sprite_action_groups[i] !=
             (PendingActionGroup *)&group_counts[i])
             ++fail_count;
     }

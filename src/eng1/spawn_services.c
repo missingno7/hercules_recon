@@ -12,10 +12,10 @@ extern void __cdecl append_chain(void *owner, void *child);
 
 /* These are existing pointer-valued configuration cells.  The source owner
  * and measured table extents are supplied by existing providers. */
-extern unsigned long g_configuration_dword_71370;
-extern unsigned long g_configuration_dword_7137c;
-extern unsigned long g_configuration_dword_71390;
-extern unsigned long g_configuration_dword_7139c;
+extern unsigned long g_title_object_normal_callbacks;
+extern unsigned long g_middle_dispatch;
+extern unsigned long g_actor_pool_middle_types;
+extern unsigned long g_pool_alternate_dispatch;
 
 static void call_action(unsigned long table_cell, unsigned long kind,
                         unsigned long stride, const char *site, void *actor)
@@ -48,7 +48,7 @@ static void *create_without_owner(long x, long y, long z,
     if ((selector & 0x6000UL) == 0UL) {
         actor = spawn_normal(x, y, z, kind);
         if (actor != 0)
-            call_action(g_configuration_dword_71370, selector, 12UL,
+            call_action(g_title_object_normal_callbacks, selector, 12UL,
                         "0x300c0 normal callback", actor);
         return actor;
     }
@@ -58,14 +58,14 @@ static void *create_without_owner(long x, long y, long z,
          * worklist factory 0x27720. */
 
         if (actor != 0)
-            call_action(g_configuration_dword_7137c, selector, 8UL,
+            call_action(g_middle_dispatch, selector, 8UL,
                         "0x300c0 middle callback", actor);
         return actor;
     }
 
     actor = spawn_kind(x, y, z, kind);
     if (actor != 0)
-        call_action(g_configuration_dword_7139c, selector, 8UL,
+        call_action(g_pool_alternate_dispatch, selector, 8UL,
                     "0x300c0 alternate callback", actor);
     return actor;
 }

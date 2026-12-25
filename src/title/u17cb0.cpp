@@ -164,7 +164,7 @@ int title_19570(TitleShape *obj, int k);
 #include "title_sprite_view.h"
 extern int g_2b1d0;
 extern TitleSlot *g_2b240[];
-void title_09350(void *p);
+void release_actor(void *p);
 short random_limit(int a);
 void title_0c760(void *p);
 void title_0c7f0(void *p);

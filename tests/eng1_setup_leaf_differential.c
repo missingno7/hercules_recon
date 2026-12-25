@@ -4,7 +4,7 @@
 #include "../src/shared/engine_interface.h"
 #include "../src/eng1/setup_shared_state.h"
 
-extern void *g_normal_actor_pool;
+extern void *g_title_frame_main_pool;
 void __cdecl dispatch_local_11fc0(void);
 void __cdecl dispatch_local_15670(void);
 
@@ -126,7 +126,7 @@ static void test_015670(int alias_case)
     *(void **)(void *)cell(0x72860) = native_pool;
     *(void **)(void *)cell(0x7217c) = native_collision_view;
     *(unsigned short *)(void *)cell(0x6ef94) = 0x79b3;
-    g_normal_actor_pool = source_pool;
+    g_title_frame_main_pool = source_pool;
     g_collision_context = source_collision_view;
     g_eng1_setup_word_6ef94 = 0x79b3;
     before_flags = *(unsigned long *)(void *)(native_collision_view + 0x54);

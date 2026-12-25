@@ -126,7 +126,7 @@ void __cdecl resource_rebuild_blob(void)
 
     g_mode_table_value_70d00 = g_mode_lookup_5df0b[
         (int)(s8)g_engine_interface.context_004->unknown_000[0] * 28];
-    resource_select_group((int)(s8)g_active_category_70cfe);
+    resource_select_group((int)(s8)g_special_frame_index);
 }
 
 void __cdecl resource_select_group(int selector)
@@ -184,7 +184,7 @@ void __cdecl resource_rebuild_group_rows(void)
     s16 row_offset;
     u8 *block;
 
-    category = (int)(s8)g_active_category_70cfe;
+    category = (int)(s8)g_special_frame_index;
     row_number = (int)(s8)g_active_row_70d01;
     block = g_allocated_row_slots_71e40[category * 8 + row_number];
     base_offset = *(u16 *)block;

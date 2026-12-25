@@ -7,24 +7,24 @@ typedef struct ActorNormal ActorNormal;
 typedef struct ActorMiddle ActorMiddle;
 typedef struct ActorCore ActorCore;
 
-ActorNormal *g_normal_actor_pool;
-ActorMiddle *g_middle_actor_pool;
-ActorCore *g_alternate_actor_pool;
-unsigned short g_normal_cursor_primary, g_normal_limit_primary;
+ActorNormal *g_title_frame_main_pool;
+ActorMiddle *g_2df4c;
+ActorCore *g_2dfa0;
+unsigned short g_normal_cursor_primary, g_object_normal_capacity;
 unsigned short g_normal_limit_wrap, g_normal_cursor_alternate;
 unsigned short g_normal_limit_wrap_start;
-unsigned short g_alternate_cursor_primary, g_alternate_limit_primary;
+unsigned short g_alternate_cursor_primary, g_pool_config_alternate_capacity;
 unsigned short g_alternate_limit_wrap, g_alternate_cursor_alternate;
 unsigned short g_alternate_limit_wrap_start;
-unsigned short g_middle_cursor_primary, g_middle_limit_primary;
+unsigned short g_middle_cursor_primary, g_actor_middle_capacity;
 unsigned short g_middle_wrap_start_primary, g_middle_cursor_alternate;
 unsigned short g_middle_wrap_start_alternate;
-unsigned long g_configuration_dword_71388;
-unsigned long g_configuration_dword_713a4;
-unsigned long g_configuration_dword_71370;
-unsigned long g_configuration_dword_7137c;
-unsigned long g_configuration_dword_71390;
-unsigned long g_configuration_dword_7139c;
+unsigned long g_actor_pool_normal_kinds;
+unsigned long g_object_alternate_kinds;
+unsigned long g_title_object_normal_callbacks;
+unsigned long g_middle_dispatch;
+unsigned long g_actor_pool_middle_types;
+unsigned long g_pool_alternate_dispatch;
 
 unsigned char eng1_fixture_normal_assets[128];
 unsigned char eng1_fixture_middle_assets[64];
@@ -59,7 +59,7 @@ extern void *__cdecl spawn_at_group_300c0(long, long, long,
                                             unsigned short, unsigned short);
 extern void __cdecl spawn_actor_with_owner(void *, long, long, long,
                                            unsigned short);
-extern ActorMiddle *__cdecl spawn_middle_277e0(long, long, long,
+extern ActorMiddle *__cdecl spawn_middle(long, long, long,
                                                    unsigned short);
 
 typedef void (__cdecl *Action)(void *);
@@ -98,7 +98,7 @@ void __cdecl eng1_incomplete_behavior(unsigned long rva, const char *reason)
 /* The pool provider TU carries reset routines that are outside this fixture.
  * These definitions satisfy those unentered routines only. */
 int __cdecl remove_actor(void *actor) { (void)actor; return 0; }
-int __cdecl remove_middle_actor(void *actor) { (void)actor; return 0; }
+int __cdecl remove_actor_variant(void *actor) { (void)actor; return 0; }
 int __cdecl release_actor(void *actor) { (void)actor; return 0; }
 void __cdecl clear_actor(void *actor) { (void)actor; }
 
@@ -150,17 +150,17 @@ static void seed_source(int family, unsigned long kind)
     memset(eng1_fixture_normal_actions, 0, sizeof(eng1_fixture_normal_actions));
     memset(eng1_fixture_middle_actions, 0, sizeof(eng1_fixture_middle_actions));
     memset(eng1_fixture_alternate_actions, 0, sizeof(eng1_fixture_alternate_actions));
-    g_normal_actor_pool = (ActorNormal *)source_normal.bytes;
-    g_middle_actor_pool = (ActorMiddle *)source_middle.bytes;
-    g_alternate_actor_pool = (ActorCore *)source_alternate.bytes;
+    g_title_frame_main_pool = (ActorNormal *)source_normal.bytes;
+    g_2df4c = (ActorMiddle *)source_middle.bytes;
+    g_2dfa0 = (ActorCore *)source_alternate.bytes;
     g_normal_cursor_primary = g_normal_cursor_alternate = 0;
-    g_normal_limit_primary = g_normal_limit_wrap = 2;
+    g_object_normal_capacity = g_normal_limit_wrap = 2;
     g_normal_limit_wrap_start = 0;
     g_alternate_cursor_primary = g_alternate_cursor_alternate = 0;
-    g_alternate_limit_primary = g_alternate_limit_wrap = 2;
+    g_pool_config_alternate_capacity = g_alternate_limit_wrap = 2;
     g_alternate_limit_wrap_start = 0;
     g_middle_cursor_primary = g_middle_cursor_alternate = 0;
-    g_middle_limit_primary = g_middle_wrap_start_primary = 2;
+    g_actor_middle_capacity = g_middle_wrap_start_primary = 2;
     g_middle_wrap_start_alternate = 0;
 
     *(unsigned short *)(void *)(source_normal.bytes + 0x2e) = 0;
@@ -183,12 +183,12 @@ static void seed_source(int family, unsigned long kind)
     eng1_fixture_alternate_assets[3 * 8 + 6] = 0x64U;
     *(unsigned long *)(void *)(eng1_fixture_middle_assets + 3 * 8) = 0x55667788UL;
     eng1_fixture_middle_assets[3 * 8 + 6] = 0x36U;
-    g_configuration_dword_71388 = (unsigned long)eng1_fixture_normal_assets;
-    g_configuration_dword_713a4 = (unsigned long)eng1_fixture_alternate_assets;
-    g_configuration_dword_71370 = (unsigned long)eng1_fixture_normal_actions;
-    g_configuration_dword_7137c = (unsigned long)eng1_fixture_middle_actions;
-    g_configuration_dword_71390 = (unsigned long)eng1_fixture_middle_assets;
-    g_configuration_dword_7139c = (unsigned long)eng1_fixture_alternate_actions;
+    g_actor_pool_normal_kinds = (unsigned long)eng1_fixture_normal_assets;
+    g_object_alternate_kinds = (unsigned long)eng1_fixture_alternate_assets;
+    g_title_object_normal_callbacks = (unsigned long)eng1_fixture_normal_actions;
+    g_middle_dispatch = (unsigned long)eng1_fixture_middle_actions;
+    g_actor_pool_middle_types = (unsigned long)eng1_fixture_middle_assets;
+    g_pool_alternate_dispatch = (unsigned long)eng1_fixture_alternate_actions;
     if (family == 2)
         set_action(eng1_fixture_alternate_actions, kind & 0x0fffUL, 8UL);
     else if (family == 1)

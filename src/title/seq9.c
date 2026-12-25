@@ -31,9 +31,9 @@ void dispatch_engine_2cc40(void (*callback)(void));
 void title_0c320(void);
 void title_0c270(void);
 void title_0c3d0(char *text, char *name);
-void *title_08ed0(int a0, int a1, int a2, int size);
-void *title_092e0(int a0, int a1, int a2, int size);
-void *title_08a50(int a0, int a1, int a2, int size);
+void *spawn_middle(int a0, int a1, int a2, int size);
+void *spawn_kind(int a0, int a1, int a2, int size);
+void *spawn_normal(int a0, int a1, int a2, int size);
 int title_195f0(TitleObject *obj);
 int title_19470(void *a, void *b);
 void title_04410(void *p);
@@ -53,7 +53,7 @@ void title_04b70(int c, int d);
 void title_04ea0(int a);
 void title_05e90(void (*fn)(void *), int n);
 void title_05f10(TitleProc *req);
-void title_09350(void *block);
+void release_actor(void *block);
 void title_0c330(void *p);
 void title_0c450(void **out, int size, int flags);
 void title_0c6d0(int a);
@@ -165,15 +165,15 @@ void title_15cb0(TitleProc *self)
         title_16230();
         if (s9_screen_phase == 0x0c) {
             if (s9_image != 0) {
-                title_09350(s9_image);
+                release_actor(s9_image);
                 s9_image = 0;
             }
             if (s9_obj_twin != 0) {
-                title_09350(s9_obj_twin);
+                release_actor(s9_obj_twin);
                 s9_obj_twin = 0;
             }
             if (s9_sprite != 0) {
-                title_09350(s9_sprite);
+                release_actor(s9_sprite);
                 s9_sprite = 0;
             }
             title_04ea0(0x0d);

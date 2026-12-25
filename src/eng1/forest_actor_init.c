@@ -9,13 +9,13 @@
 #include "incomplete.h"
 #include "../shared/engine_interface.h"
 
-extern unsigned long g_configuration_dword_71398;
+extern unsigned long g_actor_spatial_types;
 extern unsigned short g_pipeline_word_713ae;
 extern long g_camera_x_70ca0, g_camera_center_x_70cdc;
 extern unsigned long g_frame_global_734f4;
 extern void *g_pipeline_actor_7200c;
 extern void *__cdecl title_0c450(void **,unsigned long,unsigned long);
-extern void __cdecl eng1_native_code_target_028290(unsigned long);
+extern void __cdecl dispatch_resource_action(unsigned long);
 
 static ResourceKindInfo *kind_row(unsigned int index)
 {
@@ -55,7 +55,7 @@ static void submit(Eng1ForestRecord20 *record)
 {
     unsigned short type=record->kind&0x7000U;
     /* Type is captured before a callback can mutate the record. */
-    if(type==0)eng1_call_270c0(record,0);
-    else if(type==0x4000U)eng1_call_27720(record,0);
-    else if(type==0x2000U)eng1_call_27c40(record,0);
+    if(type==0)place_normal_actor(record,0);
+    else if(type==0x4000U)place_middle_actor(record,0);
+    else if(type==0x2000U)place_alternate_actor(record,0);
 }

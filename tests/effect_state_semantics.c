@@ -9,7 +9,7 @@ static unsigned checks,failures;
 /* The tick/script callbacks declared by effect_state.c belong to other
  * providers; this fixture drives only the initializers and wrapped_delta, so
  * any call into them is a failure. */
-Effect *g_normal_actor_pool;
+Effect *g_title_frame_main_pool;
 unsigned long eng1_sim_state_72110;
 long g_cluster_tick_6fe30, g_busy, g_cluster_unknown_6fe28;
 long *g_cluster_script_cursor_6fcf0, *g_cluster_script_start_6fe0c;

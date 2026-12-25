@@ -129,9 +129,9 @@ typedef struct FrameBuffer {
 
 extern EngineInterfaceHead g_engine_interface;
 extern Actor *g_focus;
-extern Eng3Game *g_eng3_game_40b8c;
-extern Eng3Middle *g_eng3_middle_actions_40b98;
-extern Eng3Host *g_eng3_host_40bb4;
+extern Eng3Game *g_title_object_normal_callbacks;
+extern Eng3Middle *g_middle_dispatch;
+extern Eng3Host *g_pool_alternate_dispatch;
 extern short g_eng3_mode_41cb4;
 extern FrameBuffer *g_eng3_frame_41448;
 extern unsigned char *g_eng3_prim_43164;
@@ -158,9 +158,9 @@ extern void vec_diff_fixed_1420(const int *, const int *, short *);
 extern int eng3_01600(Actor *);
 extern void play_sound(unsigned short, Actor *);
 extern Actor *attach_actor(Actor *, int);
-extern Actor *title_08a50(long, long, long, int);
-extern Actor *create_eng3_middle_actor(long, long, long, int);
-extern Actor *create_eng3_kind_actor(long, long, long, int);
+extern Actor *spawn_normal(long, long, long, int);
+extern Actor *spawn_middle(long, long, long, int);
+extern Actor *spawn_kind(long, long, long, int);
 extern void select_frame(Actor *, int);
 extern void remove_actor(Actor *);
 extern void eng3_1eeb0(Actor *);
@@ -358,9 +358,9 @@ void eng3_25770(Actor *o)
             o->z = 0x100000;
         else
             o->z = -0x100000;
-        o->unknown_118 = title_08a50(o->x - 0x400000, o->y, o->z, 0x3f);
+        o->unknown_118 = spawn_normal(o->x - 0x400000, o->y, o->z, 0x3f);
         if (o->unknown_118) {
-            g_eng3_game_40b8c->method_2f4(o->unknown_118);
+            g_title_object_normal_callbacks->method_2f4(o->unknown_118);
             o->unknown_118->profile = o->profile;
         }
         play_sound(0x282, 0);
@@ -377,9 +377,9 @@ void eng3_25770(Actor *o)
         if (o->unknown_126-- < 0) {
             o->unknown_11e++;
             if (o->unknown_11e < 6) {
-                child = title_08a50(o->x, o->y, o->z, 0x2a);
+                child = spawn_normal(o->x, o->y, o->z, 0x2a);
                 if (child) {
-                    g_eng3_game_40b8c->method_1f8(child);
+                    g_title_object_normal_callbacks->method_1f8(child);
                     play_sound(0x2a84, o);
                     child->profile = o->profile;
                 }
@@ -438,9 +438,9 @@ void eng3_259e0(Actor *o)
         o->unknown_116 = eng3_1ec20(o);
         if (o->unknown_116) {
             o->unknown_c8 = 0;
-            child = title_08a50(o->x, o->y, o->z, 0x2b);
+            child = spawn_normal(o->x, o->y, o->z, 0x2b);
             if (child)
-                g_eng3_game_40b8c->method_204(child);
+                g_title_object_normal_callbacks->method_204(child);
             play_sound(0xe285, o);
             remove_actor(o);
             return;
@@ -667,9 +667,9 @@ void eng3_26340(Actor *o)
                     play_sound(0xe291, a);
                 o->unknown_e0 = 100;
             }
-            child = title_08a50(a->x + 0x100000, a->y, a->z, 0x43);
+            child = spawn_normal(a->x + 0x100000, a->y, a->z, 0x43);
             if (child) {
-                g_eng3_game_40b8c->method_324(child);
+                g_title_object_normal_callbacks->method_324(child);
                 child->profile = o->profile;
             }
             eng3_1dbc0(a);
@@ -768,11 +768,11 @@ void eng3_26770(Actor *o)
     vec_diff_fixed_1420((const int *)o, (const int *)g_focus, d);
     if (d[0] < 0x484 && o->unknown_11e) {
         for (i = 0; i < 5; i++) {
-            child = title_08a50(o->x + ((eng3_01010(0x14) - eng3_01010(0x14)) << 16),
+            child = spawn_normal(o->x + ((eng3_01010(0x14) - eng3_01010(0x14)) << 16),
                                o->y - (eng3_01010(0x20) << 16) + (eng3_01010(0x20) << 16),
                                o->z + ((eng3_01010(0xf) - eng3_01010(0xf)) << 16), 0x3b);
             if (child) {
-                g_eng3_game_40b8c->method_2c4(child);
+                g_title_object_normal_callbacks->method_2c4(child);
                 {
                     unsigned int negative, positive;
                     negative = eng3_01010(0x10) << 16;
@@ -814,15 +814,15 @@ void eng3_26770(Actor *o)
                 o->unknown_dc = 0;
             }
             if (o->unknown_98 == 1) {
-                child = create_eng3_kind_actor(o->x - 0x800000, o->y, o->z, 0x2016);
+                child = spawn_kind(o->x - 0x800000, o->y, o->z, 0x2016);
                 if (child)
-                    g_eng3_host_40bb4->method_b0(child);
+                    g_pool_alternate_dispatch->method_b0(child);
                 for (i = 0; i < 4; i++) {
-                    child = create_eng3_middle_actor(o->x, o->y + random_limit(0x200000),
+                    child = spawn_middle(o->x, o->y + random_limit(0x200000),
                                                      o->z + random_limit(0x200000), 0x4002);
                     if (!child)
                         continue;
-                    g_eng3_middle_actions_40b98->method_10(child);
+                    g_middle_dispatch->method_10(child);
                     if (i == 0 || i == 4) {
                         child->unknown_94 = 0xff;
                         child->unknown_96 = 0;

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "family": "eoC_eng3_0eeb0_rng_order",
-  "scope": "Finite eng3.eng3_0eeb0 pickup path that ends in the eight-object burst: attached actors present, no setup, no patrol state, focus overlapping in the same profile. Each spawn draws Z+, Z- (random_limit 0x20) and Y (random_limit 0x80) inside the create_eng3_middle_actor argument list. Actors and method tables are synthetic; all callees are stubs and every spawn returns one shared object, observed at each initializer call. Distinct responses expose the draw order in call order and factory arguments. No other path or callee behaviour is claimed.",
+  "scope": "Finite eng3.eng3_0eeb0 pickup path that ends in the eight-object burst: attached actors present, no setup, no patrol state, focus overlapping in the same profile. Each spawn draws Z+, Z- (random_limit 0x20) and Y (random_limit 0x80) inside the spawn_middle argument list. Actors and method tables are synthetic; all callees are stubs and every spawn returns one shared object, observed at each initializer call. Distinct responses expose the draw order in call order and factory arguments. No other path or callee behaviour is claimed.",
   "functions": [
     "eng3.eng3_0eeb0"
   ],
@@ -111,7 +111,7 @@
       "writes": []
     },
     {
-      "name": "g_eng3_game_40b8c",
+      "name": "g_title_object_normal_callbacks",
       "size": 4,
       "rva": "0x40b8c",
       "kind": "global",
@@ -131,7 +131,7 @@
       ]
     },
     {
-      "name": "g_eng3_host_40bb4",
+      "name": "g_pool_alternate_dispatch",
       "size": 4,
       "rva": "0x40bb4",
       "kind": "global",
@@ -144,7 +144,7 @@
       ]
     },
     {
-      "name": "g_eng3_middle_actions_40b98",
+      "name": "g_middle_dispatch",
       "size": 4,
       "rva": "0x40b98",
       "kind": "global",
@@ -173,9 +173,9 @@
   "bindings": {
     "_g_engine_interface": "$engine_interface",
     "_g_focus": "$g_focus",
-    "_g_eng3_game_40b8c": "$g_eng3_game_40b8c",
-    "_g_eng3_host_40bb4": "$g_eng3_host_40bb4",
-    "_g_eng3_middle_actions_40b98": "$g_eng3_middle_actions_40b98",
+    "_g_title_object_normal_callbacks": "$g_title_object_normal_callbacks",
+    "_g_pool_alternate_dispatch": "$g_pool_alternate_dispatch",
+    "_g_middle_dispatch": "$g_middle_dispatch",
     "_g_eng3_mode_41cb4": "$g_eng3_mode_41cb4"
   },
   "stubs": {
@@ -197,7 +197,7 @@
       ],
       "rva": "0x1010"
     },
-    "create_eng3_middle_actor": {
+    "spawn_middle": {
       "args": [
         "u32",
         "u32",
@@ -205,14 +205,14 @@
         "u32"
       ],
       "symbols": [
-        "_create_eng3_middle_actor"
+        "_spawn_middle"
       ],
       "rva": "0x1d110",
       "default": {
         "eax": "$spawned"
       }
     },
-    "create_eng3_kind_actor": {
+    "spawn_kind": {
       "args": [
         "u32",
         "u32",
@@ -220,7 +220,7 @@
         "u32"
       ],
       "symbols": [
-        "_create_eng3_kind_actor"
+        "_spawn_kind"
       ],
       "rva": "0x1d670",
       "default": {
@@ -309,7 +309,7 @@
       ],
       "rva": "0x1e2e0"
     },
-    "title_08a50": {
+    "spawn_normal": {
       "args": [
         "u32",
         "u32",
@@ -317,7 +317,7 @@
         "u32"
       ],
       "symbols": [
-        "_title_08a50"
+        "_spawn_normal"
       ],
       "rva": "0x1cb00"
     },

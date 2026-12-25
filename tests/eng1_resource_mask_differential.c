@@ -9,7 +9,7 @@
 
 extern ActorResource g_actor_resources[81];
 extern int g_loading_resource;
-extern void __cdecl eng1_native_code_target_028290(unsigned long action);
+extern void __cdecl dispatch_resource_action(unsigned long action);
 
 #define RESOURCE_COUNT 81UL
 #define RESOURCE_STRIDE 20UL
@@ -219,7 +219,7 @@ static void compare_case(const char *name, unsigned long action,
     }
 
     g_mutate_on_first_callback = mutate_on_callback;
-    eng1_native_code_target_028290(action);
+    dispatch_resource_action(action);
     ((void (__cdecl *)(unsigned long))(void *)(g_image + 0x28290))(action);
 
     if (g_eng1_setup_byte_72010 != *native_cell(PENDING_RVA)) {

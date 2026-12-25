@@ -46,7 +46,7 @@ void eng1_241f0(Actor *p, int dx, int dy, int sprite)
 {
     Actor *child = spawn_kind(p->x - (dx << 16), p->y + (dy << 16), p->z, 0x2030);
     if (child)
-        g_configuration_dword_7139c[48].initialize(child);
+        g_pool_alternate_dispatch[48].initialize(child);
     if (child) {
         child->sprite = sprite + 0x56;
         if (sprite != 5) {
@@ -104,8 +104,8 @@ void eng1_24320(Actor *p)
                 return;
             }
             select_frame(g_boss_71e28, 0x1d);
-            g_configuration_dword_713bc[11] = 0x10;
-            g_configuration_dword_713bc[12] = 0x20;
+            g_actor_config_44[11] = 0x10;
+            g_actor_config_44[12] = 0x20;
             return;
         }
     }
@@ -410,8 +410,8 @@ void eng1_24f50(Actor *p)
             select_frame(g_boss_71e28, 0x1a);
         else {
             select_frame(g_boss_71e28, 0x1d);
-            g_configuration_dword_713bc[11] = 0x10;
-            g_configuration_dword_713bc[12] = 0x20;
+            g_actor_config_44[11] = 0x10;
+            g_actor_config_44[12] = 0x20;
         }
     }
     p->y += 0x180000;
@@ -590,8 +590,8 @@ void eng1_24120(Actor *);
 void eng1_native_code_target_023a50(ClusterActor *p)
 {
     p->flags=0x202; p->render_flags|=0x80000000;
-    if(p->x<g_frame_owner_72860->x) p->direction=1;
-    p->z=g_frame_owner_72860->z;
+    if(p->x<CLUSTER_POOL->x) p->direction=1;
+    p->z=CLUSTER_POOL->z;
     p->program=p->cursor=g_cluster_program_58d98;
     p->counter=0; p->phase=0; p->state=1;
     p->lifetime=50; p->hits=4; ++g_cluster_bosses_6fde8;
@@ -604,12 +604,12 @@ void eng1_native_code_target_023a50(ClusterActor *p)
         p->render_flags&=~0x800000;
     }
     p->range=90;
-    if(g_frame_owner_72860->vx&0xffff0000) p->range=100;
+    if(CLUSTER_POOL->vx&0xffff0000) p->range=100;
 }
 
 void eng1_native_code_target_023b30(ClusterActor *p)
 {
-    long delta=wrapped_delta(p->x,g_frame_owner_72860->x);
+    long delta=wrapped_delta(p->x,CLUSTER_POOL->x);
     int side=0,direction,active;
     long range;
     long movement,hide;
@@ -708,7 +708,7 @@ void eng1_native_code_target_023b30(ClusterActor *p)
             p->program=p->cursor=(g_cluster_program_58d78 + 4);
             p->counter=0; p->phase=0; p->state=1;
             p->range=90;
-            if(g_frame_owner_72860->vx&0xffff0000) p->range=100;
+            if(CLUSTER_POOL->vx&0xffff0000) p->range=100;
             break;
         case 3:
             movement=-0x240000;
@@ -758,7 +758,7 @@ void eng1_native_code_target_023b30(ClusterActor *p)
         LinkedSoundFx_6da0(0xd1df,p);
         if(!g_eng1_setup_dword_72014) {
             op=eng1_24090();
-            if(op) eng1_131c0(p->x,p->y,g_frame_owner_72860->z,op|0x280);
+            if(op) eng1_131c0(p->x,p->y,CLUSTER_POOL->z,op|0x280);
         }
         eng1_24120((Actor *)p);
         remove_actor((Actor *)p);

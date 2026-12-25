@@ -17,7 +17,7 @@ static unsigned long failures;
 
 extern void __cdecl eng1_native_code_target_00efa0(Actor *actor);
 
-unsigned long g_configuration_dword_71384;
+unsigned long g_config_fn_34;
 
 static void check(int condition, const char *label)
 {

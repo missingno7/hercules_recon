@@ -5,23 +5,23 @@
 #include "../src/eng1/worklist_factory_types.h"
 #include "../src/eng1/resource_runtime_data.h"
 
-ActorNormal *g_normal_actor_pool;
-ActorMiddle *g_middle_actor_pool;
-ActorCore *g_alternate_actor_pool;
-unsigned short g_normal_cursor_primary, g_normal_limit_primary;
+ActorNormal *g_title_frame_main_pool;
+ActorMiddle *g_2df4c;
+ActorCore *g_2dfa0;
+unsigned short g_normal_cursor_primary, g_object_normal_capacity;
 unsigned short g_normal_limit_wrap, g_normal_cursor_alternate;
 unsigned short g_normal_limit_wrap_start;
-unsigned short g_alternate_cursor_primary, g_alternate_limit_primary;
+unsigned short g_alternate_cursor_primary, g_pool_config_alternate_capacity;
 unsigned short g_alternate_limit_wrap, g_alternate_cursor_alternate;
 unsigned short g_alternate_limit_wrap_start;
-unsigned short g_middle_cursor_primary, g_middle_limit_primary;
+unsigned short g_middle_cursor_primary, g_actor_middle_capacity;
 unsigned short g_middle_wrap_start_primary, g_middle_cursor_alternate;
 unsigned short g_middle_wrap_start_alternate;
 
 ResourceKindInfo g_kind_info[1];
-unsigned long g_configuration_dword_71388, g_configuration_dword_71370;
-unsigned long g_configuration_dword_71390, g_configuration_dword_7137c;
-unsigned long g_configuration_dword_713a4, g_configuration_dword_7139c;
+unsigned long g_actor_pool_normal_kinds, g_title_object_normal_callbacks;
+unsigned long g_actor_pool_middle_types, g_middle_dispatch;
+unsigned long g_object_alternate_kinds, g_pool_alternate_dispatch;
 
 static union { unsigned long align; unsigned char bytes[0x134 * 2]; } normal_pool;
 static union { unsigned long align; unsigned char bytes[0x0ec * 2]; } middle_pool;
@@ -122,7 +122,7 @@ static void __cdecl action_probe(void *actor)
 /* The provider source references these reset-only services; the fixture never
  * enters those routines. */
 int remove_actor(void *p) { (void)p; return 0; }
-int remove_middle_actor(void *p) { (void)p; return 0; }
+int remove_actor_variant(void *p) { (void)p; return 0; }
 int release_actor(void *p) { (void)p; return 0; }
 void clear_actor(void *p) { (void)p; }
 
@@ -140,32 +140,32 @@ static void reset_common(void)
     memset(eng1_fixture_alternate_actions, 0, sizeof(eng1_fixture_alternate_actions));
     memset(unknown_normal_assets, 0, sizeof(unknown_normal_assets));
     memset(unknown_normal_actions, 0, sizeof(unknown_normal_actions));
-    g_normal_actor_pool = (ActorNormal *)normal_pool.bytes;
-    g_middle_actor_pool = (ActorMiddle *)middle_pool.bytes;
-    g_alternate_actor_pool = (ActorCore *)alternate_pool.bytes;
+    g_title_frame_main_pool = (ActorNormal *)normal_pool.bytes;
+    g_2df4c = (ActorMiddle *)middle_pool.bytes;
+    g_2dfa0 = (ActorCore *)alternate_pool.bytes;
     g_normal_cursor_primary = 0;
-    g_normal_limit_primary = 2;
+    g_object_normal_capacity = 2;
     g_normal_limit_wrap = 2;
     g_normal_cursor_alternate = 0;
     g_normal_limit_wrap_start = 0;
     g_middle_cursor_primary = 0;
-    g_middle_limit_primary = 2;
+    g_actor_middle_capacity = 2;
     g_middle_wrap_start_primary = 2;
     g_middle_cursor_alternate = 0;
     g_middle_wrap_start_alternate = 0;
     g_alternate_cursor_primary = 0;
-    g_alternate_limit_primary = 2;
+    g_pool_config_alternate_capacity = 2;
     g_alternate_limit_wrap = 2;
     g_alternate_cursor_alternate = 0;
     g_alternate_limit_wrap_start = 0;
     g_kind_info[0].owner = worklist_row.bytes;
     g_kind_info[0].count = 1;
-    g_configuration_dword_71388 = (unsigned long)eng1_fixture_normal_assets;
-    g_configuration_dword_71370 = (unsigned long)eng1_fixture_normal_actions;
-    g_configuration_dword_71390 = (unsigned long)eng1_fixture_middle_assets;
-    g_configuration_dword_7137c = (unsigned long)eng1_fixture_middle_actions;
-    g_configuration_dword_713a4 = (unsigned long)eng1_fixture_alternate_assets;
-    g_configuration_dword_7139c = (unsigned long)eng1_fixture_alternate_actions;
+    g_actor_pool_normal_kinds = (unsigned long)eng1_fixture_normal_assets;
+    g_title_object_normal_callbacks = (unsigned long)eng1_fixture_normal_actions;
+    g_actor_pool_middle_types = (unsigned long)eng1_fixture_middle_assets;
+    g_middle_dispatch = (unsigned long)eng1_fixture_middle_actions;
+    g_object_alternate_kinds = (unsigned long)eng1_fixture_alternate_assets;
+    g_pool_alternate_dispatch = (unsigned long)eng1_fixture_alternate_actions;
     incomplete_armed = 0;
     incomplete_rva = 0;
     incomplete_reason[0] = '\0';
@@ -232,7 +232,7 @@ static int test_normal(void)
     expect(2, 0x1234U, 0x5aU, 0x11112222UL,
            0x33334444UL, 0x55556666UL, 0xffU, 1,
            0x80000010UL, 1, 1, 1, 1);
-    actor = eng1_call_270c0(record, 0);
+    actor = place_normal_actor(record, 0);
     slot = normal_pool.bytes;
     return actor == (ActorNormal *)slot && callback_count == 1 &&
            callback_actor == actor && !callback_failed &&
@@ -255,7 +255,7 @@ static int test_middle(void)
     eng1_fixture_middle_actions[3 * 2] = action_probe;
     expect(0x4003U, 0, 0x33U, 0x22223333UL, 0, 0,
            0, 1, 0x80000000UL, 1, 0, 0, 1);
-    actor = eng1_call_27720(record, 0);
+    actor = place_middle_actor(record, 0);
     slot = middle_pool.bytes;
     return actor == (ActorMiddle *)slot && callback_count == 1 &&
            callback_actor == actor && !callback_failed &&
@@ -277,7 +277,7 @@ static int test_alternate(void)
     eng1_fixture_alternate_actions[5 * 2] = action_probe;
     expect(0x2005U, 0, 0x77U, 0x44445555UL, 0, 0,
            0, 0, 0x80000000UL, 0, 0, 0, 0);
-    actor = eng1_call_27c40(record, 0);
+    actor = place_alternate_actor(record, 0);
     slot = alternate_pool.bytes;
     return actor == (ActorCore *)slot && callback_count == 1 &&
            callback_actor == actor && !callback_failed &&
@@ -303,7 +303,7 @@ static int test_allocation_failure(void)
         incomplete_armed = 0;
         return 0;
     }
-    if (eng1_call_270c0(record, 1) != 0) {
+    if (place_normal_actor(record, 1) != 0) {
         incomplete_armed = 0;
         return 0;
     }
@@ -316,7 +316,7 @@ static int invoke_normal_catching(Eng1ForestRecord20 *record,
 {
     incomplete_armed = 1;
     if (setjmp(incomplete_jump) == 0) {
-        (void)eng1_call_270c0(record, group_index);
+        (void)place_normal_actor(record, group_index);
         incomplete_armed = 0;
         return 0;
     }
@@ -335,7 +335,7 @@ static int test_registered_last_asset_row(void)
     eng1_fixture_normal_actions[7 * 3] = action_probe;
     expect(7, 0x2222U, 0x77U, 0x77778888UL, 0, 0,
            0, 0, 0x80000000UL, 0, 1, 0, 0);
-    actor = eng1_call_270c0(record, 0);
+    actor = place_normal_actor(record, 0);
     return actor == (ActorNormal *)normal_pool.bytes && callback_count == 1 &&
            callback_actor == actor && !callback_failed && incomplete_rva == 0;
 }
@@ -360,7 +360,7 @@ static int test_registered_callback_boundary(void)
     record = new_record(8, 0x0011U, 0x4321U, 0x10000L, 0x20000L, 0x30000L);
     set32(unknown_normal_assets + 8 * 16, 0x88889999UL);
     unknown_normal_assets[8 * 16 + 0x0c] = 0x88U;
-    g_configuration_dword_71388 = (unsigned long)unknown_normal_assets;
+    g_actor_pool_normal_kinds = (unsigned long)unknown_normal_assets;
     expect(8, 0x4321U, 0x88U, 0x88889999UL, 0, 0,
            0, 0, 0x80000000UL, 1, 1, 0, 0);
     if (!invoke_normal_catching(record, 0)) return 0;
@@ -397,11 +397,11 @@ static int test_unknown_runtime_tables_keep_native_path(void)
     set32(unknown_normal_assets + 8 * 16, 0x88889999UL);
     unknown_normal_assets[8 * 16 + 0x0c] = 0x88U;
     unknown_normal_actions[8 * 3] = action_probe;
-    g_configuration_dword_71388 = (unsigned long)unknown_normal_assets;
-    g_configuration_dword_71370 = (unsigned long)unknown_normal_actions;
+    g_actor_pool_normal_kinds = (unsigned long)unknown_normal_assets;
+    g_title_object_normal_callbacks = (unsigned long)unknown_normal_actions;
     expect(8, 0x4321U, 0x88U, 0x88889999UL, 0, 0,
            0, 0, 0x80000000UL, 1, 1, 0, 0);
-    actor = eng1_call_270c0(record, 0);
+    actor = place_normal_actor(record, 0);
     return actor == (ActorNormal *)normal_pool.bytes && callback_count == 1 &&
            callback_actor == actor && !callback_failed && incomplete_rva == 0;
 }

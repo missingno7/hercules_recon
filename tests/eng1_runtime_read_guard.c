@@ -88,7 +88,7 @@ int __cdecl remove_actor(Actor *actor) { (void)actor; return 0; }
 int __cdecl wrapped_ratio(int a, int b, int c) { (void)a; (void)b; (void)c; return 8; }
 void __cdecl play_sound(unsigned short id, Actor *actor) { (void)id; (void)actor; }
 unsigned int __cdecl random_limit(int value) { (void)value; return 0; }
-unsigned long g_configuration_dword_71384;
+unsigned long g_config_fn_34;
 void __cdecl remove_actor_preserving_resource(Actor *actor) { (void)actor; }
 void __cdecl mark_actor_resource_for_release(Actor *actor) { (void)actor; }
 void __cdecl spawn_actor_with_owner(Actor *a, long x, long y, long z, unsigned short o)

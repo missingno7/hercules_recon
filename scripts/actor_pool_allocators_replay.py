@@ -13,6 +13,7 @@ import struct
 import subprocess
 import sys
 
+import actor_pool_slice
 from env import ROOT
 from match import DEFAULT_TOOLCHAIN,compile_source,digest,verify_toolchain
 from pe import PE
@@ -25,7 +26,8 @@ from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_READ,UC_H
 from unicorn.x86_const import (UC_X86_REG_EAX,UC_X86_REG_ECX,UC_X86_REG_EDX,
  UC_X86_REG_EBX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP,UC_X86_REG_ESP,UC_X86_REG_EIP)
 
-SOURCE=ROOT/'src/eng1/actor_pool_allocators.c'
+SOURCE=actor_pool_slice.SOURCE
+FUNCTIONS=['allocate_normal_actor','allocate_alternate_actor']
 ORACLE=ROOT/'assets/pc/HERCULES/ENG1.DLL'
 BANK=0x61001000;STACK=0x65000000;ESP=STACK+0x8000;STOP=STACK+0xf000
 NV=(UC_X86_REG_EBX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP)
@@ -34,16 +36,19 @@ SPECS={
  'normal':dict(entry=0x26f70,size=336,stride=0x134,pointer=0x72860,roots=[0x71308,0x713b4,0x713a8,0x713c4,0x71378]),
  'alternate':dict(entry=0x27b00,size=320,stride=0x94,pointer=0x734e0,roots=[0x71374,0x713ba,0x713b6,0x71430,0x7138c]),
 }
+# The unit's names of the pool cells, by ENG1 address.
+NAMES={0x71308:'g_sprite_next_high_normal',0x713b4:'g_object_normal_capacity',0x713a8:'g_object_normal_split',0x713c4:'g_actor_normal_low_cursor',0x71378:'g_low_normal_start',0x71374:'g_pool_high_alt_cursor',0x713ba:'g_pool_config_alternate_capacity',0x713b6:'g_title_object_alternate_high_start',0x71430:'g_pool_alternate_low_cursor',0x7138c:'g_title_alternate_low_start',0x71388:'g_actor_pool_normal_kinds',0x713a4:'g_object_alternate_kinds'}
+NAMES.update({0x72860:'g_title_frame_main_pool',0x734e0:'g_2dfa0'})
 DATA_PROVIDERS={
- 'g_normal_actor_pool':dict(type='void *',size=4,domain='one pointer cell'),
- 'g_alternate_actor_pool':dict(type='void *',size=4,domain='one pointer cell'),
- 'g_configuration_dword_71370':dict(type='unsigned long',size=4,domain='one DWORD cell'),
- 'g_configuration_dword_71388':dict(type='unsigned long',size=4,domain='one DWORD cell'),
- 'g_configuration_dword_7139c':dict(type='unsigned long',size=4,domain='one DWORD cell'),
- 'g_configuration_dword_713a4':dict(type='unsigned long',size=4,domain='one DWORD cell'),
+ 'g_title_frame_main_pool':dict(type='void *',size=4,domain='one pointer cell'),
+ 'g_2dfa0':dict(type='void *',size=4,domain='one pointer cell'),
+ 'g_title_object_normal_callbacks':dict(type='unsigned long',size=4,domain='one DWORD cell'),
+ 'g_actor_pool_normal_kinds':dict(type='unsigned long',size=4,domain='one DWORD cell'),
+ 'g_pool_alternate_dispatch':dict(type='unsigned long',size=4,domain='one DWORD cell'),
+ 'g_object_alternate_kinds':dict(type='unsigned long',size=4,domain='one DWORD cell'),
  'g_kind_info':dict(type='unsigned long',size=8,domain='two-DWORD prefix',count=2),
 }
-DATA_PROVIDERS.update({'g_configuration_word_%x'%r:dict(type='unsigned short',size=2,domain='one WORD cell')
+DATA_PROVIDERS.update({NAMES[r]:dict(type='unsigned short',size=2,domain='one WORD cell')
                        for spec in SPECS.values() for r in spec['roots']})
 pack=lambda n:struct.pack('<I',n&0xffffffff)
 
@@ -70,7 +75,7 @@ def build(out,compiler):
     out.mkdir(parents=True,exist_ok=True)
     fixture=out/'storage.c'
     fixture.write_text(provider_source(recording_hooks=True))
-    obj,command=compiler.compile_source(SOURCE,['/O2']);fix,fixcommand=compiler.compile_source(fixture,['/O2'])
+    obj,command=compiler.compile_source(actor_pool_slice.write(out,FUNCTIONS),['/O2']);fix,fixcommand=compiler.compile_source(fixture,['/O2'])
     image=out/'fixture.dll';mapfile=out/'fixture.map'
     link=[str(compiler.linker),'/NOLOGO','/DLL','/NOENTRY','/NODEFAULTLIB','/INCREMENTAL:NO','/OPT:NOREF','/BASE:0x45000000','/OUT:'+str(image),'/MAP:'+str(mapfile),str(obj),str(fix)]
     env=compiler.environment()
@@ -104,11 +109,11 @@ def execute(pe,symbols,case,original):
     entry=base+spec['entry'] if original else symbols['_allocate_'+case['pool']+'_actor']
     globals_by_address={};initial={};active=[]
     for family,other in SPECS.items():
-        pointer=base+other['pointer'] if original else symbols['_g_'+family+'_actor_pool']
+        pointer=base+other['pointer'] if original else symbols['_'+NAMES[other['pointer']]]
         pointer_value=BANK if family==case['pool'] and not case.get('null') else 0
         initial[pointer]=pack(pointer_value);globals_by_address[pointer]=(family+'.pool',4)
         for n,root in enumerate(other['roots']):
-            at=base+root if original else symbols['_g_configuration_word_%x'%root]
+            at=base+root if original else symbols['_'+NAMES[root]]
             value=case['config'][n] if family==case['pool'] else 0xc123+n
             initial[at]=struct.pack('<H',value);globals_by_address[at]=(family+'.%x'%root,2)
             if family==case['pool']:active.append(at)

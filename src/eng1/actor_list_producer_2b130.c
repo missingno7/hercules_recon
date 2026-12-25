@@ -13,7 +13,7 @@ extern Eng1PendingActionGroup *__cdecl acquire_pending_action_group(void);
 extern void __cdecl release_pending_action(Eng1PendingActionGroup *group);
 extern void *__cdecl spawn_normal(long x, long y, long z,
                                   unsigned short kind);
-extern void *__cdecl spawn_middle_277e0(long x, long y, long z,
+extern void *__cdecl spawn_middle(long x, long y, long z,
                                          unsigned short kind);
 extern void *__cdecl spawn_kind(long x, long y, long z,
                                 unsigned short kind);
@@ -22,10 +22,10 @@ extern void eng1_guard_worklist_table_read(const void *base,
                                            unsigned long stride,
                                            unsigned long width,
                                            const char *site);
-extern unsigned short g_configuration_word_71394;
-extern unsigned long g_configuration_dword_71370;
-extern unsigned long g_configuration_dword_7137c;
-extern unsigned long g_configuration_dword_7139c;
+extern unsigned short g_object_pool_value_14;
+extern unsigned long g_title_object_normal_callbacks;
+extern unsigned long g_middle_dispatch;
+extern unsigned long g_pool_alternate_dispatch;
 
 static volatile Eng1SpawnRecord *load_spawn_records(void *actor)
 {

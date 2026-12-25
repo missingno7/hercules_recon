@@ -22,12 +22,12 @@ struct SpawnRecord {
 
 typedef int (__cdecl *NativeEntry)(void *actor);
 
-unsigned short pending_action_group_count;
-PendingActionGroup *pending_action_group_table[20];
-unsigned short g_configuration_word_71394;
-unsigned long g_configuration_dword_71370;
-unsigned long g_configuration_dword_7137c;
-unsigned long g_configuration_dword_7139c;
+unsigned short g_obj_action_group_count;
+PendingActionGroup *g_sprite_action_groups[20];
+unsigned short g_object_pool_value_14;
+unsigned long g_title_object_normal_callbacks;
+unsigned long g_middle_dispatch;
+unsigned long g_pool_alternate_dispatch;
 
 static HMODULE g_native_module;
 static int g_spawn_calls;
@@ -53,7 +53,7 @@ void *__cdecl spawn_normal(long x, long y, long z, unsigned short kind)
     return 0;
 }
 
-void *__cdecl spawn_middle_277e0(long x, long y, long z,
+void *__cdecl spawn_middle(long x, long y, long z,
                                   unsigned short kind)
 {
     (void)x; (void)y; (void)z; (void)kind;
@@ -188,12 +188,12 @@ int main(int argc, char **argv)
 
     initialize_case(argv[3], actor, records, group_bytes, &marker,
                     &table_count, &capacity);
-    pending_action_group_count = table_count;
-    pending_action_group_table[0] = (PendingActionGroup *)(void *)group_bytes;
-    g_configuration_word_71394 = capacity;
-    g_configuration_dword_71370 = 0UL;
-    g_configuration_dword_7137c = 0UL;
-    g_configuration_dword_7139c = 0UL;
+    g_obj_action_group_count = table_count;
+    g_sprite_action_groups[0] = (PendingActionGroup *)(void *)group_bytes;
+    g_object_pool_value_14 = capacity;
+    g_title_object_normal_callbacks = 0UL;
+    g_middle_dispatch = 0UL;
+    g_pool_alternate_dispatch = 0UL;
 
     saved_group_count = *(u16 *)(void *)native_rva(0x71380UL);
     saved_capacity = *(u16 *)(void *)native_rva(0x71394UL);

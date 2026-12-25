@@ -114,7 +114,7 @@ volatile int g_2a244 = 0;
    Hypothesis, not recovered source. */
 static unsigned char g_unused_2a248[0x8] = {0};
 void title_05a70(TitleObject *p);
-void title_09350(TitleObject *p);
+void release_actor(TitleObject *p);
 void unlink_12c(TitleObject *p);
 void title_0ca30(void);
 void title_1d770(void);
@@ -527,7 +527,7 @@ void title_0a450(TitleProc *self)
     case 3:
         title_0c140();
         if (g_2a21c != 0) {
-            title_09350(g_2a21c);
+            release_actor(g_2a21c);
             g_2a21c = 0;
         }
         g_2a1cc = title_17ad0(0, 0, 0, 0x2004, 0);
@@ -652,59 +652,59 @@ void title_0a450(TitleProc *self)
                     title_0c2e0();
                     title_05bc0(0x303);
                     if (g_2a228 != 0) {
-                        title_09350(g_2a228);
+                        release_actor(g_2a228);
                         g_2a228 = 0;
                     }
                     if (g_2a230 != 0) {
-                        title_09350(g_2a230);
+                        release_actor(g_2a230);
                         g_2a230 = 0;
                     }
                     if (g_2a234 != 0) {
-                        title_09350(g_2a234);
+                        release_actor(g_2a234);
                         g_2a234 = 0;
                     }
                     if (g_2a22c != 0) {
-                        title_09350(g_2a22c);
+                        release_actor(g_2a22c);
                         g_2a22c = 0;
                     }
                     if (g_2a1cc != 0) {
-                        title_09350(g_2a1cc);
+                        release_actor(g_2a1cc);
                         g_2a1cc = 0;
                     }
                     if (g_2a1f4 != 0) {
-                        title_09350(g_2a1f4);
+                        release_actor(g_2a1f4);
                         g_2a1f4 = 0;
                     }
                     if (g_2a1d4 != 0) {
-                        title_09350(g_2a1d4);
+                        release_actor(g_2a1d4);
                         g_2a1d4 = 0;
                     }
                     if (g_2a1d0 != 0) {
-                        title_09350(g_2a1d0);
+                        release_actor(g_2a1d0);
                         g_2a1d0 = 0;
                     }
                     if (g_2a1dc != 0) {
-                        title_09350(g_2a1dc);
+                        release_actor(g_2a1dc);
                         g_2a1dc = 0;
                     }
                     if (g_2a1f8 != 0) {
-                        title_09350(g_2a1f8);
+                        release_actor(g_2a1f8);
                         g_2a1f8 = 0;
                     }
                     if (g_2a204 != 0) {
-                        title_09350(g_2a204);
+                        release_actor(g_2a204);
                         g_2a204 = 0;
                     }
                     if (g_2a200 != 0) {
-                        title_09350(g_2a200);
+                        release_actor(g_2a200);
                         g_2a200 = 0;
                     }
                     if (g_2a1c8 != 0) {
-                        title_09350(g_2a1c8);
+                        release_actor(g_2a1c8);
                         g_2a1c8 = 0;
                     }
                     if (g_2a1fc != 0) {
-                        title_09350(g_2a1fc);
+                        release_actor(g_2a1fc);
                         g_2a1fc = 0;
                     }
                     title_04ea0(2);

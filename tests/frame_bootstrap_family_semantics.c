@@ -36,30 +36,30 @@ u8 *g_dispatch_frame_current_71ec4;
 u8 *g_dispatch_frame_base_71ec8;
 
 #include "../src/shared/frame_configuration_row.h"
-ConfigurationRow72 g_configuration_rows_68af0[9];
+ConfigurationRow72 g_26980[9];
 #define g_configuration_selected_71860 (g_actor_pipeline_storage_71440.byte_cells[0x420])
-unsigned short g_configuration_word_71378, g_configuration_word_713c4;
-unsigned short g_configuration_word_713aa, g_configuration_word_713b8;
-unsigned short g_configuration_word_7138c, g_configuration_word_71430;
-unsigned short g_configuration_word_713a8, g_configuration_word_71308;
-unsigned short g_configuration_word_713a0, g_configuration_word_713ac;
-unsigned short g_configuration_word_713b6, g_configuration_word_71374;
-unsigned short g_configuration_word_71394, g_configuration_word_71380;
-unsigned long g_configuration_dword_71388, g_configuration_dword_71370;
-unsigned long g_configuration_dword_71390, g_configuration_dword_7137c;
-unsigned long g_configuration_dword_713a4, g_configuration_dword_7139c;
-unsigned long g_configuration_dword_713b0, g_configuration_dword_71384;
-unsigned long g_configuration_dword_713c0, g_configuration_dword_71398;
-unsigned long g_configuration_dword_713bc;
+unsigned short g_low_normal_start, g_actor_normal_low_cursor;
+unsigned short g_middle_low_base, g_title_actor_middle_low_cursor;
+unsigned short g_title_alternate_low_start, g_pool_alternate_low_cursor;
+unsigned short g_object_normal_split, g_sprite_next_high_normal;
+unsigned short g_pool_middle_high_base, g_actor_high_middle_cursor;
+unsigned short g_title_object_alternate_high_start, g_pool_high_alt_cursor;
+unsigned short g_object_pool_value_14, g_obj_action_group_count;
+unsigned long g_actor_pool_normal_kinds, g_title_object_normal_callbacks;
+unsigned long g_actor_pool_middle_types, g_middle_dispatch;
+unsigned long g_object_alternate_kinds, g_pool_alternate_dispatch;
+unsigned long g_object_config_value_30, g_config_fn_34;
+unsigned long g_sprite_pool_value_38, g_actor_spatial_types;
+unsigned long g_actor_config_44;
 unsigned long g_context_default_dword_721a8, g_context_default_dword_72190;
 
 
-u16 g_configuration_word_713b4;
-u16 g_configuration_word_71432;
-u16 g_configuration_word_713ba;
-void *g_frame_owner_72860;
-void *g_middle_actor_pool;
-void *g_alternate_actor_pool;
+u16 g_object_normal_capacity;
+u16 g_actor_middle_capacity;
+u16 g_pool_config_alternate_capacity;
+void *g_title_frame_main_pool;
+void *g_2df4c;
+void *g_2dfa0;
 void *g_frame_owner_70c80;
 void *g_frame_owner_7348c;
 void *g_frame_owner_72870;
@@ -191,14 +191,14 @@ static void *__cdecl observe_allocate(void **owner, u32 bytes, u32 flags)
     ++alloc_count;
 
     if (index == 0) {
-        CHECK(g_configuration_word_713b4 == 2);
-        CHECK(g_configuration_word_71432 == 9);
-        CHECK(g_configuration_word_713ba == 9);
-        CHECK(g_configuration_word_71378 == 0x1234);
-        g_configuration_word_71432 = 3;
+        CHECK(g_object_normal_capacity == 2);
+        CHECK(g_actor_middle_capacity == 9);
+        CHECK(g_pool_config_alternate_capacity == 9);
+        CHECK(g_low_normal_start == 0x1234);
+        g_actor_middle_capacity = 3;
     }
     if (index == 1)
-        g_configuration_word_713ba = 4;
+        g_pool_config_alternate_capacity = 4;
     if (index == 3)
         g_engine_interface.context_004 = (ResourceCallbackContext *)context_late;
     if (index == 7) {
@@ -434,29 +434,29 @@ static void clear_bootstrap_state(void)
     memset(late_zero_72870, 0x66, sizeof(late_zero_72870));
     memset(late_zero_734e8, 0x66, sizeof(late_zero_734e8));
     alloc_count = 0;
-    memset(g_configuration_rows_68af0, 0, sizeof(g_configuration_rows_68af0));
-    g_configuration_rows_68af0[0].word_000 = 0;
-    g_configuration_rows_68af0[1].word_000 = 3;
-    g_configuration_rows_68af0[1].word_002 = 2;
-    g_configuration_rows_68af0[1].word_004 = 4;
-    g_configuration_rows_68af0[1].word_006 = 4;
-    g_configuration_rows_68af0[1].word_008 = 0x1234;
-    g_configuration_rows_68af0[2].word_000 = 999;
+    memset(g_26980, 0, sizeof(g_26980));
+    g_26980[0].word_000 = 0;
+    g_26980[1].word_000 = 3;
+    g_26980[1].word_002 = 2;
+    g_26980[1].word_004 = 4;
+    g_26980[1].word_006 = 4;
+    g_26980[1].word_008 = 0x1234;
+    g_26980[2].word_000 = 999;
     memset(context_config, 0x7b, sizeof(context_config));
     context_config[0] = 3;
     memset(context_late, 0x6b, sizeof(context_late));
     context_late[0x0c] = 10;
     g_context_default_dword_721a8 = 0;
     g_context_default_dword_72190 = 99;
-    g_configuration_word_713b4 = 2;
-    g_configuration_word_71432 = 9;
-    g_configuration_word_713ba = 9;
+    g_object_normal_capacity = 2;
+    g_actor_middle_capacity = 9;
+    g_pool_config_alternate_capacity = 9;
     g_engine_interface.context_004 = (ResourceCallbackContext *)context_config;
     context_late[0] = 0;
     *(u16 *)(g_frame_config_5df08 + 6) = 2;
-    g_frame_owner_72860 = 0;
-    g_middle_actor_pool = 0;
-    g_alternate_actor_pool = 0;
+    g_title_frame_main_pool = 0;
+    g_2df4c = 0;
+    g_2dfa0 = 0;
     g_frame_owner_70c80 = 0;
     g_frame_owner_7348c = 0;
     g_frame_owner_72870 = 0;
@@ -479,7 +479,7 @@ static void test_bootstrap(void)
     clear_bootstrap_state();
     dispatch_local_1f0f0();
     CHECK(g_configuration_selected_71860 == 0);
-    CHECK(g_configuration_word_71378 == 0x1234);
+    CHECK(g_low_normal_start == 0x1234);
     CHECK(g_context_default_dword_721a8 == 1);
     CHECK(g_context_default_dword_72190 == 0);
     CHECK(context_late[0x0c] == 9 && context_late[0x0d] == 0);
@@ -490,9 +490,9 @@ static void test_bootstrap(void)
     CHECK(context_config[0x0c] == 0x7b);
     CHECK(context_config[0x1e] == 0x7b);
     CHECK(alloc_count == 8);
-    slots[0] = &g_frame_owner_72860;
-    slots[1] = &g_middle_actor_pool;
-    slots[2] = &g_alternate_actor_pool;
+    slots[0] = &g_title_frame_main_pool;
+    slots[1] = &g_2df4c;
+    slots[2] = &g_2dfa0;
     slots[3] = (void **)&g_dispatch_frame_base_71ec8;
     slots[4] = &g_frame_owner_70c80;
     slots[5] = &g_frame_owner_7348c;
@@ -531,9 +531,9 @@ static void test_cleanup(void)
         cleanup_failed_current;
     g_engine_interface.context_004 =
         (ResourceCallbackContext *)context_cleanup_initial;
-    g_frame_owner_72860 = &dummy[0];
-    g_middle_actor_pool = &dummy[1];
-    g_alternate_actor_pool = &dummy[2];
+    g_title_frame_main_pool = &dummy[0];
+    g_2df4c = &dummy[1];
+    g_2dfa0 = &dummy[2];
     g_frame_owner_70c80 = &dummy[3];
     g_dispatch_frame_base_71ec8 = &dummy[4];
     free_count = 0;
@@ -560,9 +560,9 @@ static void test_cleanup(void)
     ((ResourceCallbackContext *)context_cleanup_initial)->mode_09c = 2;
     g_engine_interface.context_004 =
         (ResourceCallbackContext *)context_cleanup_initial;
-    g_frame_owner_72860 = 0;
-    g_middle_actor_pool = 0;
-    g_alternate_actor_pool = 0;
+    g_title_frame_main_pool = 0;
+    g_2df4c = 0;
+    g_2dfa0 = 0;
     g_frame_owner_70c80 = 0;
     g_dispatch_frame_base_71ec8 = 0;
     free_count = 0;
@@ -607,7 +607,7 @@ static void test_setup(void)
     memset(frame_a, 0, sizeof(frame_a));
     memset(frame_b, 0, sizeof(frame_b));
     memset(frame_current_mutated, 0, sizeof(frame_current_mutated));
-    g_frame_owner_72860 = &descriptor_object;
+    g_title_frame_main_pool = &descriptor_object;
     g_frame_owner_70c80 = frame_current_mutated;
     g_engine_interface.context_004 =
         (ResourceCallbackContext *)context_setup_initial;

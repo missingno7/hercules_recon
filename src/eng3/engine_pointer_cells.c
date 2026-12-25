@@ -12,6 +12,6 @@ typedef struct KindAction KindAction;
 typedef struct Eng3Range Eng3Range;
 
 Eng3Range *g_eng3_ranges_4078c;
-Eng3Game *g_eng3_game_40b8c;
-KindAction *g_eng3_middle_actions_40b98;
-Eng3Host *g_eng3_host_40bb4;
+Eng3Game *g_title_object_normal_callbacks;
+KindAction *g_middle_dispatch;
+Eng3Host *g_pool_alternate_dispatch;

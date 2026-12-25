@@ -67,9 +67,9 @@ extern unsigned char g_level6_color_current_5a7b8[6];
 extern unsigned char g_level6_color_mode0_56048[];
 extern unsigned char g_level6_color_mode1_560e0[];
 extern unsigned char g_level6_color_mode2_56168[];
-extern SceneActor *g_normal_actor_pool;
-extern SceneCallback12 *g_configuration_dword_71370;
-extern SceneCallback8 *g_configuration_dword_7139c;
+extern SceneActor *g_title_frame_main_pool;
+extern SceneCallback12 *g_title_object_normal_callbacks;
+extern SceneCallback8 *g_pool_alternate_dispatch;
 extern void __cdecl play_sound(int, SceneActor *);
 extern SceneActor *__cdecl spawn_normal(int, int, int, int);
 extern SceneActor *__cdecl spawn_kind(long, long, long, int);
@@ -163,10 +163,10 @@ void __cdecl eng1_native_code_target_001ac10(void)
 
     actor = spawn_normal(0, 0, 0, 0x34);
     if (actor != 0)
-        g_configuration_dword_71370[0x34].initialize(actor);
+        g_title_object_normal_callbacks[0x34].initialize(actor);
     actor = spawn_normal(0, 0, 0, 0x35);
     if (actor != 0)
-        g_configuration_dword_71370[0x35].initialize(actor);
+        g_title_object_normal_callbacks[0x35].initialize(actor);
 }
 
 /* Loader-zero cells, each witnessed by complete native DWORD access. */
@@ -193,7 +193,7 @@ void __cdecl eng1_native_code_target_001ae00(void)
     g_6f460 = 1;
     for (i = 0; i < (long)g_actor_worklist_71580[0];) {
         actor = (SceneActor *)g_actor_worklist_71580[++i];
-        actor->sort_value_10c = abs(actor->x - g_normal_actor_pool->x) >> 16;
+        actor->sort_value_10c = abs(actor->x - g_title_frame_main_pool->x) >> 16;
         context = (unsigned char *)g_engine_interface.context_004;
         if ((*(unsigned short *)(void *)(context + 0x5e) & 0x9000) == 0x9000 &&
             (*(unsigned long *)(void *)(context + 0x30) & 0x400000)) {
@@ -229,7 +229,7 @@ void __cdecl eng1_native_code_target_001ae00(void)
         if (g_scene_wait_6f458 > 0) break;
         eng1_native_code_target_001b1d0(0x202f);
         actor = spawn_kind(0, 0, 0, 0x202e);
-        if (actor) g_configuration_dword_7139c[0x202e & 0x3ff].initialize(actor);
+        if (actor) g_pool_alternate_dispatch[0x202e & 0x3ff].initialize(actor);
         actor->sprite = 0x4b;
         g_scene_wait_6f458 = 30;
         ++g_scene_state_6f3e0;
@@ -239,7 +239,7 @@ void __cdecl eng1_native_code_target_001ae00(void)
         if (g_scene_wait_6f458 > 0) break;
         eng1_native_code_target_001b1d0(0x202f);
         actor = spawn_kind(0, 0, 0, 0x202e);
-        if (actor) g_configuration_dword_7139c[0x202e & 0x3ff].initialize(actor);
+        if (actor) g_pool_alternate_dispatch[0x202e & 0x3ff].initialize(actor);
         actor->sprite = 0x4b;
         actor->x = 0x8a0000;
         actor->z = 0x1340000;
@@ -251,7 +251,7 @@ void __cdecl eng1_native_code_target_001ae00(void)
         if (g_scene_wait_6f458 > 0) break;
         eng1_native_code_target_001b1d0(0x202f);
         actor = spawn_kind(0, 0, 0, 0x202e);
-        if (actor) g_configuration_dword_7139c[0x202e & 0x3ff].initialize(actor);
+        if (actor) g_pool_alternate_dispatch[0x202e & 0x3ff].initialize(actor);
         actor->x = 0x8a00000;
         actor->z = 0xda0000;
         actor->scale = 0x180;
@@ -263,7 +263,7 @@ void __cdecl eng1_native_code_target_001ae00(void)
         if (g_scene_wait_6f458 > 0) break;
         eng1_native_code_target_001b1d0(0x202f);
         actor = spawn_kind(0, 0, 0, 0x202e);
-        if (actor) g_configuration_dword_7139c[0x202e & 0x3ff].initialize(actor);
+        if (actor) g_pool_alternate_dispatch[0x202e & 0x3ff].initialize(actor);
         actor->x = 0xc180000;
         actor->z = 0xda0000;
         actor->scale = 0x1dd;
@@ -276,7 +276,7 @@ void __cdecl eng1_native_code_target_001ae00(void)
         if (g_scene_wait_6f458 > 0) break;
         eng1_native_code_target_001b1d0(0x202f);
         actor = spawn_kind(0, 0, 0, 0x202e);
-        if (actor) g_configuration_dword_7139c[0x202e & 0x3ff].initialize(actor);
+        if (actor) g_pool_alternate_dispatch[0x202e & 0x3ff].initialize(actor);
         g_scene_actor_6efbc = actor;
         actor->x = 0x4ca0000;
         actor->z = 0xda0000;

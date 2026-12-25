@@ -9,12 +9,12 @@ union PendingActionGroup {
 #if defined(HERCULES_ENGINE3)
 extern unsigned short g_obj_action_group_count;
 #else
-extern unsigned short g_configuration_word_71380;
+extern unsigned short g_obj_action_group_count;
 #endif
 #if defined(HERCULES_ENGINE3)
 extern PendingActionGroup *g_sprite_action_groups[];
 #else
-extern PendingActionGroup *pending_action_group_table[];
+extern PendingActionGroup *g_sprite_action_groups[];
 #endif
 extern int remove_actor_variant(void *actor);
 
@@ -24,24 +24,24 @@ PendingActionGroup *acquire_pending_action_group(void)
 #if defined(HERCULES_ENGINE3)
     unsigned short count = g_obj_action_group_count;
 #else
-    unsigned short count = g_configuration_word_71380;
+    unsigned short count = g_obj_action_group_count;
 #endif
 
     for (index = 0; index < count; ++index) {
 #if defined(HERCULES_ENGINE3)
         if (g_sprite_action_groups[index]->count == -1) {
 #else
-        if (pending_action_group_table[index]->count == -1) {
+        if (g_sprite_action_groups[index]->count == -1) {
 #endif
 #if defined(HERCULES_ENGINE3)
             g_sprite_action_groups[index]->count = 0;
 #else
-            pending_action_group_table[index]->count = 0;
+            g_sprite_action_groups[index]->count = 0;
 #endif
 #if defined(HERCULES_ENGINE3)
             return g_sprite_action_groups[index];
 #else
-            return pending_action_group_table[index];
+            return g_sprite_action_groups[index];
 #endif
         }
     }
@@ -55,12 +55,12 @@ void release_pending_action(PendingActionGroup *group)
 #if defined(HERCULES_ENGINE3)
     for (group_index = 0; group_index < g_obj_action_group_count; ++group_index) {
 #else
-    for (group_index = 0; group_index < g_configuration_word_71380; ++group_index) {
+    for (group_index = 0; group_index < g_obj_action_group_count; ++group_index) {
 #endif
 #if defined(HERCULES_ENGINE3)
         PendingActionGroup **slot = &g_sprite_action_groups[group_index];
 #else
-        PendingActionGroup **slot = &pending_action_group_table[group_index];
+        PendingActionGroup **slot = &g_sprite_action_groups[group_index];
 #endif
         if (*slot == group) {
             long initial_count = group->count;

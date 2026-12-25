@@ -15,10 +15,10 @@ extern void __cdecl dispatch_local_19440(void);
 
 EngineInterface g_engine_interface;
 ENG1ActorPipelineStorage71440 g_actor_pipeline_storage_71440;
-void *g_normal_actor_pool;
-void *g_middle_actor_pool;
+void *g_title_frame_main_pool;
+void *g_2df4c;
 unsigned char *g_collision_context;
-signed char g_active_category_70cfe;
+signed char g_special_frame_index;
 unsigned long g_resource_transition_ticks_6efb0;
 unsigned long eng1_sim_state_72104, eng1_sim_state_72174;
 unsigned long eng1_sim_state_72110, eng1_sim_state_72170;
@@ -87,7 +87,7 @@ unsigned long __cdecl eng1_native_code_target_0015d00(void)
     ++resource_calls;
     if (allow_15d00_return) {
         if (change_pool_on_first_15d00 && resource_calls == 1)
-            g_normal_actor_pool = post_callback_actor;
+            g_title_frame_main_pool = post_callback_actor;
         if (change_collision_on_second_15d00 && resource_calls == 2)
             g_collision_context = late_callback_context_actor;
         return 0;
@@ -222,10 +222,10 @@ static void reset_fixture(void)
     memset(eng1_descriptor_rows_5a690, 0, sizeof(eng1_descriptor_rows_5a690));
     memset(&g_actor_pipeline_storage_71440, 0, sizeof(g_actor_pipeline_storage_71440));
     g_engine_interface.context_004 = (ResourceCallbackContext *)(void *)context_bytes;
-    g_normal_actor_pool = normal_actor;
-    g_middle_actor_pool = middle_pool;
+    g_title_frame_main_pool = normal_actor;
+    g_2df4c = middle_pool;
     g_collision_context = 0;
-    g_active_category_70cfe = 0;
+    g_special_frame_index = 0;
     eng1_sim_state_72104 = 0;
     eng1_sim_state_72174 = 0;
     eng1_sim_state_72110 = 0;
@@ -459,7 +459,7 @@ static void test_returning_dependencies_with_null_action(void)
     check(resource_calls == 2 && post_handler_calls == 1 &&
           action_lookup_calls == 1 && attach_calls == 1,
           "resource, post-handler, attach, and action callbacks keep native order");
-    check(g_normal_actor_pool == post_callback_actor &&
+    check(g_title_frame_main_pool == post_callback_actor &&
           read_u32(post_callback_actor + 0x4c) == 2UL &&
           post_callback_actor[0x96] == 0xff &&
           read_u32(post_callback_actor + 0x108) == 1UL,

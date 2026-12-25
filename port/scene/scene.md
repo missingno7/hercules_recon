@@ -28,7 +28,7 @@ Existing definitions reused directly:
 | `Eng3View` | `src/eng3/view_state_405a0.h`, `.c` |
 | Resource records | `src/shared/resource_record.h`, `src/eng3/resource_records.c` |
 | Copied engine interface/context | `src/title/title_engine.h`, `src/shared/resource_context.h` |
-| Normal/middle/alternate pool records | `src/eng3/actor_pools.c`, `actor_middle_pool_driver.c`, `handlers_16240.cpp` |
+| Normal/middle/alternate pool records | `src/shared/actor_pools.cpp`, `actor_types.h` |
 | Tracks, layer streams, ranges | `src/eng3/track_unit_20010.cpp`: 20190, 204C0, 22690, 22710, 22790 |
 | Decoded map bindings | `src/eng3/handlers_16240.cpp`: 1AF10 |
 | Sprite cache and part interpretation | `src/shared/resource_data.c`; `src/eng3/render_unit_22f00.cpp`: 231A0; `src/eng1/sprite_unit_03cd0.c`: 03CD0 (shared ENG3 projection) |

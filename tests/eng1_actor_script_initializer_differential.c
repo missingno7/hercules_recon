@@ -97,7 +97,7 @@ void __cdecl play_sound(unsigned short effect_id, Actor *actor)
 { (void)effect_id; (void)actor; ++forbidden_service_calls; fail_fixture("unexpected play_sound"); }
 unsigned int __cdecl random_limit(int selector)
 { (void)selector; ++forbidden_service_calls; fail_fixture("unexpected random_limit"); return 0; }
-unsigned long g_configuration_dword_71384;
+unsigned long g_config_fn_34;
 void __cdecl remove_actor_preserving_resource(Actor *actor)
 { (void)actor; ++forbidden_service_calls; fail_fixture("unexpected remove_actor_preserving_resource"); }
 void __cdecl mark_actor_resource_for_release(Actor *actor)

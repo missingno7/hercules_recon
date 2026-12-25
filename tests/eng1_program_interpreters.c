@@ -4,7 +4,7 @@
 #include "../src/eng1/interpreters.h"
 
 ResourceKindInfo g_kind_info[1];
-unsigned long g_configuration_dword_71384;
+unsigned long g_config_fn_34;
 
 static int remove_calls;
 static int ratio_calls;

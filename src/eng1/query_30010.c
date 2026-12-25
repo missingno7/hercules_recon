@@ -10,7 +10,7 @@ typedef unsigned char query_u8;
 typedef char query_requires_32bit_pointer[(sizeof(void *) == 4) ? 1 : -1];
 typedef char query_requires_32bit_ulong[(sizeof(query_u32) == 4) ? 1 : -1];
 
-extern query_u32 g_configuration_dword_713bc;
+extern query_u32 g_actor_config_44;
 
 /* Missing index query remains an ordinary external dependency. */
 extern query_u32 __cdecl eng1_native_code_target_002a170(query_u32, query_u32, query_u32, query_u32);

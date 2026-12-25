@@ -116,7 +116,7 @@ def verify_target_rows(recovery, oracle_sha):
     build = json.loads(BUILD_CONFIG.read_bytes())
     rows = {row['symbol']: row for row in build.get('functions', [])}
     for name, rva, symbol, source in (
-        ('object reset', 0x94c0, '_title_094c0', 'src/title/u06bb0.cpp'),
+        ('object reset', 0x94c0, '_initialize_alternate_actor', 'src/shared/actor_pools.cpp'),
         ('cell initializer', 0x4fe0, '_title_04fe0', 'src/title/r04d80.c'),
     ):
         row = rows.get(symbol)
@@ -150,7 +150,7 @@ def run(output):
         raise RuntimeError('Staged newDLL image differs from the linked source-built DLL')
     candidate, candidate_info = metadata(STAGED_DLL)
     symbols = read_map(BUILT_MAP)
-    reset_rva = address_rva(symbols, '_title_094c0', candidate.image_base)
+    reset_rva = address_rva(symbols, '_initialize_alternate_actor', candidate.image_base)
     cell_fn_rva = address_rva(symbols, '_title_04fe0', candidate.image_base)
     cell_data_rva = address_rva(symbols, '_g_render_cells', candidate.image_base)
     interface_rva = address_rva(symbols, '_g_engine_interface', candidate.image_base)

@@ -16,12 +16,12 @@ void dispatch_local_255f0(void)
 {
     (*(unsigned long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x404]) = 0;
     g_pipeline_word_713ae = 0;
-    eng1_call_274e0();
+    initialize_normal_actor_pool();
     eng1_call_1fdf0();
     eng1_call_282e0();
     eng1_call_2af80();
-    eng1_call_279f0();
-    eng1_call_27fa0();
+    initialize_middle_actor_pool();
+    initialize_alternate_actor_pool();
 }
 
 /* Duplicate retained for proof; canonical provider: src/eng1/actor_pipeline.c. */
@@ -56,9 +56,9 @@ void engine_shutdown(void)
     reset_normal_actor_pool();
     reset_middle_actor_pool();
     reset_alternate_actor_pool();
-    g_configuration_word_713c4 = g_configuration_word_71378;
-    g_configuration_word_713b8 = g_configuration_word_713aa;
-    g_configuration_word_71430 = g_configuration_word_7138c;
+    g_actor_normal_low_cursor = g_low_normal_start;
+    g_title_actor_middle_low_cursor = g_middle_low_base;
+    g_pool_alternate_low_cursor = g_title_alternate_low_start;
 }
 
 void dispatch_local_256e0(void)
@@ -68,21 +68,21 @@ void dispatch_local_256e0(void)
     AltActor *alt;
     MiddleActor *mid;
     Actor *actor;
-    for (i = g_configuration_word_7138c; i < g_configuration_word_713b6; i++) {
-        alt = &g_alternate_actor_pool[i];
+    for (i = g_title_alternate_low_start; i < g_title_object_alternate_high_start; i++) {
+        alt = &g_2dfa0[i];
         kind = alt->kind;
         if (kind) {
             flags = (unsigned short)alt->flags;
             if (flags & 4) {
                 if (flags & 1)
-                    g_configuration_dword_7139c[kind & 0xfff].update((Actor *)alt);
+                    g_pool_alternate_dispatch[kind & 0xfff].update((Actor *)alt);
                 if (flags & 2)
-                    g_configuration_dword_7139c[kind & 0xfff].update((Actor *)alt);
+                    g_pool_alternate_dispatch[kind & 0xfff].update((Actor *)alt);
             }
         }
     }
-    for (i = g_configuration_word_713aa; i < g_configuration_word_713a0; i++) {
-        mid = &g_middle_actor_pool[i];
+    for (i = g_middle_low_base; i < g_pool_middle_high_base; i++) {
+        mid = &g_2df4c[i];
         kind = mid->kind;
         if (kind) {
             flags = (unsigned short)mid->flags;
@@ -92,14 +92,14 @@ void dispatch_local_256e0(void)
                     mid->saved_y = mid->y;
                 }
                 if (flags & 1)
-                    g_configuration_dword_7137c[kind & 0xfff].update((Actor *)mid);
+                    g_middle_dispatch[kind & 0xfff].update((Actor *)mid);
                 if (flags & 2)
-                    g_configuration_dword_7137c[kind & 0xfff].update((Actor *)mid);
+                    g_middle_dispatch[kind & 0xfff].update((Actor *)mid);
             }
         }
     }
-    for (i = g_configuration_word_71378; i < g_configuration_word_713a8; i++) {
-        actor = &g_normal_actor_pool[i];
+    for (i = g_low_normal_start; i < g_object_normal_split; i++) {
+        actor = &g_title_frame_main_pool[i];
         if (actor->kind) {
             flags = (unsigned short)actor->flags;
             if (flags & 4) {
@@ -109,9 +109,9 @@ void dispatch_local_256e0(void)
                     actor->saved_z = actor->z;
                 }
                 if (flags & 1)
-                    g_configuration_dword_71370[actor->kind].update(actor);
+                    g_title_object_normal_callbacks[actor->kind].update(actor);
                 if (flags & 2)
-                    g_configuration_dword_71370[actor->kind].draw(actor);
+                    g_title_object_normal_callbacks[actor->kind].draw(actor);
             }
         }
     }
@@ -126,8 +126,8 @@ void dispatch_local_258e0(void)
     unsigned short kind;
     unsigned long flags;
     (*(unsigned long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x400]) = 0;
-    (*(unsigned short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x784]) = (short)(g_normal_actor_pool->z >> 16);
-    (*(unsigned short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x81c]) = (short)(g_normal_actor_pool->z >> 16);
+    (*(unsigned short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x784]) = (short)(g_title_frame_main_pool->z >> 16);
+    (*(unsigned short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x81c]) = (short)(g_title_frame_main_pool->z >> 16);
     (*(long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x268]) = (g_sine_table_5a848[(g_engine_interface.context_004->tick_038 & 0x7f) << 3] << 6) >> 16;
     (*(long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x2d8]) = (g_sine_table_5a848[((g_engine_interface.context_004->tick_038 + 0x10) << 4) & 0x3ff] * 80) >> 16;
     (*(unsigned short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x860]) = 0;
@@ -147,8 +147,8 @@ void dispatch_local_258e0(void)
     g_actor_worklist_71b20[0] = 0;
     for (i = 0; i < 81; i++)
         (&g_actor_pipeline_storage_71440.byte_cells[0x580])[i] = (unsigned char)g_actor_resources[i].residency_state;
-    for (i = g_configuration_word_7138c; i < g_configuration_word_713b6; i++) {
-        alt = &g_alternate_actor_pool[i];
+    for (i = g_title_alternate_low_start; i < g_title_object_alternate_high_start; i++) {
+        alt = &g_2dfa0[i];
         kind = alt->kind;
         if (kind) {
             if ((&g_actor_pipeline_storage_71440.byte_cells[0x580])[alt->category] == 4)
@@ -160,12 +160,12 @@ void dispatch_local_258e0(void)
                 if (flags & 0x200)
                     g_actor_worklist_71580[++g_actor_worklist_71580[0]] = (long)alt;
                 if (flags & 1)
-                    g_configuration_dword_7139c[kind & 0x1ff].update((Actor *)alt);
+                    g_pool_alternate_dispatch[kind & 0x1ff].update((Actor *)alt);
             }
         }
     }
-    for (i = 0; i < g_configuration_word_713a0; i++) {
-        mid = &g_middle_actor_pool[i];
+    for (i = 0; i < g_pool_middle_high_base; i++) {
+        mid = &g_2df4c[i];
         kind = mid->kind;
         if (kind) {
             if ((&g_actor_pipeline_storage_71440.byte_cells[0x580])[mid->category] == 4)
@@ -185,12 +185,12 @@ void dispatch_local_258e0(void)
                 if (flags & 0x800000)
                     g_actor_worklist_71be0[++g_actor_worklist_71be0[0]] = (long)mid;
                 if (flags & 1)
-                    g_configuration_dword_7137c[kind & 0x1ff].update((Actor *)mid);
+                    g_middle_dispatch[kind & 0x1ff].update((Actor *)mid);
             }
         }
     }
-    for (i = g_configuration_word_71378; i < g_configuration_word_713a8; i++) {
-        actor = &g_normal_actor_pool[i];
+    for (i = g_low_normal_start; i < g_object_normal_split; i++) {
+        actor = &g_title_frame_main_pool[i];
         if (actor->kind) {
             if ((&g_actor_pipeline_storage_71440.byte_cells[0x580])[actor->category] == 4)
                 remove_actor(actor);
@@ -221,7 +221,7 @@ void dispatch_local_258e0(void)
                 if (flags & 0x240000)
                     g_actor_worklist_714c0[++g_actor_worklist_714c0[0]] = (long)actor;
                 if (flags & 1)
-                    g_configuration_dword_71370[actor->kind & 0x1ff].update(actor);
+                    g_title_object_normal_callbacks[actor->kind & 0x1ff].update(actor);
             }
         }
     }
@@ -242,61 +242,61 @@ void dispatch_local_25d00(void)
     g_pipeline_word_6fec0 = 0;
     if (g_pipeline_word_71376)
         g_pipeline_word_71376--;
-    i = g_configuration_word_713aa;
-    count = g_configuration_word_713a0;
+    i = g_middle_low_base;
+    count = g_pool_middle_high_base;
     for (; i < count; i++) {
-        mid = &g_middle_actor_pool[i];
+        mid = &g_2df4c[i];
         kind = mid->kind & 0x3fff;
         if (kind && kind < 10)
             ((long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x4c0])[++((long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x4c0])[0]] = (long)mid;
     }
-    for (i = g_configuration_word_71378; i < g_configuration_word_713a8; i++) {
-        actor = &g_normal_actor_pool[i];
+    for (i = g_low_normal_start; i < g_object_normal_split; i++) {
+        actor = &g_title_frame_main_pool[i];
         kind = actor->kind;
         if (kind && ((unsigned char)actor->flags & 2))
-            g_configuration_dword_71370[kind].draw(actor);
+            g_title_object_normal_callbacks[kind].draw(actor);
     }
-    for (i = 0; i < g_configuration_word_713a0; i++) {
-        mid = &g_middle_actor_pool[i];
+    for (i = 0; i < g_pool_middle_high_base; i++) {
+        mid = &g_2df4c[i];
         kind = mid->kind;
         if (kind && ((unsigned char)mid->flags & 2))
-            g_configuration_dword_7137c[kind & 0x1ff].update((Actor *)mid);
+            g_middle_dispatch[kind & 0x1ff].update((Actor *)mid);
     }
-    for (i = g_configuration_word_7138c; i < g_configuration_word_713b6; i++) {
-        alt = &g_alternate_actor_pool[i];
+    for (i = g_title_alternate_low_start; i < g_title_object_alternate_high_start; i++) {
+        alt = &g_2dfa0[i];
         kind = alt->kind;
         if (kind) {
             if (alt->flags & 0x10000)
                 ((long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x8a0])[++((long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x8a0])[0]] = (long)alt;
             if ((unsigned char)alt->flags & 2)
-                g_configuration_dword_7139c[kind & 0x1ff].update((Actor *)alt);
+                g_pool_alternate_dispatch[kind & 0x1ff].update((Actor *)alt);
         }
     }
     i = 0;
     while (i < ((long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x8a0])[0]) {
         alt = (AltActor *)((long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x8a0])[++i];
-        g_configuration_dword_7139c[alt->kind & 0x1ff].update((Actor *)alt);
+        g_pool_alternate_dispatch[alt->kind & 0x1ff].update((Actor *)alt);
     }
     actor = g_pipeline_actor_7200c;
     kind = actor->kind;
     if (kind)
-        g_configuration_dword_71370[kind].draw(actor);
+        g_title_object_normal_callbacks[kind].draw(actor);
     if (g_engine_interface.context_004->unknown_000[0] != 9)
         eng1_call_26730();
     (*(long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x6a0]) = 0;
     if (g_level_profiles_5df08[(char)g_engine_interface.context_004->unknown_000[0]].wrap_x) {
-        actor = g_normal_actor_pool;
-        for (i = 0; i < g_configuration_word_713b4; i++) {
+        actor = g_title_frame_main_pool;
+        for (i = 0; i < g_object_normal_capacity; i++) {
             actor->x = ((actor->x - 0x400000) & 0xfffffff) + 0x400000;
             actor++;
         }
-        mid = g_middle_actor_pool;
-        for (i = 0; i < g_configuration_word_71432; i++) {
+        mid = g_2df4c;
+        for (i = 0; i < g_actor_middle_capacity; i++) {
             mid->x = ((mid->x - 0x400000) & 0xfffffff) + 0x400000;
             mid++;
         }
-        alt = g_alternate_actor_pool;
-        for (i = 0; i < g_configuration_word_713ba; i++) {
+        alt = g_2dfa0;
+        for (i = 0; i < g_pool_config_alternate_capacity; i++) {
             alt->x = ((alt->x - 0x400000) & 0xfffffff) + 0x400000;
             alt++;
         }
@@ -308,7 +308,7 @@ static void eng1_26040_group(int group, int store);
 void eng1_call_26040(void)
 {
     int count_2019 = 0, count_2018 = 0;
-    SpatialType *types = g_configuration_dword_71398;
+    SpatialType *types = g_actor_spatial_types;
     int group, i;
     unsigned char *block;
     unsigned char *allocated;
@@ -400,11 +400,11 @@ void dispatch_local_262a0(void)
             continue;
         type = record->kind & 0x7000;
         if (type == 0)
-            eng1_call_270c0(record, 0);
+            place_normal_actor(record, 0);
         if (type == 0x4000)
-            eng1_call_27720(record, 0);
+            place_middle_actor(record, 0);
         if (type == 0x2000)
-            eng1_call_27c40(record, 0);
+            place_alternate_actor(record, 0);
     }
     record = (ForestRecord *)(g_kind_info[kind].owner + 20);
     for (i = 0; i < g_kind_info[kind].count; i++, record++) {
@@ -419,11 +419,11 @@ void dispatch_local_262a0(void)
                 continue;
             type = record->kind & 0x7000;
             if (type == 0)
-                eng1_call_270c0(record, 0);
+                place_normal_actor(record, 0);
             if (type == 0x4000)
-                eng1_call_27720(record, 0);
+                place_middle_actor(record, 0);
             if (type == 0x2000)
-                eng1_call_27c40(record, 0);
+                place_alternate_actor(record, 0);
         } else {
             if (x + 386 < 0 || x - 380 > 320)
                 continue;
@@ -431,18 +431,18 @@ void dispatch_local_262a0(void)
                 continue;
             type = record->kind & 0x7000;
             if (type == 0)
-                eng1_call_270c0(record, 0);
+                place_normal_actor(record, 0);
             if (type == 0x4000)
-                eng1_call_27720(record, 0);
+                place_middle_actor(record, 0);
             if (type == 0x2000)
-                eng1_call_27c40(record, 0);
+                place_alternate_actor(record, 0);
         }
     }
 }
 
 void eng1_call_26480(void)
 {
-    unsigned short group = g_active_category_70cfe;
+    unsigned short group = g_special_frame_index;
     long delta = g_camera_x_70ca0 - g_camera_center_x_70cdc;
     ForestRecord *record;
     int i;
@@ -466,11 +466,11 @@ void eng1_call_26480(void)
                 continue;
             type = record->kind & 0x7000;
             if (type == 0)
-                eng1_call_270c0(record, 0);
+                place_normal_actor(record, 0);
             if (type == 0x4000)
-                eng1_call_27720(record, 0);
+                place_middle_actor(record, 0);
             if (type == 0x2000)
-                eng1_call_27c40(record, 0);
+                place_alternate_actor(record, 0);
         } else {
             if (x + 256 < 0 || x - 256 > 320)
                 continue;
@@ -479,17 +479,17 @@ void eng1_call_26480(void)
                     continue;
                 kind = record->kind;
                 if ((kind & 0x7000) == 0x1000)
-                    eng1_native_code_target_028290(kind);
+                    dispatch_resource_action(kind);
             } else {
                 if (flags & 0xc000)
                     continue;
                 type = record->kind & 0x7000;
                 if (type == 0)
-                    eng1_call_270c0(record, 0);
+                    place_normal_actor(record, 0);
                 if (type == 0x4000)
-                    eng1_call_27720(record, 0);
+                    place_middle_actor(record, 0);
                 if (type == 0x2000)
-                    eng1_call_27c40(record, 0);
+                    place_alternate_actor(record, 0);
             }
         }
     }

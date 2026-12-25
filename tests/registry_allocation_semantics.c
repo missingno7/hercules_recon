@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include "../src/shared/registry_allocation.c"
 
-unsigned short pending_action_group_count;
-PendingActionGroup *pending_action_group_table[8];
-unsigned short pending_action_group_limit;
+unsigned short g_obj_action_group_count;
+PendingActionGroup *g_sprite_action_groups[8];
+unsigned short g_object_pool_value_14;
 HostAllocationCallback host_allocation_callback;
 
 static PendingActionGroup groups[8];
@@ -39,7 +39,7 @@ static void *__cdecl test_allocator(void **slot, unsigned int bytes,
     if (call_index >= 8)
         return 0;
 
-    check(slot == (void **)&pending_action_group_table[call_index],
+    check(slot == (void **)&g_sprite_action_groups[call_index],
           "callback receives the address of the current pointer slot");
     check(bytes == expected_bytes[call_index],
           "callback receives current append limit shifted left two");
@@ -57,13 +57,13 @@ static void *__cdecl test_allocator(void **slot, unsigned int bytes,
 
     *slot = &groups[call_index];
     if (grow_on_first && call_index == 0)
-        pending_action_group_count = 3;
+        g_obj_action_group_count = 3;
     if (shrink_on_first && call_index == 0)
-        pending_action_group_count = 1;
+        g_obj_action_group_count = 1;
     if (change_limits && call_index == 0)
-        pending_action_group_limit = 7;
+        g_object_pool_value_14 = 7;
     else if (change_limits && call_index == 1)
-        pending_action_group_limit = 2;
+        g_object_pool_value_14 = 2;
 
     return &return_marker;
 }
@@ -72,8 +72,8 @@ static void reset_fixture(void)
 {
     unsigned int i;
 
-    pending_action_group_count = 0;
-    pending_action_group_limit = 0;
+    g_obj_action_group_count = 0;
+    g_object_pool_value_14 = 0;
     callback_calls = 0;
     fail_at = 0xffffffffUL;
     allow_failure = 0;
@@ -83,7 +83,7 @@ static void reset_fixture(void)
     return_marker = 0x12345678UL;
     host_allocation_callback = test_allocator;
     for (i = 0; i < 8; ++i) {
-        pending_action_group_table[i] = 0;
+        g_sprite_action_groups[i] = 0;
         groups[i].count = 100 + i;
         expected_bytes[i] = 0;
         expected_group_count[i] = 100 + i;
@@ -95,12 +95,12 @@ static void test_empty_registry(void)
     int result;
 
     reset_fixture();
-    pending_action_group_count = 0;
-    pending_action_group_table[0] = &groups[7];
+    g_obj_action_group_count = 0;
+    g_sprite_action_groups[0] = &groups[7];
     result = initialize_pending_action_groups();
     check(result == 1, "empty registry returns success");
     check(callback_calls == 0, "empty registry skips allocation callback");
-    check(pending_action_group_table[0] == &groups[7],
+    check(g_sprite_action_groups[0] == &groups[7],
           "empty registry leaves pointer slots unchanged");
 }
 
@@ -109,8 +109,8 @@ static void test_growth_and_live_limit(void)
     int result;
 
     reset_fixture();
-    pending_action_group_count = 1;
-    pending_action_group_limit = 4;
+    g_obj_action_group_count = 1;
+    g_object_pool_value_14 = 4;
     expected_bytes[0] = 16;
     expected_bytes[1] = 28;
     expected_bytes[2] = 8;
@@ -121,9 +121,9 @@ static void test_growth_and_live_limit(void)
     check(result == 1, "grown registry completes successfully");
     check(callback_calls == 3,
           "callback growth of live count adds two allocation iterations");
-    check(pending_action_group_table[0] == &groups[0] &&
-          pending_action_group_table[1] == &groups[1] &&
-          pending_action_group_table[2] == &groups[2],
+    check(g_sprite_action_groups[0] == &groups[0] &&
+          g_sprite_action_groups[1] == &groups[1] &&
+          g_sprite_action_groups[2] == &groups[2],
           "each success uses the pointer written through its output slot");
     check(groups[0].count == -1 && groups[1].count == -1 &&
           groups[2].count == -1,
@@ -137,8 +137,8 @@ static void test_live_count_shrink(void)
     int result;
 
     reset_fixture();
-    pending_action_group_count = 4;
-    pending_action_group_limit = 3;
+    g_obj_action_group_count = 4;
+    g_object_pool_value_14 = 3;
     expected_bytes[0] = 12;
     shrink_on_first = 1;
 
@@ -147,7 +147,7 @@ static void test_live_count_shrink(void)
     check(callback_calls == 1,
           "callback shrink of live count stops the next iteration");
     check(groups[0].count == -1 &&
-          pending_action_group_table[0] == &groups[0],
+          g_sprite_action_groups[0] == &groups[0],
           "shrunk registry retains its initialized first group");
 }
 
@@ -156,9 +156,9 @@ static void test_failure_preserves_prior_success(void)
     int result;
 
     reset_fixture();
-    pending_action_group_count = 3;
-    pending_action_group_limit = 5;
-    pending_action_group_table[2] = &groups[7];
+    g_obj_action_group_count = 3;
+    g_object_pool_value_14 = 5;
+    g_sprite_action_groups[2] = &groups[7];
     expected_bytes[0] = 20;
     expected_bytes[1] = 20;
     allow_failure = 1;
@@ -167,12 +167,12 @@ static void test_failure_preserves_prior_success(void)
     result = initialize_pending_action_groups();
     check(result == 0, "first callback failure returns zero");
     check(callback_calls == 2, "failure stops before later table slots");
-    check(pending_action_group_table[0] == &groups[0] &&
+    check(g_sprite_action_groups[0] == &groups[0] &&
           groups[0].count == -1,
           "earlier successful allocation remains initialized");
-    check(pending_action_group_table[1] == 0,
+    check(g_sprite_action_groups[1] == 0,
           "flags-zero failure's output slot remains null");
-    check(pending_action_group_table[2] == &groups[7],
+    check(g_sprite_action_groups[2] == &groups[7],
           "failure leaves later slots untouched");
 }
 

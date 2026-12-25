@@ -2,7 +2,7 @@
 #include "../shared/engine_interface.h"
 
 extern EngineInterface g_engine_interface;
-extern void *g_normal_actor_pool;
+extern void *g_title_frame_main_pool;
 
 /* Native 0x11fc0 is a no-argument cdecl leaf. Interleaving the early zero
  * assignment makes VC5 schedule both 0xb9 stores before the context load,
@@ -37,7 +37,7 @@ void __cdecl dispatch_local_11fc0(void)
 void __cdecl dispatch_local_15670(void)
 {
     g_eng1_setup_word_6ef94 = 0;
-    ((unsigned char *)g_normal_actor_pool)[0xec] = 0;
+    ((unsigned char *)g_title_frame_main_pool)[0xec] = 0;
     *(unsigned long *)(void *)(g_collision_context + 0x54) &= ~4UL;
     *(unsigned short *)(void *)(g_collision_context + 0x4a) = 0x00a0;
 }

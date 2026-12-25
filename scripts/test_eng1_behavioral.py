@@ -9,6 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
+import actor_pool_slice
 from match import DEFAULT_TOOLCHAIN, digest, verify_toolchain
 
 def context(source, seen=None):
@@ -71,10 +72,10 @@ def run(output, wrapper_fixture):
         'cold_start_32b10': ['tests/eng1_cold_start_32b10.c', 'src/eng1/cold_start_32b10.c', 'src/eng1/viewport_state_data.c', 'src/eng1/engine_file_bridge.c', 'src/eng1/dispatcher_bridges.c', 'src/eng1/frame_lifecycle_bridges.c', 'src/eng1/host_wrappers.c', 'src/shared/engine_interface_storage.c', 'src/eng1/runtime_storage.c', 'src/eng1/actor_control_cells.c'],
         'cold_start_32bd0': ['tests/eng1_cold_start_32bd0.c', 'tests/eng1_cold_frame_fixture_state.c', 'src/eng1/cold_start_32bd0.c', 'src/eng1/cold_start_frame_data.c', 'src/eng1/viewport_state_data.c', 'src/shared/engine_interface_storage.c', 'src/eng1/frame_lifecycle_bridges.c'],
         'setup_source_spies': ['tests/eng1_setup_source_spies.c', 'src/eng1/setup_source.c', 'src/eng1/setup_shared_state.c', 'src/eng1/setup_leaf_dependencies.c', 'src/eng1/script_54558_owner.c', 'src/eng1/simulation_data_owners.c'],
-        'pool_startup_spies': ['tests/eng1_pool_startup_spies.c', 'src/eng1/pool_startup.c'],
-        'pool_startup_initializers': ['tests/eng1_pool_startup_initializers.c', 'src/eng1/pool_startup.c', 'src/shared/actor_pool_reset_repaired.c'],
+        'pool_startup_spies': ['tests/eng1_pool_startup_spies.c', 'src/shared/actor_pools.cpp'],
+        'pool_startup_initializers': ['tests/eng1_pool_startup_initializers.c', 'src/shared/actor_pools.cpp'],
         'resource_rebind': ['tests/resource_rebind_semantics.c'],
-        'worklist_factories': ['tests/eng1_worklist_factory_spies.c', 'src/eng1/worklist_factories.c', 'src/eng1/worklist_read_guards.c', 'src/shared/actor_pool_reset_repaired.c'],
+        'worklist_factories': ['tests/eng1_worklist_factory_spies.c', 'src/eng1/worklist_factories.c', 'src/eng1/worklist_read_guards.c', 'src/shared/actor_pools.cpp'],
         'command_table': ['tests/eng1_command_table.c', 'src/eng1/command_table.c', 'src/eng1/command_table_storage.c', 'src/eng1/engine_file_bridge.c', 'src/shared/engine_interface_storage.c'],
         'forest_entry': ['tests/eng1_forest_entry.c', 'src/eng1/forest_entry.c', 'src/eng1/forest_entry_state_data.c', 'src/eng1/forest_entry_words_data.c', 'src/eng1/actor_pipeline_storage.c'],
         'context_dispatch': ['tests/eng1_context_dispatch.c', 'src/eng1/context_dispatch.c'],
@@ -105,6 +106,10 @@ def run(output, wrapper_fixture):
                                     'src/shared/frame_state.c', *guard_sources]
     fixtures['initial_zero_word_runtime'] = ['tests/eng1_initial_zero_word_runtime.c', 'src/eng1/interpreters.c', 'src/shared/frame_state.c', *guard_sources]
     fixture_flags = {'worklist_factories': ['/DENG1_WORKLIST_GUARD_FIXTURE']}
+    startup = ['initialize_normal_actor_pool', 'initialize_middle_actor_pool', 'initialize_alternate_actor_pool']
+    initializers = ['initialize_normal_actor', 'initialize_middle_actor', 'initialize_alternate_actor']
+    pool_functions = {'pool_startup_spies': startup, 'pool_startup_initializers': startup + initializers,
+                      'worklist_factories': initializers}
     reports = []
     for name, names in fixtures.items():
         directory = output / name
@@ -115,6 +120,8 @@ def run(output, wrapper_fixture):
         units = [ROOT / p for p in names]
         if len({p.stem.lower() for p in units}) != len(units):
             raise ValueError('Fixture object basenames collide: ' + name)
+        units = [actor_pool_slice.write(directory, pool_functions[name]) if p == actor_pool_slice.SOURCE else p
+                 for p in units]
         inputs = {str(p.relative_to(ROOT)):digest(p.read_bytes())
                   for source in units for p in context(source)}
         executable = directory / 'fixture.exe'

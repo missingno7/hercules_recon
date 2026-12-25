@@ -33,7 +33,7 @@ static int selection;
 static int step;
 
 TitleObject *title_17ad0(int a0, int a1, int a2, int size, int a4);
-void title_09350(void *block);
+void release_actor(void *block);
 
 void title_01000(void)
 {
@@ -92,48 +92,48 @@ void title_011f0(void)
     TitleContextView *ctx;
 
     if (item0) {
-        title_09350(item0);
+        release_actor(item0);
         item0 = 0;
     }
     if (item1) {
-        title_09350(item1);
+        release_actor(item1);
         item1 = 0;
     }
     if (item2) {
-        title_09350(item2);
+        release_actor(item2);
         item2 = 0;
     }
     ctx = (TitleContextView *)g_engine_interface.context_004;
     if (ctx->word_02e == 0) {
         if (item3) {
-            title_09350(item3);
+            release_actor(item3);
             item3 = 0;
         }
         if (item4) {
-            title_09350(item4);
+            release_actor(item4);
             item4 = 0;
         }
     }
     if (twin0) {
-        title_09350(twin0);
+        release_actor(twin0);
         twin0 = 0;
     }
     if (twin1) {
-        title_09350(twin1);
+        release_actor(twin1);
         twin1 = 0;
     }
     if (twin2) {
-        title_09350(twin2);
+        release_actor(twin2);
         twin2 = 0;
     }
     ctx = (TitleContextView *)g_engine_interface.context_004;
     if (ctx->word_02e == 0) {
         if (twin3) {
-            title_09350(twin3);
+            release_actor(twin3);
             twin3 = 0;
         }
         if (twin4) {
-            title_09350(twin4);
+            release_actor(twin4);
             twin4 = 0;
         }
     }

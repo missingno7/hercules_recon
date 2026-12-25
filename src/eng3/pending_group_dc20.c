@@ -71,8 +71,8 @@ typedef struct KindAction {
     unsigned long unknown;
 } KindAction;
 extern Actor *g_focus;
-extern KindAction *g_eng3_middle_actions_40b98;
-extern Eng3Host *g_eng3_host_40bb4;
+extern KindAction *g_middle_dispatch;
+extern Eng3Host *g_pool_alternate_dispatch;
 extern short g_eng3_mode_41cb4;
 #define g_eng3_table_407b4 (*(short **)((char *)&g_engine_interface + 0x14))
 extern void vec_diff_fixed_1420(const int *, const int *, short *);
@@ -80,8 +80,8 @@ extern void play_sound(unsigned short, Actor *);
 extern int eng3_0dae0(Actor *, Actor *);
 extern int eng3_01600(Actor *);
 extern void eng3_19200(void);
-extern Actor *create_eng3_kind_actor(long, long, long, int);
-extern Actor *create_eng3_middle_actor(long, long, long, unsigned long);
+extern Actor *spawn_kind(long, long, long, int);
+extern Actor *spawn_middle(long, long, long, unsigned long);
 extern unsigned int random_limit(int);
 extern int eng3_1b920(Actor *, int);
 extern void release_pending_action(PendingActionGroup *);
@@ -148,16 +148,16 @@ void eng3_dc20(Actor *o)
                         c->sprite = 6;
                     c->step += 0x10;
                     if (c->unknown_e0 != 1) {
-                        created = create_eng3_kind_actor((long)((unsigned long)c->x - 0x800000), c->y, c->z, 0x2016);
+                        created = spawn_kind((long)((unsigned long)c->x - 0x800000), c->y, c->z, 0x2016);
                         if (created)
-                            g_eng3_host_40bb4->method_b0(created);
+                            g_pool_alternate_dispatch->method_b0(created);
                         for (j = 0; j < 8; j++) {
                             /* 0xdede..0xdf02: Z RNG, live Z read, Y RNG,
                              * live Y and X reads, then the creation call
                              * (arguments are evaluated right to left). */
 #if HERC_VC5
                             /* ENG3+dede..df02: Z draw, then Y draw. */
-                            created = create_eng3_middle_actor(c->x,
+                            created = spawn_middle(c->x,
                                 c->y + random_limit(0x200000),
                                 c->z + random_limit(0x200000), 0x4002);
 #else
@@ -168,12 +168,12 @@ void eng3_dc20(Actor *o)
                                 burst_z += c->z;
                                 burst_y = random_limit(0x200000);
                                 burst_y += c->y;
-                                created = create_eng3_middle_actor(c->x, (long)burst_y,
+                                created = spawn_middle(c->x, (long)burst_y,
                                     (long)burst_z, 0x4002);
                             }
 #endif
                             if (created) {
-                                g_eng3_middle_actions_40b98[2].init(created);
+                                g_middle_dispatch[2].init(created);
                                 created->unknown_ac = created->unknown_bc = random_limit(0x200000) + 0x300000;
                                 created->unknown_cc = created->unknown_ac >> 1;
                                 if (j == 0 || j == 4) {

@@ -166,7 +166,7 @@ void title_05bc0(int a);
 void title_05e90();
 void title_05f10(void *target);
 void title_07510();
-void title_09350(TitleObject *p);
+void release_actor(TitleObject *p);
 void title_0c330();
 void title_0c3f0();
 void title_0c450();
@@ -376,7 +376,7 @@ void title_0d290(TitleObject *p)
     p->unknown_004 += 0x10000;
     if (p->unknown_04a == 0) {
         if (p) {
-            title_09350(p);
+            release_actor(p);
             p = 0;
         }
         title_0cd00((int)p);
@@ -1466,37 +1466,37 @@ void title_0f460(TitleProc *out)
             int i;
             for (i = 0; i < 64; i++) {
                 if (s_password_sprite_list[i] != 0) {
-                    title_09350(s_password_sprite_list[i]);
+                    release_actor(s_password_sprite_list[i]);
                     s_password_sprite_list[i] = 0;
                 }
             }
         }
         if (pw_main_sprite != 0) {
-            title_09350(pw_main_sprite);
+            release_actor(pw_main_sprite);
             pw_main_sprite = 0;
         }
         if (password_offset_sprite != 0) {
-            title_09350(password_offset_sprite);
+            release_actor(password_offset_sprite);
             password_offset_sprite = 0;
         }
         if (pass_dial_1 != 0) {
-            title_09350(pass_dial_1);
+            release_actor(pass_dial_1);
             pass_dial_1 = 0;
         }
         if (pass_dial_2 != 0) {
-            title_09350(pass_dial_2);
+            release_actor(pass_dial_2);
             pass_dial_2 = 0;
         }
         if (pass_dial_3 != 0) {
-            title_09350(pass_dial_3);
+            release_actor(pass_dial_3);
             pass_dial_3 = 0;
         }
         if (s_fourth_dial != 0) {
-            title_09350(s_fourth_dial);
+            release_actor(s_fourth_dial);
             s_fourth_dial = 0;
         }
         if (s_pw_actor != 0) {
-            title_09350(s_pw_actor);
+            release_actor(s_pw_actor);
             s_pw_actor = 0;
         }
         title_02350();

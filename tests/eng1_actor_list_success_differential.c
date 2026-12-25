@@ -72,25 +72,25 @@ static u16 g_factory_step_seen;
 
 /* Existing source providers bind these names to their measured scalar/pointer
  * cells. In this fixture, their storage is explicitly test-owned. */
-unsigned short pending_action_group_count;
-PendingActionGroup *pending_action_group_table[20];
-unsigned short g_configuration_word_71394;
-unsigned long g_configuration_dword_71370;
-unsigned long g_configuration_dword_7137c;
-unsigned long g_configuration_dword_71390;
-unsigned long g_configuration_dword_7139c;
-unsigned long g_configuration_dword_71388;
-unsigned long g_configuration_dword_713a4;
-void *g_normal_actor_pool;
-void *g_middle_actor_pool;
-void *g_alternate_actor_pool;
-unsigned short g_normal_cursor_primary, g_normal_limit_primary;
+unsigned short g_obj_action_group_count;
+PendingActionGroup *g_sprite_action_groups[20];
+unsigned short g_object_pool_value_14;
+unsigned long g_title_object_normal_callbacks;
+unsigned long g_middle_dispatch;
+unsigned long g_actor_pool_middle_types;
+unsigned long g_pool_alternate_dispatch;
+unsigned long g_actor_pool_normal_kinds;
+unsigned long g_object_alternate_kinds;
+void *g_title_frame_main_pool;
+void *g_2df4c;
+void *g_2dfa0;
+unsigned short g_normal_cursor_primary, g_object_normal_capacity;
 unsigned short g_normal_limit_wrap, g_normal_cursor_alternate;
 unsigned short g_normal_limit_wrap_start;
-unsigned short g_alternate_cursor_primary, g_alternate_limit_primary;
+unsigned short g_alternate_cursor_primary, g_pool_config_alternate_capacity;
 unsigned short g_alternate_limit_wrap, g_alternate_cursor_alternate;
 unsigned short g_alternate_limit_wrap_start;
-unsigned short g_middle_cursor_primary, g_middle_limit_primary;
+unsigned short g_middle_cursor_primary, g_actor_middle_capacity;
 unsigned short g_middle_wrap_start_primary, g_middle_cursor_alternate;
 unsigned short g_middle_wrap_start_alternate;
 
@@ -189,7 +189,7 @@ int __cdecl remove_actor_variant(void *actor)
 }
 
 int __cdecl remove_actor(void *actor) { (void)actor; ++g_reset_endpoint_calls; return 0; }
-int __cdecl remove_middle_actor(void *actor) { (void)actor; ++g_reset_endpoint_calls; return 0; }
+int __cdecl remove_actor_variant(void *actor) { (void)actor; ++g_reset_endpoint_calls; return 0; }
 int __cdecl release_actor(void *actor) { (void)actor; ++g_reset_endpoint_calls; return 0; }
 void __cdecl clear_actor(void *actor) { (void)actor; ++g_reset_endpoint_calls; }
 void __cdecl append_chain(void *owner, void *child)
@@ -292,34 +292,34 @@ static void initialize_case(unsigned short kind)
     g_factory_step_seen = 0xffffU;
     g_callback_mutates = 1;
 
-    g_normal_actor_pool = g_normal_pool_storage.bytes;
-    g_middle_actor_pool = g_middle_pool_storage.bytes;
-    g_alternate_actor_pool = g_alternate_pool_storage.bytes;
+    g_title_frame_main_pool = g_normal_pool_storage.bytes;
+    g_2df4c = g_middle_pool_storage.bytes;
+    g_2dfa0 = g_alternate_pool_storage.bytes;
     g_normal_cursor_primary = 0U;
-    g_normal_limit_primary = 0U;
+    g_object_normal_capacity = 0U;
     g_normal_limit_wrap = 1U;
     g_normal_cursor_alternate = 0U;
     g_normal_limit_wrap_start = 0U;
     g_alternate_cursor_primary = 0U;
-    g_alternate_limit_primary = 0U;
+    g_pool_config_alternate_capacity = 0U;
     g_alternate_limit_wrap = 1U;
     g_alternate_cursor_alternate = 0U;
     g_alternate_limit_wrap_start = 0U;
     g_middle_cursor_primary = 0U;
-    g_middle_limit_primary = 0U;
+    g_actor_middle_capacity = 0U;
     g_middle_wrap_start_primary = 1U;
     g_middle_cursor_alternate = 0U;
     g_middle_wrap_start_alternate = 0U;
 
-    pending_action_group_count = 1U;
-    pending_action_group_table[0] = g_live_group;
-    g_configuration_word_71394 = 8U;
-    g_configuration_dword_71370 = pointer_bits(eng1_fixture_normal_actions);
-    g_configuration_dword_7137c = pointer_bits(eng1_fixture_middle_actions);
-    g_configuration_dword_71390 = pointer_bits(eng1_fixture_middle_assets);
-    g_configuration_dword_7139c = pointer_bits(eng1_fixture_alternate_actions);
-    g_configuration_dword_71388 = pointer_bits(eng1_fixture_normal_assets);
-    g_configuration_dword_713a4 = pointer_bits(eng1_fixture_alternate_assets);
+    g_obj_action_group_count = 1U;
+    g_sprite_action_groups[0] = g_live_group;
+    g_object_pool_value_14 = 8U;
+    g_title_object_normal_callbacks = pointer_bits(eng1_fixture_normal_actions);
+    g_middle_dispatch = pointer_bits(eng1_fixture_middle_actions);
+    g_actor_pool_middle_types = pointer_bits(eng1_fixture_middle_assets);
+    g_pool_alternate_dispatch = pointer_bits(eng1_fixture_alternate_actions);
+    g_actor_pool_normal_kinds = pointer_bits(eng1_fixture_normal_assets);
+    g_object_alternate_kinds = pointer_bits(eng1_fixture_alternate_assets);
 }
 
 static void configure_native(void)

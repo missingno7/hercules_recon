@@ -25,16 +25,16 @@ typedef struct FxCallbackRow12 {
 typedef void (__cdecl *NativeEntry)(void);
 
 extern void __cdecl eng1_call_01e50(void);
-extern void *g_normal_actor_pool;
+extern void *g_title_frame_main_pool;
 extern void *g_pipeline_actor_7200c;
 extern long g_camera_x_70ca0, g_camera_y_70ca4;
 
 /* Link-only cells referenced by unused allocator functions in actor_pools.c.
  * The measured initializer path never reads or writes them. */
-unsigned short g_normal_cursor_primary, g_normal_limit_primary;
+unsigned short g_normal_cursor_primary, g_object_normal_capacity;
 unsigned short g_normal_limit_wrap, g_normal_cursor_alternate;
 unsigned short g_normal_limit_wrap_start;
-unsigned short g_alternate_cursor_primary, g_alternate_limit_primary;
+unsigned short g_alternate_cursor_primary, g_pool_config_alternate_capacity;
 unsigned short g_alternate_limit_wrap, g_alternate_cursor_alternate;
 unsigned short g_alternate_limit_wrap_start;
 
@@ -48,9 +48,9 @@ fx_u8 eng1_fixture_middle_actions[64];
 fx_u8 eng1_fixture_alternate_actions[64];
 
 /* Controlled source-side views of the existing production data owners. */
-ConfigurationRow72 g_configuration_rows_68af0[9];
+ConfigurationRow72 g_26980[9];
 Eng1FrameDescriptorRow24 eng1_descriptor_rows_5a690[12];
-fx_u32 g_configuration_dword_71370;
+fx_u32 g_title_object_normal_callbacks;
 
 static HMODULE g_native_module;
 static int g_native_call;
@@ -107,7 +107,7 @@ static void __cdecl callback_first(void *actor)
                        (fx_u32)(void *)eng1_fixture_middle_actions);
     } else {
         g_pipeline_actor_7200c = (void *)g_source_redirect.bytes;
-        g_configuration_dword_71370 =
+        g_title_object_normal_callbacks =
             (fx_u32)(void *)eng1_fixture_middle_actions;
     }
 }
@@ -149,7 +149,7 @@ static void prepare_source(int callback_case)
     seed_actor(g_source_pool.bytes + 0x134, 0x31U);
     seed_actor(g_source_redirect.bytes, 0x73U);
     *(fx_u16 *)(void *)(g_source_redirect.bytes + 0x2e) = 3U;
-    g_normal_actor_pool = g_source_pool.bytes;
+    g_title_frame_main_pool = g_source_pool.bytes;
     g_pipeline_actor_7200c = 0;
     g_camera_x_70ca0 = 0x11223344L;
     g_camera_y_70ca4 = 0x55667788L;
@@ -158,11 +158,11 @@ static void prepare_source(int callback_case)
     g_context[1] = 0;
     g_engine_interface.context_004 =
         (ResourceCallbackContext *)(void *)g_context;
-    memset(g_configuration_rows_68af0, 0,
-           sizeof(g_configuration_rows_68af0));
-    g_configuration_rows_68af0[0].dword_01c =
+    memset(g_26980, 0,
+           sizeof(g_26980));
+    g_26980[0].dword_01c =
         (fx_u32)(void *)eng1_fixture_normal_actions;
-    g_configuration_rows_68af0[1].dword_01c =
+    g_26980[1].dword_01c =
         (fx_u32)(void *)eng1_fixture_middle_actions;
     memset(eng1_fixture_normal_actions, 0,
            sizeof(eng1_fixture_normal_actions));
@@ -170,7 +170,7 @@ static void prepare_source(int callback_case)
            sizeof(eng1_fixture_middle_actions));
     set_callback(eng1_fixture_normal_actions, 7U, 0U, callback_first);
     set_callback(eng1_fixture_middle_actions, 3U, 8U, callback_second);
-    g_configuration_dword_71370 =
+    g_title_object_normal_callbacks =
         (fx_u32)(void *)eng1_fixture_normal_actions;
     g_callback_count = 0;
     g_callback_actor[0] = g_callback_actor[1] = 0;
@@ -241,10 +241,10 @@ int main(int argc, char **argv)
     NativeEntry native;
     if (argc == 3) {
         prepare_source(1);
-        if (!strcmp(argv[2],"pool")) g_normal_actor_pool=0;
+        if (!strcmp(argv[2],"pool")) g_title_frame_main_pool=0;
         else if (!strcmp(argv[2],"level")) g_context[0]=0xffU;
         else if (!strcmp(argv[2],"subrow")) g_context[1]=2;
-        else if (!strcmp(argv[2],"base")) g_configuration_dword_71370=1;
+        else if (!strcmp(argv[2],"base")) g_title_object_normal_callbacks=1;
         else if (!strcmp(argv[2],"callback"))
             set_callback(eng1_fixture_normal_actions,7U,0U,0);
         else return 2;

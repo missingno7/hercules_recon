@@ -91,7 +91,7 @@ typedef struct TitleVtable12 {
     void (*fn)(void *obj);
     unsigned char unknown_004[0x0c - 0x04];
 } TitleVtable12;
-typedef struct KindRecord {           /* 8-byte kind record at g_configuration_dword_71390 */
+typedef struct KindRecord {           /* 8-byte kind record at g_actor_pool_middle_types */
     void *image_00;
     unsigned char unknown_04[2];
     unsigned char group_06;
@@ -102,18 +102,18 @@ typedef struct SpawnPoint {           /* 12-byte spawn point at 0x71ee0 */
     unsigned char unknown_06[6];
 } SpawnPoint;
 
-extern TitleVtable12 *g_configuration_dword_71370;
-extern TitleVtable8 *g_configuration_dword_7137c;
-extern TitleVtable8 *g_configuration_dword_7139c;
-extern KindRecord *g_configuration_dword_71390;
-extern unsigned short *g_configuration_dword_713bc;
+extern TitleVtable12 *g_title_object_normal_callbacks;
+extern TitleVtable8 *g_middle_dispatch;
+extern TitleVtable8 *g_pool_alternate_dispatch;
+extern KindRecord *g_actor_pool_middle_types;
+extern unsigned short *g_actor_config_44;
 extern TitleObject *g_native_pointer_7217c;
 extern SpawnPoint g_71ee0[];
 extern unsigned short g_51ac0[][4];
 unsigned long dispatch_local_2a170(long x, long y, long z, int step);
 unsigned long grid_scan_20b50(long x, long y, long z, int group);
 TitleObject *spawn_normal(int a0, int a1, int a2, unsigned short size);
-TitleObject *spawn_middle_277e0(int a0, int a1, int a2, unsigned short size);
+TitleObject *spawn_middle(int a0, int a1, int a2, unsigned short size);
 TitleObject *spawn_kind(int a0, int a1, int a2, unsigned short size);
 void append_chain(TitleObject *owner, TitleObject *child);
 void reset_frame_state(TitleObject *p);
@@ -131,7 +131,7 @@ unsigned int dispatch_local_30010(long x, long y, long z, unsigned short mask)
 {
     unsigned short w;
 
-    w = g_configuration_dword_713bc[dispatch_local_2a170(x, y, z, 0)];
+    w = g_actor_config_44[dispatch_local_2a170(x, y, z, 0)];
     if (w & 0x8000) {
         return 0;
     }
@@ -143,7 +143,7 @@ int eng1_30050(long x, long y, long z)
     unsigned long g;
     unsigned short w;
 
-    w = g_configuration_dword_713bc[dispatch_local_2a170(x, y, z, 0)];
+    w = g_actor_config_44[dispatch_local_2a170(x, y, z, 0)];
     if (w & 0x100) {
         g = grid_scan_20b50(x >> 16, y >> 16, z >> 16, 0);
         if ((unsigned short)g > 0x100 && (g & 0xffff0000) < 0x1000000) {
@@ -160,20 +160,20 @@ TitleObject *spawn_at_group_300c0(int a0, int a1, int a2, unsigned short size, i
 
     if (size & 0x6000) {
         if (size & 0x4000) {
-            obj = spawn_middle_277e0(a0, a1, a2, size);
+            obj = spawn_middle(a0, a1, a2, size);
             if (obj != 0) {
-                g_configuration_dword_7137c[size & 0xfff].fn(obj);
+                g_middle_dispatch[size & 0xfff].fn(obj);
             }
         } else {
             obj = spawn_kind(a0, a1, a2, size);
             if (obj != 0) {
-                g_configuration_dword_7139c[size & 0xfff].fn(obj);
+                g_pool_alternate_dispatch[size & 0xfff].fn(obj);
             }
         }
     } else {
         obj = spawn_normal(a0, a1, a2, size);
         if (obj != 0) {
-            g_configuration_dword_71370[size & 0xfff].fn(obj);
+            g_title_object_normal_callbacks[size & 0xfff].fn(obj);
         }
     }
     return obj;
@@ -186,17 +186,17 @@ void spawn_actor_with_owner(TitleObject *owner, int a0, int a1, int a2, unsigned
 
     if (size & 0x6000) {
         if (size & 0x4000) {
-            obj = spawn_middle_277e0(a0, a1, a2, size);
+            obj = spawn_middle(a0, a1, a2, size);
             if (obj != 0) {
                 obj->unknown_094 = owner->unknown_094;
                 obj->unknown_095 = owner->unknown_095;
                 obj->unknown_096 = owner->unknown_096;
-                g_configuration_dword_7137c[size & 0xfff].fn(obj);
+                g_middle_dispatch[size & 0xfff].fn(obj);
             }
         } else {
             obj = spawn_kind(a0, a1, a2, size);
             if (obj != 0) {
-                g_configuration_dword_7139c[size & 0xfff].fn(obj);
+                g_pool_alternate_dispatch[size & 0xfff].fn(obj);
             }
         }
     } else {
@@ -206,7 +206,7 @@ void spawn_actor_with_owner(TitleObject *owner, int a0, int a1, int a2, unsigned
             obj->unknown_095 = owner->unknown_095;
             obj->unknown_096 = owner->unknown_096;
             append_chain(owner, obj);
-            g_configuration_dword_71370[size & 0xfff].fn(obj);
+            g_title_object_normal_callbacks[size & 0xfff].fn(obj);
         }
     }
 }
@@ -227,8 +227,8 @@ void eng1_30290(TitleObject *obj, unsigned short event)
     } else {
         kind = g_51ac0[obj->unknown_02e & 0xf][event];
         if (kind != 0) {
-            obj->unknown_022 = g_configuration_dword_71390[kind & 0xfff].group_06;
-            obj->unknown_064 = g_configuration_dword_71390[kind & 0xfff].image_00;
+            obj->unknown_022 = g_actor_pool_middle_types[kind & 0xfff].group_06;
+            obj->unknown_064 = g_actor_pool_middle_types[kind & 0xfff].image_00;
             obj->unknown_02e = (kind & 0xfff) | 0x4000;
             reset_frame_state(obj);
             eng1_interpret_word_stream(obj);
@@ -240,8 +240,8 @@ void eng1_30290(TitleObject *obj, unsigned short event)
 
 void eng1_30380(TitleObject *obj, int kind)
 {
-    obj->unknown_022 = g_configuration_dword_71390[kind & 0xfff].group_06;
-    obj->unknown_064 = g_configuration_dword_71390[kind & 0xfff].image_00;
+    obj->unknown_022 = g_actor_pool_middle_types[kind & 0xfff].group_06;
+    obj->unknown_064 = g_actor_pool_middle_types[kind & 0xfff].image_00;
     obj->unknown_02e = (kind & 0xfff) | 0x4000;
     reset_frame_state(obj);
     eng1_interpret_word_stream(obj);
@@ -441,7 +441,7 @@ typedef struct TitleTile {         /* 12-byte single-pixel tile primitive (code 
     unsigned long xy_008;
 } TitleTile;
 
-extern TitleObj *g_alternate_actor_pool;
+extern TitleObj *g_2dfa0;
 extern TitleTile *g_frame_global_73484;
 void eng1_03bd0(TitleObj *o);
 int title_194e0(char *obj, int *vec, int k);
@@ -477,15 +477,15 @@ void eng1_304f0(TitleObj *obj)
     title_0c790();
     span = (TitleSpan *)obj->stream_05c - 1;
     count = obj->w_036;
-    g_alternate_actor_pool->byte_023 = 0;
-    g_alternate_actor_pool->w_02c = obj->w_02c;
+    g_2dfa0->byte_023 = 0;
+    g_2dfa0->w_02c = obj->w_02c;
     acc = 0;
-    g_alternate_actor_pool->b_022 = obj->b_022;
-    g_alternate_actor_pool->w_04a = obj->w_04a;
+    g_2dfa0->b_022 = obj->b_022;
+    g_2dfa0->w_04a = obj->w_04a;
     if (flags & 0x100000) {
-        g_alternate_actor_pool->rot_070 = obj->rot_070;
+        g_2dfa0->rot_070 = obj->rot_070;
     } else {
-        g_alternate_actor_pool->rot_070.vx = g_alternate_actor_pool->rot_070.vy = g_alternate_actor_pool->rot_070.vz = 0;
+        g_2dfa0->rot_070.vx = g_2dfa0->rot_070.vy = g_2dfa0->rot_070.vz = 0;
     }
     z = obj->rot_070.vz;
     ot = &g_dispatch_frame_current_71ec4->ot[ENG1_OT_SIZE - 0x41 - obj->w_10];
@@ -510,29 +510,29 @@ void eng1_304f0(TitleObj *obj)
                 } else {
                     acc = span->z_008;
                 }
-                g_alternate_actor_pool->rot_070.vz = z - acc;
-                title_194e0((char *)&g_alternate_actor_pool->w_0c, (int *)span, acc);
+                g_2dfa0->rot_070.vz = z - acc;
+                title_194e0((char *)&g_2dfa0->w_0c, (int *)span, acc);
             } else {
                 if (flags & 0x400000) {
                     title_0c790();
                 }
-                eng1_31dc0((char *)&g_alternate_actor_pool->w_0c, (int *)span);
+                eng1_31dc0((char *)&g_2dfa0->w_0c, (int *)span);
             }
             id = span->id_00c;
-            e = (unsigned short *)g_5cee0[g_alternate_actor_pool->b_022].table_0c + (short)(id * 2);
+            e = (unsigned short *)g_5cee0[g_2dfa0->b_022].table_0c + (short)(id * 2);
             if (e[0] != 0) {
-                g_alternate_actor_pool->w_034 = id;
-                g_alternate_actor_pool->flags_054 = (obj->flags_054 & 0xffff0000) | span->flags_00e;
-                if ((g_alternate_actor_pool->flags_054 & 0x600) == 0x600) {
-                    g_alternate_actor_pool->pos_000.x = obj->pos_000.x + span->pos_000.x;
-                    g_alternate_actor_pool->pos_000.y = span->pos_000.y + obj->pos_000.y;
+                g_2dfa0->w_034 = id;
+                g_2dfa0->flags_054 = (obj->flags_054 & 0xffff0000) | span->flags_00e;
+                if ((g_2dfa0->flags_054 & 0x600) == 0x600) {
+                    g_2dfa0->pos_000.x = obj->pos_000.x + span->pos_000.x;
+                    g_2dfa0->pos_000.y = span->pos_000.y + obj->pos_000.y;
                 }
-                g_alternate_actor_pool->w_046 = e[1];
+                g_2dfa0->w_046 = e[1];
 #if defined(HERCULES_SCENE_NOTIFICATIONS) && (!defined(_MSC_VER) || _MSC_VER > 1100)
                 HERC_SCENE_GROUP(obj, span, flags, count, id, acc, 2)
 #endif
-                eng1_03bd0(g_alternate_actor_pool);
-                eng1_03cd0(g_alternate_actor_pool);
+                eng1_03bd0(g_2dfa0);
+                eng1_03cd0(g_2dfa0);
             }
         }
     }
@@ -638,9 +638,9 @@ void eng1_30790(unsigned char *stream, TitleObj *obj, unsigned char count)
     TitlePrim *p;
 
     title_0c7d0(g_5ce50);
-    title_0c7f0(g_alternate_actor_pool->trans_078);
-    g_alternate_actor_pool->trans_078[1] += obj->w_028 * 2;
-    title_0c7e0(g_alternate_actor_pool->trans_078);
+    title_0c7f0(g_2dfa0->trans_078);
+    g_2dfa0->trans_078[1] += obj->w_028 * 2;
+    title_0c7e0(g_2dfa0->trans_078);
     v0.z = 0;
     v1.z = 0;
     v2.z = 0;

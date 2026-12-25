@@ -14,14 +14,14 @@ typedef struct AlternateSlot {
 
 typedef char slot_is_94[sizeof(AlternateSlot)==0x94?1:-1];
 typedef char int_is_32[sizeof(int)==4?1:-1];
-extern AlternateSlot *g_alternate_actor_pool;
-extern unsigned short g_configuration_word_713ba;
+extern AlternateSlot *g_2dfa0;
+extern unsigned short g_pool_config_alternate_capacity;
 extern int __cdecl release_actor(void *);
 
 void __cdecl eng1_native_code_target_001b1d0(int kind)
 {
-    int count=g_configuration_word_713ba;
-    AlternateSlot *pool=g_alternate_actor_pool;
+    int count=g_pool_config_alternate_capacity;
+    AlternateSlot *pool=g_2dfa0;
     AlternateSlot *at=pool;
     int i;
 

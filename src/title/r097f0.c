@@ -79,8 +79,7 @@ static int g_2a19c = 0;
 static int g_2a1a0 = 0;
 
 void title_05a70(TitleObject *p);
-void title_09350(TitleObject *p);
-void unlink_12c(TitleObject *p);
+void release_actor(TitleObject *p);
 void title_0ca30(void);
 void title_1d770(void);
 void title_0c9c0(int a, int b);
@@ -92,8 +91,41 @@ void title_0a020(void);
 void title_01de0(int a, int b, int c, int d, int e);
 void title_02090(int a, int b, int c, int d, int e, int f, int g, int h);
 
+/* Links of an actor: the scene list (0xe4) and the parent chain (0x12c). */
+typedef struct TlLinkNode {
+    unsigned char unknown_000[0x50];
+    unsigned long flags_050;
+    unsigned char unknown_054[0x90];
+    struct TlLinkNode *prev_0e4;
+    struct TlLinkNode *next_0e8;
+    unsigned char unknown_0ec[0x3c];
+    unsigned short **command_128;
+    struct TlLinkNode *prev_12c;
+    struct TlLinkNode *next_130;
+} TlLinkNode;
+
+/* 0x9770 */
+void clear_command_high_bit(TlLinkNode *p)
+{
+    if (!(p->flags_050 & 0x10000000)) {
+        if (p->command_128) {
+            unsigned short *command = *p->command_128;
+            unsigned short code = *command;
+            if ((code & ~0x7f) == 0xb780)
+                *command = code & 0x7fff;
+        }
+    }
+}
+
+/* 0x97b0 */
+void unlink_12c(TlLinkNode *p)
+{
+    if (p->prev_12c) p->prev_12c->next_130 = p->next_130;
+    if (p->next_130) p->next_130->prev_12c = p->prev_12c;
+}
+
 /* Duplicate retained for proof; canonical provider: src/shared/actor_detach_helpers.c. */
-void title_097f0(TitleObject *p)
+void detach_attachment(TitleObject *p)
 {
     TitleObject *q = p->unknown_05c;
 
@@ -102,24 +134,24 @@ void title_097f0(TitleObject *p)
             p = q;
         p->unknown_05c = 0;
         if (q->unknown_050 & 0x10000)
-            title_09350(q);
+            release_actor(q);
     }
 }
 
 /* Duplicate retained for proof; canonical provider: src/shared/actor_detach_helpers.c. */
-void title_09830(TitleObject *p)
+void detach_child(TitleObject *p)
 {
     void *q = p->unknown_060;
 
     if (q && !(p->unknown_050 & 0x40000000)) {
         p->unknown_054 &= 0xff7fffff;
         p->unknown_060 = 0;
-        title_09350(q);
+        release_actor(q);
     }
 }
 
 /* Duplicate retained for proof; canonical provider: src/shared/actor_detach_helpers.c. */
-void title_09870(TitleObject *p)
+void detach_buffer(TitleObject *p)
 {
     if (!(p->unknown_050 & 0x10000000)) {
         if (p->unknown_06c) {
@@ -128,18 +160,6 @@ void title_09870(TitleObject *p)
         }
     }
 }
-
-/* 0x98a0, moved from src/title/pilot.c (which stays for the ENG1/ENG3 rows). */
-typedef struct TlLinkNode {
-    unsigned char unknown_000[0x50];
-    unsigned long flags_050;
-    unsigned char unknown_054[0x90];
-    struct TlLinkNode *prev_0e4;
-    struct TlLinkNode *next_0e8;
-    unsigned char unknown_0ec[0x40];
-    struct TlLinkNode *prev_12c;
-    struct TlLinkNode *next_130;
-} TlLinkNode;
 
 /* Duplicate retained for proof; canonical provider: src/title/pilot.c. */
 void unlink_0e4(TlLinkNode *p)
@@ -152,10 +172,10 @@ void unlink_0e4(TlLinkNode *p)
     }
 }
 
-void title_098f0(TitleObject *p)
+void hide_and_unlink(TitleObject *p)
 {
     p->unknown_054 &= 0x7fffffff;
-    unlink_12c(p);
+    unlink_12c((TlLinkNode *)p);
     p->unknown_12c = 0;
     p->unknown_130 = 0;
 }

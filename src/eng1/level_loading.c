@@ -28,12 +28,12 @@ extern unsigned char g_root_count_70ed2;
 extern unsigned char g_header_byte_70ecd;
 extern int g_29d94;
 extern int g_29d90;
-extern unsigned short g_configuration_word_713b6;
-extern unsigned short g_configuration_word_713a0;
-extern unsigned short g_configuration_word_713a8;
-extern void *g_normal_actor_pool;
-extern void *g_middle_actor_pool;
-extern void *g_alternate_actor_pool;
+extern unsigned short g_title_object_alternate_high_start;
+extern unsigned short g_pool_middle_high_base;
+extern unsigned short g_object_normal_split;
+extern void *g_title_frame_main_pool;
+extern void *g_2df4c;
+extern void *g_2dfa0;
 extern u8 *g_dispatch_frame_current_71ec4;
 extern u8 *g_dispatch_frame_base_71ec8;
 
@@ -281,12 +281,12 @@ void __cdecl dispatch_local_03a50(void)
     g_frame_owner_list_73490 = 0xffffffffUL;
     g_frame_actor_list_734f8 = 0xffffffffUL;
 
-    result = eng1_target_05370(g_alternate_actor_pool,
-                               g_configuration_word_713b6, 0x94UL);
-    result = eng1_target_05370(g_middle_actor_pool,
-                               g_configuration_word_713a0, 0xecUL);
-    result = eng1_target_05370(g_normal_actor_pool,
-                               g_configuration_word_713a8, 0x134UL);
+    result = eng1_target_05370(g_2dfa0,
+                               g_title_object_alternate_high_start, 0x94UL);
+    result = eng1_target_05370(g_2df4c,
+                               g_pool_middle_high_base, 0xecUL);
+    result = eng1_target_05370(g_title_frame_main_pool,
+                               g_object_normal_split, 0x134UL);
 
     g_frame_setup_word_4d802 = (g_dispatch_frame_current_71ec4 != g_dispatch_frame_base_71ec8) * 0x100;
     g_frame_setup_word_4d806 = 0xf0;

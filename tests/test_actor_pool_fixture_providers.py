@@ -10,10 +10,10 @@ from coordinate_factories_replay import effects_equal
 class ActorPoolFixtureProviders(unittest.TestCase):
     def test_external_data_has_only_declared_writable_prefixes(self):
         expected = {
-            'g_configuration_dword_71370': ('unsigned long', 4),
-            'g_configuration_dword_71388': ('unsigned long', 4),
-            'g_configuration_dword_7139c': ('unsigned long', 4),
-            'g_configuration_dword_713a4': ('unsigned long', 4),
+            'g_title_object_normal_callbacks': ('unsigned long', 4),
+            'g_actor_pool_normal_kinds': ('unsigned long', 4),
+            'g_pool_alternate_dispatch': ('unsigned long', 4),
+            'g_object_alternate_kinds': ('unsigned long', 4),
             'g_kind_info': ('unsigned long', 8),
         }
         for symbol, (ctype, size) in expected.items():

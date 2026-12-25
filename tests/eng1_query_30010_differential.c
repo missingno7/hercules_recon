@@ -10,7 +10,7 @@ typedef unsigned long u32;
 typedef u32 (__cdecl *Query30010)(u32, u32, u32, u32);
 
 /* Isolated fixture definition for the existing frame_data.c pointer cell. */
-u32 g_configuration_dword_713bc;
+u32 g_actor_config_44;
 extern u32 __cdecl dispatch_local_30010(u32, u32, u32, u32);
 
 static HMODULE oracle;
@@ -44,7 +44,7 @@ u32 __cdecl eng1_native_code_target_002a170(u32 x, u32 y, u32 z, u32 plane)
     query_args[2] = z;
     query_args[3] = plane;
     if (query_changes_table)
-        g_configuration_dword_713bc = query_replacement_table;
+        g_actor_config_44 = query_replacement_table;
     return query_index;
 }
 
@@ -91,7 +91,7 @@ static void native_table_word_case(u16 word, u32 mask, u32 expected)
     *(u16 *)(void *)native_cell(0x4f1e0UL) = word;
     g_eng1_collision_map_04f1e0[0] = word;
     native_result = native_zero_case(mask);
-    g_configuration_dword_713bc = (u32)(void *)g_eng1_collision_map_04f1e0;
+    g_actor_config_44 = (u32)(void *)g_eng1_collision_map_04f1e0;
     query_index = 0; query_changes_table = 0;
     source_result = dispatch_local_30010(0UL, 0UL, 0UL, mask);
     check(native_result == source_result && source_result == expected,
@@ -106,7 +106,7 @@ static void source_query_case(u32 index, const u16 *table, u32 mask,
 {
     u32 x = 0x12345678UL, y = 0x87654321UL, z = 0xabcdef01UL;
     u32 result;
-    g_configuration_dword_713bc = (u32)(void *)table;
+    g_actor_config_44 = (u32)(void *)table;
     query_index = index;
     query_calls = 0;
     query_changes_table = 0;
@@ -123,7 +123,7 @@ static void source_live_table_reload_case(void)
     u32 result;
     u16 saved = g_eng1_collision_map_04f1e0[25];
     g_eng1_collision_map_04f1e0[25] = 0x1234U;
-    g_configuration_dword_713bc =
+    g_actor_config_44 =
         (u32)(void *)g_eng1_collision_map_0616f8;
     query_index = 25UL;
     query_calls = 0;
@@ -142,7 +142,7 @@ static void guard_cases(void)
     u16 unknown_table[4] = { 0, 0, 0, 0 };
     int jumped;
 
-    g_configuration_dword_713bc =
+    g_actor_config_44 =
         (u32)(void *)g_eng1_collision_map_04f1e0;
     query_index = 32UL;
     incomplete_armed = 1;
@@ -155,7 +155,7 @@ static void guard_cases(void)
               "known-prefix overrun reports the source owner RVA");
     }
 
-    g_configuration_dword_713bc = (u32)(void *)unknown_table;
+    g_actor_config_44 = (u32)(void *)unknown_table;
     query_index = 0UL;
     jumped = setjmp(incomplete_target);
     if (jumped == 0) {
@@ -188,7 +188,7 @@ int main(int argc, char **argv)
 
     data_checks = checks;
     native_result = native_zero_case(0xffffffffUL);
-    g_configuration_dword_713bc =
+    g_actor_config_44 =
         (u32)(void *)g_eng1_collision_map_04f1e0;
     query_index = 0UL;
     query_calls = 0;

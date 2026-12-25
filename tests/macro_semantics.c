@@ -19,10 +19,10 @@ LAYOUT(asset_stride16, sizeof(Asset16)==16);
 LAYOUT(callback_stride8, sizeof(Callback8)==8);
 LAYOUT(callback_stride12, sizeof(Callback12)==12);
 
-Asset8 *g_configuration_dword_71390, *g_configuration_dword_713a4;
-Asset16 *g_configuration_dword_71388;
-Callback8 *g_configuration_dword_7137c, *g_configuration_dword_7139c;
-Callback12 *g_configuration_dword_71370;
+Asset8 *g_actor_pool_middle_types, *g_object_alternate_kinds;
+Asset16 *g_actor_pool_normal_kinds;
+Callback8 *g_middle_dispatch, *g_pool_alternate_dispatch;
+Callback12 *g_title_object_normal_callbacks;
 Actor *g_scene_anchor;
 unsigned long g_tag_list[4];
 static unsigned short words[10], *words_pointer=words;
@@ -59,9 +59,9 @@ int main(void)
     CHECK(p.image==&a && p.frame_state==-1 && p.frame_ticks==0);
     p.initial_steps=&b; p.step_index=42; restart_steps(&p);
     CHECK(p.steps==&b && p.step_index==0 && p.active_step==1);
-    g_configuration_dword_71390=special_assets; g_configuration_dword_713a4=alternate_assets;
-    g_configuration_dword_71388=normal_assets; g_configuration_dword_7137c=special_callbacks;
-    g_configuration_dword_7139c=alternate_callbacks; g_configuration_dword_71370=normal_callbacks;
+    g_actor_pool_middle_types=special_assets; g_object_alternate_kinds=alternate_assets;
+    g_actor_pool_normal_kinds=normal_assets; g_middle_dispatch=special_callbacks;
+    g_pool_alternate_dispatch=alternate_callbacks; g_title_object_normal_callbacks=normal_callbacks;
     special_assets[1].image=&a; special_assets[1].category=11; special_callbacks[1].init=special;
     alternate_assets[1].image=&b; alternate_assets[1].category=12; alternate_callbacks[1].init=alternate;
     normal_assets[1].image=&c; normal_assets[1].category=13; normal_callbacks[1].init=normal;

@@ -15,7 +15,7 @@ import fixture_gen
 class ScaffoldingTests(unittest.TestCase):
     def spec(self):
         return {"data_providers": [{"name": "prefix", "rva": "0x71370", "type": "u32", "count": 4,
-                "initial": {"seed": 19}, "symbols": ["_g_configuration_dword_71370"],
+                "initial": {"seed": 19}, "symbols": ["_g_title_object_normal_callbacks"],
                 "domain": "four writable synthetic DWORD cells"}],
                 "recording_hooks": {"allocator": {"rva": "0x1234", "args": ["u32"], "pop": 0,
                 "symbols": ["_allocator"], "domain": "one allocation return, external effects modeled",
@@ -29,7 +29,7 @@ class ScaffoldingTests(unittest.TestCase):
         self.assertEqual(result, scaffolding.expand(self.spec()))
         self.assertEqual(result, scaffolding.expand(result))
         self.assertEqual(len(bytes.fromhex(result["regions"][0]["initial"]["hex"])), 16)
-        self.assertEqual(result["bindings"]["_g_configuration_dword_71370"], "$prefix")
+        self.assertEqual(result["bindings"]["_g_title_object_normal_callbacks"], "$prefix")
         self.assertEqual(result["stubs"]["allocator"]["observe"], ["prefix"])
         self.assertTrue(result["stubs"]["allocator"]["recording_observe_all"])
         self.assertTrue(result["stubs"]["allocator"]["observe_sha256"])
@@ -38,7 +38,7 @@ class ScaffoldingTests(unittest.TestCase):
     def test_collisions_and_missing_domains_fail_closed(self):
         for field in ("bindings", "regions", "stubs"):
             spec = self.spec()
-            spec[field] = {"bindings": {"_g_configuration_dword_71370": 42},
+            spec[field] = {"bindings": {"_g_title_object_normal_callbacks": 42},
                            "regions": [{"name": "prefix"}], "stubs": {"allocator": {}}}[field]
             with self.assertRaises(ValueError):
                 scaffolding.expand(spec)
@@ -111,13 +111,13 @@ class ScaffoldingTests(unittest.TestCase):
             symbols = {1: {"name": "_allocator", "type": 0x20}}
             def function(self, symbol):
                 return {"relocations": [
-                    {"symbol": "_g_configuration_dword_71370", "offset": 1, "type": 6},
+                    {"symbol": "_g_title_object_normal_callbacks", "offset": 1, "type": 6},
                     {"symbol": "_allocator", "offset": 5, "type": 0x14}]}
         unknown = []
         bindings, stubs, _, _ = fixture_gen._resolve_relocations(
             {"symbol": "_entry"}, Object(), {}, contract, contract["regions"], unknown, [], {})
         self.assertEqual(unknown, [])
-        self.assertEqual(bindings["_g_configuration_dword_71370"], "$prefix")
+        self.assertEqual(bindings["_g_title_object_normal_callbacks"], "$prefix")
         self.assertEqual(stubs["allocator"]["symbols"], ["_allocator"])
 
     def test_dual_replay_attempts_second_compiler_after_first_error(self):

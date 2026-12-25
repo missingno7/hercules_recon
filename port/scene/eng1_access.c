@@ -8,9 +8,9 @@
 extern long g_render_transform_70c60[8];
 extern long g_camera_z_70ca8, g_camera_z_base_70d1c;
 extern long g_camera_center_x_70cdc,g_camera_center_y_70ce0,g_camera_focal_70ce4;
-extern unsigned char *g_normal_actor_pool,*g_middle_actor_pool,*g_alternate_actor_pool;
-extern unsigned short g_configuration_word_713b4,g_configuration_word_71432,g_configuration_word_713ba;
-extern unsigned short g_configuration_word_713a8,g_configuration_word_713a0,g_configuration_word_713b6;
+extern unsigned char *g_title_frame_main_pool,*g_2df4c,*g_2dfa0;
+extern unsigned short g_object_normal_capacity,g_actor_middle_capacity,g_pool_config_alternate_capacity;
+extern unsigned short g_object_normal_split,g_pool_middle_high_base,g_title_object_alternate_high_start;
 extern ActorResource g_actor_resources[81];
 extern uint16_t g_actor_link_rows[256][6];
 extern uint32_t g_eng1_grid_query_coefficient_prefix_5e0d0[26];
@@ -67,10 +67,10 @@ __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng
     v->trig=(const int16_t *)g_engine_interface.opaque_010[1];
     /* 03A50 visits active prefixes; allocation capacities alone would expose
      * stale render status in dormant slots. Never silently clamp the view. */
-    if(g_configuration_word_713a8>g_configuration_word_713b4 || g_configuration_word_713a0>g_configuration_word_71432 || g_configuration_word_713b6>g_configuration_word_713ba)return 0;
-    v->pools[0]=g_normal_actor_pool;v->limits[0]=g_configuration_word_713a8;v->strides[0]=0x134;
-    v->pools[1]=g_middle_actor_pool;v->limits[1]=g_configuration_word_713a0;v->strides[1]=0xec;
-    v->pools[2]=g_alternate_actor_pool;v->limits[2]=g_configuration_word_713b6;v->strides[2]=0x94;v->partner_limit=g_configuration_word_713ba;
+    if(g_object_normal_split>g_object_normal_capacity || g_pool_middle_high_base>g_actor_middle_capacity || g_title_object_alternate_high_start>g_pool_config_alternate_capacity)return 0;
+    v->pools[0]=g_title_frame_main_pool;v->limits[0]=g_object_normal_split;v->strides[0]=0x134;
+    v->pools[1]=g_2df4c;v->limits[1]=g_pool_middle_high_base;v->strides[1]=0xec;
+    v->pools[2]=g_2dfa0;v->limits[2]=g_title_object_alternate_high_start;v->strides[2]=0x94;v->partner_limit=g_pool_config_alternate_capacity;
     v->resources=g_actor_resources;v->sprite_cells=&g_actor_link_rows[0][0];
     v->cell_order=(const signed char *)&g_eng1_grid_query_coefficient_prefix_5e0d0[22];
     for(i=0;i<32;i++){uint16_t key=g_actor_token_references[i][1];v->palette_cache.keys[i]=key;if(key!=65535)v->palette_cache.assigned_mask|=1u<<i;}

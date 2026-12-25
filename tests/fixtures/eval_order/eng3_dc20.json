@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "family": "eng3_0dc20_rng_order",
-  "scope": "Finite eng3.0dc20 path through one group member in the 0x20 state that ends in the eight-object burst: member not landed, no focus overlap. Each spawn draws Z, then Y (random_limit 0x200000) inside the create_eng3_middle_actor argument list. Actors and method tables are synthetic; all callees are stubs and every spawn returns one shared object, observed at each initializer call. Distinct responses expose the draw order in call order and factory arguments. No other path or callee behaviour is claimed.",
+  "scope": "Finite eng3.0dc20 path through one group member in the 0x20 state that ends in the eight-object burst: member not landed, no focus overlap. Each spawn draws Z, then Y (random_limit 0x200000) inside the spawn_middle argument list. Actors and method tables are synthetic; all callees are stubs and every spawn returns one shared object, observed at each initializer call. Distinct responses expose the draw order in call order and factory arguments. No other path or callee behaviour is claimed.",
   "functions": [
     "eng3.0dc20"
   ],
@@ -147,7 +147,7 @@
       ]
     },
     {
-      "name": "g_eng3_host_40bb4",
+      "name": "g_pool_alternate_dispatch",
       "size": 4,
       "rva": "0x40bb4",
       "kind": "global",
@@ -160,7 +160,7 @@
       ]
     },
     {
-      "name": "g_eng3_middle_actions_40b98",
+      "name": "g_middle_dispatch",
       "size": 4,
       "rva": "0x40b98",
       "kind": "global",
@@ -189,8 +189,8 @@
   "bindings": {
     "_g_engine_interface": "$engine_interface",
     "_g_focus": "$g_focus",
-    "_g_eng3_host_40bb4": "$g_eng3_host_40bb4",
-    "_g_eng3_middle_actions_40b98": "$g_eng3_middle_actions_40b98",
+    "_g_pool_alternate_dispatch": "$g_pool_alternate_dispatch",
+    "_g_middle_dispatch": "$g_middle_dispatch",
     "_g_eng3_mode_41cb4": "$g_eng3_mode_41cb4"
   },
   "stubs": {
@@ -203,7 +203,7 @@
       ],
       "rva": "0x1fab0"
     },
-    "create_eng3_middle_actor": {
+    "spawn_middle": {
       "args": [
         "u32",
         "u32",
@@ -211,14 +211,14 @@
         "u32"
       ],
       "symbols": [
-        "_create_eng3_middle_actor"
+        "_spawn_middle"
       ],
       "rva": "0x1d110",
       "default": {
         "eax": "$spawned"
       }
     },
-    "create_eng3_kind_actor": {
+    "spawn_kind": {
       "args": [
         "u32",
         "u32",
@@ -226,7 +226,7 @@
         "u32"
       ],
       "symbols": [
-        "_create_eng3_kind_actor"
+        "_spawn_kind"
       ],
       "rva": "0x1d670",
       "default": {

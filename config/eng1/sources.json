@@ -50,20 +50,6 @@
       "evidence": "evidence/registry_allocation_region.json"
     },
     {
-      "source": "src/eng1/coordinate_factories.cpp",
-      "flags": [
-        "/O2"
-      ],
-      "evidence": "evidence/coordinate_factory_references_2026_10_25.json"
-    },
-    {
-      "source": "src/shared/actor_pool_reset_repaired.c",
-      "flags": [
-        "/O2"
-      ],
-      "evidence": "evidence/actor_pool_reset_region.json"
-    },
-    {
       "source": "src/eng1/resource_callbacks.c",
       "flags": [
         "/O2"
@@ -113,13 +99,6 @@
       "evidence": "evidence/frame_lifecycle_bridges_region.json"
     },
     {
-      "source": "src/shared/frame_configuration.c",
-      "flags": [
-        "/O2"
-      ],
-      "evidence": "evidence/frame_configuration_region.json"
-    },
-    {
       "source": "src/shared/engine_interface_storage.c",
       "flags": [
         "/O2"
@@ -160,6 +139,20 @@
         "/O2"
       ],
       "evidence": "candidates/eng1_frame_data/target_relocations.json"
+    },
+    {
+      "source": "src/eng1/object_config_rows_68af0.c",
+      "flags": [
+        "/O2"
+      ],
+      "evidence": "recovery.json:eng1.frame_configuration_280f0 original operand; the rows of src/eng1/frame_data.c, unchanged"
+    },
+    {
+      "source": "src/eng1/debris_sounds_60020_data.c",
+      "flags": [
+        "/O2"
+      ],
+      "evidence": "recovery.json:eng1.35b20 original operand 0x5febc = 0x60020 - 2 * 178"
     },
     {
       "source": "src/eng1/host_wrappers.c",
@@ -1172,13 +1165,6 @@
       "evidence": "evidence/eng1_cold_start_32b10.json"
     },
     {
-      "source": "src/eng1/pool_startup.c",
-      "flags": [
-        "/O2"
-      ],
-      "evidence": "evidence/eng1_pool_startup.json"
-    },
-    {
       "source": "src/eng1/worklist_factories.c",
       "flags": [
         "/O2"
@@ -1681,13 +1667,6 @@
         "/O2"
       ],
       "evidence": "evidence/angle_lookup_runtime_2026_10_25.json"
-    },
-    {
-      "source": "src/eng3/actor_pools.c",
-      "flags": [
-        "/O2"
-      ],
-      "evidence": "evidence/actor_pools_region.json; evidence/actor_base_init_recovery_2026_10_25.json. Retain the existing normal-initializer provider after its last recorded source row migrated; other four bodies are omitted through the existing provider selections."
     },
     {
       "source": "src/eng1/boss_entry_data.c",
@@ -2489,7 +2468,7 @@
     {
       "rva": "0x27e20",
       "symbol": "_release_actor",
-      "source": "src/shared/release_actor_repaired.c",
+      "source": "src/shared/actor_pools.cpp",
       "implementation_status": "plausible_unverified",
       "evidence": "evidence/release_dependency.json",
       "contract": "Current compiled canonical release provider; native ownership unchanged.",
@@ -2507,7 +2486,7 @@
     {
       "rva": "0x27260",
       "symbol": "_remove_actor",
-      "source": "src/shared/remove_actor.c",
+      "source": "src/shared/actor_pools.cpp",
       "implementation_status": "plausible_unverified",
       "evidence": "evidence/remove_actor_region.json",
       "contract": "Two adjacent actor cleanup implementations share the PC-confirmed actor and sidecar frame; original TU ownership is unproved.",
@@ -2516,7 +2495,7 @@
     {
       "rva": "0x27860",
       "symbol": "_remove_actor_variant",
-      "source": "src/shared/remove_actor.c",
+      "source": "src/shared/actor_pools.cpp",
       "implementation_status": "plausible_unverified",
       "evidence": "evidence/remove_actor_region.json",
       "contract": "Two adjacent actor cleanup implementations share the PC-confirmed actor and sidecar frame; original TU ownership is unproved.",
@@ -2598,7 +2577,7 @@
     {
       "rva": "0x271d0",
       "symbol": "_spawn_normal",
-      "source": "src/eng1/coordinate_factories.cpp",
+      "source": "src/shared/actor_pools.cpp",
       "implementation_status": "behaviorally_validated_limited",
       "evidence": "evidence/coordinate_factory_references_2026_10_25.json",
       "contract": "Real allocation/initialization then native ordered coordinate and descriptor stores, with low16/12-bit descriptor indices and actual DWORD root owners.",
@@ -2607,7 +2586,7 @@
     {
       "rva": "0x27db0",
       "symbol": "_spawn_kind",
-      "source": "src/eng1/coordinate_factories.cpp",
+      "source": "src/shared/actor_pools.cpp",
       "implementation_status": "behaviorally_validated_limited",
       "evidence": "evidence/coordinate_factory_references_2026_10_25.json",
       "contract": "Real allocation/initialization then native ordered coordinate and descriptor stores, with low16/12-bit descriptor indices and actual DWORD root owners.",
@@ -2616,7 +2595,7 @@
     {
       "rva": "0x27520",
       "symbol": "_initialize_normal_actor",
-      "source": "src/title/u06bb0.cpp",
+      "source": "src/shared/actor_pools.cpp",
       "implementation_status": "plausible_unverified",
       "evidence": "recovery.json eng1.shared_27520; shared_function_projections selects its canonical donor body and recorded link_symbols. Existing ledger status FUNCTION_MATCH_RELOCATED is unchanged; this metadata selects a runtime provider and grants no matching acceptance.",
       "contract": "Two leaf pool allocators and the three nested actor initialization levels form a verified allocation/data-frame dependency. Original TU and source declarations remain unproved.",
@@ -2626,7 +2605,7 @@
     {
       "rva": "0x27520",
       "symbol": "_initialize_normal_actor",
-      "source": "src/title/u06bb0.cpp",
+      "source": "src/shared/actor_pools.cpp",
       "implementation_status": "reconstructed",
       "evidence": "recovery.json eng1.shared_27520; shared_function_projections selects its canonical donor body and recorded link_symbols. Existing ledger status FUNCTION_MATCH_RELOCATED is unchanged; this metadata selects a runtime provider and grants no matching acceptance.",
       "contract": "Metadata follows the existing reviewed omission/provider selection; no new body or matching claim.",
@@ -2635,7 +2614,7 @@
     {
       "rva": "0x275d0",
       "symbol": "_allocate_middle_actor",
-      "source": "src/eng1/middle_actor_factory.cpp",
+      "source": "src/shared/actor_pools.cpp",
       "implementation_status": "behaviorally_validated_limited",
       "evidence": "evidence/middle_factory_references_2026_10_25.json",
       "contract": "Native middle first-fit/wrap allocator or coordinate factory with actual WORD/pointer/DWORD scalar owners; complete336/128-byte contributions.",
@@ -2644,7 +2623,7 @@
     {
       "rva": "0x27490",
       "symbol": "_reset_normal_actor_pool",
-      "source": "src/shared/actor_pool_reset_repaired.c",
+      "source": "src/shared/actor_pools.cpp",
       "implementation_status": "plausible_unverified",
       "evidence": "evidence/actor_pool_reset_region.json",
       "contract": "Combined allocation/initialization/reset dependency region; original translation-unit ownership remains unproved.",
@@ -2653,7 +2632,7 @@
     {
       "rva": "0x279a0",
       "symbol": "_reset_middle_actor_pool",
-      "source": "src/shared/actor_pool_reset_repaired.c",
+      "source": "src/shared/actor_pools.cpp",
       "implementation_status": "plausible_unverified",
       "evidence": "evidence/actor_pool_reset_region.json",
       "contract": "Combined allocation/initialization/reset dependency region; original translation-unit ownership remains unproved.",
@@ -2662,7 +2641,7 @@
     {
       "rva": "0x27f50",
       "symbol": "_reset_alternate_actor_pool",
-      "source": "src/shared/actor_pool_reset_repaired.c",
+      "source": "src/shared/actor_pools.cpp",
       "implementation_status": "plausible_unverified",
       "evidence": "evidence/actor_pool_reset_region.json",
       "contract": "Combined allocation/initialization/reset dependency region; original translation-unit ownership remains unproved.",
@@ -3178,8 +3157,8 @@
     },
     {
       "rva": "0x280f0",
-      "symbol": "_frame_configuration_280f0",
-      "source": "src/shared/frame_configuration.c",
+      "symbol": "_configure_actor_pools",
+      "source": "src/shared/actor_pools.cpp",
       "implementation_status": "plausible_unverified",
       "evidence": "evidence/frame_configuration_region.json",
       "contract": "Two actual configuration/default functions with observed selected-row and context-prefix views. Full528-byte reviewed spans; original types/ownership/data capacity unproved.",
@@ -3448,7 +3427,7 @@
     {
       "rva": "0x27cd0",
       "symbol": "_attach_actor",
-      "source": "src/eng1/actor_links.c",
+      "source": "src/shared/actor_pools.cpp",
       "implementation_status": "plausible_unverified",
       "contract": "Measured actor ownership and FX unlinking contract.",
       "evidence": "evidence/eng1_actor_links.json",
@@ -4282,8 +4261,8 @@
     },
     {
       "rva": "0x274e0",
-      "symbol": "_eng1_call_274e0",
-      "source": "src/eng1/pool_startup.c",
+      "symbol": "_initialize_normal_actor_pool",
+      "source": "src/shared/actor_pools.cpp",
       "evidence": "evidence/eng1_pool_startup.json",
       "implementation_status": "plausible_with_source_semantic_fixtures",
       "contract": "No-argument cdecl startup sweep; reload configured WORD counts and pool bases across calls; middle sweep then writes -1 through existing group pointers.",
@@ -4292,8 +4271,8 @@
     },
     {
       "rva": "0x279f0",
-      "symbol": "_eng1_call_279f0",
-      "source": "src/eng1/pool_startup.c",
+      "symbol": "_initialize_middle_actor_pool",
+      "source": "src/shared/actor_pools.cpp",
       "evidence": "evidence/eng1_pool_startup.json",
       "implementation_status": "plausible_with_source_semantic_fixtures",
       "contract": "No-argument cdecl startup sweep; reload configured WORD counts and pool bases across calls; middle sweep then writes -1 through existing group pointers.",
@@ -4302,8 +4281,8 @@
     },
     {
       "rva": "0x27fa0",
-      "symbol": "_eng1_call_27fa0",
-      "source": "src/eng1/pool_startup.c",
+      "symbol": "_initialize_alternate_actor_pool",
+      "source": "src/shared/actor_pools.cpp",
       "evidence": "evidence/eng1_pool_startup.json",
       "implementation_status": "plausible_with_source_semantic_fixtures",
       "contract": "No-argument cdecl startup sweep; reload configured WORD counts and pool bases across calls; middle sweep then writes -1 through existing group pointers.",
@@ -4312,16 +4291,16 @@
     },
     {
       "rva": "0x270c0",
-      "symbol": "_eng1_call_270c0",
-      "source": "src/eng1/actor_pool_allocators.c",
+      "symbol": "_place_normal_actor",
+      "source": "src/shared/actor_pools.cpp",
       "evidence": "evidence/L1_eng1_source_plan_2026_12_01.json",
       "implementation_status": "reconstructed",
       "contract": "Selected ordinary C contribution from native-backed unit; matching status and independent reference proof remain exclusively in recovery.json."
     },
     {
       "rva": "0x27720",
-      "symbol": "_eng1_call_27720",
-      "source": "src/eng1/middle_actor_factory.cpp",
+      "symbol": "_place_middle_actor",
+      "source": "src/shared/actor_pools.cpp",
       "evidence": "evidence/us2_native_review_2026_12_02.json",
       "implementation_status": "reconstructed",
       "contract": "Native worklist factory in its middle-pool neighbour unit; preserve cached kind, init/store order and descriptor-root reloads.",
@@ -4330,8 +4309,8 @@
     },
     {
       "rva": "0x27c40",
-      "symbol": "_eng1_call_27c40",
-      "source": "src/eng1/actor_pool_allocators.c",
+      "symbol": "_place_alternate_actor",
+      "source": "src/shared/actor_pools.cpp",
       "evidence": "evidence/L1_eng1_source_plan_2026_12_01.json",
       "implementation_status": "reconstructed",
       "contract": "Selected ordinary C contribution from native-backed unit; matching status and independent reference proof remain exclusively in recovery.json."
@@ -4568,7 +4547,7 @@
     {
       "rva": "0x27d40",
       "symbol": "_action_spawn_27d40",
-      "source": "src/eng1/actor_links.c",
+      "source": "src/shared/actor_pools.cpp",
       "implementation_status": "original_backed_complete_instructions",
       "evidence": "evidence/eng1_action_spawn_27d40.json",
       "contract": "Blocked parent returnsNULL; detach old child before livecoords/factorycall. Ordered childflag/parentlink/renderflag stores, late WORD/BYTE parent copies, nullablefactoryreturn. Actual existing source providers reused.",
@@ -4585,8 +4564,8 @@
     },
     {
       "rva": "0x277e0",
-      "symbol": "_spawn_middle_277e0",
-      "source": "src/eng1/middle_actor_factory.cpp",
+      "symbol": "_spawn_middle",
+      "source": "src/shared/actor_pools.cpp",
       "implementation_status": "behaviorally_validated_limited",
       "evidence": "evidence/middle_factory_references_2026_10_25.json",
       "contract": "Native middle first-fit/wrap allocator or coordinate factory with actual WORD/pointer/DWORD scalar owners; complete336/128-byte contributions.",
@@ -4749,8 +4728,8 @@
     },
     {
       "rva": "0x28290",
-      "symbol": "_eng1_native_code_target_028290",
-      "source": "src/eng1/resource_action_masks.c",
+      "symbol": "_dispatch_resource_action",
+      "source": "src/shared/actor_pools.cpp",
       "implementation_status": "bounded_original_source_verified",
       "evidence": "evidence/eng1_resource_action_masks.json",
       "contract": "Resource dispatcher and eight-slot mask behavior with shared table/context/callback providers;518 finite differential checks.",
@@ -5106,7 +5085,7 @@
     {
       "rva": "0x27410",
       "symbol": "_remove_actor_preserving_resource",
-      "source": "src/shared/remove_actor.c",
+      "source": "src/shared/actor_pools.cpp",
       "implementation_status": "original_backed_complete_instructions",
       "contract": "Conditional owner WORD update then unconditional remove_actor; only profile row 0 currently supported.",
       "uncertainty": "Native profile index is unchecked; source reports incomplete beyond row 0.",
@@ -5115,7 +5094,7 @@
     {
       "rva": "0x27450",
       "symbol": "_mark_actor_resource_for_release",
-      "source": "src/shared/remove_actor.c",
+      "source": "src/shared/actor_pools.cpp",
       "implementation_status": "original_backed_complete_instructions",
       "contract": "Conditional owner WORD update; only profile row 0 currently supported.",
       "uncertainty": "Native profile index is unchecked; source reports incomplete beyond row 0.",
@@ -5987,14 +5966,6 @@
         "reason": "Preserve physical interior control pointers and low byte of the shared clock."
       }
     ],
-    "src/shared/frame_configuration.c": [
-      {
-        "before": "void __cdecl frame_configuration_280f0(void)",
-        "after": "#include \"../eng1/actor_pipeline_storage_views.h\"\n\nvoid __cdecl frame_configuration_280f0(void)",
-        "count": 1,
-        "reason": "Selected byte71860 is an interior view of the shared actor worklist allocation."
-      }
-    ],
     "src/eng1/eng1_default_callbacks.c": [
       {
         "before": "void __cdecl eng1_native_code_target_001010(",
@@ -6051,42 +6022,6 @@
         "after": "remove_actor_preserving_resource((Actor *)p);",
         "count": 2,
         "reason": "Use the existing actor pointer declaration for this compatible native field view."
-      }
-    ],
-    "src/eng1/player_modes_remaining.c": [
-      {
-        "before": "extern ModeActor *g_frame_owner_72860;\n",
-        "after": "",
-        "count": 1,
-        "reason": "Remove an unused duplicate field-view declaration; canonical pointer cells are already declared and explicitly cast at their uses."
-      }
-    ],
-    "src/eng1/actor_pair_animation.c": [
-      {
-        "before": "void remove_middle_actor(void *);",
-        "after": "int remove_actor_variant(void *);",
-        "count": 1,
-        "reason": "One early declaration for native entry 0x27860; accepted provider returns int and every call here discards it."
-      },
-      {
-        "before": "extern int remove_actor_variant(PairActor *actor);\n",
-        "after": "",
-        "count": 1,
-        "reason": "Use the single earlier opaque-pointer declaration for the cleanup service."
-      }
-    ],
-    "src/eng1/boss_unit_24090.c": [
-      {
-        "before": "#include \"cluster_view.h\"",
-        "after": "#include \"boss_cluster_data_view.h\"",
-        "count": 1,
-        "reason": "actor_region.h already owns the normal actor-pool pointer declaration; include shared cluster fields/data without another pointer view."
-      },
-      {
-        "before": "g_frame_owner_72860->",
-        "after": "((ClusterActor *)g_normal_actor_pool)->",
-        "count": 6,
-        "reason": "Read the existing pointer owner through its measured cluster field view; keep every native reload."
       }
     ],
     "src/eng1/effect_storage.c": [
@@ -6429,13 +6364,6 @@
       "confidence": "verified_same_PC_entry_identity",
       "limits": "Observed x86 argument/return views; original source spelling and TU remain unproved."
     },
-    "remove_middle_actor": {
-      "provider": "remove_actor_variant",
-      "original_rva": "0x27860",
-      "evidence": "evidence/actor_pool_reset_region.json",
-      "confidence": "verified_same_PC_entry_identity",
-      "limits": "Observed x86 argument/return views; original source spelling and TU remain unproved."
-    },
     "title_0c450": {
       "provider": "title_0c450",
       "original_rva": "0x2c3c0",
@@ -6471,146 +6399,14 @@
       "confidence": "verified_same_PC_entry_identity",
       "limits": "Single provider for the context-defaults function; existing recovered source retained."
     },
-    "g_normal_cursor_primary": {
-      "provider": "g_configuration_word_71308",
-      "confidence": "verified_same_PC_cell_or_entry",
-      "evidence": "evidence/actor_pool_layout.json; evidence/action_registry_writer_layout.json; work/eng1_behavioral/resource_data/handoff.json",
-      "limits": "Observed x86 physical access width; original source spelling and complete aggregate ownership unproved."
-    },
-    "g_normal_limit_primary": {
-      "provider": "g_configuration_word_713b4",
-      "confidence": "verified_same_PC_cell_or_entry",
-      "evidence": "evidence/actor_pool_layout.json; evidence/action_registry_writer_layout.json; work/eng1_behavioral/resource_data/handoff.json",
-      "limits": "Observed x86 physical access width; original source spelling and complete aggregate ownership unproved."
-    },
-    "g_normal_limit_wrap": {
-      "provider": "g_configuration_word_713a8",
-      "confidence": "verified_same_PC_cell_or_entry",
-      "evidence": "evidence/actor_pool_layout.json; evidence/action_registry_writer_layout.json; work/eng1_behavioral/resource_data/handoff.json",
-      "limits": "Observed x86 physical access width; original source spelling and complete aggregate ownership unproved."
-    },
-    "g_normal_cursor_alternate": {
-      "provider": "g_configuration_word_713c4",
-      "confidence": "verified_same_PC_cell_or_entry",
-      "evidence": "evidence/actor_pool_layout.json; evidence/action_registry_writer_layout.json; work/eng1_behavioral/resource_data/handoff.json",
-      "limits": "Observed x86 physical access width; original source spelling and complete aggregate ownership unproved."
-    },
-    "g_normal_limit_wrap_start": {
-      "provider": "g_configuration_word_71378",
-      "confidence": "verified_same_PC_cell_or_entry",
-      "evidence": "evidence/actor_pool_layout.json; evidence/action_registry_writer_layout.json; work/eng1_behavioral/resource_data/handoff.json",
-      "limits": "Observed x86 physical access width; original source spelling and complete aggregate ownership unproved."
-    },
-    "g_alternate_cursor_primary": {
-      "provider": "g_configuration_word_71374",
-      "confidence": "verified_same_PC_cell_or_entry",
-      "evidence": "evidence/actor_pool_layout.json; evidence/action_registry_writer_layout.json; work/eng1_behavioral/resource_data/handoff.json",
-      "limits": "Observed x86 physical access width; original source spelling and complete aggregate ownership unproved."
-    },
-    "g_alternate_limit_primary": {
-      "provider": "g_configuration_word_713ba",
-      "confidence": "verified_same_PC_cell_or_entry",
-      "evidence": "evidence/actor_pool_layout.json; evidence/action_registry_writer_layout.json; work/eng1_behavioral/resource_data/handoff.json",
-      "limits": "Observed x86 physical access width; original source spelling and complete aggregate ownership unproved."
-    },
-    "g_alternate_limit_wrap": {
-      "provider": "g_configuration_word_713b6",
-      "confidence": "verified_same_PC_cell_or_entry",
-      "evidence": "evidence/actor_pool_layout.json; evidence/action_registry_writer_layout.json; work/eng1_behavioral/resource_data/handoff.json",
-      "limits": "Observed x86 physical access width; original source spelling and complete aggregate ownership unproved."
-    },
-    "g_alternate_cursor_alternate": {
-      "provider": "g_configuration_word_71430",
-      "confidence": "verified_same_PC_cell_or_entry",
-      "evidence": "evidence/actor_pool_layout.json; evidence/action_registry_writer_layout.json; work/eng1_behavioral/resource_data/handoff.json",
-      "limits": "Observed x86 physical access width; original source spelling and complete aggregate ownership unproved."
-    },
-    "g_alternate_limit_wrap_start": {
-      "provider": "g_configuration_word_7138c",
-      "confidence": "verified_same_PC_cell_or_entry",
-      "evidence": "evidence/actor_pool_layout.json; evidence/action_registry_writer_layout.json; work/eng1_behavioral/resource_data/handoff.json",
-      "limits": "Observed x86 physical access width; original source spelling and complete aggregate ownership unproved."
-    },
-    "pending_action_group_count": {
-      "provider": "g_configuration_word_71380",
-      "confidence": "verified_same_PC_cell_or_entry",
-      "evidence": "evidence/actor_pool_layout.json; evidence/action_registry_writer_layout.json; work/eng1_behavioral/resource_data/handoff.json",
-      "limits": "Observed x86 physical access width; original source spelling and complete aggregate ownership unproved."
-    },
-    "pending_action_group_limit": {
-      "provider": "g_configuration_word_71394",
-      "confidence": "verified_same_PC_cell_or_entry",
-      "evidence": "evidence/actor_pool_layout.json; evidence/action_registry_writer_layout.json; work/eng1_behavioral/resource_data/handoff.json",
-      "limits": "Observed x86 physical access width; original source spelling and complete aggregate ownership unproved."
-    },
-    "pending_action_callbacks": {
-      "provider": "g_configuration_dword_71370",
-      "confidence": "verified_same_PC_cell_or_entry",
-      "evidence": "evidence/actor_pool_layout.json; evidence/action_registry_writer_layout.json; work/eng1_behavioral/resource_data/handoff.json",
-      "limits": "Observed x86 physical access width; original source spelling and complete aggregate ownership unproved."
-    },
-    "alternate_action_callbacks": {
-      "provider": "g_configuration_dword_7139c",
-      "confidence": "verified_same_PC_cell_or_entry",
-      "evidence": "evidence/actor_pool_layout.json; evidence/action_registry_writer_layout.json; work/eng1_behavioral/resource_data/handoff.json",
-      "limits": "Observed x86 physical access width; original source spelling and complete aggregate ownership unproved."
-    },
     "release_resource_buffer": {
       "provider": "title_0c330",
       "confidence": "verified_same_PC_cell_or_entry",
       "evidence": "evidence/actor_pool_layout.json; evidence/action_registry_writer_layout.json; work/eng1_behavioral/resource_data/handoff.json",
       "limits": "Observed x86 physical access width; original source spelling and complete aggregate ownership unproved."
     },
-    "g_frame_owner_72860": {
-      "provider": "g_normal_actor_pool",
-      "confidence": "verified_same_PC_cell",
-      "evidence": "evidence/actor_pool_reset_region.json; evidence/actor_continuation_region.json; evidence/actor_factories_region.json",
-      "limits": "Same physical x86 pointer/WORD cell; per-consumer source views remain provisional."
-    },
     "g_focus": {
-      "provider": "g_normal_actor_pool",
-      "confidence": "verified_same_PC_cell",
-      "evidence": "evidence/actor_pool_reset_region.json; evidence/actor_continuation_region.json; evidence/actor_factories_region.json",
-      "limits": "Same physical x86 pointer/WORD cell; per-consumer source views remain provisional."
-    },
-    "g_middle_cursor_primary": {
-      "provider": "g_configuration_word_713ac",
-      "confidence": "verified_same_PC_cell",
-      "evidence": "evidence/actor_pool_reset_region.json; evidence/actor_continuation_region.json; evidence/actor_factories_region.json",
-      "limits": "Same physical x86 pointer/WORD cell; per-consumer source views remain provisional."
-    },
-    "g_middle_limit_primary": {
-      "provider": "g_configuration_word_71432",
-      "confidence": "verified_same_PC_cell",
-      "evidence": "evidence/actor_pool_reset_region.json; evidence/actor_continuation_region.json; evidence/actor_factories_region.json",
-      "limits": "Same physical x86 pointer/WORD cell; per-consumer source views remain provisional."
-    },
-    "g_middle_wrap_start_primary": {
-      "provider": "g_configuration_word_713a0",
-      "confidence": "verified_same_PC_cell",
-      "evidence": "evidence/actor_pool_reset_region.json; evidence/actor_continuation_region.json; evidence/actor_factories_region.json",
-      "limits": "Same physical x86 pointer/WORD cell; per-consumer source views remain provisional."
-    },
-    "g_middle_cursor_alternate": {
-      "provider": "g_configuration_word_713b8",
-      "confidence": "verified_same_PC_cell",
-      "evidence": "evidence/actor_pool_reset_region.json; evidence/actor_continuation_region.json; evidence/actor_factories_region.json",
-      "limits": "Same physical x86 pointer/WORD cell; per-consumer source views remain provisional."
-    },
-    "g_middle_wrap_start_alternate": {
-      "provider": "g_configuration_word_713aa",
-      "confidence": "verified_same_PC_cell",
-      "evidence": "evidence/actor_pool_reset_region.json; evidence/actor_continuation_region.json; evidence/actor_factories_region.json",
-      "limits": "Same physical x86 pointer/WORD cell; per-consumer source views remain provisional."
-    },
-    "g_normal_factory_assets": {
-      "provider": "g_configuration_dword_71388",
-      "confidence": "verified_same_PC_cell",
-      "evidence": "evidence/actor_pool_reset_region.json; evidence/actor_continuation_region.json; evidence/actor_factories_region.json",
-      "limits": "Same physical x86 pointer/WORD cell; per-consumer source views remain provisional."
-    },
-    "g_alternate_factory_assets": {
-      "provider": "g_configuration_dword_713a4",
+      "provider": "g_title_frame_main_pool",
       "confidence": "verified_same_PC_cell",
       "evidence": "evidence/actor_pool_reset_region.json; evidence/actor_continuation_region.json; evidence/actor_factories_region.json",
       "limits": "Same physical x86 pointer/WORD cell; per-consumer source views remain provisional."
@@ -6749,7 +6545,7 @@
       "limits": "Consumer physical ABI, not source/TU identity."
     },
     "g_special_kind": {
-      "provider": "g_active_category_70cfe",
+      "provider": "g_special_frame_index",
       "original_rva": "0x70cfe",
       "confidence": "measured_PC_identity",
       "evidence": "evidence/eng1_runtime_color.json",
@@ -6987,7 +6783,7 @@
       "limits": "Physical 32-bit ABI/storage view only; source spelling and general behavioral equivalence not claimed."
     },
     "eng1_native_ptr_0713bc": {
-      "provider": "g_configuration_dword_713bc",
+      "provider": "g_actor_config_44",
       "original_rva": "0x713bc",
       "evidence": "evidence/eng1_shared_aliases.json",
       "confidence": "verified_same_4byte_PE32_cell",
@@ -7145,13 +6941,6 @@
       "evidence": "evidence/eng1_title_17ad0_binding_2026_12_04.json",
       "confidence": "Measured ENG1 rel32 target and cdecl stack protocol",
       "limits": "Caller binding only; provider ownership remains provisional."
-    },
-    "eng1_native_code_target_00277e0": {
-      "provider": "spawn_middle_277e0",
-      "original_rva": "0x277e0",
-      "evidence": "evidence/eng1_spawn_services.json",
-      "confidence": "Observed cdecl stack widths and lowWORD kind use",
-      "limits": "Caller role/source-view only; finite validation, no strict promotion."
     },
     "eng1_native_dep_00ef10": {
       "provider": "eng1_native_code_target_000ef10",
@@ -8350,13 +8139,6 @@
       "confidence": "verified_same_PC_entry_identity",
       "limits": "Native calls at 0x371a and 0x3836 resolve to exact ENG1 RVA 0x3870; original source spelling and TU remain unproved."
     },
-    "title_08cd0": {
-      "provider": "initialize_normal_actor",
-      "original_rva": "0x27520",
-      "evidence": "evidence/fx2_eng1_spelling_alias_review_2026_12_03.json",
-      "confidence": "verified_same_PC_entry_identity",
-      "limits": "Native ENG1 calls at 0x270df and 0x271e6 resolve to exact RVA 0x27520; original source spelling and TU remain unproved."
-    },
     "dispatch_local_0827f": {
       "provider": "fx_mode_827f",
       "original_rva": "0x827f",
@@ -8481,60 +8263,6 @@
         "function": "follow_owner_scale",
         "provider": "src/shared/linked_particle.c",
         "reason": "Retain one existing real provider; omitted body becomes its typed declaration in derived source."
-      }
-    ],
-    "src/eng3/actor_pools.c": [
-      {
-        "function": "initialize_middle_actor",
-        "provider": "src/eng1/actor_middle_init.c",
-        "reason": "Retain one existing real provider; omitted body becomes its typed declaration in derived source."
-      },
-      {
-        "function": "allocate_normal_actor",
-        "provider": "src/eng1/actor_pool_allocators.c",
-        "reason": "Retain the reviewed real ENG1 allocator provider with native first-fit/wrap code. See evidence/allocator_references_2026_10_25.json. Historical source stays unchanged."
-      },
-      {
-        "function": "allocate_alternate_actor",
-        "provider": "src/eng1/actor_pool_allocators.c",
-        "reason": "Retain the reviewed real ENG1 allocator provider with native first-fit/wrap code. See evidence/allocator_references_2026_10_25.json. Historical source stays unchanged."
-      },
-      {
-        "function": "initialize_alternate_actor",
-        "provider": "src/eng1/actor_base_init.c",
-        "reason": "Use the recovered unconditional base initializer in its own complete unit; see evidence/actor_base_init_recovery_2026_10_25.json. Historical source remains unchanged."
-      }
-    ],
-    "src/shared/actor_pool_reset_repaired.c": [
-      {
-        "function": "allocate_alternate_actor",
-        "provider": "src/eng1/actor_pool_allocators.c",
-        "reason": "Retain the reviewed real ENG1 allocator provider; see evidence/allocator_references_2026_10_25.json. Historical source stays unchanged."
-      },
-      {
-        "function": "allocate_normal_actor",
-        "provider": "src/eng1/actor_pool_allocators.c",
-        "reason": "Retain the reviewed real ENG1 allocator provider; see evidence/allocator_references_2026_10_25.json. Historical source stays unchanged."
-      },
-      {
-        "function": "initialize_alternate_actor",
-        "provider": "src/eng1/actor_base_init.c",
-        "reason": "Use the recovered base initializer; see evidence/actor_base_init_recovery_2026_10_25.json. Historical source remains unchanged."
-      },
-      {
-        "function": "initialize_middle_actor",
-        "provider": "src/eng1/actor_middle_init.c",
-        "reason": "Retain one existing real provider; omitted body becomes its typed declaration in derived source."
-      },
-      {
-        "function": "initialize_normal_actor",
-        "provider": "src/eng3/actor_pools.c",
-        "reason": "Retain one existing real provider; omitted body becomes its typed declaration in derived source."
-      },
-      {
-        "function": "allocate_middle_actor",
-        "provider": "src/eng1/middle_actor_factory.cpp",
-        "reason": "Use the complete native middle allocator/factory provider; see evidence/middle_factory_references_2026_10_25.json. Keep all other existing providers and canonical source bytes unchanged."
       }
     ],
     "src/eng1/cleanup_helpers_writers.c": [
@@ -9044,15 +8772,15 @@
           "provider": "title_195f0",
           "rva": "0x320d0"
         },
-        "title_08a50": {
+        "spawn_normal": {
           "provider": "spawn_normal",
           "rva": "0x271d0"
         },
-        "title_08ed0": {
-          "provider": "spawn_middle_277e0",
+        "spawn_middle": {
+          "provider": "spawn_middle",
           "rva": "0x277e0"
         },
-        "title_092e0": {
+        "spawn_kind": {
           "provider": "spawn_kind",
           "rva": "0x27db0"
         }
@@ -9071,7 +8799,6 @@
           "omit_function": "lookup_tangent_angle"
         }
       ],
-      "code_bindings": {},
       "declarations": "extern long g_eng3_tangent_table_38e88[360];\n"
     },
     "src/title/u17cb0.cpp": {
@@ -9377,26 +9104,6 @@
         "title_slots.h"
       ],
       "declarations": "void title_04b50(int);\nint title_04dd0(int, int);\nvoid title_0c2d0(void);\nvoid title_0c330(int);\n"
-    },
-    "src/title/u06bb0.cpp": {
-      "functions": [
-        {
-          "id": "eng1.shared_27520",
-          "provider": "initialize_normal_actor",
-          "omit_source": "src/eng3/actor_pools.c",
-          "omit_function": "initialize_normal_actor"
-        }
-      ],
-      "code_bindings": {
-        "title_090f0": {
-          "provider": "initialize_middle_actor",
-          "rva": "0x27a50"
-        }
-      },
-      "types": [
-        "TitleRec"
-      ],
-      "declarations": "void title_090f0(void *);\n"
     },
     "src/title/u0c1f0.c": {
       "functions": [

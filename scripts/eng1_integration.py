@@ -140,12 +140,12 @@ def load_eng1_report(report_path=DEFAULT_BUILD_REPORT):
         raise ValueError("ENG1 entry/interface data symbols fall outside the linked image")
     observed_cells = {
         'g_resource_root': 4, 'g_root_count_70ed0': 1,
-        'g_active_category_70cfe': 1, 'g_active_row_70d01': 1,
+        'g_special_frame_index': 1, 'g_active_row_70d01': 1,
         'g_group_count_70ece': 1, 'g_group_flag_70ecf': 1,
-        'g_normal_actor_pool': 4, 'g_middle_actor_pool': 4,
-        'g_alternate_actor_pool': 4, 'g_configuration_word_713b4': 2,
-        'g_configuration_word_71432': 2, 'g_configuration_word_713ba': 2,
-        'g_configuration_word_71380': 2, 'g_frame_transition_flag_5ce48': 1,
+        'g_title_frame_main_pool': 4, 'g_2df4c': 4,
+        'g_2dfa0': 4, 'g_object_normal_capacity': 2,
+        'g_actor_middle_capacity': 2, 'g_pool_config_alternate_capacity': 2,
+        'g_obj_action_group_count': 2, 'g_frame_transition_flag_5ce48': 1,
         'g_header_pointer_70d48': 4, 'g_frame_global_734f4': 4,
     }
     state_cells = []

@@ -23,12 +23,12 @@ extern void __cdecl initialize_alternate_actor(ActorCore *actor);
 /* These are existing pointer-valued configuration cells at ENG1 0x713xx,
  * declared as DWORDs by frame_data.c. Their selected pointees are not owned
  * or enlarged here. */
-extern unsigned long g_configuration_dword_71388;
-extern unsigned long g_configuration_dword_71370;
-extern unsigned long g_configuration_dword_71390;
-extern unsigned long g_configuration_dword_7137c;
-extern unsigned long g_configuration_dword_713a4;
-extern unsigned long g_configuration_dword_7139c;
+extern unsigned long g_actor_pool_normal_kinds;
+extern unsigned long g_title_object_normal_callbacks;
+extern unsigned long g_actor_pool_middle_types;
+extern unsigned long g_middle_dispatch;
+extern unsigned long g_object_alternate_kinds;
+extern unsigned long g_pool_alternate_dispatch;
 
 static unsigned char *actor_bytes(void *actor)
 {

@@ -5,7 +5,7 @@
  */
 #include "setup_shared_state.h"
 
-extern void *g_normal_actor_pool;
+extern void *g_title_frame_main_pool;
 extern unsigned int __cdecl random_limit(int limit);
 extern void __cdecl play_sound(unsigned short id, void *owner);
 
@@ -20,9 +20,9 @@ void __cdecl eng1_1ab50(void)
 
     roll = random_limit(0x8000);
     if (roll < 0x4000)
-        play_sound(0x24, g_normal_actor_pool);
+        play_sound(0x24, g_title_frame_main_pool);
     else
-        play_sound(0x25, g_normal_actor_pool);
+        play_sound(0x25, g_title_frame_main_pool);
 }
 
 void __cdecl eng1_1aba0(void)
@@ -36,7 +36,7 @@ void __cdecl eng1_1aba0(void)
 
     roll = random_limit(0x8000);
     if (roll < 0x4000)
-        play_sound(0x24, g_normal_actor_pool);
+        play_sound(0x24, g_title_frame_main_pool);
     else
-        play_sound(0x25, g_normal_actor_pool);
+        play_sound(0x25, g_title_frame_main_pool);
 }

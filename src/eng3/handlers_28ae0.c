@@ -106,10 +106,10 @@ struct EngineInterfaceView {
 };
 
 extern KindInfo g_kind_info[];
-extern KindAction *g_eng3_middle_actions_40b98;
+extern KindAction *g_middle_dispatch;
 extern Actor *g_focus;
-extern Eng3Game *g_eng3_game_40b8c;
-extern Eng3Host *g_eng3_host_40bb4;
+extern Eng3Game *g_title_object_normal_callbacks;
+extern Eng3Host *g_pool_alternate_dispatch;
 extern EngineInterfaceView g_engine_interface;
 #define g_eng3_table_407b4 (*(short **)((char *)&g_engine_interface + 0x14))
 extern short g_eng3_mode_41cb4;
@@ -125,11 +125,11 @@ extern void play_sound(unsigned short, Actor *);
 extern void eng3_19200(void);
 extern unsigned short eng3_1b4a0(short, short, short, int);
 extern int eng3_1b920(Actor *, int);
-extern Actor *title_08a50(long, long, long, int);
+extern Actor *spawn_normal(long, long, long, int);
 extern void remove_actor(Actor *);
-extern Actor *create_eng3_middle_actor(long, long, long, unsigned long);
+extern Actor *spawn_middle(long, long, long, unsigned long);
 extern void remove_actor_variant(Actor *);
-extern Actor *create_eng3_kind_actor(long, long, long, int);
+extern Actor *spawn_kind(long, long, long, int);
 extern int eng3_1dbc0(Actor *);
 extern void select_frame(Actor *, int);
 extern void eng3_1eeb0(Actor *);
@@ -155,9 +155,9 @@ void eng3_28ae0(Actor *o)
     vec_diff_fixed_1420((const int *)o, (const int *)g_focus, d);
     if (o->state & 8 && d[2] > -0x3c && d[2] < 0x3c && d[0] > -0x10 && d[0] < 0x10 &&
         d[1] - 0x1e != 0 && d[1] < 0x1e) {
-        child = create_eng3_kind_actor(o->x, o->y, o->z, 0x2016);
+        child = spawn_kind(o->x, o->y, o->z, 0x2016);
         if (child)
-            g_eng3_host_40bb4->method_b0(child);
+            g_pool_alternate_dispatch->method_b0(child);
         o->state = 2;
         o->sprite = 0;
         g_focus->unknown_110 = o;
@@ -168,10 +168,10 @@ void eng3_28ae0(Actor *o)
     if (o->state & 2) {
         play_sound(0xe286, o);
         for (i = 0; i < 8; i++) {
-            child = title_08a50(o->x, o->y - (eng3_01010(0x40) << 16), o->z, 0x41);
+            child = spawn_normal(o->x, o->y - (eng3_01010(0x40) << 16), o->z, 0x41);
             if (!child)
                 continue;
-            g_eng3_game_40b8c->method_30c(child);
+            g_title_object_normal_callbacks->method_30c(child);
             if (i == 0)
                 child->sprite = 0x136;
             if (i == 1)
@@ -211,7 +211,7 @@ void eng3_28ae0(Actor *o)
         for (i = 0; i < 0xc; i++) {
 #if HERC_VC5
             /* ENG3+0x28d05/0x28d14/0x28d29: original Z+, Z-, then Y draw order. */
-            child = title_08a50(o->x, o->y - (random_limit(0x60) << 16),
+            child = spawn_normal(o->x, o->y - (random_limit(0x60) << 16),
                                (random_limit(0x40) << 16) - (random_limit(0x40) << 16) + o->z, 0x3b);
 #else
             {
@@ -225,12 +225,12 @@ void eng3_28ae0(Actor *o)
                 z = (positive_z << 16) - (negative_z << 16) + o->z;
                 rise = random_limit(0x60);
                 y = o->y - (rise << 16);
-                child = title_08a50(o->x, y, z, 0x3b);
+                child = spawn_normal(o->x, y, z, 0x3b);
             }
 #endif
             if (!child)
                 continue;
-            g_eng3_game_40b8c->method_2c4(child);
+            g_title_object_normal_callbacks->method_2c4(child);
             child->unknown_bc = (random_limit(0) + 0x40) << 16;
             child->unknown_ac = child->unknown_bc >> 1;
             child->unknown_cc = child->unknown_ac >> 2;
@@ -422,26 +422,26 @@ void eng3_292f0(Actor *o)
                 if (g_eng3_mode_41cb4 != 5)
                     eng3_19200();
                 if (g_eng3_3fb20) {
-                    child = create_eng3_kind_actor(o->x - 0x400000, o->y, o->z, 0x2016);
+                    child = spawn_kind(o->x - 0x400000, o->y, o->z, 0x2016);
                     if (child)
-                        g_eng3_host_40bb4->method_b0(child);
+                        g_pool_alternate_dispatch->method_b0(child);
                     if (o->unknown_dc && o->profile == 0 && !(g_engine_interface.context_004->flags_11 & 2)) {
-                        child = title_08a50(g_focus->x, g_focus->y, g_focus->z, 8);
+                        child = spawn_normal(g_focus->x, g_focus->y, g_focus->z, 8);
                         if (child) {
-                            g_eng3_game_40b8c->method_60(child);
+                            g_title_object_normal_callbacks->method_60(child);
                             child->profile = o->profile;
                             select_frame(child, 5);
                         }
                     }
                     play_sound(0xe2a8, e);
                     for (j = 0; j < 0x10; j++) {
-                        child = create_eng3_middle_actor(g_focus->x + 0x800000,
+                        child = spawn_middle(g_focus->x + 0x800000,
                                                          g_focus->y - (eng3_01010(0x80) << 16),
                                                          ((random_limit(0x100) - random_limit(0x100)) << 16) + g_focus->z,
                                                          0x4004);
                         if (!child)
                             continue;
-                        g_eng3_middle_actions_40b98[4].init(child);
+                        g_middle_dispatch[4].init(child);
                         child->unknown_b8 = child->unknown_bc = (eng3_01010(4) + 0x10) << 16;
                         child->unknown_c4 = 0x28000;
                         child->unknown_a8 = child->unknown_ac = (eng3_01010(8) + 0x1e) << 16;
@@ -617,9 +617,9 @@ void eng3_29a10(Actor *o)
             if (e->state & 8) {
                 if (e->unknown_d8 == 1) {
                     for (j = 0; j < 3; j++) {
-                        child = create_eng3_middle_actor(e->x, e->y, e->z, 0x4002);
+                        child = spawn_middle(e->x, e->y, e->z, 0x4002);
                         if (child) {
-                            g_eng3_middle_actions_40b98[2].init(child);
+                            g_middle_dispatch[2].init(child);
                             child->unknown_94 = 0xff;
                             child->unknown_96 = 0;
                             child->unknown_bc = 0x1e0000;
@@ -665,15 +665,15 @@ void eng3_29a10(Actor *o)
                         if (e->scale == 0xc0)
                             play_sound(0xe2a6, e);
                         if (e->scale > 0x80) {
-                            child = create_eng3_kind_actor(e->x - 0x800000, e->y, e->z, 0x2016);
+                            child = spawn_kind(e->x - 0x800000, e->y, e->z, 0x2016);
                             if (child)
-                                g_eng3_host_40bb4->method_b0(child);
+                                g_pool_alternate_dispatch->method_b0(child);
                         }
                         for (j = 0; j < 2; j++) {
-                            child = create_eng3_middle_actor(e->x, random_limit(0x200000) + e->y,
+                            child = spawn_middle(e->x, random_limit(0x200000) + e->y,
                                                              random_limit(0x200000) + e->z, 0x4002);
                             if (child) {
-                                g_eng3_middle_actions_40b98[2].init(child);
+                                g_middle_dispatch[2].init(child);
                                 if (j == 0 || j == 4) {
                                     child->unknown_94 = 0xff;
                                     child->unknown_96 = 0;
@@ -741,7 +741,7 @@ void eng3_29ea0(Actor *o)
             for (i = 0; i < 0x10; i++) {
 #if HERC_VC5
                 /* ENG3 0x29f02/0x29f14/0x29f29: preserve the VC5 contribution; native order is Z-, Z+, then local Y. */
-                child = create_eng3_middle_actor(o->x, o->y - (eng3_01010(0x40) << 16) - 0x800000,
+                child = spawn_middle(o->x, o->y - (eng3_01010(0x40) << 16) - 0x800000,
                                                  (eng3_01010(0x100) << 16) - (eng3_01010(0x100) << 16) + o->z,
                                                  0x4002);
 #else
@@ -758,11 +758,11 @@ void eng3_29ea0(Actor *o)
                     z = (z_positive << 16) - (z_negative << 16) + o->z;
                     local_y = eng3_01010(0x40);
                     y = o->y - (local_y << 16) - 0x800000;
-                    child = create_eng3_middle_actor(o->x, y, z, 0x4002);
+                    child = spawn_middle(o->x, y, z, 0x4002);
                 }
 #endif
                 if (child) {
-                    g_eng3_middle_actions_40b98[2].init(child);
+                    g_middle_dispatch[2].init(child);
                     child->unknown_4a = 0xc8;
                     child->unknown_bc >>= 1;
                     child->unknown_ac >>= 4;

@@ -64,7 +64,7 @@ typedef struct TitleHead {
 } TitleHead;
 
 
-void title_094c0(void *slot)
+void initialize_alternate_actor(void *slot)
 {
     TitleHead *p;
 
@@ -132,7 +132,7 @@ void title_094c0(void *slot)
 }
 
 
-/* 0x48-byte configuration row/table view used by title_095d0. Existing TU types: TitleCfg, Rec8, TitleDisp12, TitleDisp8. */
+/* 0x48-byte configuration row/table view used by configure_actor_pools. Existing TU types: TitleCfg, Rec8, TitleDisp12, TitleDisp8. */
 typedef struct TitleObjCfg {
     short id_00;
     unsigned short size134_02;
@@ -170,7 +170,7 @@ extern unsigned long g_actor_spatial_types;
 extern unsigned long g_actor_config_44;
 
 
-void title_095d0(void)
+void configure_actor_pools(void)
 {
     int k;
 

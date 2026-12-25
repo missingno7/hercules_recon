@@ -112,10 +112,10 @@ struct EngineInterfaceView {
 };
 
 extern KindInfo g_kind_info[];
-extern KindAction *g_eng3_middle_actions_40b98;
+extern KindAction *g_middle_dispatch;
 extern Actor *g_focus;
-extern Eng3Game *g_eng3_game_40b8c;
-extern Eng3Host *g_eng3_host_40bb4;
+extern Eng3Game *g_title_object_normal_callbacks;
+extern Eng3Host *g_pool_alternate_dispatch;
 extern EngineInterfaceView g_engine_interface;
 #define g_eng3_table_407b4 (*(short **)((char *)&g_engine_interface + 0x14))
 extern short g_eng3_mode_41cb4;
@@ -135,12 +135,12 @@ extern unsigned short eng3_1b4a0(short, short, short, int);
 extern int eng3_1b920(Actor *, int);
 extern int eng3_1dbc0(Actor *);
 extern int eng3_1eff0(Actor *, Actor *);
-extern Actor *title_08a50(long, long, long, int);
+extern Actor *spawn_normal(long, long, long, int);
 extern void remove_actor(Actor *);
-extern Actor *create_eng3_middle_actor(long, long, long, unsigned long);
+extern Actor *spawn_middle(long, long, long, unsigned long);
 extern void remove_actor_variant(Actor *);
 extern Actor *attach_actor(Actor *, int);
-extern Actor *create_eng3_kind_actor(long, long, long, int);
+extern Actor *spawn_kind(long, long, long, int);
 extern void select_frame(Actor *, int);
 extern void eng3_1eeb0(Actor *);
 extern int title_0c4d0(int);
@@ -307,14 +307,14 @@ void eng3_0e2f0(Actor *o)
                         c->sprite = 6;
                     c->step += 0x10;
                     if (c->unknown_e0 != 1) {
-                        created = create_eng3_kind_actor(c->x - 0x800000, c->y, c->z, 0x2016);
+                        created = spawn_kind(c->x - 0x800000, c->y, c->z, 0x2016);
                         if (created)
-                            g_eng3_host_40bb4->method_b0(created);
+                            g_pool_alternate_dispatch->method_b0(created);
                         for (j = 0; j < 8; j++) {
-                            created = create_eng3_middle_actor(c->x, c->y + random_limit(0x200000),
+                            created = spawn_middle(c->x, c->y + random_limit(0x200000),
                                                                c->z + random_limit(0x200000), 0x4002);
                             if (created) {
-                                g_eng3_middle_actions_40b98[2].init(created);
+                                g_middle_dispatch[2].init(created);
                                 created->unknown_ac = created->unknown_bc = random_limit(0x200000) + 0x300000;
                                 created->unknown_cc = created->unknown_ac >> 1;
                                 if (j == 0 || j == 4) {
@@ -394,7 +394,7 @@ void eng3_0e7b0(Actor *o)
         o->state = 2;
     }
     if (o->state & 2) {
-        g_eng3_host_40bb4->method_a8(create_eng3_kind_actor(o->x, o->y - 0x200000, o->z, 0x2015));
+        g_pool_alternate_dispatch->method_a8(spawn_kind(o->x, o->y - 0x200000, o->z, 0x2015));
         o->x += -0x100000;
         o->y -= (o->unknown_dc << 16) / 16;
         o->z -= (o->unknown_e0 << 16) / o->unknown_d8 * 16;
@@ -473,7 +473,7 @@ void eng3_0e960(Actor *o)
         vec_diff_fixed_1420((const int *)o, (const int *)g_focus, e);
         if (e[0] > 0x80 && e[2] < 0xec && e[2] > -0xec) {
             if (o->unknown_11e >= 10) {
-                g_eng3_middle_actions_40b98[46].init(create_eng3_middle_actor(o->x, o->y - 0x200000, o->z - 0x80000, 0x402e));
+                g_middle_dispatch[46].init(spawn_middle(o->x, o->y - 0x200000, o->z - 0x80000, 0x402e));
                 pick = random_limit(3);
                 if (pick == 0)
                     play_sound(0x288a, o);
@@ -589,11 +589,11 @@ void eng3_0eeb0(Actor *o)
         eng3_1dbc0(o);
         if (o->unknown_dc) {
             play_sound(0x28a6, o);
-            o->unknown_118 = title_08a50(o->x, o->y, o->z - 0x100000, 0x4a);
-            g_eng3_game_40b8c->method_378(o->unknown_118);
+            o->unknown_118 = spawn_normal(o->x, o->y, o->z - 0x100000, 0x4a);
+            g_title_object_normal_callbacks->method_378(o->unknown_118);
             o->unknown_118->render_flags |= 0x10;
-            o->unknown_120 = (PendingActionGroup *)title_08a50(o->x, o->y, o->z + 0x100000, 0x4a);
-            g_eng3_game_40b8c->method_378((Actor *)o->unknown_120);
+            o->unknown_120 = (PendingActionGroup *)spawn_normal(o->x, o->y, o->z + 0x100000, 0x4a);
+            g_title_object_normal_callbacks->method_378((Actor *)o->unknown_120);
             o->unknown_118->profile = o->profile;
             ((Actor *)o->unknown_120)->profile = o->profile;
             o->unknown_dc = 0;
@@ -625,13 +625,13 @@ void eng3_0eeb0(Actor *o)
             ((Actor *)o->unknown_120)->unknown_e0 = 1;
             o->unknown_120 = 0;
             o->unknown_118 = 0;
-            g_eng3_host_40bb4->method_b0(create_eng3_kind_actor(o->x - 0x400000, o->y + 0x80000, o->z, 0x2016));
+            g_pool_alternate_dispatch->method_b0(spawn_kind(o->x - 0x400000, o->y + 0x80000, o->z, 0x2016));
             for (i = 0; i < 8; i++) {
                 /* ENG3 0xf16e/0xf17d draw Z+ then Z-, 0xf195 draws Y, after the
                  * constant argument is pushed. VC5 evaluates the accepted expression
                  * in that order; other compilers need statements. */
 #if HERC_VC5
-                c = create_eng3_middle_actor(o->x, o->y - (random_limit(0x80) << 16),
+                c = spawn_middle(o->x, o->y - (random_limit(0x80) << 16),
                     o->z + ((random_limit(0x20) << 16) - (random_limit(0x20) << 16)), 0x4001);
 #else
                 {
@@ -641,10 +641,10 @@ void eng3_0eeb0(Actor *o)
                     spread -= random_limit(0x20) << 16;
                     spawn_z = o->z + spread;
                     y_offset = random_limit(0x80) << 16;
-                    c = create_eng3_middle_actor(o->x, o->y - y_offset, spawn_z, 0x4001);
+                    c = spawn_middle(o->x, o->y - y_offset, spawn_z, 0x4001);
                 }
 #endif
-                g_eng3_middle_actions_40b98[1].init(c);
+                g_middle_dispatch[1].init(c);
                 c->category = 3;
                 c->unknown_b8 = c->unknown_bc = (eng3_01010(4) + 0x10) << 16;
                 c->unknown_c4 = 0x28000;
@@ -917,15 +917,15 @@ void eng3_0f980(Actor *o)
     o->unknown_98 = 0;
     o->unknown_e0 = 1;
     attach_actor(o, 0x2002);
-    c = create_eng3_middle_actor(o->x, o->y, o->z - 0xc00000, 0x402f);
+    c = spawn_middle(o->x, o->y, o->z - 0xc00000, 0x402f);
     if (c) {
-        g_eng3_middle_actions_40b98[47].init(c);
+        g_middle_dispatch[47].init(c);
         o->unknown_110 = c;
         c->profile = o->profile;
     }
-    c = create_eng3_middle_actor(o->x, o->y, o->z - 0x1c00000, 0x402f);
+    c = spawn_middle(o->x, o->y, o->z - 0x1c00000, 0x402f);
     if (c) {
-        g_eng3_middle_actions_40b98[47].init(c);
+        g_middle_dispatch[47].init(c);
         o->unknown_118 = c;
         c->profile = o->profile;
     }
@@ -942,15 +942,15 @@ void eng3_0fab0(Actor *o)
     vec_diff_fixed_1420((const int *)o, (const int *)g_focus, d);
     home = (long *)(o->owner_context + g_kind_info[o->profile].sidecar_offset);
     if (o->unknown_126 == -1) {
-        o->unknown_120 = (PendingActionGroup *)title_08a50(home[0] - 0x400000, home[1], home[2] - 0x1000000, 0x3f);
+        o->unknown_120 = (PendingActionGroup *)spawn_normal(home[0] - 0x400000, home[1], home[2] - 0x1000000, 0x3f);
         if (o->unknown_120) {
-            g_eng3_game_40b8c->method_2f4((Actor *)o->unknown_120);
+            g_title_object_normal_callbacks->method_2f4((Actor *)o->unknown_120);
             ((Actor *)o->unknown_120)->profile = o->profile;
             ((Actor *)o->unknown_120)->unknown_11e = 1;
         }
-        o->unknown_d8 = (long)title_08a50(home[0] - 0xc40000, home[1], home[2] - 0x1600000, 0x3f);
+        o->unknown_d8 = (long)spawn_normal(home[0] - 0xc40000, home[1], home[2] - 0x1600000, 0x3f);
         if (o->unknown_d8) {
-            g_eng3_game_40b8c->method_2f4((Actor *)o->unknown_d8);
+            g_title_object_normal_callbacks->method_2f4((Actor *)o->unknown_d8);
             ((Actor *)o->unknown_d8)->profile = o->profile;
             ((Actor *)o->unknown_d8)->unknown_11e = 2;
         }
@@ -961,15 +961,15 @@ void eng3_0fab0(Actor *o)
         o->state = 4;
         if (o->unknown_e0) {
             if (d[0] > 0x180) {
-                created = create_eng3_kind_actor(o->x - 0x800000, o->y + 0x400000, o->z + 0x300000, 0x2016);
+                created = spawn_kind(o->x - 0x800000, o->y + 0x400000, o->z + 0x300000, 0x2016);
                 if (created)
-                    g_eng3_host_40bb4->method_b0(created);
-                created = create_eng3_kind_actor(o->x - 0x800000,
+                    g_pool_alternate_dispatch->method_b0(created);
+                created = spawn_kind(o->x - 0x800000,
                                                  o->y + (((random_limit(0x10) + 0x54) << 16) - (random_limit(0x10) << 16)),
                                                  o->z + (((random_limit(0x10) + 0x30) << 16) - (random_limit(0x10) << 16)),
                                                  0x2016);
                 if (created)
-                    g_eng3_host_40bb4->method_b0(created);
+                    g_pool_alternate_dispatch->method_b0(created);
             }
             o->unknown_e0 = 0;
         }
@@ -1045,17 +1045,17 @@ void eng3_0fec0(Actor *o)
     o->unknown_dc = home[0xc];
     o->unknown_e0 = 1;
     attach_actor(o, 0x2002);
-    c = create_eng3_middle_actor(o->x, o->y, o->z + 0xc00000, 0x402f);
+    c = spawn_middle(o->x, o->y, o->z + 0xc00000, 0x402f);
     o->unknown_98 = 0;
     if (c) {
         o->unknown_110 = c;
-        g_eng3_middle_actions_40b98[47].init(c);
+        g_middle_dispatch[47].init(c);
         c->profile = o->profile;
     }
-    c = create_eng3_middle_actor(o->x, o->y, o->z + 0x1c00000, 0x402f);
+    c = spawn_middle(o->x, o->y, o->z + 0x1c00000, 0x402f);
     if (c) {
         o->unknown_118 = c;
-        g_eng3_middle_actions_40b98[47].init(c);
+        g_middle_dispatch[47].init(c);
         c->profile = o->profile;
     }
 }
@@ -1068,15 +1068,15 @@ void eng3_0ffd0(Actor *o)
     vec_diff_fixed_1420((const int *)o, (const int *)g_focus, d);
     home = (long *)(o->owner_context + g_kind_info[o->profile].sidecar_offset);
     if (o->unknown_126 == -1) {
-        o->unknown_120 = (PendingActionGroup *)title_08a50(home[0] - 0x400000, home[1], home[2] + 0x1000000, 0x3f);
+        o->unknown_120 = (PendingActionGroup *)spawn_normal(home[0] - 0x400000, home[1], home[2] + 0x1000000, 0x3f);
         if (o->unknown_120) {
-            g_eng3_game_40b8c->method_2f4((Actor *)o->unknown_120);
+            g_title_object_normal_callbacks->method_2f4((Actor *)o->unknown_120);
             ((Actor *)o->unknown_120)->profile = o->profile;
             ((Actor *)o->unknown_120)->unknown_11e = 1;
         }
-        o->unknown_d8 = (long)title_08a50(home[0] - 0xc40000, home[1], home[2] + 0x1600000, 0x3f);
+        o->unknown_d8 = (long)spawn_normal(home[0] - 0xc40000, home[1], home[2] + 0x1600000, 0x3f);
         if (o->unknown_d8) {
-            g_eng3_game_40b8c->method_2f4((Actor *)o->unknown_d8);
+            g_title_object_normal_callbacks->method_2f4((Actor *)o->unknown_d8);
             ((Actor *)o->unknown_d8)->profile = o->profile;
             ((Actor *)o->unknown_d8)->unknown_11e = 3;
         }

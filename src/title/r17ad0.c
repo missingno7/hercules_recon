@@ -64,9 +64,9 @@ void dispatch_engine_2cc40(void (*callback)(void));
 void title_0c320(void);
 void title_0c270(void);
 void title_0c3d0(char *text, char *name);
-void *title_08ed0(int a0, int a1, int a2, int size);
-void *title_092e0(int a0, int a1, int a2, int size);
-void *title_08a50(int a0, int a1, int a2, int size);
+void *spawn_middle(int a0, int a1, int a2, int size);
+void *spawn_kind(int a0, int a1, int a2, int size);
+void *spawn_normal(int a0, int a1, int a2, int size);
 int title_195f0(TitleObject *obj);
 int title_19470(void *a, void *b);
 void title_04410(void *p);
@@ -82,18 +82,18 @@ TitleObject *title_17ad0(int a0, int a1, int a2, int size, int a4)
 
     if (size & 0x6000) {
         if (size & 0x4000) {
-            obj = title_08ed0(a0, a1, a2, size);
+            obj = spawn_middle(a0, a1, a2, size);
             if (obj != 0) {
                 g_middle_dispatch[size & 0xfff].fn(obj);
             }
         } else {
-            obj = title_092e0(a0, a1, a2, size);
+            obj = spawn_kind(a0, a1, a2, size);
             if (obj != 0) {
                 g_pool_alternate_dispatch[size & 0xfff].fn(obj);
             }
         }
     } else {
-        obj = title_08a50(a0, a1, a2, size);
+        obj = spawn_normal(a0, a1, a2, size);
         if (obj != 0) {
             g_title_object_normal_callbacks[size & 0xfff].fn(obj);
         }

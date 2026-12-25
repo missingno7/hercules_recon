@@ -68,10 +68,10 @@ struct Eng3Game {
 
 extern KindInfo g_kind_info[];
 extern Actor *g_focus;
-extern Eng3Game *g_eng3_game_40b8c;
+extern Eng3Game *g_title_object_normal_callbacks;
 extern unsigned char g_engine_interface[];
 #define g_eng3_table_407b4 (*(short **)((char *)&g_engine_interface + 0x14))
-extern Actor *g_eng3_actor_42540;
+extern Actor *g_title_frame_main_pool;
 extern Actor *g_eng3_actor_431d4;
 extern short g_eng3_mode_41cb4;
 extern unsigned char g_eng3_script_39f98[];
@@ -81,7 +81,7 @@ extern unsigned int random_limit(int);
 extern void vec_diff_fixed_1420(const int *, const int *, short *);
 extern void play_sound(unsigned short, Actor *);
 extern Actor *attach_actor(Actor *, int);
-extern Actor *title_08a50(long, long, long, int);
+extern Actor *spawn_normal(long, long, long, int);
 extern void advance_frame(Actor *);
 extern void select_frame(Actor *, int);
 extern void remove_actor(Actor *);
@@ -208,9 +208,9 @@ void eng3_26eb0(Actor *o)
 {
     Actor *child;
 
-    child = title_08a50(o->x, o->y, o->z, 0x44);
+    child = spawn_normal(o->x, o->y, o->z, 0x44);
     if (child) {
-        g_eng3_game_40b8c->method_330(child);
+        g_title_object_normal_callbacks->method_330(child);
         if (o->unknown_dc)
             child->render_flags |= 0x10;
     }
@@ -363,8 +363,8 @@ typedef struct Eng3EffectMethods {
     unsigned char unknown_000[0xb0];
     void (*method_0b0)(Actor *);
 } Eng3EffectMethods;
-extern Eng3EffectMethods *g_eng3_host_40bb4;
-extern Actor *create_eng3_kind_actor(long, long, long, int);
+extern Eng3EffectMethods *g_pool_alternate_dispatch;
+extern Actor *spawn_kind(long, long, long, int);
 
 #include "../shared/vc5_compat.h"
 
@@ -379,7 +379,7 @@ void eng3_27370(Actor *o)
         play_sound(0xe287, o);
 #if HERC_VC5
         /* ENG3+0x273c1/0x273cf/0x273e7: original Z+, Z-, then local Y draw order. */
-        child = create_eng3_kind_actor(o->x - 0x400000,
+        child = spawn_kind(o->x - 0x400000,
             o->y - 0x200000 - eng3_01010(0x200000),
             o->z + ((random_limit(0x80) << 16) - (random_limit(0x80) << 16)), 0x2016);
 #else
@@ -394,17 +394,17 @@ void eng3_27370(Actor *o)
             rise = eng3_01010(0x200000);
             y = o->y - 0x200000 - rise;
             x = o->x - 0x400000;
-            child = create_eng3_kind_actor(x, y, z, 0x2016);
+            child = spawn_kind(x, y, z, 0x2016);
         }
 #endif
         if (child) {
-            g_eng3_host_40bb4->method_0b0(child);
+            g_pool_alternate_dispatch->method_0b0(child);
             child->unknown_4a = 0x80;
             child->render_flags = 0x80000005;
         }
 #if HERC_VC5
         /* ENG3+0x27433/0x27441/0x27459: original Z+, Z-, then local Y draw order. */
-        child = create_eng3_kind_actor(o->x - 0x400000,
+        child = spawn_kind(o->x - 0x400000,
             o->y - 0x600000 - eng3_01010(0x200000),
             o->z + ((random_limit(0x80) << 16) - (random_limit(0x80) << 16)), 0x2016);
 #else
@@ -419,17 +419,17 @@ void eng3_27370(Actor *o)
             rise = eng3_01010(0x200000);
             y = o->y - 0x600000 - rise;
             x = o->x - 0x400000;
-            child = create_eng3_kind_actor(x, y, z, 0x2016);
+            child = spawn_kind(x, y, z, 0x2016);
         }
 #endif
         if (child) {
-            g_eng3_host_40bb4->method_0b0(child);
+            g_pool_alternate_dispatch->method_0b0(child);
             child->unknown_4a = 0x80;
             child->render_flags = 0x80000005;
         }
 #if HERC_VC5
         /* ENG3+0x274a0/0x274ae/0x274c6: original Z+, Z-, then local Y draw order. */
-        child = create_eng3_kind_actor(o->x - 0x400000,
+        child = spawn_kind(o->x - 0x400000,
             o->y - 0x800000 - eng3_01010(0x200000),
             o->z + ((random_limit(0x80) << 16) - (random_limit(0x80) << 16)), 0x2016);
 #else
@@ -444,17 +444,17 @@ void eng3_27370(Actor *o)
             rise = eng3_01010(0x200000);
             y = o->y - 0x800000 - rise;
             x = o->x - 0x400000;
-            child = create_eng3_kind_actor(x, y, z, 0x2016);
+            child = spawn_kind(x, y, z, 0x2016);
         }
 #endif
         if (child) {
-            g_eng3_host_40bb4->method_0b0(child);
+            g_pool_alternate_dispatch->method_0b0(child);
             child->unknown_4a = 0x80;
             child->render_flags = 0x80000005;
         }
 #if HERC_VC5
         /* ENG3+0x2750e/0x2751d/0x27535: original Z+, Z-, then local Y draw order. */
-        child = create_eng3_kind_actor(o->x - 0x400000,
+        child = spawn_kind(o->x - 0x400000,
             o->y - 0xc40000 - eng3_01010(0x200000),
             o->z + ((random_limit(0x20) << 16) - (random_limit(0x20) << 16)), 0x2016);
 #else
@@ -469,11 +469,11 @@ void eng3_27370(Actor *o)
             rise = eng3_01010(0x200000);
             y = o->y - 0xc40000 - rise;
             x = o->x - 0x400000;
-            child = create_eng3_kind_actor(x, y, z, 0x2016);
+            child = spawn_kind(x, y, z, 0x2016);
         }
 #endif
         if (child) {
-            g_eng3_host_40bb4->method_0b0(child);
+            g_pool_alternate_dispatch->method_0b0(child);
             child->unknown_4a = 0x80;
             child->render_flags = 0x80000005;
         }
@@ -504,48 +504,48 @@ void eng3_27370(Actor *o)
         o->sprite = 0;
         if (o->unknown_dc)
             o->z -= 0x1c40000;
-        child = title_08a50(o->x, o->y - 0x600000, o->z + 0xe00000, 0x36);
+        child = spawn_normal(o->x, o->y - 0x600000, o->z + 0xe00000, 0x36);
         if (child) {
-            g_eng3_game_40b8c->method_288(child);
+            g_title_object_normal_callbacks->method_288(child);
             if (o->unknown_dc)
                 child->render_flags |= 0x10;
         }
         if (o->unknown_dc)
             o->z += 0x1000000;
-        child = title_08a50(o->x, o->y - 0x600000,
+        child = spawn_normal(o->x, o->y - 0x600000,
                             o->z + (eng3_01010(0x80) << 16), 0x37);
         if (child) {
-            g_eng3_game_40b8c->method_294(child);
+            g_title_object_normal_callbacks->method_294(child);
             if (o->unknown_dc)
                 child->render_flags |= 0x10;
         }
-        child = title_08a50(o->x, o->y - 0x600000,
+        child = spawn_normal(o->x, o->y - 0x600000,
                             o->z + (eng3_01010(0x80) << 16), 0x37);
         if (child) {
-            g_eng3_game_40b8c->method_294(child);
+            g_title_object_normal_callbacks->method_294(child);
             if (o->unknown_dc)
                 child->render_flags |= 0x10;
         }
-        child = title_08a50(o->x, o->y - 0x600000,
+        child = spawn_normal(o->x, o->y - 0x600000,
                             o->z + (eng3_01010(0x80) << 16), 0x37);
         if (child) {
-            g_eng3_game_40b8c->method_294(child);
+            g_title_object_normal_callbacks->method_294(child);
             if (o->unknown_dc)
                 child->render_flags |= 0x10;
         }
-        child = title_08a50(o->x, o->y - 0x600000,
+        child = spawn_normal(o->x, o->y - 0x600000,
                             o->z + (eng3_01010(0x80) << 16), 0x37);
         if (child) {
-            g_eng3_game_40b8c->method_294(child);
+            g_title_object_normal_callbacks->method_294(child);
             if (o->unknown_dc)
                 child->render_flags |= 0x10;
         }
         for (i = 0; i < 0xc; i++) {
-            child = title_08a50(o->x, o->y - random_limit(0x400000),
+            child = spawn_normal(o->x, o->y - random_limit(0x400000),
                                o->z + (random_limit(0x130) << 16), 0x3b);
             if (!child)
                 continue;
-            g_eng3_game_40b8c->method_2c4(child);
+            g_title_object_normal_callbacks->method_2c4(child);
             child->unknown_bc = random_limit(0x200000) + 0x400000;
             child->unknown_ac = child->unknown_bc >> 2;
             child->unknown_cc = child->unknown_ac >> 2;
@@ -631,9 +631,9 @@ void eng3_27b50(Actor *o)
     if (!eng3_01460(o)) {
         o->unknown_74 += 0x10;
         if (o->unknown_9a) {
-            child = create_eng3_kind_actor(o->x - 0x400000, o->y, o->z, 0x2016);
+            child = spawn_kind(o->x - 0x400000, o->y, o->z, 0x2016);
             if (child)
-                g_eng3_host_40bb4->method_0b0(child);
+                g_pool_alternate_dispatch->method_0b0(child);
         }
         eng3_1dbc0(o);
     }
@@ -856,8 +856,8 @@ void eng3_284f0(Actor *o)
 
     o->sprite = 0;
     g_eng3_actor_431d4 = o;
-    g_eng3_actor_42540->unknown_ac = 0;
-    g_eng3_actor_42540->unknown_a8 = 0;
+    g_title_frame_main_pool->unknown_ac = 0;
+    g_title_frame_main_pool->unknown_a8 = 0;
     if (g_focus->y < 0xaa0000)
         return;
     g_focus->x = (o->x >> 23) * 0x800000;
@@ -865,12 +865,12 @@ void eng3_284f0(Actor *o)
     if (g_eng3_mode_41cb4 == 6)
         return;
     for (i = 0; i < 0x18; i++) {
-        child = title_08a50(g_focus->x + ((eng3_01010(4) - eng3_01010(4)) << 16),
+        child = spawn_normal(g_focus->x + ((eng3_01010(4) - eng3_01010(4)) << 16),
                            g_focus->y - 0x100000,
                            g_focus->z + ((eng3_01010(0x10) - eng3_01010(0x10)) << 16), 0x3b);
         if (!child)
             continue;
-        g_eng3_game_40b8c->method_2c4(child);
+        g_title_object_normal_callbacks->method_2c4(child);
         child->unknown_b8 = child->unknown_bc = eng3_01010(0x400) + 0x100000;
         child->unknown_ac = child->unknown_bc >> 2;
         child->category = 4;
@@ -941,15 +941,15 @@ void eng3_28840(Actor *o)
     o->unknown_4a = 0x80;
     if (o->phase == 9) {
         if (!o->unknown_dc) {
-            child = title_08a50(o->x, o->y - 0x200000, o->z - 0x400000, 0x3e);
+            child = spawn_normal(o->x, o->y - 0x200000, o->z - 0x400000, 0x3e);
             if (child) {
                 child->profile = o->profile;
-                g_eng3_game_40b8c->method_2e8(child);
+                g_title_object_normal_callbacks->method_2e8(child);
             }
         } else {
-            child = title_08a50(o->x, o->y - 0x200000, o->z + 0x400000, 0x3e);
+            child = spawn_normal(o->x, o->y - 0x200000, o->z + 0x400000, 0x3e);
             if (child) {
-                g_eng3_game_40b8c->method_2e8(child);
+                g_title_object_normal_callbacks->method_2e8(child);
                 child->profile = o->profile;
                 child->render_flags &= ~0x10;
                 child->unknown_74 += 0x200;

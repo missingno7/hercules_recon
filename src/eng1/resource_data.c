@@ -19,7 +19,7 @@
  * ENG1 RVA 0x713e0 needs this many zero-filled pointer slots.  The physical
  * table capacity and allocation owner are not established by that lower bound.
  */
-PendingActionGroup *pending_action_group_table[20];
+PendingActionGroup *g_sprite_action_groups[20];
 
 /*
  * ENG1 RVA 0x6fee8: resource_rebuild_blob reads an eight-byte stride here
@@ -51,7 +51,7 @@ const char g_provider_bad_id_format[] = "Illegal Dbase %d \n";
  * .data tail. Native stores/loads prove byte width for 0x70cf0..0x70cf2,
  * 0x70cfe, 0x70d00, 0x70d01; word width for 0x70d12 and 0x70d14.
  * g_special_kind is an alias/name used by actor-transition consumers for the
- * same physical byte as g_active_category_70cfe; define one owner only.
+ * same physical byte as g_special_frame_index; define one owner only.
  * Likewise frame_bootstrap's g_active_row_70d01 and g_selected_width_70d12 names
  * refer to the two resource-facing cells below. Their native word/byte widths
  * and shared addresses are established; original source/TU ownership is not.
@@ -59,7 +59,7 @@ const char g_provider_bad_id_format[] = "Illegal Dbase %d \n";
 unsigned char g_packed_byte_70cf0;
 unsigned char g_packed_byte_70cf1;
 unsigned char g_packed_byte_70cf2;
-signed char g_active_category_70cfe;
+signed char g_special_frame_index;
 unsigned char g_mode_table_value_70d00;
 signed char g_active_row_70d01;
 short g_selected_width_70d12;

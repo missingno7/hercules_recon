@@ -3,7 +3,7 @@ typedef struct Eng3Buffer Eng3Buffer;
 
 typedef void (*ActorCallback)(Actor *);
 
-ActorCallback *g_configuration_dword_71384;
+ActorCallback *g_config_fn_34;
 unsigned long g_eng3_color_43168;
 Eng3Buffer *g_eng3_frame_41448;
 unsigned char *g_eng3_prim_43164;

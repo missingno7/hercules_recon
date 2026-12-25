@@ -6,12 +6,12 @@
 /* Address-backed views used by the reviewed bootstrap/setup callers.  These
  * names describe observed cells and table bases only; they do not claim the
  * original global names, declarations, or full table extents. */
-extern u16 g_configuration_word_713b4;
-extern u16 g_configuration_word_71432;
-extern u16 g_configuration_word_713ba;
-extern void *g_frame_owner_72860;
-extern void *g_middle_actor_pool;
-extern void *g_alternate_actor_pool;
+extern u16 g_object_normal_capacity;
+extern u16 g_actor_middle_capacity;
+extern u16 g_pool_config_alternate_capacity;
+extern void *g_title_frame_main_pool;
+extern void *g_2df4c;
+extern void *g_2dfa0;
 extern void *g_frame_owner_70c80;
 extern void *g_frame_owner_7348c;
 extern void *g_frame_owner_72870;
@@ -33,7 +33,7 @@ extern u8 g_frame_global_73498;
 extern u8 g_frame_config_5df08[];
 
 /* Recovered providers share these PC addresses; names remain diagnostic. */
-extern void __cdecl frame_configuration_280f0(void);
+extern void __cdecl configure_actor_pools(void);
 extern void *__cdecl title_0c450(void **, u32, u32);
 extern void __cdecl title_0c880(void);
 extern void __cdecl title_04760(void);
@@ -68,16 +68,16 @@ void __cdecl dispatch_local_1f0f0(void)
     int level;
     unsigned long bytes;
 
-    frame_configuration_280f0();
+    configure_actor_pools();
 
-    bytes = 0x134UL * (unsigned long)g_configuration_word_713b4;
-    title_0c450(&g_frame_owner_72860, bytes, 16UL);
+    bytes = 0x134UL * (unsigned long)g_object_normal_capacity;
+    title_0c450(&g_title_frame_main_pool, bytes, 16UL);
 
-    bytes = 0xecUL * (unsigned long)g_configuration_word_71432 + 0x134UL;
-    title_0c450(&g_middle_actor_pool, bytes, 16UL);
+    bytes = 0xecUL * (unsigned long)g_actor_middle_capacity + 0x134UL;
+    title_0c450(&g_2df4c, bytes, 16UL);
 
-    bytes = 0x94UL * (unsigned long)g_configuration_word_713ba + 0x134UL;
-    title_0c450(&g_alternate_actor_pool, bytes, 16UL);
+    bytes = 0x94UL * (unsigned long)g_pool_config_alternate_capacity + 0x134UL;
+    title_0c450(&g_2dfa0, bytes, 16UL);
 
     title_0c880();
     title_0c450((void **)&g_dispatch_frame_base_71ec8,
@@ -116,12 +116,12 @@ void __cdecl dispatch_local_1f220(void)
     title_0c6d0(0);
     dispatch_engine_2cc30(0);
 
-    if (g_frame_owner_72860 != 0)
-        title_0c330(g_frame_owner_72860);
-    if (g_middle_actor_pool != 0)
-        title_0c330(g_middle_actor_pool);
-    if (g_alternate_actor_pool != 0)
-        title_0c330(g_alternate_actor_pool);
+    if (g_title_frame_main_pool != 0)
+        title_0c330(g_title_frame_main_pool);
+    if (g_2df4c != 0)
+        title_0c330(g_2df4c);
+    if (g_2dfa0 != 0)
+        title_0c330(g_2dfa0);
     if (g_frame_owner_70c80 != 0)
         title_0c330(g_frame_owner_70c80);
     if (g_dispatch_frame_base_71ec8 != 0)
@@ -156,7 +156,7 @@ void __cdecl dispatch_local_1f320(void)
 
     g_frame_global_70d24 = *(u32 *)(g_frame_config_5df08 +
         (int)(s8)g_engine_interface.context_004->unknown_000[0] * 28 + 12);
-    g_frame_global_734f4 = (u32)g_frame_owner_72860;
+    g_frame_global_734f4 = (u32)g_title_frame_main_pool;
     resource_rebuild_blob();
 
     g_frame_global_70ce8 = 0xa0;

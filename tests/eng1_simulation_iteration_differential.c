@@ -14,7 +14,7 @@ typedef unsigned long u32;
 typedef void (__cdecl *NoArg)(void);
 
 EngineInterface g_engine_interface;
-void *g_normal_actor_pool;
+void *g_title_frame_main_pool;
 
 static union { u32 align; u8 bytes[CONTEXT_BYTES]; } context_memory;
 static union { u32 align; u8 bytes[NORMAL_BYTES]; } normal_memory;
@@ -149,7 +149,7 @@ static void seed_context(u8 control, u32 flags, u16 state_word,
 
     g_engine_interface.context_004 =
         (ResourceCallbackContext *)context_memory.bytes;
-    g_normal_actor_pool = normal_memory.bytes;
+    g_title_frame_main_pool = normal_memory.bytes;
 
     *rva_u32(0x70f24) = (u32)context_memory.bytes;
     *rva_u32(0x72860) = (u32)normal_memory.bytes;

@@ -78,8 +78,8 @@ typedef struct Eng3Hooks8 {
     void (*create)(Actor *);
     void (*update)(Actor *);
 } Eng3Hooks8;
-extern Eng3Hooks8 *g_eng3_middle_actions_40b98;
-extern Eng3Hooks8 *g_eng3_host_40bb4;
+extern Eng3Hooks8 *g_middle_dispatch;
+extern Eng3Hooks8 *g_pool_alternate_dispatch;
 extern Actor *g_focus;
 extern Actor *g_pipeline_actor_7200c;
 extern short g_eng3_mode_41cb4;
@@ -91,8 +91,8 @@ typedef struct RelativeMeasure {
     short distance, y, z, direction, unknown_08, unknown_0a;
 } RelativeMeasure;
 extern unsigned int random_limit(int);
-extern Actor *create_eng3_middle_actor(long, long, long, int);
-extern Actor *create_eng3_kind_actor(long, long, long, int);
+extern Actor *spawn_middle(long, long, long, int);
+extern Actor *spawn_kind(long, long, long, int);
 extern void attach_actor(Actor *, int);
 extern void measure_relative_vector(Actor *, Actor *, RelativeMeasure *);
 extern void vec_diff_fixed_1420(const int *, const int *, short *);
@@ -123,17 +123,17 @@ void eng3_0d280(Actor *o)
     o->unknown_98 = 1;
     o->unknown_d8 = 1;
     o->unknown_c4 = 0xffff;
-    c = create_eng3_middle_actor(o->x, o->y - 0x800000, o->z, 0x4029);
+    c = spawn_middle(o->x, o->y - 0x800000, o->z, 0x4029);
     c->scale = 0x258;
     if (c) {
         o->unknown_110 = c;
-        g_eng3_middle_actions_40b98[0x29].create(c);
+        g_middle_dispatch[0x29].create(c);
         c->profile = o->profile;
     }
-    c = create_eng3_middle_actor(o->x, o->y - 0x1000000, o->z, 0x4029);
+    c = spawn_middle(o->x, o->y - 0x1000000, o->z, 0x4029);
     if (c) {
         o->unknown_118 = c;
-        g_eng3_middle_actions_40b98[0x29].create(c);
+        g_middle_dispatch[0x29].create(c);
         c->profile = o->profile;
     }
     o->unknown_95 = 0;
@@ -189,10 +189,10 @@ void eng3_0d410(Actor *o)
                     if (i == 0) z = -0x400000;
                     if (i == 1) z = 0;
                     if (i == 2) z = 0x400000;
-                    c = create_eng3_kind_actor(o->x - 0xc40000, o->y + 0x800000,
+                    c = spawn_kind(o->x - 0xc40000, o->y + 0x800000,
                         o->z + z, 0x2016);
                     if (c) {
-                        g_eng3_host_40bb4[0x16].create(c);
+                        g_pool_alternate_dispatch[0x16].create(c);
                         c->scale = 0x200;
                     }
                 }

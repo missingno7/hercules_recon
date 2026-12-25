@@ -7,6 +7,7 @@ import re
 import subprocess
 import tempfile
 
+import actor_pool_slice
 from env import ROOT
 from match import DEFAULT_TOOLCHAIN, compile_source, digest, verify_toolchain
 from coff import COFF
@@ -18,9 +19,9 @@ SUITES = {
     "host_frame_adapters": ["src/pc/host_frame_adapters.c", "src/pc/host_mode_packet.c", "src/pc/host_zero_callback.c"],
     "host_mode_packet": ["src/pc/host_mode_packet.c"],
     "host_frame_protocol": ["src/pc/host_file_prepare.c", "src/pc/host_file_open_close.c", part("src/pc/host_setup.c"), "src/pc/virtual_file.c", "src/pc/host_callback_protocol.c", "src/pc/host_callback_protocol_externs.h", "src/shared/resource_context.h", "src/shared/engine_interface.h"],
-    "frame_configuration": ["src/shared/frame_configuration.c", "src/eng1/context_defaults.c", "src/eng1/actor_pipeline_storage.h", "src/shared/frame_configuration_row.h", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
+    "frame_configuration": ["src/shared/actor_pools.cpp", "src/eng1/context_defaults.c", "src/eng1/actor_pipeline_storage.h", "src/shared/frame_configuration_row.h", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
     "frame_lifecycle_bridges": ["src/eng1/frame_lifecycle_bridges.c", "src/shared/frame_lifecycle_bridges.h", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
-    "frame_bootstrap_family": ["src/shared/frame_configuration.c", "src/eng1/context_defaults.c", "src/eng1/actor_pipeline_storage.h", "src/eng1/engine_file_bridge.c", "src/eng1/frame_bootstrap_family.c", "src/eng1/frame_lifecycle_bridges.c", "src/shared/frame_lifecycle_bridges.h", "src/shared/frame_configuration_row.h", "src/eng1/dispatcher_bridges.c", "src/eng1/frame_chain_bridge.c", "src/pc/frame_chain_write.c", "src/shared/engine_dispatch_externs.h", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
+    "frame_bootstrap_family": ["src/shared/actor_pools.cpp", "src/eng1/context_defaults.c", "src/eng1/actor_pipeline_storage.h", "src/eng1/engine_file_bridge.c", "src/eng1/frame_bootstrap_family.c", "src/eng1/frame_lifecycle_bridges.c", "src/shared/frame_lifecycle_bridges.h", "src/shared/frame_configuration_row.h", "src/eng1/dispatcher_bridges.c", "src/eng1/frame_chain_bridge.c", "src/pc/frame_chain_write.c", "src/shared/engine_dispatch_externs.h", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
     "frame_chain_pipeline": ["src/pc/frame_chain_write.c", "src/eng1/frame_chain_bridge.c", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
     "frame_chain_writer": ["src/pc/frame_chain_write.c"],
     "engine_control": ["src/eng1/sound_od.c", "src/eng1/runtime_views.h", "src/shared/engine_interface.h", "src/shared/resource_context.h", "src/shared/resource_record.h"],
@@ -45,10 +46,10 @@ SUITES = {
     "effect_state": ["src/shared/effect_state.c"],
     "linked_particle": ["src/shared/linked_particle.c"],
     "actor_continuation": ["src/eng1/actor_continuation.c"],
-    "release_actor": ["src/shared/release_actor_repaired.c"],
+    "release_actor": ["src/shared/actor_pools.cpp"],
     "clear_actor": ["src/shared/clear_actor.c"],
     "state_helpers": ["src/eng1/cleanup_helpers_writers.c"],
-    "remove_actor": ["src/shared/remove_actor.c"],
+    "remove_actor": ["src/shared/actor_pools.cpp"],
     "resource_cleanup": ["src/eng1/cleanup_helpers_writers.c"],
     "resource_callbacks": ["src/eng1/resource_callbacks.c", "src/shared/resource_context.h"],
     "resource_metadata": ["src/eng1/resource_metadata.c", "src/shared/resource_record.h"],
@@ -65,11 +66,11 @@ SUITES = {
     "action_registry": ["src/shared/action_registry.c"],
     "action_registry_writers": ["src/eng1/action_group_writers.c"],
     "registry_allocation": ["src/shared/registry_allocation.c"],
-    "actor_factories": ["src/eng1/coordinate_factories.cpp"],
+    "actor_factories": ["src/shared/actor_pools.cpp"],
     "host_pool": ["src/pc/host_pool_repaired.c"],
-    "actor_pool_reset_basic": ["src/shared/actor_pool_reset_repaired.c"],
-    "actor_pool_reset": ["src/shared/actor_pool_reset_repaired.c"],
-    "actor_pools": ["src/eng3/actor_pools.c"],
+    "actor_pool_reset_basic": ["src/shared/actor_pools.cpp"],
+    "actor_pool_reset": ["src/shared/actor_pools.cpp"],
+    "actor_pools": ["src/shared/actor_pools.cpp"],
     "host_pool_lifecycle": ["src/pc/host_pool_lifecycle_repaired.c"],
     "host_arena_reset": ["src/pc/host_arena_reset.c"],
     "host_pool_shrink": ["src/pc/host_pool_shrink.c"],
@@ -87,9 +88,9 @@ EXTRA_UNITS = {
     "host_frame_adapters": ["src/pc/host_frame_adapters.c", "src/pc/host_mode_packet.c", "src/pc/host_zero_callback.c"],
     "host_mode_packet": ["src/pc/host_mode_packet.c"],
     "host_frame_protocol": ["src/pc/host_file_prepare.c", "src/pc/host_file_open_close.c", part("src/pc/host_setup.c"), "src/pc/virtual_file.c", "src/pc/host_callback_protocol.c"],
-    "frame_configuration": ["src/shared/frame_configuration.c", "src/eng1/context_defaults.c"],
+    "frame_configuration": ["src/shared/actor_pools.cpp", "src/eng1/context_defaults.c"],
     "frame_lifecycle_bridges": ["src/eng1/frame_lifecycle_bridges.c"],
-    "frame_bootstrap_family": ["src/shared/frame_configuration.c", "src/eng1/context_defaults.c", "src/eng1/engine_file_bridge.c", "src/eng1/frame_bootstrap_family.c", "src/eng1/frame_lifecycle_bridges.c", "src/eng1/dispatcher_bridges.c", "src/eng1/frame_chain_bridge.c", "src/pc/frame_chain_write.c"],
+    "frame_bootstrap_family": ["src/shared/actor_pools.cpp", "src/eng1/context_defaults.c", "src/eng1/engine_file_bridge.c", "src/eng1/frame_bootstrap_family.c", "src/eng1/frame_lifecycle_bridges.c", "src/eng1/dispatcher_bridges.c", "src/eng1/frame_chain_bridge.c", "src/pc/frame_chain_write.c"],
     "frame_chain_pipeline": ["src/pc/frame_chain_write.c", "src/eng1/frame_chain_bridge.c"],
     "frame_chain_writer": ["src/pc/frame_chain_write.c"],
     "engine_control": ["src/eng1/sound_od.c"],
@@ -102,8 +103,29 @@ EXTRA_UNITS = {
     "host_archive_pipeline": [s for s in SUITES["host_archive_pipeline"] if s.endswith(".c") and s != "src/pc/archive_array_prefixes.c"],
     "host_file_service": ["src/pc/host_file_prepare.c", "src/pc/host_file_callbacks.c", "src/pc/host_file_open_close.c"],
     "action_registry_writers": ["src/eng1/action_group_writers.c"],
-    "actor_factories": ["src/eng1/coordinate_factories.cpp"],
+    "actor_factories": ["src/shared/actor_pools.cpp"],
+    "release_actor": ["src/shared/actor_pools.cpp"],
+    "remove_actor": ["src/shared/actor_pools.cpp"],
+    "actor_pools": ["src/shared/actor_pools.cpp"],
+    "actor_pool_reset_basic": ["src/shared/actor_pools.cpp"],
+    "actor_pool_reset": ["src/shared/actor_pools.cpp"],
     "archive_pipeline": SUITES["archive_pipeline"],
+}
+
+# The functions of the shared actor pool unit that each fixture tests; it supplies the other ones itself.
+ACTOR_POOL_FUNCTIONS = {
+    "frame_configuration": ["configure_actor_pools"],
+    "frame_bootstrap_family": ["configure_actor_pools"],
+    "actor_factories": ["spawn_normal", "spawn_kind"],
+    "release_actor": ["release_actor"],
+    "remove_actor": ["remove_actor", "remove_actor_variant"],
+    "actor_pools": ["allocate_normal_actor", "allocate_alternate_actor", "initialize_normal_actor",
+                    "initialize_middle_actor", "initialize_alternate_actor"],
+    "actor_pool_reset_basic": ["reset_normal_actor_pool", "reset_middle_actor_pool", "reset_alternate_actor_pool",
+                               "allocate_normal_actor", "allocate_middle_actor", "allocate_alternate_actor",
+                               "initialize_normal_actor", "initialize_middle_actor", "initialize_alternate_actor"],
+    "actor_pool_reset": ["reset_normal_actor_pool", "reset_middle_actor_pool", "reset_alternate_actor_pool",
+                         "initialize_normal_actor", "initialize_middle_actor", "initialize_alternate_actor"],
 }
 
 
@@ -302,6 +324,15 @@ def run(toolchain, suite="pilot"):
                                 projection_sha256=digest(projected.read_bytes()),
                                 function='game_state_60f9',
                                 projection='isolated selected provider with fixture collaborator aliases'))
+    if suite in ACTOR_POOL_FUNCTIONS:
+        owner = actor_pool_slice.SOURCE
+        projected = actor_pool_slice.write(output, ACTOR_POOL_FUNCTIONS[suite])
+        units[units.index(owner)] = projected
+        projections.append(dict(source=owner.relative_to(ROOT).as_posix(),
+                                source_sha256=digest(owner.read_bytes()),
+                                projection_sha256=digest(projected.read_bytes()),
+                                functions=ACTOR_POOL_FUNCTIONS[suite],
+                                projection='tested definitions of the shared unit; the others are prototypes'))
     if suite == 'resource_destroy':
         owner = ROOT / 'src/title/r04d80.c'
         projected = resource_destroy_fixture(owner, output)

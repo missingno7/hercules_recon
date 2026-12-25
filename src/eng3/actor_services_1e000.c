@@ -215,9 +215,9 @@ extern Actor *g_scene_anchor;
 extern long g_eng3_40d20[];
 extern long g_eng3_step_tolerance_431e0;
 extern long g_eng3_tangent_table_38e88[];
-extern unsigned short pending_action_group_limit;
-extern KindAction *g_eng3_middle_actions_40b98;
-extern ActorCallback *g_configuration_dword_71384;
+extern unsigned short g_object_pool_value_14;
+extern KindAction *g_middle_dispatch;
+extern ActorCallback *g_config_fn_34;
 
 extern int remove_actor(Actor *p);
 extern void remove_actor_preserving_resource(Actor *p);
@@ -227,7 +227,7 @@ extern void play_sound(short sound, Actor *p);
 extern void RemoveFxLinks_7ef6(Actor *p);
 extern long eng3_1b2e0(long x, long y, long z, int group);
 extern int extent_producer_30e40(Actor *p, Bounds3D *b, int mode);
-extern Actor *create_eng3_middle_actor(long x, long y, long z, int kind);
+extern Actor *spawn_middle(long x, long y, long z, int kind);
 extern void unlink_0e4(Actor *p);
 extern Actor *insert_scene(Actor *p, Actor *after);
 extern int eng1_2a220(Actor *p, Bounds3D *b);
@@ -291,7 +291,7 @@ int eng3_1e000(Actor *p)
                 p->frame_ticks = WORD(p);
                 break;
             case -10:
-                g_configuration_dword_71384[p->action_callback_index](p);
+                g_config_fn_34[p->action_callback_index](p);
                 break;
             case -13:
                 if (p->active_step > 0)
@@ -651,11 +651,11 @@ Actor *eng3_1f410(PendingActionGroup *group, long x, long y, long z, int kind, i
 {
     Actor *actor;
 
-    if (group->count < pending_action_group_limit) {
-        actor = create_eng3_middle_actor(x, y, z, kind);
+    if (group->count < g_object_pool_value_14) {
+        actor = spawn_middle(x, y, z, kind);
         if (actor) {
             actor->frame_group = profile;
-            g_eng3_middle_actions_40b98[kind & 0x1ff].init(actor);
+            g_middle_dispatch[kind & 0x1ff].init(actor);
             group->entries[++group->count] = actor;
             return actor;
         }

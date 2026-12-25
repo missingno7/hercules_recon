@@ -477,12 +477,12 @@
       "module": "ENG1.DLL",
       "rva": "0x71390",
       "source": "src/eng1/spawn_services.c",
-      "function": "spawn_middle_277e0",
+      "function": "spawn_middle",
       "kind": "incomplete_data_read",
       "condition": "Unregisteredmiddleassetpointer or low12 index beyondmeasured8Brow prefix",
       "reporting": "Existing eng1_guard_worklist_table_read logs original owner/consumer and fails before unsupported access.",
       "evidence": "evidence/eng1_spawn_services.json",
-      "read_policy": "unguarded accepted body: the canonical provider src/eng1/middle_actor_factory.cpp spawn_middle_277e0 (FUNCTION_MATCH_RELOCATED) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. middle_descriptors[a4 & 0xfff] is read unchecked."
+      "read_policy": "unguarded accepted body: the canonical provider src/eng1/middle_actor_factory.cpp spawn_middle (FUNCTION_MATCH_RELOCATED) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. middle_descriptors[a4 & 0xfff] is read unchecked."
     },
     {
       "module": "ENG1.DLL",

@@ -128,10 +128,10 @@ struct EngineInterfaceView {
 };
 
 extern KindInfo g_kind_info[];
-extern KindAction *g_eng3_middle_actions_40b98;
+extern KindAction *g_middle_dispatch;
 extern Actor *g_focus;
-extern Eng3Game *g_eng3_game_40b8c;
-extern Eng3Host *g_eng3_host_40bb4;
+extern Eng3Game *g_title_object_normal_callbacks;
+extern Eng3Host *g_pool_alternate_dispatch;
 extern EngineInterfaceView g_engine_interface;
 #define g_eng3_table_407b4 (*(short **)((char *)&g_engine_interface + 0x14))
 extern short g_eng3_mode_41cb4;
@@ -152,12 +152,12 @@ extern unsigned short eng3_1b4a0(unsigned short, short, unsigned short, int);
 extern int eng3_1b920(Actor *, int);
 extern int eng3_1dbc0(Actor *);
 extern int eng1_2a660(Actor *, Actor *);
-extern Actor *title_08a50(long, long, long, int);
+extern Actor *spawn_normal(long, long, long, int);
 extern void remove_actor(Actor *);
-extern Actor *create_eng3_middle_actor(long, long, long, unsigned long);
+extern Actor *spawn_middle(long, long, long, unsigned long);
 extern void remove_actor_variant(Actor *);
 extern Actor *attach_actor(Actor *, int);
-extern Actor *create_eng3_kind_actor(long, long, long, int);
+extern Actor *spawn_kind(long, long, long, int);
 extern void select_frame(Actor *, int);
 extern void eng3_1eeb0(Actor *);
 extern int title_0c4d0(int);
@@ -442,18 +442,18 @@ void eng3_01fe0(Actor *o)
                     if (c->sprite == 3 || c->sprite == 0x2a)
                         play_sound(0xe205, c);
                     if (i == 4) {
-                        created = create_eng3_kind_actor(c->x - 0x800000, c->y, c->z - 0x600000, 0x2016);
+                        created = spawn_kind(c->x - 0x800000, c->y, c->z - 0x600000, 0x2016);
                         if (created)
-                            g_eng3_host_40bb4->method_b0(created);
+                            g_pool_alternate_dispatch->method_b0(created);
                     }
                     c->ticks = 1;
                 }
                 if (c->unknown_e0 != 1) {
                     for (j = 0; j < 6; j++) {
-                        created = create_eng3_middle_actor(c->x, c->y + (random_limit(0x20) << 16),
+                        created = spawn_middle(c->x, c->y + (random_limit(0x20) << 16),
                                                            c->z + (random_limit(0x20) << 16), 0x4003);
                         if (created) {
-                            g_eng3_middle_actions_40b98[3].init(created);
+                            g_middle_dispatch[3].init(created);
                             created->unknown_ac = created->unknown_bc = random_limit(0x300000) + 0x300000;
                             created->unknown_cc = created->unknown_ac >> 1;
                             if (j < 1)
@@ -767,9 +767,9 @@ void eng3_02ac0(Actor *o)
             if (c->unknown_9a && still == 0) {
                 if (c->ticks != 1) {
                     if (i == 4) {
-                        created = create_eng3_kind_actor(c->x - 0x800000, c->y, c->z + 0x600000, 0x2016);
+                        created = spawn_kind(c->x - 0x800000, c->y, c->z + 0x600000, 0x2016);
                         if (created)
-                            g_eng3_host_40bb4->method_b0(created);
+                            g_pool_alternate_dispatch->method_b0(created);
                     }
                     c->ticks = 1;
                 }
@@ -777,10 +777,10 @@ void eng3_02ac0(Actor *o)
                     if (c->sprite == 0x28 || c->sprite == 0x33)
                         play_sound(0xe205, c);
                     for (j = 0; j < 6; j++) {
-                        created = create_eng3_middle_actor(c->x, c->y - (random_limit(0x20) << 16),
+                        created = spawn_middle(c->x, c->y - (random_limit(0x20) << 16),
                                                            c->z + (random_limit(0x80) << 16), 0x4003);
                         if (created) {
-                            g_eng3_middle_actions_40b98[3].init(created);
+                            g_middle_dispatch[3].init(created);
                             created->unknown_ac = created->unknown_bc = random_limit(0x300000) + 0x300000;
                             created->unknown_cc = created->unknown_ac >> 1;
                             if (j < 1)
@@ -981,14 +981,14 @@ void eng3_03290(void)
 {
     Actor *a;
 
-    a = title_08a50(0xa20000, 0x1c60000, 0, 0x3c);
+    a = spawn_normal(0xa20000, 0x1c60000, 0, 0x3c);
     if (a) {
-        g_eng3_game_40b8c->method_2d0(a);
+        g_title_object_normal_callbacks->method_2d0(a);
         a->profile = g_focus->profile;
     }
-    g_eng3_actor_3fb0c = title_08a50(0xa20000, 0x1c60000, 0, 0x29);
+    g_eng3_actor_3fb0c = spawn_normal(0xa20000, 0x1c60000, 0, 0x29);
     if (g_eng3_actor_3fb0c) {
-        g_eng3_game_40b8c->method_1ec(g_eng3_actor_3fb0c);
+        g_title_object_normal_callbacks->method_1ec(g_eng3_actor_3fb0c);
         g_eng3_actor_3fb0c->profile = g_focus->profile;
         g_eng3_actor_3fb0c->x = g_focus->x + 0x6800000;
         g_eng3_actor_3fb0c->state = 0x42;
@@ -1051,10 +1051,10 @@ void eng3_033f0(Actor *o)
             if (o->ticks == 1) {
                 play_sound(0xe206, o);
                 for (i = 0; i < 4; i++) {
-                    created = create_eng3_middle_actor(o->x, o->y + random_limit(0x200000),
+                    created = spawn_middle(o->x, o->y + random_limit(0x200000),
                                                        o->z + random_limit(0x200000), 0x4002);
                     if (created) {
-                        g_eng3_middle_actions_40b98[2].init(created);
+                        g_middle_dispatch[2].init(created);
                         created->scale += 0x80;
                         if (i == 0) {
                             created->unknown_94 = 0xff;
@@ -1188,9 +1188,9 @@ void eng3_03610(void)
             g_eng3_actor_3fb0c->category = 5;
         eng3_1dbc0(g_eng3_actor_3fb0c);
         if (g_eng3_actor_3fb0c->sprite == 0x20 && g_eng3_actor_3fb14 == 0) {
-            g_eng3_actor_3fb14 = title_08a50(g_eng3_actor_3fb0c->x + 0x1000000, g_eng3_actor_3fb0c->y,
+            g_eng3_actor_3fb14 = spawn_normal(g_eng3_actor_3fb0c->x + 0x1000000, g_eng3_actor_3fb0c->y,
                                             g_eng3_actor_3fb0c->z - 0x400000, 0x38);
-            g_eng3_game_40b8c->method_2a0(g_eng3_actor_3fb14);
+            g_title_object_normal_callbacks->method_2a0(g_eng3_actor_3fb14);
         }
         if (g_eng3_actor_3fb0c->sprite == 0x2b)
             g_eng3_actor_3fb0c->state = 0x42;
@@ -1202,9 +1202,9 @@ void eng3_03610(void)
             g_eng3_actor_3fb0c->category = 5;
         eng3_1dbc0(g_eng3_actor_3fb0c);
         if (g_eng3_actor_3fb0c->sprite == 0xa1 && g_eng3_actor_3fb0c->unknown_ac) {
-            g_eng3_actor_3fb0c->unknown_118 = title_08a50(g_eng3_actor_3fb0c->x, g_eng3_actor_3fb0c->y - 0x1800000,
+            g_eng3_actor_3fb0c->unknown_118 = spawn_normal(g_eng3_actor_3fb0c->x, g_eng3_actor_3fb0c->y - 0x1800000,
                                                          g_eng3_actor_3fb0c->z + 0x800000, 0x30);
-            g_eng3_game_40b8c->method_240(g_eng3_actor_3fb0c->unknown_118);
+            g_title_object_normal_callbacks->method_240(g_eng3_actor_3fb0c->unknown_118);
             g_eng3_actor_3fb0c->unknown_118->profile = g_eng3_actor_3fb0c->profile;
             g_eng3_actor_3fb0c->unknown_ac = 0;
         }
@@ -1398,9 +1398,9 @@ void eng3_04100(Actor *o)
             }
             if (i != 0x10 && i != 0xd && i != 2 && i != 5) {
                 if (--c->unknown_dc <= 0 && c->unknown_d8) {
-                    created = create_eng3_kind_actor(c->x, c->y + 0x200000, c->z, 0x2016);
+                    created = spawn_kind(c->x, c->y + 0x200000, c->z, 0x2016);
                     if (created)
-                        g_eng3_host_40bb4->method_b0(created);
+                        g_pool_alternate_dispatch->method_b0(created);
                     c->unknown_d8 = 0;
                 }
                 c->y += c->unknown_b8;
@@ -1552,19 +1552,19 @@ void eng3_04650(Actor *o)
                 g_eng3_405fc = k << 16;
             o->unknown_11e /= 2;
             if (o->ticks != 1) {
-                created = create_eng3_kind_actor(o->x - 0x800000, o->y, o->z, 0x2016);
+                created = spawn_kind(o->x - 0x800000, o->y, o->z, 0x2016);
                 if (created)
-                    g_eng3_host_40bb4->method_b0(created);
+                    g_pool_alternate_dispatch->method_b0(created);
                 o->ticks = 1;
             }
             if (o->unknown_98 == 1) {
                 play_sound(0xe206, o);
                 play_sound(0xe207, o);
                 for (i = 0; i < 8; i++) {
-                    created = create_eng3_middle_actor(o->x, o->y + random_limit(0x200000),
+                    created = spawn_middle(o->x, o->y + random_limit(0x200000),
                                                        o->z + random_limit(0x200000), 0x4003);
                     if (created) {
-                        g_eng3_middle_actions_40b98[3].init(created);
+                        g_middle_dispatch[3].init(created);
                         if (i == 0 || i == 4) {
                             created->unknown_94 = 0xff;
                             created->unknown_96 = 0;
@@ -1794,9 +1794,9 @@ void eng3_05070(Actor *o)
             o->unknown_11e = 0x64;
         }
         if (c->state & 8) {
-            o->unknown_118 = title_08a50(c->x, c->y, c->z, 0x43);
+            o->unknown_118 = spawn_normal(c->x, c->y, c->z, 0x43);
             if (o->unknown_118) {
-                g_eng3_game_40b8c->method_324(o->unknown_118);
+                g_title_object_normal_callbacks->method_324(o->unknown_118);
                 o->unknown_118->profile = o->profile;
                 c->state = 4;
             }
@@ -1874,10 +1874,10 @@ void eng3_053f0(Actor *o)
         for (i = 0; i < eng3_01010(6); i++) {
             if (++o->unknown_e0 > 0x20)
                 return;
-            c = create_eng3_middle_actor(g_focus->x + ((eng3_01010(0x180) + 0x680) << 16), 0x1c00000,
+            c = spawn_middle(g_focus->x + ((eng3_01010(0x180) + 0x680) << 16), 0x1c00000,
                                          (eng3_01010(0x80) - eng3_01010(0x80)) << 16, 0x4033);
             if (c) {
-                g_eng3_middle_actions_40b98[0x33].init(c);
+                g_middle_dispatch[0x33].init(c);
                 c->unknown_d8 = (long)o;
                 o->unknown_98 = o->unknown_126;
                 c->unknown_96 = random_limit(2);
@@ -2194,14 +2194,14 @@ void eng3_05ee0(Actor *o)
             o->state = 0x20;
         if (o->unknown_9a && o->unknown_e0 != 1) {
             play_sound(0xe206, o);
-            created = create_eng3_kind_actor(o->x - 0x800000, o->y, o->z, 0x2016);
+            created = spawn_kind(o->x - 0x800000, o->y, o->z, 0x2016);
             if (created)
-                g_eng3_host_40bb4->method_b0(created);
+                g_pool_alternate_dispatch->method_b0(created);
             for (i = 0; i < 0x10; i++) {
-                created = create_eng3_middle_actor(o->x, o->y + (random_limit(0x20) << 16),
+                created = spawn_middle(o->x, o->y + (random_limit(0x20) << 16),
                                                    o->z + (random_limit(0x20) << 16), 0x4002);
                 if (created) {
-                    g_eng3_middle_actions_40b98[2].init(created);
+                    g_middle_dispatch[2].init(created);
                     created->unknown_ac = created->unknown_bc = random_limit(0x300000) + 0x300000;
                     created->unknown_cc = created->unknown_ac >> 1;
                     created->unknown_4a = random_limit(0x20) + 0x80;
@@ -2453,16 +2453,16 @@ void eng3_067d0(Actor *o)
                         o->unknown_126 = 1;
                     }
                     if (c->unknown_e0) {
-                        created = create_eng3_kind_actor(c->x - 0x800000,
+                        created = spawn_kind(c->x - 0x800000,
                             c->y + (random_limit(0x40) << 16),
                             c->z + (random_limit(0x40) << 16), 0x2016);
-                        g_eng3_host_40bb4->method_b0(created);
+                        g_pool_alternate_dispatch->method_b0(created);
                         for (j = 0; j < 3; ++j) {
-                            created = create_eng3_middle_actor(c->x - 0x800000,
+                            created = spawn_middle(c->x - 0x800000,
                                 c->y + (random_limit(0x20) << 16),
                                 c->z + (random_limit(0x20) << 16), 0x4003);
                             if (created) {
-                                g_eng3_middle_actions_40b98[3].init(created);
+                                g_middle_dispatch[3].init(created);
                                 created->unknown_ac = created->unknown_bc = random_limit(0x100000) + 0x100000;
                                 created->unknown_cc = created->unknown_ac >> 1;
                                 created->unknown_c0 >>= 1;
@@ -2586,9 +2586,9 @@ void eng3_06ca0(Actor *o)
         if (g_eng3_mode_41cb4 != 5)
             eng3_19200();
         if (g_eng3_3fb20) {
-            created = create_eng3_kind_actor(o->x + 0x1000000, o->y, o->z, 0x2016);
+            created = spawn_kind(o->x + 0x1000000, o->y, o->z, 0x2016);
             if (created)
-                g_eng3_host_40bb4->method_b0(created);
+                g_pool_alternate_dispatch->method_b0(created);
             play_sound(0x22b, 0);
             for (i = 0; i < 16; ++i) {
 #if HERC_VC5
@@ -2597,7 +2597,7 @@ void eng3_06ca0(Actor *o)
                  * y in the same way.  VC5 evaluates arguments right to left and
                  * these operands first to second; C fixes neither order, and a
                  * form that draws into locals first pushes 0x4004 too late. */
-                created = create_eng3_middle_actor(o->x + 0x800000,
+                created = spawn_middle(o->x + 0x800000,
                     ((random_limit(0x40) << 16) - (random_limit(0x40) << 16)) + o->y,
                     ((random_limit(0x80) - random_limit(0x80)) << 16) + o->z, 0x4004);
 #else
@@ -2607,10 +2607,10 @@ void eng3_06ca0(Actor *o)
                 y = random_limit(0x40) << 16;
                 y -= random_limit(0x40) << 16;
                 y += o->y;
-                created = create_eng3_middle_actor(o->x + 0x800000, y, z, 0x4004);
+                created = spawn_middle(o->x + 0x800000, y, z, 0x4004);
 #endif
                 if (created) {
-                    g_eng3_middle_actions_40b98[4].init(created);
+                    g_middle_dispatch[4].init(created);
                     created->unknown_b8 = created->unknown_bc = (eng3_01010(4) + 0x10) << 16;
                     created->unknown_c4 = 0x28000;
                     created->unknown_a8 = created->unknown_ac = (eng3_01010(8) + 30) << 16;

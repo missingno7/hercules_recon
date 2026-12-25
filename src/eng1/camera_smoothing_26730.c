@@ -30,7 +30,7 @@ struct Effect;
 extern void __cdecl eng1_native_code_target_00f180(struct SpatialEffectView *);
 extern void __cdecl eng1_native_code_target_00f0a0(struct SpatialEffectView *);
 extern void __cdecl follow_attachment_scale(struct Effect *);
-extern unsigned long g_configuration_dword_7139c;
+extern unsigned long g_pool_alternate_dispatch;
 extern unsigned char *g_pipeline_actor_7200c;
 typedef void (__cdecl *Level6Callback)(void *);
 typedef struct Level6CallbackPair { Level6Callback first, update; } Level6CallbackPair;
@@ -40,7 +40,7 @@ static int level6_tail_changed(void)
     unsigned long deferred=D(71ce0),index,j;
     unsigned last_kind;
     unsigned long before_y;
-    Level6CallbackPair *callbacks=(Level6CallbackPair *)g_configuration_dword_7139c;
+    Level6CallbackPair *callbacks=(Level6CallbackPair *)g_pool_alternate_dispatch;
     if(D(714c0)!=0 || deferred<1 || deferred>7 || !g_pipeline_actor_7200c ||
        *(unsigned short *)(g_pipeline_actor_7200c+0x2e)!=0 || !callbacks)
         return 0;

@@ -7,9 +7,9 @@
 typedef struct Actor { long x, y, z; } Actor;
 typedef struct Callback8 { void (*initialize)(Actor *); void (*update)(Actor *); } Callback8;
 typedef struct Callback12 { void (*initialize)(Actor *); void (*update)(Actor *); void (*draw)(Actor *); } Callback12;
-extern Actor *g_normal_actor_pool;
-extern Callback12 *g_configuration_dword_71370;
-extern Callback8 *g_configuration_dword_7139c;
+extern Actor *g_title_frame_main_pool;
+extern Callback12 *g_title_object_normal_callbacks;
+extern Callback8 *g_pool_alternate_dispatch;
 extern Actor *spawn_normal(int x, int y, int z, int kind);
 extern Actor *spawn_kind(long x, long y, long z, int kind);
 extern void LinkedSoundFx_6da0(unsigned short id, void *owner);
@@ -40,20 +40,20 @@ void __cdecl eng1_native_code_target_0044120(void)
     int count;
     signed char selector;
 
-    g_normal_actor_pool->x = 0x01350000;
-    g_normal_actor_pool->y = 0x02200000;
-    g_normal_actor_pool->z = 0x00800000;
+    g_title_frame_main_pool->x = 0x01350000;
+    g_title_frame_main_pool->y = 0x02200000;
+    g_title_frame_main_pool->z = 0x00800000;
     actor = spawn_normal(0, 0, 0, 0x28);
     if (actor != 0)
-        g_configuration_dword_71370[0x28].initialize(actor);
+        g_title_object_normal_callbacks[0x28].initialize(actor);
     g_eng1_native_dword_70194 = 0;
     count = 0x1e;
-    g_eng1_native_dword_70288 = g_normal_actor_pool->x;
+    g_eng1_native_dword_70288 = g_title_frame_main_pool->x;
     g_eng1_native_dword_7019c = 0;
     for (; count != 0; --count) {
         actor = spawn_kind(0, 0, 0, 0x2b);
         if (actor != 0)
-            g_configuration_dword_7139c[0x2b].initialize(actor);
+            g_pool_alternate_dispatch[0x2b].initialize(actor);
     }
     LinkedSoundFx_6da0(0x2c0, 0);
     g_eng1_setup_dword_72188 = 5;
@@ -130,8 +130,8 @@ void __cdecl eng1_native_code_target_0044240(void)
 
     left = g_camera_x_70ca0 - 96;
     top = g_camera_y_70ca4 - 60;
-    x = g_normal_actor_pool->x >> 16;
-    y = g_normal_actor_pool->y >> 16;
+    x = g_title_frame_main_pool->x >> 16;
+    y = g_title_frame_main_pool->y >> 16;
     edge = x - left;
     if (left - x + 320 < edge)
         edge = left - x + 320;

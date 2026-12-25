@@ -10,8 +10,8 @@ extern TitleEngineInterface g_engine_interface;
 extern ActorResource g_eng3_records_39548[10];
 extern void *g_eng3_cells_40540[];
 extern void *g_eng3_ranges_4078c;
-extern unsigned char *g_eng3_actor_42540, *g_eng3_middle_actor_pool, *g_alternate_actor_pool;
-extern unsigned short g_normal_limit_primary, g_eng3_middle_limit_primary, g_alternate_limit_primary;
+extern unsigned char *g_title_frame_main_pool, *g_2df4c, *g_2dfa0;
+extern unsigned short g_object_normal_capacity, g_actor_middle_capacity, g_pool_config_alternate_capacity;
 /* Alias already proved by e3up/267; link directly to the real storage owner. */
 extern uint16_t g_eng3_sprite_cells_42560[256][6];
 extern signed char g_eng3_cell_order_39ac0[];
@@ -23,7 +23,7 @@ extern HudCells g_eng3_hud_40110;
 extern long g_eng3_camera_x_405e0, g_eng3_camera_y_405e4, g_eng3_camera_z_405e8;
 extern long g_eng3_colour_40630;
 extern short g_eng3_height_40640;
-extern signed char g_eng3_layer_40638;
+extern signed char g_special_frame_index;
 extern unsigned char *g_eng3_map_40790, *g_eng3_frame_41448, *g_eng3_frame_4144c, *g_eng3_prim_43164;
 extern unsigned char *g_focus, *g_2dfa0;
 extern uint32_t g_eng3_color_43168;
@@ -47,9 +47,9 @@ static int __cdecl read_eng3(SceneEngineView *v)
     v->map=m; v->view=&g_eng3_view_405a0;
     v->tracks=(const void *const *)g_eng3_cells_40540; v->ranges=g_eng3_ranges_4078c;
     v->resources=g_eng3_records_39548;
-    v->pools[0]=g_eng3_actor_42540; v->limits[0]=g_normal_limit_primary; v->strides[0]=0x134;
-    v->pools[1]=g_eng3_middle_actor_pool; v->limits[1]=g_eng3_middle_limit_primary; v->strides[1]=0xec;
-    v->pools[2]=g_alternate_actor_pool; v->limits[2]=g_alternate_limit_primary; v->strides[2]=0x94;
+    v->pools[0]=g_title_frame_main_pool; v->limits[0]=g_object_normal_capacity; v->strides[0]=0x134;
+    v->pools[1]=g_2df4c; v->limits[1]=g_actor_middle_capacity; v->strides[1]=0xec;
+    v->pools[2]=g_2dfa0; v->limits[2]=g_pool_config_alternate_capacity; v->strides[2]=0x94;
     /* 1AF10 sets shape_table=p+shapes-1. Do not truncate to shape_count_188
      * (that byte is the different map-object count). */
     v->mesh_count=(uint32_t)(m->shape_table_54-(unsigned long *)m->shapes_5c)+1;
@@ -57,7 +57,7 @@ static int __cdecl read_eng3(SceneEngineView *v)
     v->colors=g_eng3_colors_41460; v->sine=(const int16_t *)g_engine_interface.data_014;
     v->hud=&g_eng3_hud_40110;
     v->follow[0]=g_eng3_camera_x_405e0; v->follow[1]=g_eng3_camera_y_405e4; v->follow[2]=g_eng3_camera_z_405e8;
-    v->height=g_eng3_height_40640; v->layer=g_eng3_layer_40638;
+    v->height=g_eng3_height_40640; v->layer=g_special_frame_index;
     v->colour=g_eng3_colour_40630; v->hidden=g_engine_interface.context_004->unknown_040;
     v->context=(const unsigned char *)g_engine_interface.context_004;
     v->header=g_eng3_map_40790;v->header_owner=&g_eng3_map_40790;

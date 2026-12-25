@@ -8,13 +8,13 @@ typedef struct BoundaryHeader {
     unsigned char prefix[4];
     unsigned short width, height;
 } BoundaryHeader;
-extern void *g_normal_actor_pool;
+extern void *g_title_frame_main_pool;
 extern short g_camera_flags_70d10;
-extern signed char g_active_category_70cfe;
+extern signed char g_special_frame_index;
 extern unsigned char *g_root_group_rows_70d5c[];
 extern short g_rebuilt_row_offsets_70e0c[];
-#define BOUNDARY_ACTOR() ((BoundaryActor *)g_normal_actor_pool)
-#define BOUNDARY_HEADER() ((BoundaryHeader *)(void *)g_root_group_rows_70d5c[(int)g_active_category_70cfe])
+#define BOUNDARY_ACTOR() ((BoundaryActor *)g_title_frame_main_pool)
+#define BOUNDARY_HEADER() ((BoundaryHeader *)(void *)g_root_group_rows_70d5c[(int)g_special_frame_index])
 
 void eng1_19c30(void)
 {

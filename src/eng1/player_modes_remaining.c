@@ -48,7 +48,7 @@ typedef char mode_actor_saved108[(offsetof(ModeActor, saved_velocity) == 0x108) 
 typedef char mode_context_held5c[(offsetof(ModeContext, held) == 0x5c) ? 1 : -1];
 typedef char mode_context_pressed5e[(offsetof(ModeContext, pressed) == 0x5e) ? 1 : -1];
 
-extern void *g_normal_actor_pool;
+extern void *g_title_frame_main_pool;
 extern unsigned short g_eng1_6ef70;
 #include "../shared/resource_record.h"
 extern ActorResource g_actor_resources[];
@@ -157,7 +157,7 @@ extern void __cdecl eng1_19a10(void);
 extern ModeDword __cdecl dispatch_local_30010(long, long, long, unsigned short);
 extern ModeDword __cdecl grid_scan_20b50(long, long, long, int);
 
-#define MODE_ACTOR() ((ModeActor *)g_normal_actor_pool)
+#define MODE_ACTOR() ((ModeActor *)g_title_frame_main_pool)
 #define MODE_COLLISION() ((ModeActor *)g_collision_context)
 #define MODE_CONTEXT() ((ModeContext *)g_engine_interface.context_004)
 #define MODE_SOURCE() ((ModeActor *)g_eng1_setup_dword_72118)
@@ -166,31 +166,31 @@ extern ModeDword g_eng1_setup_dword_7211c;
 
 void __cdecl eng1_18900(void)
 {
-    ModeActor *actor = (ModeActor *)g_normal_actor_pool;
+    ModeActor *actor = (ModeActor *)g_title_frame_main_pool;
     if (actor->direction_x) {
         actor->x &= 0xffc00000UL;
-        ((ModeActor *)g_normal_actor_pool)->x |= 0x100000UL;
-        ((ModeActor *)g_normal_actor_pool)->x += 0x80000UL;
+        ((ModeActor *)g_title_frame_main_pool)->x |= 0x100000UL;
+        ((ModeActor *)g_title_frame_main_pool)->x += 0x80000UL;
     } else {
         actor->x &= 0xffc00000UL;
-        ((ModeActor *)g_normal_actor_pool)->x |= 0x200000UL;
-        ((ModeActor *)g_normal_actor_pool)->x += 0x80000UL;
+        ((ModeActor *)g_title_frame_main_pool)->x |= 0x200000UL;
+        ((ModeActor *)g_title_frame_main_pool)->x += 0x80000UL;
     }
-    actor = (ModeActor *)g_normal_actor_pool;
+    actor = (ModeActor *)g_title_frame_main_pool;
     actor->y = ((actor->y - 0x80000UL) & 0x0fc00000UL) + 0x180000UL;
     ((ModeActor *)g_collision_context)->render_flags &= 0xff7fffffUL;
-    ((ModeActor *)g_normal_actor_pool)->limit_y = 0;
-    ((ModeActor *)g_normal_actor_pool)->rate_y = 0;
-    ((ModeActor *)g_normal_actor_pool)->target_y = 0;
-    ((ModeActor *)g_normal_actor_pool)->velocity_y = 0;
-    ((ModeActor *)g_normal_actor_pool)->target_x = 0;
-    ((ModeActor *)g_normal_actor_pool)->velocity_x = 0;
+    ((ModeActor *)g_title_frame_main_pool)->limit_y = 0;
+    ((ModeActor *)g_title_frame_main_pool)->rate_y = 0;
+    ((ModeActor *)g_title_frame_main_pool)->target_y = 0;
+    ((ModeActor *)g_title_frame_main_pool)->velocity_y = 0;
+    ((ModeActor *)g_title_frame_main_pool)->target_x = 0;
+    ((ModeActor *)g_title_frame_main_pool)->velocity_x = 0;
     g_eng1_setup_word_6ef7c = 0;
     g_eng1_setup_dword_7211c = 0;
     eng1_sim_state_72108 = 0x10;
-    ((ModeActor *)g_normal_actor_pool)->image = g_eng1_setup_program_54558 + 0x128;
-    ((ModeActor *)g_normal_actor_pool)->ticks = -1;
-    ((ModeActor *)g_normal_actor_pool)->phase = -1;
+    ((ModeActor *)g_title_frame_main_pool)->image = g_eng1_setup_program_54558 + 0x128;
+    ((ModeActor *)g_title_frame_main_pool)->ticks = -1;
+    ((ModeActor *)g_title_frame_main_pool)->phase = -1;
     dispatch_local_15d00();
 }
 
@@ -283,9 +283,9 @@ void __cdecl eng1_native_code_target_00191e0(void)
 
 void __cdecl eng1_native_code_target_0019260(void)
 {
-    ((ModeActor *)g_normal_actor_pool)->x = ((ModeActor *)g_eng1_setup_dword_72118)->x;
-    ((ModeActor *)g_normal_actor_pool)->y = ((ModeActor *)g_eng1_setup_dword_72118)->y;
-    ((ModeActor *)g_normal_actor_pool)->sprite = 0;
+    ((ModeActor *)g_title_frame_main_pool)->x = ((ModeActor *)g_eng1_setup_dword_72118)->x;
+    ((ModeActor *)g_title_frame_main_pool)->y = ((ModeActor *)g_eng1_setup_dword_72118)->y;
+    ((ModeActor *)g_title_frame_main_pool)->sprite = 0;
 }
 
 void __cdecl eng1_native_code_target_0019290(void)
@@ -345,7 +345,7 @@ void __cdecl eng1_native_code_target_00193f0(void)
     eng1_29c20(MODE_ACTOR());
     if (!dispatch_local_15d00())
         return;
-    if (((ModeActor *)g_normal_actor_pool)->image == g_eng1_image_53e80) {
+    if (((ModeActor *)g_title_frame_main_pool)->image == g_eng1_image_53e80) {
         eng1_17340();
         g_eng1_6ef70 = 0x12;
     } else {
@@ -432,11 +432,11 @@ void __cdecl eng1_19d70(void)
     actor->y += actor->velocity_y;
 
     if ((long)MODE_ACTOR()->y > (long)((unsigned long)*(unsigned short *)
-            (g_root_group_rows_70d5c[(int)(signed char)g_active_category_70cfe] + 6) << 22)) {
+            (g_root_group_rows_70d5c[(int)(signed char)g_special_frame_index] + 6) << 22)) {
         if (eng1_sim_state_72108 != 0x16)
             eng1_170c0();
         MODE_ACTOR()->y = (unsigned long)*(unsigned short *)
-            (g_root_group_rows_70d5c[(int)(signed char)g_active_category_70cfe] + 6) << 22;
+            (g_root_group_rows_70d5c[(int)(signed char)g_special_frame_index] + 6) << 22;
         MODE_ACTOR()->velocity_y = 0x80000;
         return;
     }
@@ -463,7 +463,6 @@ typedef char mode_link_kind_2e[(offsetof(ModeLinkActor, kind) == 0x2e) ? 1 : -1]
 typedef char mode_link_state_9a[(offsetof(ModeLinkActor, state_09a) == 0x9a) ? 1 : -1];
 typedef char mode_control_mask_6c[(offsetof(ModeControlContext, mask_06c) == 0x6c) ? 1 : -1];
 
-extern ModeActor *g_frame_owner_72860;
 extern long g_eng1_7210c;
 #define g_pipeline_word_71bc4 \
     (*(short *)((char *)&g_actor_pipeline_storage_71440 + 0x784))
@@ -676,9 +675,9 @@ int __cdecl eng1_18b10(void)
     g_eng1_setup_cell_6ef9c.words[0] = 0;
     g_eng1_setup_dword_7201c = kind;
     eng1_sim_state_72108 = 0x14;
-    ((ModeActor *)(void *)g_normal_actor_pool)->image = ((unsigned char *)&g_eng1_image_544c0[0]);
-    ((ModeActor *)(void *)g_normal_actor_pool)->ticks = -1;
-    ((ModeActor *)(void *)g_normal_actor_pool)->phase = -1;
+    ((ModeActor *)(void *)g_title_frame_main_pool)->image = ((unsigned char *)&g_eng1_image_544c0[0]);
+    ((ModeActor *)(void *)g_title_frame_main_pool)->ticks = -1;
+    ((ModeActor *)(void *)g_title_frame_main_pool)->phase = -1;
     dispatch_local_15d00();
     return 1;
 }
@@ -693,16 +692,16 @@ int __cdecl eng1_18bb0(void)
         if (context->held_05c & 0x10) {
             if (g_eng1_setup_dword_7201c == 4)
                 return 0;
-            owner = ((ModeActor *)(void *)g_normal_actor_pool);
+            owner = ((ModeActor *)(void *)g_title_frame_main_pool);
             eng1_sim_state_72108 = 0x2f;
             owner->image = g_eng1_setup_program_54558 + 0x90;
         } else {
-            owner = ((ModeActor *)(void *)g_normal_actor_pool);
+            owner = ((ModeActor *)(void *)g_title_frame_main_pool);
             eng1_sim_state_72108 = 0x2f;
             owner->image = g_eng1_setup_program_54558;
         }
-        ((ModeActor *)(void *)g_normal_actor_pool)->ticks = -1;
-        ((ModeActor *)(void *)g_normal_actor_pool)->phase = -1;
+        ((ModeActor *)(void *)g_title_frame_main_pool)->ticks = -1;
+        ((ModeActor *)(void *)g_title_frame_main_pool)->phase = -1;
         dispatch_local_15d00();
         return 1;
     }
@@ -745,36 +744,36 @@ void __cdecl eng1_18f60(void)
     context = (ModeByte *)(void *)MODE_CONTEXT();
     context[1] = context[2];
     title_0c4e0();
-    eng1_29c20(((ModeActor *)(void *)g_normal_actor_pool));
+    eng1_29c20(((ModeActor *)(void *)g_title_frame_main_pool));
 
     positive = 0;
     negative = 0;
     for (step = 0x100000L; step < 0x410000L; step += 0x100000L) {
-        if (dispatch_local_30010(((ModeActor *)(void *)g_normal_actor_pool)->x + step,
-                                 ((ModeActor *)(void *)g_normal_actor_pool)->y - 0x20000UL,
-                                 ((ModeActor *)(void *)g_normal_actor_pool)->z, 1))
+        if (dispatch_local_30010(((ModeActor *)(void *)g_title_frame_main_pool)->x + step,
+                                 ((ModeActor *)(void *)g_title_frame_main_pool)->y - 0x20000UL,
+                                 ((ModeActor *)(void *)g_title_frame_main_pool)->z, 1))
             positive++;
-        hit = (unsigned short)eng1_2a010(((ModeActor *)(void *)g_normal_actor_pool)->x + step,
-                                         ((ModeActor *)(void *)g_normal_actor_pool)->y,
-                                         ((ModeActor *)(void *)g_normal_actor_pool)->z, 0);
+        hit = (unsigned short)eng1_2a010(((ModeActor *)(void *)g_title_frame_main_pool)->x + step,
+                                         ((ModeActor *)(void *)g_title_frame_main_pool)->y,
+                                         ((ModeActor *)(void *)g_title_frame_main_pool)->z, 0);
         if (hit != 0)
             positive++;
-        if (dispatch_local_30010(((ModeActor *)(void *)g_normal_actor_pool)->x - step,
-                                 ((ModeActor *)(void *)g_normal_actor_pool)->y - 0x20000UL,
-                                 ((ModeActor *)(void *)g_normal_actor_pool)->z, 1))
+        if (dispatch_local_30010(((ModeActor *)(void *)g_title_frame_main_pool)->x - step,
+                                 ((ModeActor *)(void *)g_title_frame_main_pool)->y - 0x20000UL,
+                                 ((ModeActor *)(void *)g_title_frame_main_pool)->z, 1))
             negative++;
-        hit = (unsigned short)eng1_2a010(((ModeActor *)(void *)g_normal_actor_pool)->x - step,
-                                         ((ModeActor *)(void *)g_normal_actor_pool)->y,
-                                         ((ModeActor *)(void *)g_normal_actor_pool)->z, 0);
+        hit = (unsigned short)eng1_2a010(((ModeActor *)(void *)g_title_frame_main_pool)->x - step,
+                                         ((ModeActor *)(void *)g_title_frame_main_pool)->y,
+                                         ((ModeActor *)(void *)g_title_frame_main_pool)->z, 0);
         if (hit != 0)
             negative++;
     }
 
     eng1_sim_state_72108 = 0x16;
-    ((ModeActor *)(void *)g_normal_actor_pool)->ticks = -1;
-    ((ModeActor *)(void *)g_normal_actor_pool)->phase = -1;
+    ((ModeActor *)(void *)g_title_frame_main_pool)->ticks = -1;
+    ((ModeActor *)(void *)g_title_frame_main_pool)->phase = -1;
     if (negative != 0 && positive != 0) {
-        ((ModeActor *)(void *)g_normal_actor_pool)->image = ((unsigned char *)&g_eng1_image_549f0[0]);
+        ((ModeActor *)(void *)g_title_frame_main_pool)->image = ((unsigned char *)&g_eng1_image_549f0[0]);
         dispatch_local_15d00();
         return;
     }
@@ -783,21 +782,21 @@ void __cdecl eng1_18f60(void)
         negative = 1;
 
     if (negative != 0) {
-        if (((ModeActor *)(void *)g_normal_actor_pool)->direction_x != 0) {
-            ((ModeActor *)(void *)g_normal_actor_pool)->image = ((unsigned char *)&g_eng1_image_54930[0]);
+        if (((ModeActor *)(void *)g_title_frame_main_pool)->direction_x != 0) {
+            ((ModeActor *)(void *)g_title_frame_main_pool)->image = ((unsigned char *)&g_eng1_image_54930[0]);
             dispatch_local_15d00();
             return;
         }
-        ((ModeActor *)(void *)g_normal_actor_pool)->image = ((unsigned char *)&g_eng1_image_54aa0[0]);
+        ((ModeActor *)(void *)g_title_frame_main_pool)->image = ((unsigned char *)&g_eng1_image_54aa0[0]);
         dispatch_local_15d00();
         return;
     }
-    if (((ModeActor *)(void *)g_normal_actor_pool)->direction_x != 0) {
-        ((ModeActor *)(void *)g_normal_actor_pool)->image = ((unsigned char *)&g_eng1_image_54aa0[0]);
+    if (((ModeActor *)(void *)g_title_frame_main_pool)->direction_x != 0) {
+        ((ModeActor *)(void *)g_title_frame_main_pool)->image = ((unsigned char *)&g_eng1_image_54aa0[0]);
         dispatch_local_15d00();
         return;
     }
-    ((ModeActor *)(void *)g_normal_actor_pool)->image = ((unsigned char *)&g_eng1_image_54930[0]);
+    ((ModeActor *)(void *)g_title_frame_main_pool)->image = ((unsigned char *)&g_eng1_image_54930[0]);
     dispatch_local_15d00();
 }
 
@@ -809,20 +808,20 @@ void __cdecl eng1_19160(void)
         resource_reset(5);
         {
             ModeActor *owner;
-            owner = ((ModeActor *)(void *)g_normal_actor_pool);
+            owner = ((ModeActor *)(void *)g_title_frame_main_pool);
             eng1_sim_state_72108 = 0x19;
             owner->image = ((unsigned char *)&g_eng1_image_54c30[0]);
         }
     } else {
         {
             ModeActor *owner;
-            owner = ((ModeActor *)(void *)g_normal_actor_pool);
+            owner = ((ModeActor *)(void *)g_title_frame_main_pool);
             eng1_sim_state_72108 = 0x19;
             owner->image = ((unsigned char *)&g_eng1_image_54b50[0]);
         }
     }
-    ((ModeActor *)(void *)g_normal_actor_pool)->ticks = -1;
-    ((ModeActor *)(void *)g_normal_actor_pool)->phase = -1;
+    ((ModeActor *)(void *)g_title_frame_main_pool)->ticks = -1;
+    ((ModeActor *)(void *)g_title_frame_main_pool)->phase = -1;
     dispatch_local_15d00();
     context = (ModeByte *)(void *)MODE_CONTEXT();
     g_frame_global_70c54 = 1;
@@ -839,7 +838,7 @@ int __cdecl eng1_19cf0(void)
 {
     ModeActor *actor;
 
-    actor = ((ModeActor *)(void *)g_normal_actor_pool);
+    actor = ((ModeActor *)(void *)g_title_frame_main_pool);
     if ((long)actor->z >> 16 < g_pipeline_word_71c5c) {
         actor->z = (unsigned long)((long)g_pipeline_word_71c5c << 16);
         return 1;
@@ -912,10 +911,10 @@ extern long g_eng1_7210c;
 int __cdecl eng1_197b0(void)
 {
     if (dispatch_local_30010(
-            (long)(((ModeActor *)g_normal_actor_pool)->x -
+            (long)(((ModeActor *)g_title_frame_main_pool)->x -
                 (g_eng1_setup_dword_7201c
                     ? 0x380000L : 0x1c0000L)),
-            (long)(((ModeActor *)g_normal_actor_pool)->y - 0x10000UL),
+            (long)(((ModeActor *)g_title_frame_main_pool)->y - 0x10000UL),
             (long)((ModeActor *)(void *)g_collision_context)->z, 1)) {
         if (g_eng1_setup_dword_7201c == 0) {
             ModeDword match = g_eng1_spatial_match_actor_6fedc;
@@ -930,10 +929,10 @@ int __cdecl eng1_197b0(void)
 int __cdecl eng1_19820(void)
 {
     if (dispatch_local_30010(
-            (long)(((ModeActor *)g_normal_actor_pool)->x -
+            (long)(((ModeActor *)g_title_frame_main_pool)->x -
                 (g_eng1_setup_dword_7201c
                     ? 0x400000L : 0x240000L)),
-            (long)(((ModeActor *)g_normal_actor_pool)->y - 0x10000UL),
+            (long)(((ModeActor *)g_title_frame_main_pool)->y - 0x10000UL),
             (long)((ModeActor *)(void *)g_collision_context)->z, 1)) {
         if (g_eng1_setup_dword_7201c == 0) {
             ModeDword match = g_eng1_spatial_match_actor_6fedc;
@@ -951,10 +950,10 @@ int __cdecl eng1_19890(void)
 
     horizontal_offset = g_eng1_setup_dword_7201c
         ? 0x380000L : 0x1c0000L;
-    horizontal_offset += ((ModeActor *)g_normal_actor_pool)->x;
+    horizontal_offset += ((ModeActor *)g_title_frame_main_pool)->x;
     if (dispatch_local_30010(
             horizontal_offset,
-            (long)(((ModeActor *)g_normal_actor_pool)->y - 0x80000UL),
+            (long)(((ModeActor *)g_title_frame_main_pool)->y - 0x80000UL),
             (long)((ModeActor *)(void *)g_collision_context)->z, 1)) {
         if (g_eng1_setup_dword_7201c == 0) {
             ModeDword match = g_eng1_spatial_match_actor_6fedc;
@@ -972,10 +971,10 @@ int __cdecl eng1_19900(void)
 
     horizontal_offset = g_eng1_setup_dword_7201c
         ? 0x400000L : 0x240000L;
-    horizontal_offset += ((ModeActor *)g_normal_actor_pool)->x;
+    horizontal_offset += ((ModeActor *)g_title_frame_main_pool)->x;
     if (dispatch_local_30010(
             horizontal_offset,
-            (long)(((ModeActor *)g_normal_actor_pool)->y - 0x80000UL),
+            (long)(((ModeActor *)g_title_frame_main_pool)->y - 0x80000UL),
             (long)((ModeActor *)(void *)g_collision_context)->z, 1)) {
         if (g_eng1_setup_dword_7201c == 0) {
             ModeDword match = g_eng1_spatial_match_actor_6fedc;
@@ -1054,7 +1053,7 @@ unsigned short __cdecl eng1_18c50(void)
     if (eng1_sim_state_6feb4 < 2)
         ++suppress_motion;
     if (eng1_sim_state_6feb4 &&
-            ((unsigned char *)(actor = (ModeActor *)g_normal_actor_pool))[0xec] == 0 &&
+            ((unsigned char *)(actor = (ModeActor *)g_title_frame_main_pool))[0xec] == 0 &&
             g_eng1_setup_byte_6efb4 != 4) {
         /* Cases are decoded from the bounded 43-byte selector map at 18ea0,
          * followed through its sixteen native local-label targets at 18e60. */
@@ -1073,17 +1072,17 @@ unsigned short __cdecl eng1_18c50(void)
                     if (!(direction & 2)) {
                         if (test_clearance && eng1_196f0() == 1) {
                             eng1_sim_state_72108 = 0x11;
-                            ((ModeActor *)g_normal_actor_pool)->image = g_player_hit_program_54718;
+                            ((ModeActor *)g_title_frame_main_pool)->image = g_player_hit_program_54718;
                         } else {
                             eng1_sim_state_72108 = 0x11;
-                            ((ModeActor *)g_normal_actor_pool)->image = g_player_hit_program_546d8;
+                            ((ModeActor *)g_title_frame_main_pool)->image = g_player_hit_program_546d8;
                         }
                     } else {
                         eng1_sim_state_72108 = 0x11;
                         actor->image = g_player_hit_program_54750;
                     }
-                    ((ModeActor *)g_normal_actor_pool)->ticks = -1;
-                    ((ModeActor *)g_normal_actor_pool)->phase = -1;
+                    ((ModeActor *)g_title_frame_main_pool)->ticks = -1;
+                    ((ModeActor *)g_title_frame_main_pool)->phase = -1;
                     dispatch_local_15d00();
                     g_eng1_setup_word_72194 = 0;
                     ((ModeActor *)g_collision_context)->render_flags &= 0xff7fffffUL;
@@ -1094,8 +1093,8 @@ unsigned short __cdecl eng1_18c50(void)
             context = (unsigned char *)g_engine_interface.context_004;
             if (!(context[0x30] & 2)) {
                 actor->image = g_player_hit_program_54798;
-                ((ModeActor *)g_normal_actor_pool)->phase = -1;
-                ((ModeActor *)g_normal_actor_pool)->ticks = -1;
+                ((ModeActor *)g_title_frame_main_pool)->phase = -1;
+                ((ModeActor *)g_title_frame_main_pool)->ticks = -1;
                 g_eng1_setup_word_6ef7c = 0;
                 ((ModeActor *)g_collision_context)->render_flags &= 0xff7fffffUL;
             }
@@ -1111,9 +1110,9 @@ unsigned short __cdecl eng1_18c50(void)
         }
         eng1_sim_state_6feb4 = 0;
         g_eng1_setup_word_6ef94 = 0;
-        ((unsigned char *)g_normal_actor_pool)[0xec] = 0x3c;
+        ((unsigned char *)g_title_frame_main_pool)[0xec] = 0x3c;
         if (suppress_motion)
-            ((ModeActor *)g_normal_actor_pool)->velocity_x = 0;
+            ((ModeActor *)g_title_frame_main_pool)->velocity_x = 0;
     }
     return *(unsigned short *)((unsigned char *)g_engine_interface.context_004 + 0x24);
 }

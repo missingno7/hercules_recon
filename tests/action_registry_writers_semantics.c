@@ -13,12 +13,12 @@ extern PendingActionGroup *retire_pending_action_group(PendingActionGroup *);
 extern struct Actor *append_normal_action(PendingActionGroup *, long, long, long, int);
 extern struct Actor *append_kind_action(PendingActionGroup *, long, long, long, int);
 
-unsigned short g_configuration_word_71380;
-PendingActionGroup *pending_action_group_table[16];
-unsigned short g_configuration_word_71394;
-unsigned long g_configuration_dword_71370;
-unsigned long g_configuration_dword_7139c;
-unsigned long g_configuration_dword_7137c;
+unsigned short g_obj_action_group_count;
+PendingActionGroup *g_sprite_action_groups[16];
+unsigned short g_object_pool_value_14;
+unsigned long g_title_object_normal_callbacks;
+unsigned long g_pool_alternate_dispatch;
+unsigned long g_middle_dispatch;
 
 static Callback12 normal_rows[512];
 static Callback8 alternate_rows[512];
@@ -58,11 +58,11 @@ static PendingActionGroup *as_group(TestGroupStorage *storage)
 static void reset_world(void)
 {
     int i;
-    g_configuration_word_71380 = 0;
-    g_configuration_word_71394 = 0;
-    g_configuration_dword_71370 = (unsigned long)normal_rows;
-    g_configuration_dword_7139c = (unsigned long)alternate_rows;
-    for (i = 0; i < 16; ++i) pending_action_group_table[i] = 0;
+    g_obj_action_group_count = 0;
+    g_object_pool_value_14 = 0;
+    g_title_object_normal_callbacks = (unsigned long)normal_rows;
+    g_pool_alternate_dispatch = (unsigned long)alternate_rows;
+    for (i = 0; i < 16; ++i) g_sprite_action_groups[i] = 0;
     for (i = 0; i < 512; ++i) {
         normal_rows[i].initialize = 0;
         alternate_rows[i].initialize = 0;
@@ -114,7 +114,7 @@ Actor *spawn_kind(long x, long y, long z, int kind)
 
 PendingActionGroup *acquire_pending_action_group(void) { return 0; }
 void release_pending_action(PendingActionGroup *group) { (void)group; }
-Actor *spawn_middle_277e0(long x, long y, long z, unsigned short kind)
+Actor *spawn_middle(long x, long y, long z, unsigned short kind)
 {
     (void)x; (void)y; (void)z; (void)kind;
     return 0;
@@ -132,14 +132,14 @@ static void test_retirement(void)
     b.count = 2;
     CHECK(retire_pending_action_group(pa) == pa);
     CHECK(a.count == 4);
-    g_configuration_word_71380 = 3;
-    pending_action_group_table[0] = pb;
-    pending_action_group_table[1] = pa;
-    pending_action_group_table[2] = pa;
+    g_obj_action_group_count = 3;
+    g_sprite_action_groups[0] = pb;
+    g_sprite_action_groups[1] = pa;
+    g_sprite_action_groups[2] = pa;
     CHECK(retire_pending_action_group(pa) == 0);
     CHECK(a.count == -1);
     CHECK(b.count == 2);
-    g_configuration_word_71380 = 0;
+    g_obj_action_group_count = 0;
     a.count = 7;
     CHECK(retire_pending_action_group(pa) == pa);
     CHECK(a.count == 7);
@@ -154,7 +154,7 @@ static void test_append_normal(void)
     reset_world();
     memset(&storage, 0, sizeof(storage));
     storage.count = 3;
-    g_configuration_word_71394 = 3;
+    g_object_pool_value_14 = 3;
     CHECK(append_normal_action(group, 10, 20, 30, 0x34) == 0);
     CHECK(spawn_calls == 0 && callback_calls == 0 && storage.count == 3);
 
@@ -193,7 +193,7 @@ static void test_append_kind(void)
     reset_world();
     memset(&storage, 0, sizeof(storage));
     storage.count = 0;
-    g_configuration_word_71394 = 4;
+    g_object_pool_value_14 = 4;
     spawn_result = created;
     observed_group = group;
     alternate_rows[0x32].initialize = observe_callback;

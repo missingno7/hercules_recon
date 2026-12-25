@@ -38,7 +38,7 @@ void initialize_burst(Effect *p)
 /* Missing ENG1 callbacks interleaved with this unit's accepted effect
  * initializers. Reuses the older refinery_blind source after original-entry
  * review; all shared objects and callees use their current owner names. */
-extern Effect *g_normal_actor_pool;
+extern Effect *g_title_frame_main_pool;
 extern unsigned long eng1_sim_state_72110;
 extern long g_cluster_tick_6fe30;
 extern long g_busy, g_cluster_unknown_6fe28;
@@ -67,7 +67,7 @@ void initialize_flicker(Effect *p)
 
 void tick_flicker(Effect *p)
 {
-    int delta = wrapped_delta(p->x, g_normal_actor_pool->x);
+    int delta = wrapped_delta(p->x, g_title_frame_main_pool->x);
     if (delta < 1024 && delta >= -1024)
         p->render_flags &= 0x7fffffff;
     else

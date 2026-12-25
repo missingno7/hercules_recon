@@ -7,20 +7,20 @@
 typedef struct ActorNormal ActorNormal;
 typedef struct ActorCore ActorCore;
 
-ActorNormal *g_normal_actor_pool;
-ActorCore *g_alternate_actor_pool;
-unsigned short g_normal_cursor_primary, g_normal_limit_primary;
+ActorNormal *g_title_frame_main_pool;
+ActorCore *g_2dfa0;
+unsigned short g_normal_cursor_primary, g_object_normal_capacity;
 unsigned short g_normal_limit_wrap, g_normal_cursor_alternate;
 unsigned short g_normal_limit_wrap_start;
-unsigned short g_alternate_cursor_primary, g_alternate_limit_primary;
+unsigned short g_alternate_cursor_primary, g_pool_config_alternate_capacity;
 unsigned short g_alternate_limit_wrap, g_alternate_cursor_alternate;
 unsigned short g_alternate_limit_wrap_start;
-unsigned long g_configuration_dword_71388;
-unsigned long g_configuration_dword_713a4;
-unsigned long g_configuration_dword_71370;
-unsigned long g_configuration_dword_7137c;
-unsigned long g_configuration_dword_71390;
-unsigned long g_configuration_dword_7139c;
+unsigned long g_actor_pool_normal_kinds;
+unsigned long g_object_alternate_kinds;
+unsigned long g_title_object_normal_callbacks;
+unsigned long g_middle_dispatch;
+unsigned long g_actor_pool_middle_types;
+unsigned long g_pool_alternate_dispatch;
 
 static union { unsigned long align; unsigned char bytes[0x134 * 2]; } normal_pool;
 static union { unsigned long align; unsigned char bytes[0x134]; } owner_storage;
@@ -169,24 +169,24 @@ static void seed_world(int allocation_enabled)
     *(void (__cdecl **)(void *))(void *)(action_table + 0x34 * 12) =
         callback_probe;
 
-    g_normal_actor_pool = (ActorNormal *)normal_pool.bytes;
-    g_alternate_actor_pool = (ActorCore *)normal_pool.bytes;
+    g_title_frame_main_pool = (ActorNormal *)normal_pool.bytes;
+    g_2dfa0 = (ActorCore *)normal_pool.bytes;
     g_normal_cursor_primary = 0;
-    g_normal_limit_primary = 2;
+    g_object_normal_capacity = 2;
     g_normal_cursor_alternate = 0;
     g_normal_limit_wrap = allocation_enabled ? 2 : 0;
     g_normal_limit_wrap_start = 0;
     g_alternate_cursor_primary = 0;
-    g_alternate_limit_primary = 2;
+    g_pool_config_alternate_capacity = 2;
     g_alternate_cursor_alternate = 0;
     g_alternate_limit_wrap = 2;
     g_alternate_limit_wrap_start = 0;
-    g_configuration_dword_71388 = (unsigned long)normal_assets;
-    g_configuration_dword_713a4 = (unsigned long)normal_assets;
-    g_configuration_dword_71370 = (unsigned long)action_table;
-    g_configuration_dword_7137c = 0;
-    g_configuration_dword_71390 = 0;
-    g_configuration_dword_7139c = 0;
+    g_actor_pool_normal_kinds = (unsigned long)normal_assets;
+    g_object_alternate_kinds = (unsigned long)normal_assets;
+    g_title_object_normal_callbacks = (unsigned long)action_table;
+    g_middle_dispatch = 0;
+    g_actor_pool_middle_types = 0;
+    g_pool_alternate_dispatch = 0;
 }
 
 static void seed_native(int allocation_enabled)

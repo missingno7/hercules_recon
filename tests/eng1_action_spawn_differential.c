@@ -20,19 +20,19 @@ struct ActorDetachView {
 
 /* Test-only mirrors of frame_data.c cells used by the existing pool/factory
  * providers. The actor pointer itself comes from the real actor_storage.c. */
-u16 g_configuration_word_71374;
-u16 g_configuration_word_713ba;
-u16 g_configuration_word_713b6;
-u16 g_configuration_word_7138c;
-u16 g_configuration_word_71430;
-void *g_configuration_dword_713a4;
-u16 g_configuration_word_71308;
-u16 g_configuration_word_713b4;
-u16 g_configuration_word_713a8;
-u16 g_configuration_word_713c4;
-u16 g_configuration_word_71378;
-void *g_configuration_dword_71388;
-extern void *g_alternate_actor_pool;
+u16 g_pool_high_alt_cursor;
+u16 g_pool_config_alternate_capacity;
+u16 g_title_object_alternate_high_start;
+u16 g_title_alternate_low_start;
+u16 g_pool_alternate_low_cursor;
+void *g_object_alternate_kinds;
+u16 g_sprite_next_high_normal;
+u16 g_object_normal_capacity;
+u16 g_object_normal_split;
+u16 g_actor_normal_low_cursor;
+u16 g_low_normal_start;
+void *g_actor_pool_normal_kinds;
+extern void *g_2dfa0;
 
 typedef void *(__cdecl *NativeSpawn)(void *actor, unsigned long action);
 typedef struct NativeAsset NativeAsset;
@@ -190,13 +190,13 @@ static void reset_native_state(u8 *pool, NativeAsset *table,
 static void reset_source_state(u8 *pool, NativeAsset *table,
                                unsigned short limit, int exhausted)
 {
-    g_configuration_word_71374 = 0;
-    g_configuration_word_713ba = limit;
-    g_configuration_word_713b6 = 0;
-    g_configuration_word_7138c = 0;
-    g_configuration_word_71430 = 0;
-    g_configuration_dword_713a4 = table;
-    g_alternate_actor_pool = pool;
+    g_pool_high_alt_cursor = 0;
+    g_pool_config_alternate_capacity = limit;
+    g_title_object_alternate_high_start = 0;
+    g_title_alternate_low_start = 0;
+    g_pool_alternate_low_cursor = 0;
+    g_object_alternate_kinds = table;
+    g_2dfa0 = pool;
     if (exhausted)
         put_u16(pool, 0x2e, 0x8000);
 }

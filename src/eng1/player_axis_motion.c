@@ -18,10 +18,10 @@ typedef char axis_pointer32[(sizeof(void *) == 4) ? 1 : -1];
 typedef char axis_motion_x_a8[(offsetof(AxisActor, motion_x) == 0xa8) ? 1 : -1];
 typedef char axis_motion_y_b8[(offsetof(AxisActor, motion_y) == 0xb8) ? 1 : -1];
 
-extern void *g_normal_actor_pool;
+extern void *g_title_frame_main_pool;
 extern void __cdecl eng1_19c30(void);
 extern void __cdecl eng1_19d30(void);
-#define AXIS_ACTOR() ((AxisActor *)(*(void * volatile *)(void *)&g_normal_actor_pool))
+#define AXIS_ACTOR() ((AxisActor *)(*(void * volatile *)(void *)&g_title_frame_main_pool))
 
 void __cdecl eng1_19a10(void)
 {

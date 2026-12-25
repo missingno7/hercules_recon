@@ -64,19 +64,3 @@ void __cdecl eng1_resource_cancel_mask_12910(unsigned long action)
         }
     }
 }
-
-/* ENG1 RVA 0x28290: flag 0x400 selects the eight-slot mask family;
- * flag 0x800 selects cancellation on either path. */
-void __cdecl eng1_native_code_target_028290(unsigned long action)
-{
-    if ((action & 0x400UL) != 0) {
-        if ((action & 0x800UL) != 0)
-            eng1_resource_cancel_mask_12910(action);
-        else
-            eng1_resource_reset_mask_128a0(action);
-    } else if ((action & 0x800UL) != 0) {
-        resource_cancel((int)(action & 0xffUL));
-    } else {
-        resource_reset((int)(action & 0xffUL));
-    }
-}

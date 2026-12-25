@@ -102,7 +102,7 @@ int title_0cd30(void);
 void title_0c4e0(void);
 void title_054f0(int a, int b);
 int title_0c4d0(int a);
-void title_09350(TitleObject *p);
+void release_actor(TitleObject *p);
 void title_04ea0(int a);
 int title_06670(void);
 void title_0c4f0(int a);
@@ -145,39 +145,39 @@ void title_100e0(void)
 void title_10110(void)
 {
     if (g_2aa14 != 0) {
-        title_09350(g_2aa14);
+        release_actor(g_2aa14);
         g_2aa14 = 0;
     }
     if (g_2aa2c != 0) {
-        title_09350(g_2aa2c);
+        release_actor(g_2aa2c);
         g_2aa2c = 0;
     }
     if (g_2a9c8 != 0) {
-        title_09350(g_2a9c8);
+        release_actor(g_2a9c8);
         g_2a9c8 = 0;
     }
     if (g_2a9cc != 0) {
-        title_09350(g_2a9cc);
+        release_actor(g_2a9cc);
         g_2a9cc = 0;
     }
     if (g_2a9d0 != 0) {
-        title_09350(g_2a9d0);
+        release_actor(g_2a9d0);
         g_2a9d0 = 0;
     }
     if (g_2a9f4 != 0) {
-        title_09350(g_2a9f4);
+        release_actor(g_2a9f4);
         g_2a9f4 = 0;
     }
     if (g_2aa48 != 0) {
-        title_09350(g_2aa48);
+        release_actor(g_2aa48);
         g_2aa48 = 0;
     }
     if (g_2aa0c != 0) {
-        title_09350(g_2aa0c);
+        release_actor(g_2aa0c);
         g_2aa0c = 0;
     }
     if (g_2aa08 != 0) {
-        title_09350(g_2aa08);
+        release_actor(g_2aa08);
         g_2aa08 = 0;
     }
     title_04ea0(0x10);

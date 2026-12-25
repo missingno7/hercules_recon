@@ -52,10 +52,10 @@ typedef struct Asset16 {
 typedef void (__cdecl *ActorCallback)(Actor *);
 typedef struct Callback8 { ActorCallback init; void *unknown_004; } Callback8;
 typedef struct Callback12 { ActorCallback init; void *unknown_004, *unknown_008; } Callback12;
-extern Asset8 *g_configuration_dword_71390, *g_configuration_dword_713a4;
-extern Asset16 *g_configuration_dword_71388;
-extern Callback8 *g_configuration_dword_7137c, *g_configuration_dword_7139c;
-extern Callback12 *g_configuration_dword_71370;
+extern Asset8 *g_actor_pool_middle_types, *g_object_alternate_kinds;
+extern Asset16 *g_actor_pool_normal_kinds;
+extern Callback8 *g_middle_dispatch, *g_pool_alternate_dispatch;
+extern Callback12 *g_title_object_normal_callbacks;
 extern Actor *g_scene_anchor;
 extern unsigned long g_tag_list[];
 extern unsigned short **allocate_command(unsigned int opcode);
@@ -137,20 +137,20 @@ void change_kind(Actor *p, unsigned short kind)
     if (p->kind & 0x6000) {
         if (p->kind & 0x4000) {
             p->kind = kind;
-            p->category = g_configuration_dword_71390[kind & 0xfff].category;
-            p->image = g_configuration_dword_71390[kind & 0xfff].image;
-            g_configuration_dword_7137c[kind & 0xfff].init(p);
+            p->category = g_actor_pool_middle_types[kind & 0xfff].category;
+            p->image = g_actor_pool_middle_types[kind & 0xfff].image;
+            g_middle_dispatch[kind & 0xfff].init(p);
         } else {
             p->kind = kind;
-            p->category = g_configuration_dword_713a4[kind & 0xfff].category;
-            p->image = g_configuration_dword_713a4[kind & 0xfff].image;
-            g_configuration_dword_7139c[kind & 0xfff].init(p);
+            p->category = g_object_alternate_kinds[kind & 0xfff].category;
+            p->image = g_object_alternate_kinds[kind & 0xfff].image;
+            g_pool_alternate_dispatch[kind & 0xfff].init(p);
         }
     } else {
         p->kind = kind;
-        p->category = g_configuration_dword_71388[kind].category;
-        p->image = g_configuration_dword_71388[kind].image;
-        g_configuration_dword_71370[kind].init(p);
+        p->category = g_actor_pool_normal_kinds[kind].category;
+        p->image = g_actor_pool_normal_kinds[kind].image;
+        g_title_object_normal_callbacks[kind].init(p);
     }
     reset_frame_state(p);
     refresh_actor(p);

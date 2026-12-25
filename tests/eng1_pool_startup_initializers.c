@@ -28,29 +28,29 @@ enum {
     ACTION_GROUP_COUNT = 4
 };
 
-extern void __cdecl eng1_call_274e0(void);
-extern void __cdecl eng1_call_279f0(void);
-extern void __cdecl eng1_call_27fa0(void);
+extern void __cdecl initialize_normal_actor_pool(void);
+extern void __cdecl initialize_middle_actor_pool(void);
+extern void __cdecl initialize_alternate_actor_pool(void);
 
-void *g_normal_actor_pool;
-void *g_middle_actor_pool;
-void *g_alternate_actor_pool;
-unsigned short g_configuration_word_713b4;
-unsigned short g_configuration_word_71432;
-unsigned short g_configuration_word_713ba;
-unsigned short g_configuration_word_71380;
-PendingActionGroup *pending_action_group_table[20];
+void *g_title_frame_main_pool;
+void *g_2df4c;
+void *g_2dfa0;
+unsigned short g_object_normal_capacity;
+unsigned short g_actor_middle_capacity;
+unsigned short g_pool_config_alternate_capacity;
+unsigned short g_obj_action_group_count;
+PendingActionGroup *g_sprite_action_groups[20];
 
 /* The reused initializer TU also contains allocator/reset providers that this
  * fixture does not exercise. These fixture cells and spies satisfy those
  * separate sections; only calls from the startup candidate are expected. */
-unsigned short g_normal_cursor_primary, g_normal_limit_primary;
+unsigned short g_normal_cursor_primary, g_object_normal_capacity;
 unsigned short g_normal_limit_wrap, g_normal_cursor_alternate;
 unsigned short g_normal_limit_wrap_start;
-unsigned short g_alternate_cursor_primary, g_alternate_limit_primary;
+unsigned short g_alternate_cursor_primary, g_pool_config_alternate_capacity;
 unsigned short g_alternate_limit_wrap, g_alternate_cursor_alternate;
 unsigned short g_alternate_limit_wrap_start;
-unsigned short g_middle_cursor_primary, g_middle_limit_primary;
+unsigned short g_middle_cursor_primary, g_actor_middle_capacity;
 unsigned short g_middle_wrap_start_primary, g_middle_cursor_alternate;
 unsigned short g_middle_wrap_start_alternate;
 static unsigned long unexpected_reset_calls;
@@ -62,7 +62,7 @@ int __cdecl remove_actor(void *actor)
     return 0;
 }
 
-int __cdecl remove_middle_actor(void *actor)
+int __cdecl remove_actor_variant(void *actor)
 {
     (void)actor;
     ++unexpected_reset_calls;
@@ -109,15 +109,15 @@ int main(void)
 {
     unsigned long i;
 
-    g_normal_actor_pool = normal_pool;
-    g_middle_actor_pool = middle_pool;
-    g_alternate_actor_pool = alternate_pool;
-    g_configuration_word_713b4 = NORMAL_COUNT;
-    g_configuration_word_71432 = MIDDLE_COUNT;
-    g_configuration_word_713ba = ALTERNATE_COUNT;
-    g_configuration_word_71380 = ACTION_GROUP_COUNT;
+    g_title_frame_main_pool = normal_pool;
+    g_2df4c = middle_pool;
+    g_2dfa0 = alternate_pool;
+    g_object_normal_capacity = NORMAL_COUNT;
+    g_actor_middle_capacity = MIDDLE_COUNT;
+    g_pool_config_alternate_capacity = ALTERNATE_COUNT;
+    g_obj_action_group_count = ACTION_GROUP_COUNT;
     for (i = 0; i < ACTION_GROUP_COUNT; ++i) {
-        pending_action_group_table[i] =
+        g_sprite_action_groups[i] =
             (PendingActionGroup *)&group_counts[i];
         group_counts[i] = (long)(i + 7);
     }
@@ -126,9 +126,9 @@ int main(void)
     fill(middle_pool, sizeof(middle_pool), 0xa5);
     fill(alternate_pool, sizeof(alternate_pool), 0xa5);
 
-    eng1_call_274e0();
-    eng1_call_279f0();
-    eng1_call_27fa0();
+    initialize_normal_actor_pool();
+    initialize_middle_actor_pool();
+    initialize_alternate_actor_pool();
 
     for (i = 0; i < ACTION_GROUP_COUNT; ++i) {
         if (group_counts[i] != -1)

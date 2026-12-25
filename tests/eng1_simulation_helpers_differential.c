@@ -36,7 +36,7 @@ typedef struct SimCase {
 } SimCase;
 
 extern ActorResource g_actor_resources[SIM_RESOURCE_ROWS];
-unsigned long g_configuration_dword_71384;
+unsigned long g_config_fn_34;
 
 static unsigned char context_memory[SIM_CONTEXT_BYTES];
 static unsigned char alternate_memory[SIM_POOL_BYTES];
@@ -367,7 +367,7 @@ static void seed_memory(const SimCase *test_case)
         (ResourceCallbackContext *)context_memory;
     g_engine_interface.cancel_load_024 = fixture_cancel_callback;
     g_resource_context = (ResourceCallbackContext *)context_memory;
-    g_alternate_actor_pool = alternate_memory;
+    g_2dfa0 = alternate_memory;
     eng1_sim_state_72174 = test_case->mode;
     eng1_sim_state_72104 = test_case->selector;
     eng1_sim_state_6ef40 = test_case->timer;

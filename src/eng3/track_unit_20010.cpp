@@ -240,7 +240,7 @@ extern long g_eng3_camera_x_405e0;
 extern long g_eng3_camera_y_405e4;
 extern long g_eng3_view_column_405ec;
 extern long g_eng3_view_angle_40614;
-extern signed char g_eng3_layer_40638;
+extern signed char g_special_frame_index;
 extern signed char g_eng3_spread_4063b;
 extern signed char g_eng3_spread_4063c;
 extern short g_eng3_height_40640;
@@ -254,11 +254,11 @@ extern short g_eng3_lane_rows_40704[];
 extern short g_eng3_lane_columns_40744[];
 extern Eng3Range *g_eng3_ranges_4078c;
 extern Eng3Cell *g_eng3_track_40794;
-extern ActionRecord12 *g_eng3_game_40b8c;
-extern ActionRecord8 *g_eng3_middle_actions_40b98;
-extern ActionRecord8 *g_eng3_host_40bb4;
-extern void (**g_eng3_tile_actions_40bd4)(int);
-extern unsigned short *g_eng3_tiles_40c38;
+extern ActionRecord12 *g_title_object_normal_callbacks;
+extern ActionRecord8 *g_middle_dispatch;
+extern ActionRecord8 *g_pool_alternate_dispatch;
+extern void (**g_sprite_pool_value_38)(int);
+extern unsigned short *g_actor_config_44;
 extern Eng3Frame *g_eng3_frame_41448;
 extern unsigned long g_eng3_colors_41460[];
 extern unsigned char *g_eng3_prim_43164;
@@ -274,9 +274,9 @@ extern void dispatch_engine_2c790(void *prim);
 extern void eng3_slot_290(short *angles, void *matrix);
 extern void eng3_slot_294(void *matrix, long *scale);
 extern int dispatch_local_2a170(long x, long y, long z, int mode);
-extern Actor *title_08a50(long x, long y, long z, int kind);
-extern Actor *create_eng3_middle_actor(long x, long y, long z, int kind);
-extern Actor *create_eng3_kind_actor(long x, long y, long z, int kind);
+extern Actor *spawn_normal(long x, long y, long z, int kind);
+extern Actor *spawn_middle(long x, long y, long z, int kind);
+extern Actor *spawn_kind(long x, long y, long z, int kind);
 extern void append_chain(Actor *owner, Actor *child);
 
 int eng3_20b60(Eng3Visit *visit);
@@ -381,9 +381,9 @@ void eng3_20190(void)
         visit.start = g_eng3_view_column_405ec - spread / 2 + 4;
         break;
     }
-    entries = relative_list(&g_eng3_layers_40674[g_eng3_layer_40638].entries);
-    eng3_204c0(&visit, entries, g_eng3_layer_40638, visit.start, spread, 0);
-    list = relative_list(&g_eng3_layers_40674[g_eng3_layer_40638].neighbours);
+    entries = relative_list(&g_eng3_layers_40674[g_special_frame_index].entries);
+    eng3_204c0(&visit, entries, g_special_frame_index, visit.start, spread, 0);
+    list = relative_list(&g_eng3_layers_40674[g_special_frame_index].neighbours);
     while ((k = *list++) != 0xff) {
         w = g_eng3_layers_40674[k].XposLink;
         entries = relative_list(&g_eng3_layers_40674[k].entries);
@@ -395,7 +395,7 @@ void eng3_20190(void)
                 eng3_204c0(&visit, entries, k, 0, v, 0);
         }
     }
-    layer = &g_eng3_layers_40674[g_eng3_layer_40638];
+    layer = &g_eng3_layers_40674[g_special_frame_index];
     link = layer->MapLink;
     if (link != 0x7f) {
         width = layer->XposLink;
@@ -405,7 +405,7 @@ void eng3_20190(void)
         }
         list = relative_list(&g_eng3_layers_40674[link].neighbours);
         while ((k = *list++) != 0xff) {
-            if (k == g_eng3_layer_40638)
+            if (k == g_special_frame_index)
                 continue;
             w = g_eng3_layers_40674[k].XposLink;
             entries = relative_list(&g_eng3_layers_40674[k].entries);
@@ -443,7 +443,7 @@ void eng3_204c0(Eng3Visit *visit, unsigned char *entries, int layer, int start, 
     long value;
     long *base;
 
-    if (g_eng3_layer_40638 != layer && force == 0 && start > g_eng3_layers_40674[layer].depth)
+    if (g_special_frame_index != layer && force == 0 && start > g_eng3_layers_40674[layer].depth)
         return;
     visit->layer = layer;
     n = *(p = entries);
@@ -1288,7 +1288,7 @@ void eng3_22070(void)
 
     x = g_eng3_camera_x_405e0;
     y = g_eng3_camera_y_405e4;
-    layer = g_eng3_layer_40638;
+    layer = g_special_frame_index;
     column = x >> 7;
     row = column;
     g_eng3_unknown_40580 = -0x8a;
@@ -1410,7 +1410,7 @@ void eng3_222c0(void)
         }
     }
     h = eng3_1b2e0(g_eng3_camera_x_405e0 - ((g_engine_interface.context->level == 8) << 7),
-        g_eng3_camera_y_405e4 - 0x14, (short)g_eng3_camera_z_405e8, g_eng3_layer_40638) >> 16;
+        g_eng3_camera_y_405e4 - 0x14, (short)g_eng3_camera_z_405e8, g_special_frame_index) >> 16;
     if (h != 0x7fff)
         g_eng3_camera_y_405e4 -= h;
     z = (short)(g_eng3_actor_431d4->z >> 16);
@@ -1457,7 +1457,7 @@ short eng3_22620(Actor *actor, int layer)
     actor->origin_x -= dx << 16;
     if (actor == g_eng3_actor_431d4) {
         g_eng3_camera_x_405e0 += (short)(actor->x >> 16) - old;
-        g_eng3_layer_40638 = layer;
+        g_special_frame_index = layer;
     }
     return 0;
 }
@@ -1584,9 +1584,9 @@ void eng3_22b30(int index, Actor *actor)
 {
     int tile;
 
-    tile = g_eng3_tiles_40c38[index];
+    tile = g_actor_config_44[index];
     if (tile & 0x8000) {
-        g_eng3_tile_actions_40bd4[(tile >> 8) & 0x7f](tile & 0xff);
+        g_sprite_pool_value_38[(tile >> 8) & 0x7f](tile & 0xff);
         return;
     }
     if (tile & 0x100) {
@@ -1599,7 +1599,7 @@ int eng3_22b90(long x, long y, long z, unsigned short mask)
 {
     unsigned short tile;
 
-    tile = g_eng3_tiles_40c38[dispatch_local_2a170(x, y, z, 0)];
+    tile = g_actor_config_44[dispatch_local_2a170(x, y, z, 0)];
     if (tile & 0x8000)
         return 0;
     return tile & mask;
@@ -1611,23 +1611,23 @@ Actor *title_17ad0(long x, long y, long z, int kind, int profile)
 
     if (kind & 0x6000) {
         if (kind & 0x4000) {
-            actor = create_eng3_middle_actor(x, y, z, kind);
+            actor = spawn_middle(x, y, z, kind);
             if (actor != 0) {
                 actor->profile = profile;
-                g_eng3_middle_actions_40b98[kind & 0xfff].fn(actor);
+                g_middle_dispatch[kind & 0xfff].fn(actor);
             }
         } else {
-            actor = create_eng3_kind_actor(x, y, z, kind);
+            actor = spawn_kind(x, y, z, kind);
             if (actor != 0) {
                 actor->profile = profile;
-                g_eng3_host_40bb4[kind & 0xfff].fn(actor);
+                g_pool_alternate_dispatch[kind & 0xfff].fn(actor);
             }
         }
     } else {
-        actor = title_08a50(x, y, z, kind);
+        actor = spawn_normal(x, y, z, kind);
         if (actor != 0) {
             actor->profile = profile;
-            g_eng3_game_40b8c[kind & 0xfff].fn(actor);
+            g_title_object_normal_callbacks[kind & 0xfff].fn(actor);
         }
     }
     return actor;
@@ -1639,30 +1639,30 @@ void spawn_actor_with_owner(Actor *owner, long x, long y, long z, int kind)
 
     if (kind & 0x6000) {
         if (kind & 0x4000) {
-            actor = create_eng3_middle_actor(x, y, z, kind);
+            actor = spawn_middle(x, y, z, kind);
             if (actor != 0) {
                 actor->unknown_94 = owner->unknown_94;
                 actor->unknown_95 = owner->unknown_95;
                 actor->unknown_96 = owner->unknown_96;
                 actor->profile = owner->profile;
-                g_eng3_middle_actions_40b98[kind & 0xfff].fn(actor);
+                g_middle_dispatch[kind & 0xfff].fn(actor);
             }
         } else {
-            actor = create_eng3_kind_actor(x, y, z, kind);
+            actor = spawn_kind(x, y, z, kind);
             if (actor != 0) {
                 actor->profile = owner->profile;
-                g_eng3_host_40bb4[kind & 0xfff].fn(actor);
+                g_pool_alternate_dispatch[kind & 0xfff].fn(actor);
             }
         }
     } else {
-        actor = title_08a50(x, y, z, kind);
+        actor = spawn_normal(x, y, z, kind);
         if (actor != 0) {
             actor->unknown_94 = owner->unknown_94;
             actor->unknown_95 = owner->unknown_95;
             actor->unknown_96 = owner->unknown_96;
             actor->profile = owner->profile;
             append_chain(owner, actor);
-            g_eng3_game_40b8c[kind & 0xfff].fn(actor);
+            g_title_object_normal_callbacks[kind & 0xfff].fn(actor);
         }
     }
 }

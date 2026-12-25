@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-#include "../src/shared/actor_pool_reset_repaired.c"
+#include "actor_pool_view.h"
 
 static ActorNormal normal_old_pool[3];
 static ActorNormal normal_new_pool[3];
@@ -9,24 +9,24 @@ static ActorMiddle middle_new_pool[3];
 static ActorCore alternate_old_pool[3];
 static ActorCore alternate_new_pool[3];
 
-ActorNormal *g_normal_actor_pool;
-ActorCore *g_alternate_actor_pool;
-ActorMiddle *g_middle_actor_pool;
-unsigned short g_normal_cursor_primary;
-unsigned short g_normal_limit_primary;
-unsigned short g_normal_limit_wrap;
-unsigned short g_normal_cursor_alternate;
-unsigned short g_normal_limit_wrap_start;
-unsigned short g_alternate_cursor_primary;
-unsigned short g_alternate_limit_primary;
-unsigned short g_alternate_limit_wrap;
-unsigned short g_alternate_cursor_alternate;
-unsigned short g_alternate_limit_wrap_start;
-unsigned short g_middle_cursor_primary;
-unsigned short g_middle_limit_primary;
-unsigned short g_middle_wrap_start_primary;
-unsigned short g_middle_cursor_alternate;
-unsigned short g_middle_wrap_start_alternate;
+ActorNormal *g_title_frame_main_pool;
+ActorCore *g_2dfa0;
+ActorMiddle *g_2df4c;
+unsigned short g_sprite_next_high_normal;
+unsigned short g_object_normal_capacity;
+unsigned short g_object_normal_split;
+unsigned short g_actor_normal_low_cursor;
+unsigned short g_low_normal_start;
+unsigned short g_pool_high_alt_cursor;
+unsigned short g_pool_config_alternate_capacity;
+unsigned short g_title_object_alternate_high_start;
+unsigned short g_pool_alternate_low_cursor;
+unsigned short g_title_alternate_low_start;
+unsigned short g_actor_high_middle_cursor;
+unsigned short g_actor_middle_capacity;
+unsigned short g_pool_middle_high_base;
+unsigned short g_title_actor_middle_low_cursor;
+unsigned short g_middle_low_base;
 
 static int result_value;
 static int normal_calls;
@@ -54,19 +54,19 @@ int remove_actor(void *actor)
     normal_seen[normal_calls] = actor;
     ++normal_calls;
     if (normal_calls == 1) {
-        g_normal_actor_pool = normal_new_pool;
-        g_normal_limit_primary = 2;
+        g_title_frame_main_pool = normal_new_pool;
+        g_object_normal_capacity = 2;
     }
     return result_value;
 }
 
-int remove_middle_actor(void *actor)
+int remove_actor_variant(void *actor)
 {
     middle_seen[middle_calls] = actor;
     ++middle_calls;
     if (middle_calls == 1) {
-        g_middle_actor_pool = middle_new_pool;
-        g_middle_limit_primary = 2;
+        g_2df4c = middle_new_pool;
+        g_actor_middle_capacity = 2;
     }
     return result_value;
 }
@@ -76,8 +76,8 @@ int release_actor(void *actor)
     alternate_seen[alternate_calls] = actor;
     ++alternate_calls;
     if (alternate_calls == 1) {
-        g_alternate_actor_pool = alternate_new_pool;
-        g_alternate_limit_primary = 2;
+        g_2dfa0 = alternate_new_pool;
+        g_pool_config_alternate_capacity = 2;
     }
     return result_value;
 }
@@ -107,8 +107,8 @@ static void test_normal(int accepted)
 {
     prepare();
     result_value = accepted;
-    g_normal_actor_pool = normal_old_pool;
-    g_normal_limit_primary = 1;
+    g_title_frame_main_pool = normal_old_pool;
+    g_object_normal_capacity = 1;
     reset_normal_actor_pool();
     expect(normal_calls == 2, "normal count reloaded after callback");
     expect(normal_seen[0] == &normal_old_pool[0], "normal first actor captured before callback");
@@ -129,8 +129,8 @@ static void test_middle(int accepted)
 {
     prepare();
     result_value = accepted;
-    g_middle_actor_pool = middle_old_pool;
-    g_middle_limit_primary = 1;
+    g_2df4c = middle_old_pool;
+    g_actor_middle_capacity = 1;
     reset_middle_actor_pool();
     expect(middle_calls == 2, "middle count reloaded after callback");
     expect(middle_seen[0] == &middle_old_pool[0], "middle first actor captured before callback");
@@ -151,8 +151,8 @@ static void test_alternate(int accepted)
 {
     prepare();
     result_value = accepted;
-    g_alternate_actor_pool = alternate_old_pool;
-    g_alternate_limit_primary = 1;
+    g_2dfa0 = alternate_old_pool;
+    g_pool_config_alternate_capacity = 1;
     reset_alternate_actor_pool();
     expect(alternate_calls == 2, "alternate count reloaded after callback");
     expect(alternate_seen[0] == &alternate_old_pool[0], "alternate first actor captured before callback");

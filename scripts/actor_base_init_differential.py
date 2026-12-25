@@ -5,6 +5,7 @@ services, OS module loading, instruction changes or game startup.
 """
 import argparse,json,os,random,struct,subprocess,sys
 from pathlib import Path
+import actor_pool_slice
 from env import ROOT
 from match import DEFAULT_TOOLCHAIN,compile_source,digest,verify_toolchain
 from pe import PE
@@ -13,7 +14,7 @@ sys.path.insert(0,'C:/tools/hercules/renderer-oracle-python')
 import unicorn
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_READ,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import (UC_X86_REG_EAX,UC_X86_REG_ECX,UC_X86_REG_EDX,UC_X86_REG_EBX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP,UC_X86_REG_ESP,UC_X86_REG_EIP)
-SOURCE=ROOT/'src/eng1/actor_base_init.c';ORACLE=ROOT/'assets/pc/HERCULES/ENG1.DLL'
+SOURCE=actor_pool_slice.SOURCE;ORACLE=ROOT/'assets/pc/HERCULES/ENG1.DLL'
 DATA=0x61000000;STACK=0x62000000;ESP=STACK+0x8000;STOP=STACK+0xf000
 NV=(UC_X86_REG_EBX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP);SEEDS=(0x12345678,0x23456789,0x3456789a,0x456789ab)
 pack=lambda n:struct.pack('<I',n&0xffffffff)
@@ -23,7 +24,7 @@ def build(out):
     assert unicorn.__version__=='2.1.4' and digest(runtime.read_bytes())=='010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1'
     assert digest(ORACLE.read_bytes())=='01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757'
     pins={str(p):digest(p.read_bytes()) for p in [SOURCE,ORACLE,Path(__file__).resolve(),runtime,ROOT/'toolchains/manifest.json']}
-    out.mkdir(parents=True,exist_ok=True);obj,cmd=compile_source(SOURCE,['/O2'])
+    out.mkdir(parents=True,exist_ok=True);obj,cmd=compile_source(actor_pool_slice.write(out,['initialize_alternate_actor']),['/O2'])
     image=out/'fixture.dll';mapfile=out/'fixture.map'
     link=[str(DEFAULT_TOOLCHAIN/'bin/link.exe'),'/NOLOGO','/DLL','/NOENTRY','/NODEFAULTLIB','/INCREMENTAL:NO','/OPT:NOREF','/BASE:0x45000000','/OUT:'+str(image),'/MAP:'+str(mapfile),str(obj)]
     env=os.environ.copy()

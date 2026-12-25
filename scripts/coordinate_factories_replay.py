@@ -12,18 +12,18 @@ from pathlib import Path
 from env import ROOT
 from match import DEFAULT_TOOLCHAIN,compile_source,compile_inputs,digest,verify_toolchain
 from coff import COFF
+import actor_pool_slice
 from masked import masked_compare
 from pe import PE
-from refinery_forms import function_text,replace_function
 from title_link import read_map
-from actor_pool_allocators_replay import SPECS,DATA_PROVIDERS,provider_source
+from actor_pool_allocators_replay import NAMES,SPECS,DATA_PROVIDERS,provider_source
 from legacy_replay import ReplayToolchain,add_compiler_arguments,dispatch_both
 sys.path.insert(0,'C:/tools/hercules/renderer-oracle-python')
 import unicorn
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_READ,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_ESP,UC_X86_REG_EIP,UC_X86_REG_EBX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP
 ORACLE=ROOT/'assets/pc/HERCULES/ENG1.DLL'
-SOURCE='src/eng1/coordinate_factories.cpp'
+SOURCE='src/shared/actor_pools.cpp'
 REAL={'_spawn_normal':(0x271d0,144),'_spawn_kind':(0x27db0,112),'_allocate_normal_actor':(0x26f70,336),'_allocate_alternate_actor':(0x27b00,320),'_initialize_normal_actor':(0x27520,176),'_initialize_middle_actor':(0x27a50,176),'_initialize_alternate_actor':(0x27fe0,272)}
 POOL=0x61001000;A=0x61100000;B=0x61200000;STACK=0x65000000;SP=STACK+0x8000;STOP=STACK+0xf000
 NV=[UC_X86_REG_EBX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP];SEEDS=[0x12345678,0x23456789,0x3456789a,0x456789ab]
@@ -35,29 +35,19 @@ def build(out,compiler):
     assert unicorn.__version__=='2.1.4' and digest(runtime.read_bytes())=='010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1'
     assert digest(ORACLE.read_bytes())=='01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757'
     inputs={ORACLE,runtime,Path(__file__).resolve(),ROOT/'scripts/actor_pool_allocators_differential.py',ROOT/'toolchains/manifest.json'}
-    sources=[SOURCE,'src/eng1/actor_pool_allocators.c','src/eng1/actor_middle_init.c','src/eng1/actor_base_init.c','src/title/u06bb0.cpp']
-    for source in sources:inputs.update(compile_inputs(ROOT/source,['/O2'],DEFAULT_TOOLCHAIN))
-    pins={str(p):digest(p.read_bytes()) for p in inputs};objects=[];commands=[];checks=[];out.mkdir(parents=True,exist_ok=True)
-    for source in sources:
-        obj,cmd=compiler.compile_source(ROOT/source,['/O2']);commands.append(cmd)
-        if source=='src/title/u06bb0.cpp':
-            original=COFF(obj);text=(ROOT/source).read_text()
-            for sym in original.symbols.values():
-                if sym['section']<=0 or not sym['type']&0x20 or sym['name']=='_title_08cd0':continue
-                name=sym['name'][1:];body=function_text(text,name);text=replace_function(text,name,body.split('{',1)[0].rstrip()+';')
-            text=re.sub(r'#include "([^"]+)"',lambda m:'#include "'+(ROOT/source).parent.joinpath(m[1]).as_posix()+'"',text)
-            fixture=out/'normal_initializer.cpp';fixture.write_text(text);pins[str(fixture)]=digest(fixture.read_bytes())
-            obj,cmd=compiler.compile_source(fixture,['/O2','/Dtitle_08cd0=initialize_normal_actor','/Dtitle_090f0=initialize_middle_actor']);commands.append(cmd)
-            a=original.function('_title_08cd0');b=COFF(obj).function('_initialize_normal_actor')
-            assert a['data']==b['data'] and [{**r,'symbol':'_initialize_middle_actor'} for r in a['relocations']]==b['relocations']
-        objects.append(obj)
-        for name,(rva,size) in REAL.items():
-            if name not in {s['name'] for s in COFF(obj).symbols.values() if s['section']>0 and s['type']&0x20}:continue
-            if compiler.compiler=='vc5':
-                check=masked_compare(obj,name,ORACLE,rva,size);assert check['masked_equal'],(name,check)
-                checks.append(dict(symbol=name,diagnostic=check))
-            else:
-                checks.append(dict(symbol=name,compiler='modern',diagnostic='Native codegen equality was not tested; this is a behavioral fixture build.'))
+    flags=['/O2','/DHERCULES_ENGINE1'];inputs.update(compile_inputs(ROOT/SOURCE,flags,DEFAULT_TOOLCHAIN))
+    pins={str(p):digest(p.read_bytes()) for p in inputs};out.mkdir(parents=True,exist_ok=True)
+    # The fixture links only the replayed functions; each one is the unit's complete contribution.
+    whole,cmd=compiler.compile_source(ROOT/SOURCE,flags);commands=[cmd];whole=COFF(whole)
+    fixture=actor_pool_slice.write(out,[name[1:] for name in REAL]);pins[str(fixture)]=digest(fixture.read_bytes())
+    obj,cmd=compiler.compile_source(fixture,['/O2']);commands.append(cmd);objects=[obj];checks=[];part=COFF(obj)
+    for name,(rva,size) in REAL.items():
+        if compiler.compiler=='vc5':
+            a,b=whole.function(name),part.function(name);assert all(a[k]==b[k] for k in ('data','size','flags','relocations')),name
+            check=masked_compare(obj,name,ORACLE,rva,size);assert check['masked_equal'],(name,check)
+            checks.append(dict(symbol=name,diagnostic=check))
+        else:
+            checks.append(dict(symbol=name,compiler='modern',diagnostic='Native codegen equality was not tested; this is a behavioral fixture build.'))
     assert {c['symbol'] for c in checks}==REAL.keys()
     fixture=out/'storage.c'
     fixture.write_text(provider_source())
@@ -67,7 +57,7 @@ def build(out,compiler):
     env=compiler.environment();ran=subprocess.run(cmd,cwd=out,env=env,capture_output=True,text=True,timeout=60)
     (out/'link.log').write_text(ran.stdout+ran.stderr);assert ran.returncode==0,ran.stdout+ran.stderr
     assert all(digest(Path(p).read_bytes())==h for p,h in pins.items())
-    return dict(input_sha256=pins,commands=commands,checks=checks,normal_initializer_private_extraction_complete_contribution_preserved=True,image_sha256=digest(image.read_bytes()),fixture_data_providers={k:v|{'seed_hex':'00'*v['size']} for k,v in DATA_PROVIDERS.items()},fixture_data_provider_limit='Synthetic writable declarations support this bounded fixture only; no original identity, ownership, or capacity is implied.'),PE(image),read_map(mapfile)
+    return dict(input_sha256=pins,commands=commands,checks=checks,fixture_functions_equal_the_shared_unit=compiler.compiler=='vc5',image_sha256=digest(image.read_bytes()),fixture_data_providers={k:v|{'seed_hex':'00'*v['size']} for k,v in DATA_PROVIDERS.items()},fixture_data_provider_limit='Synthetic writable declarations support this bounded fixture only; no original identity, ownership, or capacity is implied.'),PE(image),read_map(mapfile)
 
 
 def execute(pe,symbols,case,original):
@@ -84,11 +74,11 @@ def execute(pe,symbols,case,original):
         u.mem_write(bank+index*rowstride,raw);descriptors[bank+index*rowstride]=raw
     globals_by_address={};initial={};root=0
     for family,other in SPECS.items():
-        pointer=pe.image_base+other['pointer'] if original else symbols['_g_'+family+'_actor_pool'];initial[pointer]=pack(POOL if family==case['pool'] else 0);globals_by_address[pointer]=(family+'.pool',4)
+        pointer=pe.image_base+other['pointer'] if original else symbols['_'+NAMES[other['pointer']]];initial[pointer]=pack(POOL if family==case['pool'] else 0);globals_by_address[pointer]=(family+'.pool',4)
         for n,rva in enumerate(other['roots']):
-            address=pe.image_base+rva if original else symbols['_g_configuration_word_%x'%rva]
+            address=pe.image_base+rva if original else symbols['_'+NAMES[rva]]
             initial[address]=struct.pack('<H',case['config'][n] if family==case['pool'] else 0xc123+n);globals_by_address[address]=(family+'.%x'%rva,2)
-        rva=0x71388 if family=='normal' else 0x713a4;address=pe.image_base+rva if original else symbols['_g_configuration_dword_%x'%rva]
+        rva=0x71388 if family=='normal' else 0x713a4;address=pe.image_base+rva if original else symbols['_'+NAMES[rva]]
         initial[address]=pack(A if family==case['pool'] else 0);globals_by_address[address]=(family+'.descriptors',4)
         if family==case['pool']:root=address
     for address,data in initial.items():u.mem_write(address,data)

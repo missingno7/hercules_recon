@@ -29,7 +29,7 @@ EngineInterface g_engine_interface;
 #include "../src/eng1/actor_pipeline_storage.h"
 /* The worklist at 0x716c0 is read through its canonical owner, linked from source. */
 #define WORKLIST_716C0 ((u32 *)&g_actor_pipeline_storage_71440.dword_cells[0x280 / 4])
-u32 g_configuration_dword_713bc;
+u32 g_actor_config_44;
 extern u16 g_native_word_72168;
 /* Oracle bytes at 0x4d6ec..0x4d6f3; callbacks read byte windows [0,3] and [4,7]. */
 extern u8 g_actor_state_map_004d6ec[8];

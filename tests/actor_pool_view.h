@@ -1,0 +1,177 @@
+/* Harness view of the actor records: the fields the fixtures read and write. The tested functions
+ * are compiled from src/shared/actor_pools.cpp. */
+#include <windows.h>
+#include <stddef.h>
+
+typedef unsigned short ActorKind;
+typedef long ActorScalar;
+typedef unsigned long ActorFlags;
+
+typedef struct ActorCore ActorCore;
+struct ActorCore {
+    long x;
+    long y;
+    long z;
+    unsigned short field_00c;
+    unsigned short field_00e;
+    unsigned short field_010;
+    unsigned short field_012;
+    unsigned short field_014;
+    unsigned short field_016;
+    unsigned short field_018;
+    unsigned short field_01a;
+    unsigned char field_01c;
+    unsigned char field_01d;
+    unsigned char field_01e;
+    unsigned char field_01f;
+    unsigned char field_020;
+    unsigned char field_021;
+    unsigned char category;
+    unsigned char field_023;
+    unsigned char field_024;
+    unsigned char field_025;
+    unsigned short field_026;
+    unsigned short field_028;
+    unsigned short field_02a;
+    unsigned short field_02c;
+    ActorKind kind;
+    unsigned short field_030;
+    unsigned short field_032;
+    unsigned short field_034;
+    unsigned short field_036;
+    unsigned short field_038;
+    unsigned short field_03a;
+    unsigned short field_03c;
+    unsigned short field_03e;
+    unsigned short field_040;
+    unsigned short field_042;
+    unsigned short field_044;
+    unsigned short field_046;
+    unsigned short field_048;
+    unsigned short field_04a;
+    ActorScalar field_04c;
+    ActorFlags field_050;
+    ActorFlags field_054;
+    unsigned long field_058;
+    ActorCore *field_05c;
+    ActorCore *field_060;
+    unsigned long field_064;
+    unsigned long field_068;
+    unsigned long field_06c;
+    unsigned short field_070;
+    unsigned short field_072;
+    unsigned short field_074;
+    unsigned short field_076;
+    unsigned char unknown_078[0x10];
+    unsigned short field_088;
+    unsigned short field_08a;
+    unsigned short field_08c;
+    unsigned short field_08e;
+    unsigned short field_090;
+    unsigned short field_092;
+};
+
+typedef struct ActorMiddle ActorMiddle;
+struct ActorMiddle {
+    ActorCore base;
+    unsigned char field_094;
+    unsigned char field_095;
+    unsigned char field_096;
+    unsigned char field_097;
+    unsigned short field_098;
+    unsigned short field_09a;
+    unsigned long field_09c;
+    unsigned long field_0a0;
+    unsigned long field_0a4;
+    unsigned long field_0a8;
+    unsigned long field_0ac;
+    unsigned long field_0b0;
+    unsigned long field_0b4;
+    unsigned long field_0b8;
+    unsigned long field_0bc;
+    unsigned long field_0c0;
+    unsigned long field_0c4;
+    unsigned long field_0c8;
+    unsigned long field_0cc;
+    unsigned long field_0d0;
+    unsigned long field_0d4;
+    unsigned long field_0d8;
+    unsigned long field_0dc;
+    unsigned long field_0e0;
+    unsigned long field_0e4;
+    unsigned long field_0e8;
+};
+
+typedef struct ActorNormal ActorNormal;
+struct ActorNormal {
+    ActorMiddle base;
+    unsigned char field_0ec;
+    unsigned char field_0ed;
+    unsigned short field_0ee;
+    unsigned long field_0f0;
+    unsigned long field_0f4;
+    unsigned long field_0f8;
+    unsigned long field_0fc;
+    unsigned long field_100;
+    unsigned long field_104;
+    unsigned long field_108;
+    unsigned long field_10c;
+    unsigned long field_110;
+    unsigned short field_114;
+    unsigned short field_116;
+    unsigned long field_118;
+    unsigned short field_11c;
+    unsigned short field_11e;
+    unsigned long field_120;
+    unsigned short field_124;
+    unsigned short field_126;
+    unsigned long field_128;
+    unsigned long field_12c;
+    unsigned long field_130;
+};
+
+typedef char actor_core_size_is_0x94[(sizeof(ActorCore) == 0x94) ? 1 : -1];
+typedef char actor_middle_size_is_0xec[(sizeof(ActorMiddle) == 0xec) ? 1 : -1];
+typedef char actor_normal_size_is_0x134[(sizeof(ActorNormal) == 0x134) ? 1 : -1];
+typedef char actor_kind_offset_is_0x2e[(offsetof(ActorCore, kind) == 0x2e) ? 1 : -1];
+typedef char actor_scalar_offset_is_0x4c[(offsetof(ActorCore, field_04c) == 0x4c) ? 1 : -1];
+typedef char actor_flags_offsets_are_0x50_0x54[(offsetof(ActorCore, field_050) == 0x50 && offsetof(ActorCore, field_054) == 0x54) ? 1 : -1];
+typedef char actor_pointer_offsets_are_0x5c_0x60[(offsetof(ActorCore, field_05c) == 0x5c && offsetof(ActorCore, field_060) == 0x60) ? 1 : -1];
+typedef char actor_scalar_width_is_4[(sizeof(((ActorCore *)0)->field_04c) == 4) ? 1 : -1];
+typedef char actor_flags_width_is_4[(sizeof(((ActorCore *)0)->field_050) == 4 && sizeof(((ActorCore *)0)->field_054) == 4) ? 1 : -1];
+typedef char actor_pointer_width_is_4[(sizeof(((ActorCore *)0)->field_05c) == 4 && sizeof(((ActorCore *)0)->field_060) == 4) ? 1 : -1];
+
+extern ActorNormal *g_title_frame_main_pool;
+extern ActorCore *g_2dfa0;
+extern unsigned short g_sprite_next_high_normal;
+extern unsigned short g_object_normal_capacity;
+extern unsigned short g_object_normal_split;
+extern unsigned short g_actor_normal_low_cursor;
+extern unsigned short g_low_normal_start;
+extern unsigned short g_pool_high_alt_cursor;
+extern unsigned short g_pool_config_alternate_capacity;
+extern unsigned short g_title_object_alternate_high_start;
+extern unsigned short g_pool_alternate_low_cursor;
+extern unsigned short g_title_alternate_low_start;
+
+extern ActorMiddle *g_2df4c;
+extern unsigned short g_actor_high_middle_cursor;
+extern unsigned short g_actor_middle_capacity;
+extern unsigned short g_pool_middle_high_base;
+extern unsigned short g_title_actor_middle_low_cursor;
+extern unsigned short g_middle_low_base;
+
+extern int remove_actor(void *actor);
+extern int remove_actor_variant(void *actor);
+extern int release_actor(void *actor);
+extern void clear_actor(void *actor);
+
+ActorCore *allocate_alternate_actor(ActorKind kind);
+ActorNormal *allocate_normal_actor(ActorKind kind);
+void initialize_alternate_actor(ActorCore *actor);
+void initialize_middle_actor(ActorMiddle *actor);
+void initialize_normal_actor(ActorNormal *actor);
+ActorMiddle *allocate_middle_actor(ActorKind kind);
+void reset_normal_actor_pool(void);
+void reset_middle_actor_pool(void);
+void reset_alternate_actor_pool(void);

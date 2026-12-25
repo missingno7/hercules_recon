@@ -21,7 +21,7 @@ u8 g_frame_setup_callback_58a60[64] = {
 };
 
 signed char g_root_count_70ed0;
-signed char g_active_category_70cfe;
+signed char g_special_frame_index;
 signed char g_active_row_70d01;
 short g_selected_width_70d12;
 signed char g_group_flag_70ecf;
@@ -309,7 +309,7 @@ int main(void)
     g_engine_interface.context_004 = &g_test_context;
     g_root_count_70ed0 = 1;
     g_group_flag_70ecf = 2;
-    g_active_category_70cfe = 0;
+    g_special_frame_index = 0;
     g_active_row_70d01 = 1;
     g_selected_width_70d12 = 500;
     g_camera_x_70ca0 = 40L * 64L;
@@ -352,14 +352,14 @@ int main(void)
     reset_call_counts();
     put_s16(g_group_rows + 10, 40);
     g_selected_width_70d12 = 50;
-    g_active_category_70cfe = 0;
+    g_special_frame_index = 0;
     g_frame_transition_flag_5ce48 = 0;
     dispatch_local_1f870(0);
     CHECK(g_select_calls == 2);
     CHECK(g_selected_groups[0] == 1 && g_selected_groups[1] == 0);
     CHECK(g_resize_calls == 1 && g_last_resize_row == 0 && g_last_resize_mode == 1);
     CHECK(g_frame_transition_flag_5ce48 == 1);
-    CHECK(g_active_category_70cfe == 0);
+    CHECK(g_special_frame_index == 0);
 
     reset_call_counts();
     g_group_flag_70ecf = 1;

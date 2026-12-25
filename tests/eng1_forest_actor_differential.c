@@ -8,8 +8,8 @@
 EngineInterface g_engine_interface;
 ResourceKindInfo g_kind_info[1];
 unsigned char *g_root_group_rows_70d5c[4];
-signed char g_root_count_70ed0,g_active_category_70cfe;
-unsigned long g_configuration_dword_71398,g_frame_global_734f4;
+signed char g_root_count_70ed0,g_special_frame_index;
+unsigned long g_actor_spatial_types,g_frame_global_734f4;
 unsigned short g_pipeline_word_713ae;
 long g_camera_x_70ca0,g_camera_center_x_70cdc;
 void *g_pipeline_actor_7200c;
@@ -44,7 +44,7 @@ static void *__cdecl allocation(void **slot,unsigned long bytes,unsigned long fl
         } else if(alloc_mutate==3)g_pipeline_word_713ae=2;
         else if(alloc_mutate==4) {
             if(native_mode)*(unsigned long *)cell(0x71398)=0;
-            else g_configuration_dword_71398=0;
+            else g_actor_spatial_types=0;
         } else if(alloc_mutate==5) {
             if(native_mode)*(void **)cell(0x70d5c)=native_block+96;
             else g_root_group_rows_70d5c[0]=source_block+96;
@@ -60,10 +60,10 @@ static void factory(int id,void *p,unsigned long group)
     if(callback_mutate==1)g_kind_info[0].count=1;
     if(callback_mutate==2){g_kind_info[0].count=3;g_kind_info[0].owner=0;}
 }
-ActorNormal *__cdecl eng1_call_270c0(Eng1ForestRecord20 *p,unsigned long n){factory(0,p,n);return 0;}
-ActorMiddle *__cdecl eng1_call_27720(Eng1ForestRecord20 *p,unsigned long n){factory(4,p,n);return 0;}
-ActorCore *__cdecl eng1_call_27c40(Eng1ForestRecord20 *p,unsigned long n){factory(2,p,n);return 0;}
-void __cdecl eng1_native_code_target_028290(unsigned long n)
+ActorNormal *__cdecl place_normal_actor(Eng1ForestRecord20 *p,unsigned long n){factory(0,p,n);return 0;}
+ActorMiddle *__cdecl place_middle_actor(Eng1ForestRecord20 *p,unsigned long n){factory(4,p,n);return 0;}
+ActorCore *__cdecl place_alternate_actor(Eng1ForestRecord20 *p,unsigned long n){factory(2,p,n);return 0;}
+void __cdecl dispatch_resource_action(unsigned long n)
 {int i=callback_count++;callback_id[i]=1;callback_index[i]=-1;callback_argument[i]=n;}
 
 typedef struct Snapshot {unsigned long rva,size;unsigned char *before;} Snapshot;
@@ -97,8 +97,8 @@ static void reset(void)
     g_engine_interface.allocate_078=allocation;
     g_kind_info[0].owner=0;g_kind_info[0].count=0;
     g_root_group_rows_70d5c[0]=source_block+64;g_root_count_70ed0=1;
-    g_configuration_dword_71398=(unsigned long)test_types;g_pipeline_word_713ae=0;
-    g_active_category_70cfe=0;g_camera_x_70ca0=0;g_camera_center_x_70cdc=0;
+    g_actor_spatial_types=(unsigned long)test_types;g_pipeline_word_713ae=0;
+    g_special_frame_index=0;g_camera_x_70ca0=0;g_camera_center_x_70cdc=0;
     g_frame_global_734f4=1;g_pipeline_actor_7200c=0;
     alloc_calls=0;alloc_bytes=alloc_flags=0;alloc_fail=alloc_mutate=0;native_mode=0;
     callback_count=callback_mutate=0;incomplete_rva=0;
@@ -119,7 +119,7 @@ static void compare_native26040(int warm)
     memcpy(native_block,source_block,sizeof source_block);
     memcpy(native_alloc,source_alloc,sizeof source_alloc);memcpy(native_context,source_context,sizeof source_context);
     *(void **)cell(0x70f24)=native_context+16;*(void **)cell(0x70f98)=allocation;
-    *(void **)cell(0x71398)=g_configuration_dword_71398==(unsigned long)g_eng1_spatial_types_04ede8?cell(0x4ede8):(void *)g_configuration_dword_71398;
+    *(void **)cell(0x71398)=g_actor_spatial_types==(unsigned long)g_eng1_spatial_types_04ede8?cell(0x4ede8):(void *)g_actor_spatial_types;
     *(unsigned short *)cell(0x713ae)=g_pipeline_word_713ae;
     *(signed char *)cell(0x70ed0)=g_root_count_70ed0;
     *(void **)cell(0x70d5c)=native_block+(g_root_group_rows_70d5c[0]-source_block);
@@ -153,17 +153,17 @@ static void init_tests(const char *forest)
     reset();synthetic();alloc_fail=1;compare_native26040(0);check(g_kind_info[0].count==3&&g_kind_info[0].owner==0,"failed allocation retains count and zero owner");
     reset();synthetic();alloc_mutate=1;compare_native26040(0);check(g_kind_info[0].count==1&&((Eng1ForestRecord20 *)(source_alloc+36))[1].state==0xa5a5,"allocator callback shrinks live count before initialization");
     reset();synthetic();alloc_mutate=2;compare_native26040(0);check(g_pipeline_word_713ae==0,"cached group count remains host-mutated and is reloaded");
-    reset();synthetic();alloc_mutate=4;compare_native26040(0);check(g_configuration_dword_71398==0&&((Eng1ForestRecord20 *)(source_alloc+36))[2].kind==0x2018,"selected metadata pointer captured before allocation callback");
+    reset();synthetic();alloc_mutate=4;compare_native26040(0);check(g_actor_spatial_types==0&&((Eng1ForestRecord20 *)(source_alloc+36))[2].kind==0x2018,"selected metadata pointer captured before allocation callback");
     reset();synthetic();alloc_mutate=5;*(short *)(source_block+96+10)=-90;compare_native26040(0);
     check(g_root_group_rows_70d5c[0]==source_block+96&&((Eng1ForestRecord20 *)(source_alloc+36))[2].kind==0x2018,"placement block pointer reloaded after allocation callback");
     reset();compare_native26040(0);check(alloc_calls==0,"empty MAP group makes no allocation");
-    reset();g_configuration_dword_71398=0;compare_native26040(0);check(g_pipeline_word_713ae==0,"null spatial selector does not cache groups or clear context");
+    reset();g_actor_spatial_types=0;compare_native26040(0);check(g_pipeline_word_713ae==0,"null spatial selector does not cache groups or clear context");
     reset();synthetic();g_pipeline_word_713ae=1;g_kind_info[0].count=3;compare_native26040(1);check(alloc_calls==0,"warm null owner skips allocation and records");
     reset();f=fopen(forest,"rb");if(!f){check(0,"forest block opens");return;}
     n=fread(source_block,1,sizeof source_block,f);fclose(f);
     check(n==2286,"real forest block bytes complete");
     g_root_group_rows_70d5c[0]=source_block+2266;
-    g_configuration_dword_71398=(unsigned long)g_eng1_spatial_types_04ede8;
+    g_actor_spatial_types=(unsigned long)g_eng1_spatial_types_04ede8;
     compare_native26040(0);check(g_kind_info[0].count==283&&alloc_bytes==5680,"actual FOREST283 placements initialize live worklist");
     alloc_calls=0;compare_native26040(1);
     reset();synthetic();g_root_count_70ed0=2;
@@ -205,7 +205,7 @@ static void walk_tests(void)
     eng1_call_26480();check(callback_count==0,"frame-current actor equality suppresses0400 flagged record");++cases;
     r->flags=0;r->x=30L*65536;g_camera_x_70ca0=130;g_camera_center_x_70cdc=0;g_frame_global_734f4=1;
     eng1_call_26480();check(callback_count==1,"camera delta moves interior record into spawn window");++cases;
-    reset();g_active_category_70cfe=-1;
+    reset();g_special_frame_index=-1;
     if(setjmp(incomplete_jump)==0){eng1_call_26480();check(0,"unsupported signed category traps");}
     else check(incomplete_rva==0x6fee8&&callback_count==0,"negative category fails before unproved owner read");++cases;
 }

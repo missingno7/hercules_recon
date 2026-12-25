@@ -39,10 +39,10 @@ typedef struct Callback12 { void (*initialize)(Actor *); long unknown[2]; } Call
 extern ScriptWord g_frame_script_58d50_prefix[];
 extern long g_cluster_tick_6fe30;
 extern long g_countdown,g_cluster_camera_shake_6fe1c,g_cluster_effect_6fde0;
-extern Actor *g_normal_actor_pool;
+extern Actor *g_title_frame_main_pool;
 extern unsigned char *g_collision_context;
-extern Callback8 *g_configuration_dword_7139c;
-extern Callback12 *g_configuration_dword_71370;
+extern Callback8 *g_pool_alternate_dispatch;
+extern Callback12 *g_title_object_normal_callbacks;
 extern unsigned int random_limit(int);
 extern Actor *spawn_normal(long,long,long,int);
 extern Actor *spawn_kind(long,long,long,int);
@@ -67,7 +67,7 @@ void tick_scripted_actor(Actor *p)
 void start_spawn_phase(Actor *p)
 {
     Actor *child=spawn_kind(p->x,p->y,p->z,0x2033);
-    if(child) g_configuration_dword_7139c[51].initialize(child);
+    if(child) g_pool_alternate_dispatch[51].initialize(child);
     p->state=2;
     g_countdown=180;
     play_sound(461,0);
@@ -80,20 +80,20 @@ void eng1_21aa0(Actor *p)
         if(!random_limit(8)) {
             child=spawn_normal((long)random_limit(0x1000)<<16,
                 p->y-0x1680000,p->z-((long)random_limit(0x15c)<<16)-0xd80000,0x34);
-            if(child) g_configuration_dword_71370[52].initialize(child);
+            if(child) g_title_object_normal_callbacks[52].initialize(child);
         } else {
-            if(!(g_normal_actor_pool->velocity_x&0xffff0000)) offset=(long)random_limit(0x40)-0x20;
+            if(!(g_title_frame_main_pool->velocity_x&0xffff0000)) offset=(long)random_limit(0x40)-0x20;
             else {
                 offset=random_limit(0x20)+0x78;
-                if(g_normal_actor_pool->direction_x) offset=-offset;
+                if(g_title_frame_main_pool->direction_x) offset=-offset;
             }
-            child=spawn_normal(g_normal_actor_pool->x+(offset<<16),g_normal_actor_pool->y-0x1180000,g_normal_actor_pool->z,0x34);
-            if(child) g_configuration_dword_71370[52].initialize(child);
+            child=spawn_normal(g_title_frame_main_pool->x+(offset<<16),g_title_frame_main_pool->y-0x1180000,g_title_frame_main_pool->z,0x34);
+            if(child) g_title_object_normal_callbacks[52].initialize(child);
         }
     }
     child=spawn_kind((long)random_limit(0x1000)<<16,p->y-0x1680000,
         p->z-((long)random_limit(0x15c)<<16)-0xd80000,0x202a);
-    if(child) g_configuration_dword_7139c[42].initialize(child);
+    if(child) g_pool_alternate_dispatch[42].initialize(child);
     g_cluster_camera_shake_6fe1c=0x40000;
     if(g_countdown<0) {
         g_cluster_camera_shake_6fe1c=0;
@@ -140,11 +140,11 @@ void tick_spinning_particle(Actor *p)
         random_limit(4);
         do {
             child=spawn_kind(p->x,p->y,p->z,0x202a);
-            if(child) g_configuration_dword_7139c[42].initialize(child);
+            if(child) g_pool_alternate_dispatch[42].initialize(child);
             ++n;
         } while(n<=random_limit(4));
         child=spawn_kind(p->x,p->y+0x100000,p->z,0x202b);
-        if(child) g_configuration_dword_7139c[43].initialize(child);
+        if(child) g_pool_alternate_dispatch[43].initialize(child);
         if(!random_limit(2)) switch(random_limit(10)) {
         case 0:LinkedSoundFxAt_75e3(0xd1cf,child,p);break;
         case 1:LinkedSoundFxAt_75e3(0xd1cf,child,p);break;

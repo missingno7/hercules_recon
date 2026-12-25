@@ -5,27 +5,27 @@
 #include "../src/shared/frame_configuration_row.h"
 #include "../src/eng1/actor_pipeline_storage.h"
 
-extern void __cdecl frame_configuration_280f0(void);
+extern void __cdecl configure_actor_pools(void);
 extern void __cdecl eng1_context_defaults(void);
 
 EngineInterface g_engine_interface;
 ENG1ActorPipelineStorage71440 g_actor_pipeline_storage_71440;
-ConfigurationRow72 g_configuration_rows_68af0[9];
+ConfigurationRow72 g_26980[9];
 #define g_configuration_selected_71860 (g_actor_pipeline_storage_71440.byte_cells[0x420])
-unsigned short g_configuration_word_713b4, g_configuration_word_71432, g_configuration_word_713ba;
-unsigned short g_configuration_word_71378, g_configuration_word_713c4;
-unsigned short g_configuration_word_713aa, g_configuration_word_713b8;
-unsigned short g_configuration_word_7138c, g_configuration_word_71430;
-unsigned short g_configuration_word_713a8, g_configuration_word_71308;
-unsigned short g_configuration_word_713a0, g_configuration_word_713ac;
-unsigned short g_configuration_word_713b6, g_configuration_word_71374;
-unsigned short g_configuration_word_71394, g_configuration_word_71380;
-unsigned long g_configuration_dword_71388, g_configuration_dword_71370;
-unsigned long g_configuration_dword_71390, g_configuration_dword_7137c;
-unsigned long g_configuration_dword_713a4, g_configuration_dword_7139c;
-unsigned long g_configuration_dword_713b0, g_configuration_dword_71384;
-unsigned long g_configuration_dword_713c0, g_configuration_dword_71398;
-unsigned long g_configuration_dword_713bc;
+unsigned short g_object_normal_capacity, g_actor_middle_capacity, g_pool_config_alternate_capacity;
+unsigned short g_low_normal_start, g_actor_normal_low_cursor;
+unsigned short g_middle_low_base, g_title_actor_middle_low_cursor;
+unsigned short g_title_alternate_low_start, g_pool_alternate_low_cursor;
+unsigned short g_object_normal_split, g_sprite_next_high_normal;
+unsigned short g_pool_middle_high_base, g_actor_high_middle_cursor;
+unsigned short g_title_object_alternate_high_start, g_pool_high_alt_cursor;
+unsigned short g_object_pool_value_14, g_obj_action_group_count;
+unsigned long g_actor_pool_normal_kinds, g_title_object_normal_callbacks;
+unsigned long g_actor_pool_middle_types, g_middle_dispatch;
+unsigned long g_object_alternate_kinds, g_pool_alternate_dispatch;
+unsigned long g_object_config_value_30, g_config_fn_34;
+unsigned long g_sprite_pool_value_38, g_actor_spatial_types;
+unsigned long g_actor_config_44;
 unsigned long g_context_default_dword_721a8, g_context_default_dword_72190;
 
 static unsigned long checks;
@@ -34,22 +34,22 @@ static int failed(int condition) { ++checks; return condition; }
 static int check_configuration(const ConfigurationRow72 *row)
 {
     if (failed(g_configuration_selected_71860 != 0)) return 1;
-    if (failed(g_configuration_word_713b4 != row->word_002)) return 2;
-    if (failed(g_configuration_word_71432 != (unsigned short)(row->word_004 + 5))) return 3;
-    if (failed(g_configuration_word_713ba != (unsigned short)(row->word_006 + 5))) return 4;
-    if (failed(g_configuration_word_71378 != row->word_008 || g_configuration_word_713c4 != row->word_008)) return 5;
-    if (failed(g_configuration_word_713aa != row->word_00a || g_configuration_word_713b8 != row->word_00a)) return 6;
-    if (failed(g_configuration_word_7138c != row->word_00c || g_configuration_word_71430 != row->word_00c)) return 7;
-    if (failed(g_configuration_word_713a8 != row->word_00e || g_configuration_word_71308 != row->word_00e)) return 8;
-    if (failed(g_configuration_word_713a0 != row->word_010 || g_configuration_word_713ac != row->word_010)) return 9;
-    if (failed(g_configuration_word_713b6 != row->word_012 || g_configuration_word_71374 != row->word_012)) return 10;
-    if (failed(g_configuration_word_71394 != row->word_014 || g_configuration_word_71380 != row->word_016)) return 11;
-    if (failed(g_configuration_dword_71388 != row->dword_018 || g_configuration_dword_71370 != row->dword_01c)) return 12;
-    if (failed(g_configuration_dword_71390 != row->dword_020 || g_configuration_dword_7137c != row->dword_024)) return 13;
-    if (failed(g_configuration_dword_713a4 != row->dword_028 || g_configuration_dword_7139c != row->dword_02c)) return 14;
-    if (failed(g_configuration_dword_713b0 != row->dword_030 || g_configuration_dword_71384 != row->dword_034)) return 15;
-    if (failed(g_configuration_dword_713c0 != row->dword_038 || g_configuration_dword_71398 != row->dword_040)) return 16;
-    if (failed(g_configuration_dword_713bc != row->dword_044)) return 17;
+    if (failed(g_object_normal_capacity != row->word_002)) return 2;
+    if (failed(g_actor_middle_capacity != (unsigned short)(row->word_004 + 5))) return 3;
+    if (failed(g_pool_config_alternate_capacity != (unsigned short)(row->word_006 + 5))) return 4;
+    if (failed(g_low_normal_start != row->word_008 || g_actor_normal_low_cursor != row->word_008)) return 5;
+    if (failed(g_middle_low_base != row->word_00a || g_title_actor_middle_low_cursor != row->word_00a)) return 6;
+    if (failed(g_title_alternate_low_start != row->word_00c || g_pool_alternate_low_cursor != row->word_00c)) return 7;
+    if (failed(g_object_normal_split != row->word_00e || g_sprite_next_high_normal != row->word_00e)) return 8;
+    if (failed(g_pool_middle_high_base != row->word_010 || g_actor_high_middle_cursor != row->word_010)) return 9;
+    if (failed(g_title_object_alternate_high_start != row->word_012 || g_pool_high_alt_cursor != row->word_012)) return 10;
+    if (failed(g_object_pool_value_14 != row->word_014 || g_obj_action_group_count != row->word_016)) return 11;
+    if (failed(g_actor_pool_normal_kinds != row->dword_018 || g_title_object_normal_callbacks != row->dword_01c)) return 12;
+    if (failed(g_actor_pool_middle_types != row->dword_020 || g_middle_dispatch != row->dword_024)) return 13;
+    if (failed(g_object_alternate_kinds != row->dword_028 || g_pool_alternate_dispatch != row->dword_02c)) return 14;
+    if (failed(g_object_config_value_30 != row->dword_030 || g_config_fn_34 != row->dword_034)) return 15;
+    if (failed(g_sprite_pool_value_38 != row->dword_038 || g_actor_spatial_types != row->dword_040)) return 16;
+    if (failed(g_actor_config_44 != row->dword_044)) return 17;
     return 0;
 }
 
@@ -87,7 +87,7 @@ static void init_table(void)
 {
     static const unsigned short ids[9] = {0, 1, 3, 5, 6, 7, 9, 11, 999};
     unsigned int i;
-    for (i = 0; i < 9; ++i) fill_row(&g_configuration_rows_68af0[i], ids[i], i);
+    for (i = 0; i < 9; ++i) fill_row(&g_26980[i], ids[i], i);
 }
 
 static int check_defaults(unsigned char initial, unsigned char expected)
@@ -128,40 +128,40 @@ int main(void)
 
     context.unknown_000[0] = 3;
     g_configuration_selected_71860 = 1;
-    frame_configuration_280f0();
-    result = check_configuration(&g_configuration_rows_68af0[2]);
+    configure_actor_pools();
+    result = check_configuration(&g_26980[2]);
     if (result) { printf("later hit output check %d\n", result); return 1; }
 
     context.unknown_000[0] = 2;
-    frame_configuration_280f0();
-    result = check_configuration(&g_configuration_rows_68af0[8]);
+    configure_actor_pools();
+    result = check_configuration(&g_26980[8]);
     if (result) { printf("miss did not copy sentinel row (%d)\n", result); return 2; }
 
-    saved = g_configuration_rows_68af0[2];
-    g_configuration_rows_68af0[2].word_004 = 0xfffa;
-    g_configuration_rows_68af0[2].word_006 = 0xfffb;
+    saved = g_26980[2];
+    g_26980[2].word_004 = 0xfffa;
+    g_26980[2].word_006 = 0xfffb;
     context.unknown_000[0] = 3;
-    frame_configuration_280f0();
-    if (failed(g_configuration_word_71432 != 0xffff || g_configuration_word_713ba != 0)) {
+    configure_actor_pools();
+    if (failed(g_actor_middle_capacity != 0xffff || g_pool_config_alternate_capacity != 0)) {
         printf("+5 did not wrap as two low words\n"); return 3;
     }
-    g_configuration_rows_68af0[2] = saved;
+    g_26980[2] = saved;
 
-    saved = g_configuration_rows_68af0[1];
-    g_configuration_rows_68af0[1].word_000 = 0xffff;
+    saved = g_26980[1];
+    g_26980[1].word_000 = 0xffff;
     context.unknown_000[0] = 0xff;
-    frame_configuration_280f0();
-    result = check_configuration(&g_configuration_rows_68af0[1]);
+    configure_actor_pools();
+    result = check_configuration(&g_26980[1]);
     if (result) { printf("signed byte did not match 16-bit 0xffff row (%d)\n", result); return 4; }
-    g_configuration_rows_68af0[1] = saved;
+    g_26980[1] = saved;
 
-    saved = g_configuration_rows_68af0[0];
-    fill_row(&g_configuration_rows_68af0[0], 999, 0);
+    saved = g_26980[0];
+    fill_row(&g_26980[0], 999, 0);
     g_engine_interface.context_004 = 0;
-    frame_configuration_280f0();
-    result = check_configuration(&g_configuration_rows_68af0[0]);
+    configure_actor_pools();
+    result = check_configuration(&g_26980[0]);
     if (result) { printf("first sentinel path failed (%d)\n", result); return 5; }
-    g_configuration_rows_68af0[0] = saved;
+    g_26980[0] = saved;
 
     for (i = 0; i < 7; ++i) {
         result = check_defaults(input_levels[i], output_levels[i]);
