@@ -30,7 +30,9 @@ typedef struct HostGte {
 } HostGte;
 
 extern HostGte g_host_gte;
-extern short *g_exe_4361cc;
+/* VC5 /O2: introducing the tag here and the complete interface at its
+ * first use preserves 0xb740. */
+struct EngineInterface;
 
 void __cdecl host_0b2f0(HostVector *out)
 {
@@ -257,16 +259,21 @@ HostMatrix *__cdecl host_0b9c0(HostMatrix *m, HostVector *t)
     return m;
 }
 
+#include "../shared/engine_interface.h"
+/* The cosine pointer at RVA 361cc is word 5 of the host table at 361b8. */
+extern EngineInterface g_host_engine_interface;
+#define HOST_COSINE ((short *)g_host_engine_interface.opaque_010[1])
+
 HostMatrix *__cdecl host_0b9e0(HostSVector *r, HostMatrix *m)
 {
-    long s0, c0, s1, c1, s2, c2;
-    short t1, t2;
-    s0 = g_exe_4361cc[r->vx & 0xfff];
-    c0 = g_exe_4361cc[(r->vx - 0x400) & 0xfff];
-    s1 = g_exe_4361cc[r->vy & 0xfff];
-    c1 = g_exe_4361cc[(r->vy - 0x400) & 0xfff];
-    s2 = g_exe_4361cc[r->vz & 0xfff];
-    c2 = g_exe_4361cc[(r->vz - 0x400) & 0xfff];
+    long s0, s1, c0, c1, s2, c2;
+    long t1, t2;
+    s0 = HOST_COSINE[r->vx & 0xfff];
+    c0 = HOST_COSINE[(r->vx - 0x400) & 0xfff];
+    s1 = HOST_COSINE[r->vy & 0xfff];
+    c1 = HOST_COSINE[(r->vy - 0x400) & 0xfff];
+    s2 = HOST_COSINE[r->vz & 0xfff];
+    c2 = HOST_COSINE[(r->vz - 0x400) & 0xfff];
     m->m[1][2] = (short)(-(c0 * s1) >> 12);
     m->m[2][2] = (short)((s1 * s0) >> 12);
     m->m[0][0] = (short)((s2 * s1) >> 12);
@@ -284,13 +291,13 @@ HostMatrix *__cdecl host_0b9e0(HostSVector *r, HostMatrix *m)
 HostMatrix *__cdecl host_0bb00(HostSVector *r, HostMatrix *m)
 {
     long s0, c0, s1, c1, s2, c2;
-    short t1, t2;
-    s0 = g_exe_4361cc[r->vx & 0xfff];
-    c0 = g_exe_4361cc[(r->vx - 0x400) & 0xfff];
-    s1 = g_exe_4361cc[r->vy & 0xfff];
-    c1 = g_exe_4361cc[(r->vy - 0x400) & 0xfff];
-    s2 = g_exe_4361cc[r->vz & 0xfff];
-    c2 = g_exe_4361cc[(r->vz - 0x400) & 0xfff];
+    long t1, t2;
+    s0 = HOST_COSINE[r->vx & 0xfff];
+    c0 = HOST_COSINE[(r->vx - 0x400) & 0xfff];
+    s1 = HOST_COSINE[r->vy & 0xfff];
+    c1 = HOST_COSINE[(r->vy - 0x400) & 0xfff];
+    s2 = HOST_COSINE[r->vz & 0xfff];
+    c2 = HOST_COSINE[(r->vz - 0x400) & 0xfff];
     m->m[0][2] = (short)((c1 * s0) >> 12);
     m->m[1][2] = (short)-c0;
     m->m[2][2] = (short)((s1 * s0) >> 12);
