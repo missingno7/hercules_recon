@@ -33,8 +33,8 @@ function(hercules_scene_probe target)
     set(archive_read_view "${CMAKE_CURRENT_BINARY_DIR}/scene/scene_archive_read.c")
     add_custom_command(OUTPUT "${archive_read_view}"
         COMMAND Python3::Interpreter -B "${HERCULES_ROOT}/port/scene/archive_view.py"
-            "${CMAKE_CURRENT_BINARY_DIR}/compat/archive_read.c" "${archive_read_view}"
-        DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/compat/archive_read.c" "${HERCULES_ROOT}/port/scene/archive_view.py"
+            "${CMAKE_CURRENT_BINARY_DIR}/compat/u04e10_archive.c" "${archive_read_view}"
+        DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/compat/u04e10_archive.c" "${HERCULES_ROOT}/port/scene/archive_view.py"
         VERBATIM)
     target_sources(${target} PRIVATE "${archive_read_view}")
     # The existing completed-dispatch hooks are in port/title_host.c. Generate

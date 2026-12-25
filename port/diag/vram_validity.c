@@ -222,7 +222,7 @@ void vd_end_tick(unsigned e,uint32_t t)
 /* Preserve the shadow through the allocator's relocations by matching LIVE
  * owner cells before/after the real callback. No physical-address identity is
  * inferred across allocations. Pinned/free flags and eight-byte headers are
- * from host_pool_repaired.c / host_pool_lifecycle_repaired.c. */
+ * from u04450_pool.c. */
 typedef struct VdPool {
     uint32_t *starts[4], *ends[4]; void *saved;uint32_t bytes;void *bulk;uint32_t bulk_words;
 } VdPool;

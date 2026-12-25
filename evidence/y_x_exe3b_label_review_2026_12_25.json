@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "profile": "reviewed-binding-rename-v1",
+  "reason": "A unit reconstruction gives one address one name: a wrapper keeps the name that most callers use.  A text that had an invented array name is now the string literal at its use. The accepted rows compile to the same bytes and relocations; the compiler-named literal has the same bytes, extent and address as the array it replaces.  Zero storage of the reconstructed units: each accepted cell keeps address, extent, uses and native anchor; its owner is now the unit that contains it in the original, or the same provider after other cells left it, and the complete .bss layout of that object is proved again. The RNC tables and the pad buffers get names whose LINK order gives the original addresses.",
+  "evidence_files": {},
+  "bindings": {
+    "exe.host_02b50": {
+      "bindings_path": "evidence/rename_fc0675debd36_9999188c4c41.json",
+      "bindings_sha256": "6c3dcebb44cce18bcb694565f32aaa50d9cf3e9d5248345b04531aab4e78052b",
+      "storage_renames": {
+        "_g_exe_ba2d80": {
+          "symbol": "_g_rnc_dest_end",
+          "owner_source": "src/pc/u02530_rnc.c"
+        }
+      }
+    },
+    "exe.host_pool_shrink_4690": {
+      "bindings_path": "evidence/velocity_y_refsx_exe_host_pool_shrink_4690_bindings.json",
+      "bindings_sha256": "1a8ac70747b313b0f73cacef90c647c58e6ad4e9df389d103f8b854165a351f2",
+      "renames": {
+        "_g_fmt_remalloc": "??_C@_0CA@GIMD@ReMalloc?5Heap?$CFd?5?$EA?50x?$CFx?0Size?5?$CFd?6?$AA@"
+      }
+    }
+  }
+}

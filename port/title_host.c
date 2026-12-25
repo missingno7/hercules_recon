@@ -178,7 +178,7 @@ extern int __cdecl host_service_4040(const char *, const char *);
 extern unsigned long __cdecl host_input_collect_8040(void);
 extern void native_video_cleanup(void);
 extern char g_host_engine_path_91bbd8[1024];
-extern unsigned char g_host_setup_input_buffer1_7a2a40[];
+extern unsigned char pad_buffer1[];
 extern short *g_exe_4361cc;
 void bind_host_context(ResourceCallbackContext *, void *, unsigned long);
 void __cdecl cleanup_native_9e10(void);
@@ -213,7 +213,7 @@ static bool windowed;
 static unsigned long dispatch_count, dispatch_limit = 1;
 static bool dispatch_complete;
 static bool startup_complete;
-void *g_host_engine_source_table_cell_365a0;
+extern void *g_host_engine_source_table_cell_365a0;
 extern BYTE g_host_engine_call_flag_7a01fc;
 extern int g_exe_91c46c;
 extern LONG g_exe_cell_91c470;
@@ -296,7 +296,7 @@ static bool game_input_tape;
 static bool input_log; /* --input-log: recorded per-poll masks and step flags */
 #endif
 #define BOOT_TRACE(...) fprintf(stderr, __VA_ARGS__)
-#define REPORT_STATE(boundary) probe_report_state(context, g_host_setup_input_buffer1_7a2a40, boundary)
+#define REPORT_STATE(boundary) probe_report_state(context, pad_buffer1, boundary)
 #else
 #define BOOT_TRACE(...) ((void)0)
 #define REPORT_STATE(boundary) ((void)0)
@@ -368,7 +368,7 @@ static int __cdecl reset_title_resources(void)
 
 static int __cdecl reset_display_context(void)
 {
-    /* EXE 0x01d00 (src/pc/host_psx_shim_01bd0.c). */
+    /* EXE 0x01d00 (src/pc/u01000_sound.c). */
     host_01d00();
     BOOT_TRACE("TITLE reset display context (+0x060)\n");
     return 0;
@@ -413,7 +413,7 @@ static void check_resource_name(const char *prefix, const char *suffix)
 
 static int __cdecl open_title_resource(const char *prefix, const char *suffix)
 {
-    /* EXE 0x3c50, host_file_open_close.c, with SDL archive backing. */
+    /* EXE 0x3c50, u03b50_files.c, with SDL archive backing. */
     check_resource_name(prefix, suffix);
     return host_file_open_only(prefix, suffix);
 }
@@ -433,7 +433,7 @@ static void check_arena_span(uintptr_t destination, size_t bytes)
 static int __cdecl load_title_resource(const char *prefix, const char *suffix, void *destination, unsigned long requested)
 {
     int result;
-    /* EXE 0x3b50, host_file_callbacks.c. The provider keeps the native
+    /* EXE 0x3b50, u03b50_files.c. The provider keeps the native
      * request-size result on a short archive member. */
     check_resource_name(prefix, suffix);
     /* ENG1 dispatch_local_1f750 (0x1f750) first reads the eight-byte file
@@ -451,7 +451,7 @@ static int __cdecl load_title_resource(const char *prefix, const char *suffix, v
 static int __cdecl load_title_resource_async(const char *prefix, const char *suffix, int sector,
                                              void *destination, unsigned long requested)
 {
-    /* EXE 0x3d90, host_file_callbacks.c. A successful open on this path reads
+    /* EXE 0x3d90, u03b50_files.c. A successful open on this path reads
      * whole sectors into the buffer, up to five per progress callback. */
     if (context->mode_09c != 1) {
         check_resource_name(prefix, suffix);
@@ -464,7 +464,7 @@ static int __cdecl load_title_resource_async(const char *prefix, const char *suf
 
 static int __cdecl title_resource_length(const char *prefix, const char *suffix)
 {
-    /* EXE 0x40d0, host_file_callbacks.c. */
+    /* EXE 0x40d0, u03b50_files.c. */
     check_resource_name(prefix, suffix);
     return (int)resource_file_length(prefix, suffix);
 }
@@ -718,7 +718,7 @@ static int __cdecl request_title_engine(const char *prefix, const char *suffix)
         REPORT_STATE(eng3 ? "eng3_handoff" : "eng1_handoff");
     }
 #endif
-    return host_service_4040(prefix, suffix); /* EXE 0x4040, host_engine_switch.c */
+    return host_service_4040(prefix, suffix); /* EXE 0x4040, u03b50_files.c */
 }
 
 #ifdef HERCULES_GAME_SMOKE
@@ -983,66 +983,66 @@ static void initialize_title_host(void)
     host_table.slot_018 = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
     host_table.slot_01c = host_zero_callback; /* EXE 0xa340, host_zero_callback.c */
     host_table.slot_020 = load_title_resource_async;
-    host_table.slot_024 = host_cancel_load; /* EXE 0x3ea0, host_file_callbacks.c */
-    host_table.slot_028 = (TitleSlot)host_music_apply_1000; /* EXE 0x1000, host_music.c */
-    host_table.slot_02c = (TitleSlot)host_file_progress; /* EXE 0x3f00, host_file_callbacks.c */
-    host_table.slot_030 = host_frame_close_state; /* EXE 0x3d30, host_file_open_close.c */
+    host_table.slot_024 = host_cancel_load; /* EXE 0x3ea0, u03b50_files.c */
+    host_table.slot_028 = (TitleSlot)host_music_apply_1000; /* EXE 0x1000, u01000_sound.c */
+    host_table.slot_02c = (TitleSlot)host_file_progress; /* EXE 0x3f00, u03b50_files.c */
+    host_table.slot_030 = host_frame_close_state; /* EXE 0x3d30, u03b50_files.c */
     host_table.slot_034 = compact_title_pool;
-    bind_opaque_slot(&host_table.unused_038, (TitleSlot)compact_pool); /* EXE 0x48a0, host_pool_lifecycle_repaired.c */
-    host_table.slot_03c = (TitleSlot)host_01d30; /* EXE 0x01d30, host_psx_shim_01bd0.c */
+    bind_opaque_slot(&host_table.unused_038, (TitleSlot)compact_pool); /* EXE 0x48a0, u04450_pool.c */
+    host_table.slot_03c = (TitleSlot)host_01d30; /* EXE 0x01d30, u01000_sound.c */
     host_table.slot_040 = release_title_block;
-    host_table.slot_044 = (TitleSlot)bulk_free; /* EXE 0x47c0, host_pool_lifecycle_repaired.c */
+    host_table.slot_044 = (TitleSlot)bulk_free; /* EXE 0x47c0, u04450_pool.c */
     host_table.slot_048 = title_resource_length;
-    host_table.slot_04c = (TitleSlot)host_01bd0; /* EXE 0x01bd0, host_psx_shim_01bd0.c */
+    host_table.slot_04c = (TitleSlot)host_01bd0; /* EXE 0x01bd0, u01000_sound.c */
     host_table.slot_050 = save_title_arena;
     host_table.slot_05c = reset_title_resources;
     host_table.slot_060 = reset_display_context;
     host_table.slot_064 = request_title_engine;
     host_table.slot_068 = load_title_resource;
-    host_table.slot_06c = (TitleSlot)host_016b0; /* EXE 0x16b0, host_sound_015d0.cpp */
-    host_table.slot_070 = host_music_load_1110; /* EXE 0x1110, host_music.c */
-    host_table.slot_074 = host_sfx_load_1330; /* EXE 0x1330, host_sfx.c */
+    host_table.slot_06c = (TitleSlot)host_016b0; /* EXE 0x16b0, u01000_sound.c */
+    host_table.slot_070 = host_music_load_1110; /* EXE 0x1110, u01000_sound.c */
+    host_table.slot_074 = host_sfx_load_1330; /* EXE 0x1330, u01000_sound.c */
     host_table.slot_078 = allocate_title_block;
-    bind_opaque_slot(&host_table.unused_080, open_title_resource); /* EXE 0x3c50, host_file_open_close.c */
-    /* EXE 0x41a0, 0x4260, 0x4240: host_psx_shim_041a0.c. */
+    bind_opaque_slot(&host_table.unused_080, open_title_resource); /* EXE 0x3c50, u03b50_files.c */
+    /* EXE 0x41a0, 0x4260, 0x4240: u04180_pads.c. */
     host_table.slot_084 = (TitleSlot)host_041a0;
     host_table.slot_088 = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
-    host_table.slot_08c = (TitleSlot)host_01d80; /* EXE 0x01d80, host_psx_shim_01bd0.c */
-    host_table.slot_090 = (TitleSlot)host_music_signal_1090; /* EXE 0x1090, host_music.c */
+    host_table.slot_08c = (TitleSlot)host_01d80; /* EXE 0x01d80, u01000_sound.c */
+    host_table.slot_090 = (TitleSlot)host_music_signal_1090; /* EXE 0x1090, u01000_sound.c */
     host_table.slot_094 = (TitleSlot)host_04260;
-    host_table.slot_098 = (TitleSlot)host_04280; /* EXE 0x4280, host_psx_shim_041a0.c */
-    bind_opaque_slot(&host_table.unused_09c, (TitleSlot)host_sector_read); /* EXE 0x3d00, host_sector_io.c */
+    host_table.slot_098 = (TitleSlot)host_04280; /* EXE 0x4280, u04180_pads.c */
+    bind_opaque_slot(&host_table.unused_09c, (TitleSlot)host_sector_read); /* EXE 0x3d00, u03b50_files.c */
 #ifdef HERCULES_TRACE_BOOT
     if (resource_trace)
         bind_opaque_slot(&host_table.unused_09c, (TitleSlot)trace_sector_read);
 #endif
-    host_table.slot_0a0 = (TitleSlot)shrink_relocate; /* EXE 0x4690, host_pool_shrink.c */
+    host_table.slot_0a0 = (TitleSlot)shrink_relocate; /* EXE 0x4690, u04450_pool.c */
     host_table.slot_0a4 = reinitialize_title_pool;
-    host_table.slot_0ac = host_01ee0; /* EXE 0x01ee0, host_psx_shim_01bd0.c */
-    host_table.slot_0b0 = (TitleSlot)host_01dd0; /* EXE 0x01dd0, host_psx_shim_01bd0.c */
-    host_table.slot_0b4 = (TitleSlot)host_01e90; /* EXE 0x01e90, host_psx_shim_01bd0.c */
-    host_table.slot_0b8 = (TitleSlot)host_01b90; /* EXE 0x1b90, host_sound_015d0.cpp */
-    bind_opaque_slot(&host_table.unused_0bc, (TitleSlot)host_01b40); /* EXE 0x1b40, host_sound_015d0.cpp */
-    bind_opaque_slot(&host_table.unused_0c0, (TitleSlot)host_sector_seek); /* EXE 0x3ce0, host_sector_io.c */
+    host_table.slot_0ac = host_01ee0; /* EXE 0x01ee0, u01000_sound.c */
+    host_table.slot_0b0 = (TitleSlot)host_01dd0; /* EXE 0x01dd0, u01000_sound.c */
+    host_table.slot_0b4 = (TitleSlot)host_01e90; /* EXE 0x01e90, u01000_sound.c */
+    host_table.slot_0b8 = (TitleSlot)host_01b90; /* EXE 0x1b90, u01000_sound.c */
+    bind_opaque_slot(&host_table.unused_0bc, (TitleSlot)host_01b40); /* EXE 0x1b40, u01000_sound.c */
+    bind_opaque_slot(&host_table.unused_0c0, (TitleSlot)host_sector_seek); /* EXE 0x3ce0, u03b50_files.c */
 #ifdef HERCULES_TRACE_BOOT
     if (resource_trace)
         bind_opaque_slot(&host_table.unused_0c0, (TitleSlot)trace_sector_seek);
 #endif
-    host_table.slot_0c4 = (TitleSlot)host_music_set_bases_10b0; /* EXE 0x10b0, host_music.c */
-    /* EXE 0x4300, 0xa4a0: host_frame_adapters.c. */
+    host_table.slot_0c4 = (TitleSlot)host_music_set_bases_10b0; /* EXE 0x10b0, u01000_sound.c */
+    /* EXE 0x4300, 0xa4a0: u04180_pads.c. */
     host_table.slot_0c8 = (TitleSlot)host_pair_frame_initialize;
     host_table.slot_280 = (TitleSlot)host_frame_header_copy;
     host_table.slot_2ac = (TitleSlot)host_mode_packet_adapter; /* EXE 0xa540, host_mode_packet.c */
     host_table.slot_0cc = (TitleSlot)host_callback_42e0; /* EXE 0x42e0 */
-    host_table.slot_0d0 = (TitleSlot)host_01a00; /* EXE 0x1a00, host_sound_015d0.cpp */
-    host_table.slot_0d4 = (TitleSlot)host_017d0; /* EXE 0x17d0, host_sound_015d0.cpp */
-    host_table.slot_0d8 = (TitleSlot)host_018f0; /* EXE 0x18f0, host_sound_015d0.cpp */
-    host_table.slot_0dc = (TitleSlot)host_015d0; /* EXE 0x15d0, host_sound_015d0.cpp */
+    host_table.slot_0d0 = (TitleSlot)host_01a00; /* EXE 0x1a00, u01000_sound.c */
+    host_table.slot_0d4 = (TitleSlot)host_017d0; /* EXE 0x17d0, u01000_sound.c */
+    host_table.slot_0d8 = (TitleSlot)host_018f0; /* EXE 0x18f0, u01000_sound.c */
+    host_table.slot_0dc = (TitleSlot)host_015d0; /* EXE 0x15d0, u01000_sound.c */
     host_table.slot_0e0 = (TitleSlot)host_04240;
-    host_table.slot_0e4 = (TitleSlot)host_01610; /* EXE 0x1610, host_sound_015d0.cpp */
-    host_table.slot_0e8 = (TitleSlot)host_music_signal_1090; /* EXE 0x1090, host_music.c */
+    host_table.slot_0e4 = (TitleSlot)host_01610; /* EXE 0x1610, u01000_sound.c */
+    host_table.slot_0e8 = (TitleSlot)host_music_signal_1090; /* EXE 0x1090, u01000_sound.c */
     host_table.slot_0ec = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
-    host_table.slot_0f0 = (TitleSlot)host_01f50; /* EXE 0x01f50, host_psx_shim_01bd0.c */
+    host_table.slot_0f0 = (TitleSlot)host_01f50; /* EXE 0x01f50, u01000_sound.c */
     host_table.slot_0f4 = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
     host_table.slot_0f8 = host_return_one; /* EXE 0xbd40, host_return_one.c */
     host_table.slot_0fc = host_return_one;

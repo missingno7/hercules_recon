@@ -7,9 +7,6 @@ from pathlib import Path
 # Preserve declarations and bodies. Discarded definitions require platform
 # services that are outside the current slice.
 SELECTIONS = {
-    "host_rnc_02530.c": ("rnc_bits1", ("reset_slots", "reverse_low_bits")),
-    "exe_helpers.c": ("reset_slots", ("name_hash", "identity_value", "return_true", "return_false")),
-    "archive_lifecycle.c": ("archive_initialize", ("archive_initialize",)),
     "u10460_system.c": ("archive_fatal", ("archive_fatal", "host_normal_exit_104d0")),
     "u10690_setup.c": ("host_service_10690", ("host_resource_reset_10760",)),
     "u04a30_registry.c": ("host_registry_read_path",
@@ -32,20 +29,10 @@ SELECTIONS = {
     "display_mode_setter.c": ("cleanup_native_6ec0", ("cleanup_native_6ec0",)),
     "host_engine_select.c": ("host_engine_select", ("host_engine_select",)),
     "host_engine_dispatch.c": ("host_engine_dispatch_5ec0", ("host_engine_dispatch_5ec0",)),
-    "host_psx_shim_01bd0.c": ("host_01bd0", ("host_01bd0", "host_01d00", "host_01d30", "host_01d80",
-                                            "host_01dd0", "host_01e90", "host_01ee0", "host_01f40", "host_01f50")),
-    "host_setup.c": ("host_input_packets_initialize_4180",
-                     ("host_input_packets_initialize_4180", "host_frame_notify_zero")),
+    "host_setup.c": ("host_setup_slots_reset_a1a0", ("host_frame_notify_zero",)),
     "host_gpu_0a3a0.c": ("host_0ac60", ()),
     "host_movie_05350.cpp": ("host_05350", ("host_05760",)),
     "host_graphics_06440.cpp": ("host_06440", ("host_068c0", "host_070c0")),
-    "host_sound_015d0.cpp": ("host_015d0", ("host_015d0", "host_01610", "host_016b0", "host_01b40", "host_017d0",
-                                           "host_018f0", "host_01a00", "host_01b90")),
-    "host_music.c": ("host_music_apply_1000",
-                     ("host_music_apply_1000", "host_music_signal_1090",
-                      "host_music_set_bases_10b0", "host_music_initialize_10e0",
-                      "host_music_bank_register_c040", "host_music_bank_preload_c090",
-                      "host_music_load_1110")),
     "host_libsnd_0bf20.c": ("host_sfx_program_attributes_be60",
                            ("host_0bf20", "host_0bfe0", "host_0c0e0", "host_0c0f0", "host_0c100",
                             "host_0c140", "host_0c160", "host_0c1c0",
@@ -66,7 +53,20 @@ SELECTIONS = {
     "host_cd_play.c": ("host_cd_play_9e60", ("host_cd_play_9e60",)),
     "mci_pause.c": ("cleanup_native_9d60", ("cleanup_native_9d60",)),
     "host_cd_resume.c": ("host_cd_unpause_9db0", ("host_cd_unpause_9db0", "host_cd_resume_9f60")),
-    "cleanup_registry.c": ("cleanup_native_1fe0", ("cleanup_native_1fe0",)),
+}
+
+# Reconstructed units that the port takes whole, except for these functions of services outside the current slice.
+WHOLE = {
+    "u01000_sound.c": ("host_01f60",),
+    "u01fb0_context.c": ("host_service_1ff0",),
+    "u04e10_archive.c": (),
+}
+
+# Platform calls of those units: the redirection stands before the first function that needs it.
+REDIRECTS = {
+    "u01000_sound.c": ("host_01bd0", b"extern int __cdecl host_crt_rand(void);\n#define rand host_crt_rand\n"),
+    "u04e10_archive.c": ("archive_initialize", b"extern FILE *__cdecl native_archive_fopen(const char *, const char *);\n"
+                                               b"#define fopen native_archive_fopen\n"),
 }
 
 GRAPHICS_LEAVES = {
@@ -96,15 +96,43 @@ def storage(text):
     return min(found, default=len(text))
 
 
+def whole(text, path, omitted):
+    """The unit without the omitted functions, which stay declared; every other line keeps its number."""
+    name = path.split("/")[-1]
+    edits = []
+    for function in omitted:
+        begin, end = definition(text, function)
+        body = text.index(b"\n{\n", begin)
+        edits.append((body, end, b";" + b"\n" * text.count(b"\n", body, end)))
+    if name in REDIRECTS:
+        begin, _ = definition(text, REDIRECTS[name][0])
+        line = text.count(b"\n", 0, begin) + 1
+        edits.append((begin, begin, REDIRECTS[name][1] + f'#line {line} "{path}"\n'.encode("utf-8")))
+    for begin, end, new in sorted(edits, reverse=True):
+        text = text[:begin] + new + text[end:]
+    return f'#line 1 "{path}"\n'.encode("utf-8") + text
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--only", help="project just this function, which needs no declaration")
     args = parser.parse_args()
     source = args.source.read_bytes().replace(b"\r\n", b"\n")
+    path = args.source.resolve().as_posix()
+    if args.only:
+        begin, end = definition(source, args.only)
+        line = source.count(b"\n", 0, begin) + 1
+        text = f'#line {line} "{path}"\n'.encode("utf-8") + source[begin:end]
+    elif args.source.name in WHOLE:
+        text = whole(source, path, WHOLE[args.source.name])
+    if args.only or args.source.name in WHOLE:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_bytes(text)
+        return
     boundary, names = SELECTIONS[args.source.name]
     split, _ = definition(source, boundary)
-    path = args.source.resolve().as_posix()
     prefix = source[:split]
     selected = [f'#line 1 "{path}"\n'.encode("utf-8"), prefix]
     if args.source.name in GRAPHICS_LEAVES:
@@ -112,9 +140,6 @@ def main():
         selected.append(f'\n#include "{header}"\n'.encode("utf-8"))
         for before, after in GRAPHICS_LEAVES[args.source.name].items():
             selected.append(f"#define {before} {after}\n".encode("ascii"))
-    if args.source.name == "archive_lifecycle.c":
-        selected.append(b"\nextern FILE *__cdecl native_archive_fopen(const char *, const char *);\n"
-                        b"#define fopen native_archive_fopen\n")
     if args.source.name == "u10460_system.c":
         selected.append(b"\nextern int __cdecl native_archive_message(void *, const char *, const char *, unsigned int);\n"
                         b"#define MessageBoxA native_archive_message\n")
@@ -142,8 +167,6 @@ def main():
     if args.source.name == "host_warm_delivery.cpp":
         selected.append(b"\nextern DWORD __cdecl native_input_poll(void);\n"
                         b"#define host_input_collect_8040 native_input_poll\n")
-    if args.source.name == "host_psx_shim_01bd0.c":
-        selected.append(b"\nextern int __cdecl host_crt_rand(void);\n#define rand host_crt_rand\n")
     if args.source.name == "u07aa0_input.c":
         selected.append(b"\nextern SHORT __cdecl window_virtual_key(int);\n"
                         b"#define GetAsyncKeyState window_virtual_key\n")

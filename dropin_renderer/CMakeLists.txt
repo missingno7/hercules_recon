@@ -19,7 +19,13 @@ endif()
 
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../renderer_contract"
                  "${CMAKE_CURRENT_BINARY_DIR}/renderer_contract")
-add_library(dropin_archive_hash STATIC ../src/pc/exe_helpers.c)
+find_package(Python3 3.11 REQUIRED COMPONENTS Interpreter)
+add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/name_hash.c"
+    COMMAND Python3::Interpreter -B "${CMAKE_CURRENT_SOURCE_DIR}/../port/compat/host_units.py" --only name_hash
+        "${CMAKE_CURRENT_SOURCE_DIR}/../src/pc/u04e10_archive.c" "${CMAKE_CURRENT_BINARY_DIR}/name_hash.c"
+    DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/../src/pc/u04e10_archive.c" "${CMAKE_CURRENT_SOURCE_DIR}/../port/compat/host_units.py"
+    VERBATIM)
+add_library(dropin_archive_hash STATIC "${CMAKE_CURRENT_BINARY_DIR}/name_hash.c")
 # Reuse the recovered hash provider with explicit x86 integer/char semantics in
 # the modern build; historical matching retains its independently pinned flags.
 if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")

@@ -1,19 +1,9 @@
 #include <string.h>
 #include "host_setup_storage.h"
 
-/* host_service_10690 and host_resource_reset_10760 of the former host_setup.c belong to u10690_setup.c. */
-extern unsigned char g_host_setup_input_buffer0_7a2a00[];
-extern unsigned char g_host_setup_input_buffer1_7a2a40[];
-/* Native4180 supplies four arguments; existing packet owner consumes only the
- * first. Original common source prototype and buffer capacities are open. */
-extern unsigned long __cdecl host_register_input_packet_bd30();
+/* host_service_10690 and host_resource_reset_10760 of the former host_setup.c belong to u10690_setup.c,
+ * host_input_packets_initialize_4180 to u04180_pads.c. */
 extern int __cdecl virtual_file_close(int);
-
-void __cdecl host_input_packets_initialize_4180(void)
-{
-    (void)host_register_input_packet_bd30(g_host_setup_input_buffer1_7a2a40,
-        0x22UL, g_host_setup_input_buffer0_7a2a00, 0x22UL);
-}
 
 int __cdecl host_setup_slots_reset_a1a0(void)
 {

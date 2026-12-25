@@ -1,0 +1,600 @@
+{
+ "schema": 1,
+ "profile": "reviewed-row-moves-v1",
+ "reason": "HERCULES.EXE original objects 0x1000..0x4a30 and 0x4e10..0x5350 become one source unit each (sound, context, movie decoder, sound decoder, RNC, movie player, files, pads, pool, archive), and the engine name table is the first object of the link. The 88 functions keep address, size and compiled bytes; the initialized and zero storage of these objects moves from separate storage files into the unit that contains it in the original, in original address order.",
+ "moves": {
+  "exe.reset_slots": {
+   "from_source": "src/pc/host_rnc_02530.c",
+   "to_source": "src/pc/u02530_rnc.c",
+   "from_symbol": "_reset_slots",
+   "to_symbol": "_reset_slots"
+  },
+  "exe.reverse_low_bits": {
+   "from_source": "src/pc/host_rnc_02530.c",
+   "to_source": "src/pc/u02530_rnc.c",
+   "from_symbol": "_reverse_low_bits",
+   "to_symbol": "_reverse_low_bits"
+  },
+  "exe.name_hash": {
+   "from_source": "src/pc/exe_helpers.c",
+   "to_source": "src/pc/u04e10_archive.c",
+   "from_symbol": "_name_hash",
+   "to_symbol": "_name_hash"
+  },
+  "exe.count_used": {
+   "from_source": "src/pc/host_pool_counts.c",
+   "to_source": "src/pc/u04450_pool.c",
+   "from_symbol": "_count_used",
+   "to_symbol": "_count_used"
+  },
+  "exe.archive_shutdown": {
+   "from_source": "src/pc/archive_shutdown.c",
+   "to_source": "src/pc/u04e10_archive.c",
+   "from_symbol": "_archive_shutdown",
+   "to_symbol": "_archive_shutdown"
+  },
+  "exe.cleanup_native_1fe0": {
+   "from_source": "src/pc/cleanup_registry.c",
+   "to_source": "src/pc/u01fb0_context.c",
+   "from_symbol": "_cleanup_native_1fe0",
+   "to_symbol": "_cleanup_native_1fe0"
+  },
+  "exe.audio_native_035d0": {
+   "from_source": "src/pc/audio_priority.cpp",
+   "to_source": "src/pc/u03140_movie.cpp",
+   "from_symbol": "_audio_native_035d0",
+   "to_symbol": "_audio_native_035d0"
+  },
+  "exe.graphics_native_03770": {
+   "from_source": "src/pc/audio_suspend.cpp",
+   "to_source": "src/pc/u03140_movie.cpp",
+   "from_symbol": "_graphics_native_03770",
+   "to_symbol": "_graphics_native_03770"
+  },
+  "exe.host_sector_seek": {
+   "from_source": "src/pc/host_sector_io.c",
+   "to_source": "src/pc/u03b50_files.c",
+   "from_symbol": "_host_sector_seek",
+   "to_symbol": "_host_sector_seek"
+  },
+  "exe.host_sector_read": {
+   "from_source": "src/pc/host_sector_io.c",
+   "to_source": "src/pc/u03b50_files.c",
+   "from_symbol": "_host_sector_read",
+   "to_symbol": "_host_sector_read"
+  },
+  "exe.host_callback_42e0": {
+   "from_source": "src/pc/host_callback_42e0.c",
+   "to_source": "src/pc/u04180_pads.c",
+   "from_symbol": "_host_callback_42e0",
+   "to_symbol": "_host_callback_42e0"
+  },
+  "exe.host_file_prepare": {
+   "from_source": "src/pc/host_file_prepare.c",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_file_prepare",
+   "to_symbol": "_host_file_prepare"
+  },
+  "exe.movie_native_020c0": {
+   "from_source": "src/pc/movie_initializer.c",
+   "to_source": "src/pc/u020c0_movie_codec.c",
+   "from_symbol": "_movie_native_020c0",
+   "to_symbol": "_movie_native_020c0"
+  },
+  "exe.host_pool_compact_48a0": {
+   "from_source": "src/pc/host_pool_lifecycle_repaired.c",
+   "to_source": "src/pc/u04450_pool.c",
+   "from_symbol": "_compact_pool",
+   "to_symbol": "_compact_pool"
+  },
+  "exe.host_reverse_dword_copy_43a0": {
+   "from_source": "src/pc/pool_reverse_copy.c",
+   "to_source": "src/pc/u04180_pads.c",
+   "from_symbol": "_reverse_dword_copy",
+   "to_symbol": "_reverse_dword_copy"
+  },
+  "exe.host_file_cancel_3ea0": {
+   "from_source": "src/pc/host_file_callbacks.c",
+   "to_source": "src/pc/u03b50_files.c",
+   "from_symbol": "_host_cancel_load",
+   "to_symbol": "_host_cancel_load"
+  },
+  "exe.host_file_open_only_3c50": {
+   "from_source": "src/pc/host_file_open_close.c",
+   "to_source": "src/pc/u03b50_files.c",
+   "from_symbol": "_host_file_open_only",
+   "to_symbol": "_host_file_open_only"
+  },
+  "exe.host_music_apply_1000": {
+   "from_source": "src/pc/host_music.c",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_music_apply_1000",
+   "to_symbol": "_host_music_apply_1000"
+  },
+  "exe.host_music_signal_1090": {
+   "from_source": "src/pc/host_music.c",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_music_signal_1090",
+   "to_symbol": "_host_music_signal_1090"
+  },
+  "exe.host_pair_frame_initialize": {
+   "from_source": "src/pc/host_frame_adapters.c",
+   "to_source": "src/pc/u04180_pads.c",
+   "from_symbol": "_host_pair_frame_initialize",
+   "to_symbol": "_host_pair_frame_initialize"
+  },
+  "exe.reinitialize_pool0": {
+   "from_source": "src/pc/host_arena_reset.c",
+   "to_source": "src/pc/u04450_pool.c",
+   "from_symbol": "_reinitialize_pool0",
+   "to_symbol": "_reinitialize_pool0"
+  },
+  "exe.host_pool_compact_wrapper_4890": {
+   "from_source": "src/pc/host_pool_lifecycle_repaired.c",
+   "to_source": "src/pc/u04450_pool.c",
+   "from_symbol": "_compact_all_wrapper",
+   "to_symbol": "_compact_all_wrapper"
+  },
+  "exe.host_context_bootstrap_1ff0": {
+   "from_source": "src/pc/host_context_bootstrap.c",
+   "to_source": "src/pc/u01fb0_context.c",
+   "from_symbol": "_host_service_1ff0",
+   "to_symbol": "_host_service_1ff0"
+  },
+  "exe.host_engine_switch_4040": {
+   "from_source": "src/pc/host_engine_switch.c",
+   "to_source": "src/pc/u03b50_files.c",
+   "from_symbol": "_host_service_4040",
+   "to_symbol": "_host_service_4040"
+  },
+  "exe.host_frame_close_state_3d30": {
+   "from_source": "src/pc/host_file_open_close.c",
+   "to_source": "src/pc/u03b50_files.c",
+   "from_symbol": "_host_frame_close_state",
+   "to_symbol": "_host_frame_close_state"
+  },
+  "exe.host_music_set_bases_10b0": {
+   "from_source": "src/pc/host_music.c",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_music_set_bases_10b0",
+   "to_symbol": "_host_music_set_bases_10b0"
+  },
+  "exe.host_music_initialize_10e0": {
+   "from_source": "src/pc/host_music.c",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_music_initialize_10e0",
+   "to_symbol": "_host_music_initialize_10e0"
+  },
+  "exe.host_01b40": {
+   "from_source": "src/pc/host_sound_015d0.cpp",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_01b40",
+   "to_symbol": "_host_01b40"
+  },
+  "exe.host_01b90": {
+   "from_source": "src/pc/host_sound_015d0.cpp",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_01b90",
+   "to_symbol": "_host_01b90"
+  },
+  "exe.host_01bd0": {
+   "from_source": "src/pc/host_psx_shim_01bd0.c",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_01bd0",
+   "to_symbol": "_host_01bd0"
+  },
+  "exe.host_01d00": {
+   "from_source": "src/pc/host_psx_shim_01bd0.c",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_01d00",
+   "to_symbol": "_host_01d00"
+  },
+  "exe.host_01d30": {
+   "from_source": "src/pc/host_psx_shim_01bd0.c",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_01d30",
+   "to_symbol": "_host_01d30"
+  },
+  "exe.host_01d80": {
+   "from_source": "src/pc/host_psx_shim_01bd0.c",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_01d80",
+   "to_symbol": "_host_01d80"
+  },
+  "exe.host_01dd0": {
+   "from_source": "src/pc/host_psx_shim_01bd0.c",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_01dd0",
+   "to_symbol": "_host_01dd0"
+  },
+  "exe.host_01e90": {
+   "from_source": "src/pc/host_psx_shim_01bd0.c",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_01e90",
+   "to_symbol": "_host_01e90"
+  },
+  "exe.host_01ee0": {
+   "from_source": "src/pc/host_psx_shim_01bd0.c",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_01ee0",
+   "to_symbol": "_host_01ee0"
+  },
+  "exe.host_01f40": {
+   "from_source": "src/pc/host_psx_shim_01bd0.c",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_01f40",
+   "to_symbol": "_host_01f40"
+  },
+  "exe.host_01f50": {
+   "from_source": "src/pc/host_psx_shim_01bd0.c",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_01f50",
+   "to_symbol": "_host_01f50"
+  },
+  "exe.host_01f60": {
+   "from_source": "src/pc/host_psx_shim_01bd0.c",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_01f60",
+   "to_symbol": "_host_01f60"
+  },
+  "exe.host_02530": {
+   "from_source": "src/pc/host_rnc_02530.c",
+   "to_source": "src/pc/u02530_rnc.c",
+   "from_symbol": "_host_02530",
+   "to_symbol": "_host_02530"
+  },
+  "exe.host_025f0": {
+   "from_source": "src/pc/host_rnc_02530.c",
+   "to_source": "src/pc/u02530_rnc.c",
+   "from_symbol": "_host_025f0",
+   "to_symbol": "_host_025f0"
+  },
+  "exe.host_02b50": {
+   "from_source": "src/pc/host_rnc_02530.c",
+   "to_source": "src/pc/u02530_rnc.c",
+   "from_symbol": "_host_02b50",
+   "to_symbol": "_host_02b50"
+  },
+  "exe.host_02ba0": {
+   "from_source": "src/pc/host_rnc_02530.c",
+   "to_source": "src/pc/u02530_rnc.c",
+   "from_symbol": "_host_02ba0",
+   "to_symbol": "_host_02ba0"
+  },
+  "exe.host_02cb0": {
+   "from_source": "src/pc/host_rnc_02530.c",
+   "to_source": "src/pc/u02530_rnc.c",
+   "from_symbol": "_host_02cb0",
+   "to_symbol": "_host_02cb0"
+  },
+  "exe.host_02dd0": {
+   "from_source": "src/pc/host_rnc_02530.c",
+   "to_source": "src/pc/u02530_rnc.c",
+   "from_symbol": "_host_02dd0",
+   "to_symbol": "_host_02dd0"
+  },
+  "exe.host_02ea0": {
+   "from_source": "src/pc/host_rnc_02530.c",
+   "to_source": "src/pc/u02530_rnc.c",
+   "from_symbol": "_host_02ea0",
+   "to_symbol": "_host_02ea0"
+  },
+  "exe.host_030a0": {
+   "from_source": "src/pc/host_rnc_02530.c",
+   "to_source": "src/pc/u02530_rnc.c",
+   "from_symbol": "_host_030a0",
+   "to_symbol": "_host_030a0"
+  },
+  "exe.host_027f0": {
+   "from_source": "src/pc/host_rnc_02530.c",
+   "to_source": "src/pc/u02530_rnc.c",
+   "from_symbol": "_host_027f0",
+   "to_symbol": "_host_027f0"
+  },
+  "exe.host_03140": {
+   "from_source": "src/pc/host_movie_player_03140.cpp",
+   "to_source": "src/pc/u03140_movie.cpp",
+   "from_symbol": "_host_03140",
+   "to_symbol": "_host_03140"
+  },
+  "exe.host_033e0": {
+   "from_source": "src/pc/host_movie_player_03140.cpp",
+   "to_source": "src/pc/u03140_movie.cpp",
+   "from_symbol": "_host_033e0@4",
+   "to_symbol": "_host_033e0@4"
+  },
+  "exe.host_03680": {
+   "from_source": "src/pc/host_movie_player_03140.cpp",
+   "to_source": "src/pc/u03140_movie.cpp",
+   "from_symbol": "_host_03680",
+   "to_symbol": "_host_03680"
+  },
+  "exe.host_037a0": {
+   "from_source": "src/pc/host_movie_player_03140.cpp",
+   "to_source": "src/pc/u03140_movie.cpp",
+   "from_symbol": "_host_037a0",
+   "to_symbol": "_host_037a0"
+  },
+  "exe.host_context_level_bytes": {
+   "from_source": "src/pc/host_config_context_setters.c",
+   "to_source": "src/pc/u01fb0_context.c",
+   "from_symbol": "_cleanup_native_1fb0",
+   "to_symbol": "_cleanup_native_1fb0"
+  },
+  "exe.host_context_mode_byte": {
+   "from_source": "src/pc/host_config_context_setters.c",
+   "to_source": "src/pc/u01fb0_context.c",
+   "from_symbol": "_cleanup_native_1fd0",
+   "to_symbol": "_cleanup_native_1fd0"
+  },
+  "exe.host_04240": {
+   "from_source": "src/pc/host_psx_shim_041a0.c",
+   "to_source": "src/pc/u04180_pads.c",
+   "from_symbol": "_host_04240",
+   "to_symbol": "_host_04240"
+  },
+  "exe.host_04260": {
+   "from_source": "src/pc/host_psx_shim_041a0.c",
+   "to_source": "src/pc/u04180_pads.c",
+   "from_symbol": "_host_04260",
+   "to_symbol": "_host_04260"
+  },
+  "exe.host_04280": {
+   "from_source": "src/pc/host_psx_shim_041a0.c",
+   "to_source": "src/pc/u04180_pads.c",
+   "from_symbol": "_host_04280",
+   "to_symbol": "_host_04280"
+  },
+  "exe.host_01610": {
+   "from_source": "src/pc/host_sound_015d0.cpp",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_01610",
+   "to_symbol": "_host_01610"
+  },
+  "exe.host_015d0": {
+   "from_source": "src/pc/host_sound_015d0.cpp",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_015d0",
+   "to_symbol": "_host_015d0"
+  },
+  "exe.archive_close": {
+   "from_source": "src/pc/archive_positions.c",
+   "to_source": "src/pc/u04e10_archive.c",
+   "from_symbol": "_archive_close",
+   "to_symbol": "_archive_close"
+  },
+  "exe.archive_position": {
+   "from_source": "src/pc/archive_positions.c",
+   "to_source": "src/pc/u04e10_archive.c",
+   "from_symbol": "_archive_position",
+   "to_symbol": "_archive_position"
+  },
+  "exe.archive_read": {
+   "from_source": "src/pc/archive_read.c",
+   "to_source": "src/pc/u04e10_archive.c",
+   "from_symbol": "_archive_read",
+   "to_symbol": "_archive_read"
+  },
+  "exe.host_pool_shrink_4690": {
+   "from_source": "src/pc/host_pool_shrink.c",
+   "to_source": "src/pc/u04450_pool.c",
+   "from_symbol": "_shrink_relocate",
+   "to_symbol": "_shrink_relocate"
+  },
+  "exe.host_041a0": {
+   "from_source": "src/pc/host_psx_shim_041a0.c",
+   "to_source": "src/pc/u04180_pads.c",
+   "from_symbol": "_host_041a0",
+   "to_symbol": "_host_041a0"
+  },
+  "exe.host_sound_decode_2410": {
+   "from_source": "src/pc/host_sound_decoder.c",
+   "to_source": "src/pc/u02410_adpcm.c",
+   "from_symbol": "_host_sound_decode_2410",
+   "to_symbol": "_host_sound_decode_2410"
+  },
+  "exe.host_016b0": {
+   "from_source": "src/pc/host_sound_015d0.cpp",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_016b0",
+   "to_symbol": "_host_016b0"
+  },
+  "exe.host_017d0": {
+   "from_source": "src/pc/host_sound_015d0.cpp",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_017d0",
+   "to_symbol": "_host_017d0"
+  },
+  "exe.host_018f0": {
+   "from_source": "src/pc/host_sound_015d0.cpp",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_018f0",
+   "to_symbol": "_host_018f0"
+  },
+  "exe.host_01a00": {
+   "from_source": "src/pc/host_sound_015d0.cpp",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_01a00",
+   "to_symbol": "_host_01a00"
+  },
+  "exe.archive_open_5130": {
+   "from_source": "src/pc/archive_backend.c",
+   "to_source": "src/pc/u04e10_archive.c",
+   "from_symbol": "_archive_open",
+   "to_symbol": "_archive_open"
+  },
+  "exe.archive_seek_52c0": {
+   "from_source": "src/pc/archive_backend.c",
+   "to_source": "src/pc/u04e10_archive.c",
+   "from_symbol": "_archive_seek",
+   "to_symbol": "_archive_seek"
+  },
+  "exe.archive_initialize": {
+   "from_source": "src/pc/archive_lifecycle.c",
+   "to_source": "src/pc/u04e10_archive.c",
+   "from_symbol": "_archive_initialize",
+   "to_symbol": "_archive_initialize"
+  },
+  "exe.archive_normalize_name_4e10": {
+   "from_source": "src/pc/archive_names.c",
+   "to_source": "src/pc/u04e10_archive.c",
+   "from_symbol": "_archive_normalize_name",
+   "to_symbol": "_archive_normalize_name"
+  },
+  "exe.host_file_async_3d90": {
+   "from_source": "src/pc/host_file_callbacks.c",
+   "to_source": "src/pc/u03b50_files.c",
+   "from_symbol": "_host_file_async",
+   "to_symbol": "_host_file_async"
+  },
+  "exe.host_file_progress_3f00": {
+   "from_source": "src/pc/host_file_callbacks.c",
+   "to_source": "src/pc/u03b50_files.c",
+   "from_symbol": "_host_file_progress",
+   "to_symbol": "_host_file_progress"
+  },
+  "exe.host_file_length_40d0": {
+   "from_source": "src/pc/host_file_callbacks.c",
+   "to_source": "src/pc/u03b50_files.c",
+   "from_symbol": "_resource_file_length",
+   "to_symbol": "_resource_file_length"
+  },
+  "exe.host_file_sync_3b50": {
+   "from_source": "src/pc/host_file_callbacks.c",
+   "to_source": "src/pc/u03b50_files.c",
+   "from_symbol": "_host_file_sync",
+   "to_symbol": "_host_file_sync"
+  },
+  "exe.host_music_load_1110": {
+   "from_source": "src/pc/host_music.c",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_music_load_1110",
+   "to_symbol": "_host_music_load_1110"
+  },
+  "exe.host_pool_bulk_free_47c0": {
+   "from_source": "src/pc/host_pool_lifecycle_repaired.c",
+   "to_source": "src/pc/u04450_pool.c",
+   "from_symbol": "_bulk_free",
+   "to_symbol": "_bulk_free"
+  },
+  "exe.host_sfx_load_1330": {
+   "from_source": "src/pc/host_sfx.c",
+   "to_source": "src/pc/u01000_sound.c",
+   "from_symbol": "_host_sfx_load_1330",
+   "to_symbol": "_host_sfx_load_1330"
+  },
+  "exe.host_pool_allocate_4570": {
+   "from_source": "src/pc/host_pool_repaired.c",
+   "to_source": "src/pc/u04450_pool.c",
+   "from_symbol": "_host_allocate",
+   "to_symbol": "_host_allocate"
+  },
+  "exe.host_pool_free_4750": {
+   "from_source": "src/pc/host_pool_repaired.c",
+   "to_source": "src/pc/u04450_pool.c",
+   "from_symbol": "_host_free",
+   "to_symbol": "_host_free"
+  },
+  "exe.host_pool_initialize_4510": {
+   "from_source": "src/pc/host_pool_repaired.c",
+   "to_source": "src/pc/u04450_pool.c",
+   "from_symbol": "_initialize_pool",
+   "to_symbol": "_initialize_pool"
+  },
+  "exe.host_save_arena_4450": {
+   "from_source": "src/pc/host_pool_repaired.c",
+   "to_source": "src/pc/u04450_pool.c",
+   "from_symbol": "_save_arena",
+   "to_symbol": "_save_arena"
+  },
+  "exe.host_pool_coalesce_4830": {
+   "from_source": "src/pc/host_pool_repaired.c",
+   "to_source": "src/pc/u04450_pool.c",
+   "from_symbol": "_coalesce_pool",
+   "to_symbol": "_coalesce_pool"
+  },
+  "exe.host_input_packets_initialize_4180": {
+   "from_source": "src/pc/host_setup.c",
+   "to_source": "src/pc/u04180_pads.c",
+   "from_symbol": "_host_input_packets_initialize_4180",
+   "to_symbol": "_host_input_packets_initialize_4180"
+  },
+  "exe.host_02130": {
+   "from_source": "src/pc/host_movie_codec_02130.c",
+   "to_source": "src/pc/u020c0_movie_codec.c",
+   "from_symbol": "_host_02130",
+   "to_symbol": "_host_02130"
+  },
+  "exe.host_021e0": {
+   "from_source": "src/pc/host_movie_codec_02130.c",
+   "to_source": "src/pc/u020c0_movie_codec.c",
+   "from_symbol": "_host_021e0",
+   "to_symbol": "_host_021e0"
+  }
+ },
+ "created_sources": {
+  "src/pc/u00000_tables.c": "975c064f996c92b379cdc284c59a5972cadb6f78570d04cf5e9ce1c24c348b20",
+  "src/pc/u01000_sound.c": "b606abe9e3b9ef27ff494dad42becc86baec6cb809f675def9fafa40d4502a96",
+  "src/pc/u01fb0_context.c": "a629b05922145049029f8cb1dffc2190b2454a7acb6bd7193de055280c91b552",
+  "src/pc/u020c0_movie_codec.c": "494e45295a3e28f5ba5a1ddd9c3804b1b08695146a6afa25f1b9e2c320524ea6",
+  "src/pc/u02410_adpcm.c": "752b1222a6d71d96ee42f41eafd3e5a88a0b27330d5fc1504dabbad9a48d98f4",
+  "src/pc/u02530_rnc.c": "c0d9e27818fdd4c65cf9d3e9fa5fd5592ef9d140ee3d6e17b9f63b3d607d9dba",
+  "src/pc/u03140_movie.cpp": "efcab2c23643ab406fdad0a2e05694951e49ce156ed300bbad512d6eb6f4d300",
+  "src/pc/u03b50_files.c": "afbb10a3bce70efa450d5018a7a62d8ffd99ec9eef2e8608ac317e0fff1f1486",
+  "src/pc/u04180_pads.c": "0b8cb1473ffeb3e9fc3a6161c9db68d372276a0cc91ed648ce2a06b9db2b8d1d",
+  "src/pc/u04450_pool.c": "76699dfe400f68f7a2d0312238650ff67e2f63910382b8f03379b157b2242d40",
+  "src/pc/u04e10_archive.c": "bae35a22c1ac8851fdc236e98d788da9d856db9ce831574992fb1690a7d5daec"
+ },
+ "removed_sources": {
+  "src/pc/archive_array_prefixes.c": "9cd44942c00870b4fd805fbfe6531f43c0dce1513cde2d0a788966ee6f406352",
+  "src/pc/archive_backend.c": "b748adaea8cf43683bd219021ec56334a290787a34c92ae125ae1bb80749f9b5",
+  "src/pc/archive_lifecycle.c": "a3ba6501f4140772f84946db0609827096d34a225311f5ee872a93b63ea035f5",
+  "src/pc/archive_names.c": "256dc97d29ba86e3a6b00e9335f643489cabe581a4ddc4722b6be4713bd18b3a",
+  "src/pc/archive_positions.c": "c6411593c6692dc63e4b182e3b9aa6947e89be60371bb3126fecc118736d5ae9",
+  "src/pc/archive_read.c": "c0bf829fb63f2b3c06468881891d2d5f2e8e2babce682853316f05369e3995ce",
+  "src/pc/archive_scratch_storage.c": "47b35f24ad02c582cd28b871f02e0ba562b787ce79b202554fb7a80fc019706a",
+  "src/pc/archive_shutdown.c": "16e97adbba0fa0866f2ec5856f356b5ded56dd69713583e10acb3f98f4c2d2e1",
+  "src/pc/audio_priority.cpp": "4327edd729fc07c3429f8d63206630eddae3ef75b886d8e9774e9b63d3f315cc",
+  "src/pc/audio_storage.cpp": "0fee17cc32df3460af4b4b74e9ee8e32d0ec9b42154f5354bb4091a8c46d0773",
+  "src/pc/audio_suspend.cpp": "9a7cee1ff5f4208cd74982e35d005d2fc78869170101f79a4809a5fa382c4fe8",
+  "src/pc/cleanup_registry.c": "a736a2d1132d5a06d95765d29d7f6a9c9e07259bcf5e1578c67b522031c9f6ed",
+  "src/pc/host_arena_reset.c": "ab8a39d46be3320a964b7e7658cca49b1ae0ef3331b29d8356ea86330ad148f4",
+  "src/pc/host_arena_reset_format.c": "810d07652ef6f2daaac518293edd91c122bd5b33b56175c04082f881018d1af0",
+  "src/pc/host_callback_42e0.c": "005ac288c938f37b4e428e1ce5c61c58efc803c8359b8e2f589a9f7b2f478a69",
+  "src/pc/host_config_context_setters.c": "c1a94d80e4ca97258205981ca8cffba7e4e8e0de1c2303139695760a438cf970",
+  "src/pc/host_context_bootstrap.c": "358c87740dd279f6baf19c94c972e2badb6031cb5a14484f77a1cf459b4e2e34",
+  "src/pc/host_engine_switch.c": "6e71544907146c19ac07bcc414b79c348c3aeb9a96a8c472f910c16083973cd5",
+  "src/pc/host_file_callbacks.c": "2098c89944af7ec33ef36ae502f596a0dc0d9277eb800dd22a26eff02ed1b8b2",
+  "src/pc/host_file_open_close.c": "1cc33f694484ffabf1d5043ecaef19b60451ee1387234f5971516fee4158561d",
+  "src/pc/host_file_prepare.c": "91292c1fb9aad01d60110e478a6124ae9890efffaa5b5396d01747e4320a7a07",
+  "src/pc/host_input_packet_storage.c": "88fc5b5958c374a67b3ad9ceb3f94d3312045a0a74a74b3a9090997ecc5481a6",
+  "src/pc/host_movie_chunk_storage.c": "8298d468e3e8b8c3f4f8ba0bbafe471cb8e928905f403612f6e1d1e1a1ec69a7",
+  "src/pc/host_movie_codec_02130.c": "23242d308841a42560ffad3fcf2182805d1e3cb33f3fc4e5cd9760addcbc91d0",
+  "src/pc/host_movie_player_03140.cpp": "77556122072a6937b8187c9c48dbbe369e12b2fb38042782ad0ca59519fe133f",
+  "src/pc/host_movie_stream_storage.c": "11c5a6733ff93e2810e51978933c181f7f15b18df55abdfef134db62f6e92abe",
+  "src/pc/host_music_paths.c": "ebd21badc78b5731002c5d3e6d73a6ae94224da389fe4088cc4c63259ad5e693",
+  "src/pc/host_pool_counts.c": "36f240917a4ac84ef47346f689f7557efb94af970fe0fd2b11e5b52c7bd84270",
+  "src/pc/host_pool_lifecycle_repaired.c": "ef3cf41f5aab2e043d4c4f233d1680ac5f39954cf6633766f1b118e3878fbcfc",
+  "src/pc/host_pool_repaired.c": "893965edd95c9ebd860ebc434b4a35ffbd08e9aa9351ebdf7f994c1cd6105228",
+  "src/pc/host_pool_shrink.c": "33663d1a078f6255134b018dd092cad71bb27b97e43a935362d0cb6450f149ec",
+  "src/pc/host_pool_shrink_format.c": "642849e32fc0879950f2284d0ad19e0c3f794f7cf3b13872f710e7690ce4661a",
+  "src/pc/host_pool_storage.c": "a8cf197cec1b0310ccb4f2f1f27059e8e029be16708b09dd2966bdc05a7271de",
+  "src/pc/host_psx_shim_01bd0.c": "6cba0b43356f23c3b05492167776251a0ccf04555c4612521785552c0392d711",
+  "src/pc/host_psx_shim_041a0.c": "3eb79b788aa192c8baaef6dc8b485bdc95bf70652e5831bf8a12cc9047183739",
+  "src/pc/host_psx_storage.c": "baa0c13135bbcc0fb56e176ec59c6c72b21de896aaef14da321cf53d115656a9",
+  "src/pc/host_resource_storage.c": "15cec8a80cd5aa26d03f1d78e5263c6d27e3a0256b8d804de45305169a7111a1",
+  "src/pc/host_rnc_02530.c": "ab425aa92866dbf3093ecd2cb9b90935fc3e674d9d6507c988cec8328f13884b",
+  "src/pc/host_rnc_storage.c": "c741dad43e50859dc1bde7bd5b9ff28f06e374e81637bcd6b45387d523d823e8",
+  "src/pc/host_sector_io.c": "58015138be5dada683de04342cb4970f43c0d14ebd6045af2de61a87a9d11dd7",
+  "src/pc/host_sound_015d0.cpp": "b460b0340dae4cd1192063f7c51112c32acd56366ee92e3859803edeec28a2d6",
+  "src/pc/host_sound_decoder.c": "db78fa22d496bafe03718017a7993d0131e37ff9f2a748033d1330b5c877fd99",
+  "src/pc/host_sound_decoder_tables.c": "31018aaf9de1a9da587252893ea832435a330af4a31b64fe7d2ecaf245a9366a",
+  "src/pc/host_source_backing_storage.c": "32909a817bff71bb794d5a8c8994c484b09d843a9199da1e60056eac0c41bccb",
+  "src/pc/host_source_table_pointer_cell_365a0.c": "3ae1868aa0a7484b10bcb0439bea9a16f924f98efc3683209c8b2d1dfc34b03e",
+  "src/pc/loader_zero_cells_disp32_c.c": "07f8d0fe5f19e3782519d27078e268f55fc7d017e6234ccab50421350a72bf86",
+  "src/pc/movie_header_storage.c": "b0e1975498b08dc43f0ee80aedabed38c4ab6b2b960c6b67c5a3e0cbca868bc1",
+  "src/pc/movie_initializer.c": "bee9ca0ab3ee5874676b13f5b4c28db651066b074703b51f3ec84473647de5da",
+  "src/pc/movie_initializer_storage.c": "e601b923794a6dc66fbbbd15c00f7c135fd7e60d03dc83f8c3084f6f647fad8f",
+  "src/pc/pool_reverse_copy.c": "e690d318e745f591b656fe8f374e742ecad30487a7af8fdd0cb8af7ebd45f367"
+ }
+}
