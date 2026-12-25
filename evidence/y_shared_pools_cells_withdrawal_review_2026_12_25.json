@@ -1,0 +1,24 @@
+{
+ "scope": "Withdrawal of three acceptances whose data owner extents overlap other original objects; each is proven again under the corrected owner.",
+ "evidence_files": {},
+ "rows": {
+  "eng1.35b20": {
+   "verdict": "DEMOTE",
+   "missing_link": "The accepted binding names a 16-byte table at 0x5febc. These bytes ({108,2,109,2,-10,0,-4,0}) are the last four pairs of the actor command list 0x5fe88..0x5fecc, which the frame table 0x5fed0 (entry 0x5ff18) selects. The operand is the table minus its first index: the debris actors of kind 0x402b (spawn records 0x5ff60..0x60014) have sprites 178..191, and 0x5febc + 2 * 178 = 0x60020 starts a table of 20 sound words 0xc1e0..0xc1e4 that ends at the next command list 0x60048. The owner and extent in the binding are therefore wrong. The function is proved again with that table and the relocation addend -356.",
+   "bindings_path": "evidence/solDF1_eng1_35b20_bindings_2026_11_01.json",
+   "bindings_sha256": "1f934353aa68027907b093e86032888d8c021ad103a4c8b4a640ef36cd68c893"
+  },
+  "eng1.3ebc0": {
+   "verdict": "DEMOTE",
+   "missing_link": "The accepted binding gives g_lane_sprites_66040 18 words. The last two (-200, 0) are the x and y of the first spawn record of the list 0x66060, which the pointer rows of ENG1 name. The table has 16 words. The extent in the binding is therefore wrong; address and uses are not in question. The function is proved again with the 32-byte table.",
+   "bindings_path": "evidence/solOT_eng1_3ebc0_bindings_2026_11_01.json",
+   "bindings_sha256": "a78c8dc75bf940dde39206ae373866c3ffb4d7426d03cfa9c12994b94f6abb81"
+  },
+  "eng1.3edf0": {
+   "verdict": "DEMOTE",
+   "missing_link": "The accepted binding gives g_lane_sprites_66040 18 words. The last two (-200, 0) are the x and y of the first spawn record of the list 0x66060, which the pointer rows of ENG1 name. The table has 16 words. The extent in the binding is therefore wrong; address and uses are not in question. The function is proved again with the 32-byte table.",
+   "bindings_path": "evidence/solOT_eng1_3edf0_bindings_2026_11_01.json",
+   "bindings_sha256": "3df9d68c73906e73f03fe729a2c31f98bd32571173712b7e6b3cc46d74b30a30"
+  }
+ }
+}
