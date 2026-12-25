@@ -32,6 +32,7 @@ extern short g_exe_79e438;
 extern short g_exe_79e43c;
 extern IDirectSoundBuffer *g_exe_799908[4800];
 int __cdecl archive_open(const char *,const char *);
+extern char g_open_mode_rb[];             /* "rb" at 35fe4, a variable of the file unit */
 int __cdecl archive_close(int);
 size_t __cdecl archive_read(void *,size_t,size_t,int);
 void __cdecl archive_fatal(const char *);
@@ -52,7 +53,7 @@ void __cdecl host_sound_bank_initialize_f3d0(unsigned int index)
     if(g_exe_799908[index*4]!=0)
         return;
     sprintf(filename,"m:\\language\\sonix\\pc_%ld.esf",index&0xffff);
-    file=archive_open(filename,"rb");     /* 35fe4, a variable of the file unit; all its users name it together */
+    file=archive_open(filename,g_open_mode_rb);
     archive_read(&g_host_sound_header_699838,16,1,file);
     if(g_host_sound_header_699838.magic!=0x03465345)
         archive_fatal("PC_CreateSFX(1)");

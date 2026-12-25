@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "profile": "reviewed-binding-rename-v1",
+  "reason": "A unit reconstruction gives one address one name: a wrapper keeps the name that most callers use. The accepted rows compile to the same bytes with the same relocation offsets, types and destinations. VC5 numbers the labels of the whole unit, so changed neighbours renumbered their switch labels. Old and new names are paired by the relocation offset in the two objects, and every record keeps its address, size and uses. Changed units and headers that also define storage of accepted rows: each owner symbol keeps its complete object identity (storage class, extent, bytes, relocations); only the pin of the revised source moves.",
+  "evidence_files": {},
+  "bindings": {
+    "exe.host_05760": {
+      "bindings_path": "evidence/rename_3a7831326bed_4a486c036f11.json",
+      "bindings_sha256": "d7913190147e393c20e7435e90a5867985e95fade037547a8b7fc20157da8507",
+      "renames": {
+        "??_C@_02JKAF@rb?$AA@": "_g_open_mode_rb",
+        "$L30147": "$L30146"
+      }
+    }
+  },
+  "owner_revisions": {
+    "src/pc/u05350_platform.cpp": {
+      "before": "8dc5f0ab124e5bb50fbf2c372db2ce2931e679a0b1a7ca4095ea96fc5b15e53e",
+      "after": "92370cc302bd861581d4b557427de90b3e0d28e56bb12ebf7d86d9098c9f3907",
+      "rows": {
+        "exe.restart_close_97f0": {
+          "bindings_path": "evidence/rename_6bc395ba98f3_4a486c036f11.json",
+          "bindings_sha256": "615cd4197836ac4029e2b024549de14d536f563c536d9a648bbc5847680c08b0"
+        }
+      },
+      "caller_rows": [
+        "exe.fatal_shutdown_chain",
+        "exe.host_05740",
+        "exe.host_05760"
+      ]
+    }
+  }
+}

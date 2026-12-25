@@ -151,7 +151,7 @@ static Sint64 track_sector(unsigned long time)
 
 bool native_cd_play(unsigned long start, unsigned long end)
 {
-    /* EXE 0x9e60, host_cd_play.c. Both endpoints use the starting track
+    /* EXE 0x9e60, u09cd0_cd_audio.c. Both endpoints use the starting track
      * and pass minute, second and zero frame in MCI's TMSF format. */
     Sint64 first = audio_first_sector + track_sector(start);
     Sint64 last = audio_first_sector + track_sector(end);

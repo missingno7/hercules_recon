@@ -31,7 +31,7 @@ The wrappers call the saved provider once with unchanged arguments. They copy
 the actual GTE inputs, rotation, translation, center/focal, camera outputs and
 projected WORD pairs. Slots 100–104, 106–114, 117–121, 163–165 and 174–175 are
 wrapped with their actual port signatures. There are no separate lighting or
-colour GTE setters in `host_gte_0b2f0.c`; engine-computed shading is preserved as
+colour GTE setters in `u0b2f0_gte.c`; engine-computed shading is preserved as
 the raw per-corner colour bytes and effective classic shade/CLUT state.
 
 Each projected vertex gets a frame-local ID. Slot 114 binds that ID to the

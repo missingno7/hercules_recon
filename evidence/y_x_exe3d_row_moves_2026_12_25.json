@@ -1,0 +1,767 @@
+{
+ "schema": 1,
+ "profile": "reviewed-row-moves-v1",
+ "reason": "HERCULES.EXE original objects 0x9cd0..0xa1a0 (MCI CD audio), 0xa1a0..0xa3a0 (files by handle), 0xa3a0..0xb2f0 (GPU packets), 0xb2f0..0xbcf0 (GTE), 0xbcf0..0xbe60 (input delivery and callback slots), 0xbe60..0xc2e0 (sound library) and 0xc2e0..0xef60 (software rasterizer) become one source unit each. The 118 functions keep address, size and compiled bytes; the initialized and zero storage of these objects moves from separate storage files into the unit that contains it in the original, in original address order. 0xa150 and 0xa190 stay in their fragment for now.",
+ "moves": {
+  "exe.empty_host_callback": {
+   "from_source": "src/pc/interface_callbacks.c",
+   "to_source": "src/pc/u0bcf0_libs.c",
+   "from_symbol": "_empty_host_callback",
+   "to_symbol": "_empty_host_callback"
+  },
+  "exe.host_zero_callback": {
+   "from_source": "src/pc/host_zero_callback.c",
+   "to_source": "src/pc/u0a1a0_virtual_file.c",
+   "from_symbol": "_host_zero_callback",
+   "to_symbol": "_host_zero_callback"
+  },
+  "exe.frame_chain_write": {
+   "from_source": "src/pc/frame_chain_write.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_frame_chain_write",
+   "to_symbol": "_frame_chain_write"
+  },
+  "exe.host_mode_packet_adapter": {
+   "from_source": "src/pc/host_mode_packet.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_mode_packet_adapter",
+   "to_symbol": "_host_mode_packet_adapter"
+  },
+  "exe.identity_value": {
+   "from_source": "src/pc/exe_helpers.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_identity_value",
+   "to_symbol": "_identity_value"
+  },
+  "exe.return_true": {
+   "from_source": "src/pc/exe_helpers.c",
+   "to_source": "src/pc/u0be60_libsnd.c",
+   "from_symbol": "_return_true",
+   "to_symbol": "_return_true"
+  },
+  "exe.return_false": {
+   "from_source": "src/pc/exe_helpers.c",
+   "to_source": "src/pc/u0be60_libsnd.c",
+   "from_symbol": "_return_false",
+   "to_symbol": "_return_false"
+  },
+  "exe.cleanup_native_9d60": {
+   "from_source": "src/pc/mci_pause.c",
+   "to_source": "src/pc/u09cd0_cd_audio.c",
+   "from_symbol": "_cleanup_native_9d60",
+   "to_symbol": "_cleanup_native_9d60"
+  },
+  "exe.host_callback_a140": {
+   "from_source": "src/pc/host_callback_leaves.c",
+   "to_source": "src/pc/u09cd0_cd_audio.c",
+   "from_symbol": "_host_callback_a140",
+   "to_symbol": "_host_callback_a140"
+  },
+  "exe.host_callback_ac50": {
+   "from_source": "src/pc/host_callback_leaves.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_callback_ac50",
+   "to_symbol": "_host_callback_ac50"
+  },
+  "exe.host_invoke_callback_zero": {
+   "from_source": "src/pc/host_callback_protocol.c",
+   "to_source": "src/pc/u0bcf0_libs.c",
+   "from_symbol": "_host_invoke_callback_zero",
+   "to_symbol": "_host_invoke_callback_zero"
+  },
+  "exe.host_set_callback_zero": {
+   "from_source": "src/pc/host_callback_protocol.c",
+   "to_source": "src/pc/u0bcf0_libs.c",
+   "from_symbol": "_host_set_callback_zero",
+   "to_symbol": "_host_set_callback_zero"
+  },
+  "exe.host_invoke_callback_one": {
+   "from_source": "src/pc/host_callback_protocol.c",
+   "to_source": "src/pc/u0bcf0_libs.c",
+   "from_symbol": "_host_invoke_callback_one",
+   "to_symbol": "_host_invoke_callback_one"
+  },
+  "exe.host_set_callback_one": {
+   "from_source": "src/pc/host_callback_protocol.c",
+   "to_source": "src/pc/u0bcf0_libs.c",
+   "from_symbol": "_host_set_callback_one",
+   "to_symbol": "_host_set_callback_one"
+  },
+  "exe.host_disable_callback_gate": {
+   "from_source": "src/pc/host_callback_protocol.c",
+   "to_source": "src/pc/u0bcf0_libs.c",
+   "from_symbol": "_host_disable_callback_gate",
+   "to_symbol": "_host_disable_callback_gate"
+  },
+  "exe.host_enable_clear_callbacks": {
+   "from_source": "src/pc/host_callback_protocol.c",
+   "to_source": "src/pc/u0bcf0_libs.c",
+   "from_symbol": "_host_enable_clear_callbacks",
+   "to_symbol": "_host_enable_clear_callbacks"
+  },
+  "exe.host_sequence_next": {
+   "from_source": "src/pc/host_sequence.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_sequence_next",
+   "to_symbol": "_host_sequence_next"
+  },
+  "exe.host_return_one": {
+   "from_source": "src/pc/host_return_one.c",
+   "to_source": "src/pc/u0bcf0_libs.c",
+   "from_symbol": "_host_return_one",
+   "to_symbol": "_host_return_one"
+  },
+  "exe.host_packet_command_0a560": {
+   "from_source": "src/pc/packet_command_setters.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_packet_command_0a560",
+   "to_symbol": "_host_packet_command_0a560"
+  },
+  "exe.host_packet_command_0a570": {
+   "from_source": "src/pc/packet_command_setters.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_packet_command_0a570",
+   "to_symbol": "_host_packet_command_0a570"
+  },
+  "exe.host_packet_command_0a580": {
+   "from_source": "src/pc/packet_command_setters.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_packet_command_0a580",
+   "to_symbol": "_host_packet_command_0a580"
+  },
+  "exe.host_packet_command_0a590": {
+   "from_source": "src/pc/packet_command_setters.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_packet_command_0a590",
+   "to_symbol": "_host_packet_command_0a590"
+  },
+  "exe.host_packet_command_0a5a0": {
+   "from_source": "src/pc/packet_command_setters.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_packet_command_0a5a0",
+   "to_symbol": "_host_packet_command_0a5a0"
+  },
+  "exe.host_packet_command_0a5b0": {
+   "from_source": "src/pc/packet_command_setters.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_packet_command_0a5b0",
+   "to_symbol": "_host_packet_command_0a5b0"
+  },
+  "exe.host_packet_command_0a5c0": {
+   "from_source": "src/pc/packet_command_setters.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_packet_command_0a5c0",
+   "to_symbol": "_host_packet_command_0a5c0"
+  },
+  "exe.host_packet_command_0a5d0": {
+   "from_source": "src/pc/packet_command_setters.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_packet_command_0a5d0",
+   "to_symbol": "_host_packet_command_0a5d0"
+  },
+  "exe.host_packet_command_0a5e0": {
+   "from_source": "src/pc/packet_command_setters.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_packet_command_0a5e0",
+   "to_symbol": "_host_packet_command_0a5e0"
+  },
+  "exe.host_packet_fields_0a5f0": {
+   "from_source": "src/pc/packet_field_neighbors.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_packet_fields_0a5f0",
+   "to_symbol": "_host_packet_fields_0a5f0"
+  },
+  "exe.host_packet_fields_0a610": {
+   "from_source": "src/pc/packet_field_neighbors.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_packet_fields_0a610",
+   "to_symbol": "_host_packet_fields_0a610"
+  },
+  "exe.host_cd_interval_9cd0": {
+   "from_source": "src/pc/host_cd_timer.c",
+   "to_source": "src/pc/u09cd0_cd_audio.c",
+   "from_symbol": "_host_timing_service_409cd0",
+   "to_symbol": "_host_timing_service_409cd0"
+  },
+  "exe.host_frame_notify_zero_ac00": {
+   "from_source": "src/pc/host_setup.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_frame_notify_zero",
+   "to_symbol": "_host_frame_notify_zero"
+  },
+  "exe.host_poll_input_alias": {
+   "from_source": "src/pc/host_warm_delivery.cpp",
+   "to_source": "src/pc/u0bcf0_libs.c",
+   "from_symbol": "_host_poll_input_alias_bd50",
+   "to_symbol": "_host_poll_input_alias_bd50"
+  },
+  "exe.host_0bd60": {
+   "from_source": "src/pc/host_gte_flags_0bd60.c",
+   "to_source": "src/pc/u0bcf0_libs.c",
+   "from_symbol": "_host_0bd60",
+   "to_symbol": "_host_0bd60"
+  },
+  "exe.host_0bd70": {
+   "from_source": "src/pc/host_gte_flags_0bd60.c",
+   "to_source": "src/pc/u0bcf0_libs.c",
+   "from_symbol": "_host_0bd70",
+   "to_symbol": "_host_0bd70"
+  },
+  "exe.host_0be10": {
+   "from_source": "src/pc/host_gte_flags_0bd60.c",
+   "to_source": "src/pc/u0bcf0_libs.c",
+   "from_symbol": "_host_0be10",
+   "to_symbol": "_host_0be10"
+  },
+  "exe.host_0a4c0": {
+   "from_source": "src/pc/host_gpu_0a3a0.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_0a4c0",
+   "to_symbol": "_host_0a4c0"
+  },
+  "exe.host_0ac40": {
+   "from_source": "src/pc/host_gpu_0a3a0.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_0ac40",
+   "to_symbol": "_host_0ac40"
+  },
+  "exe.host_0a710": {
+   "from_source": "src/pc/host_gpu_0a3a0.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_0a710",
+   "to_symbol": "_host_0a710"
+  },
+  "exe.host_0b2f0": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b2f0",
+   "to_symbol": "_host_0b2f0"
+  },
+  "exe.host_0b310": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b310",
+   "to_symbol": "_host_0b310"
+  },
+  "exe.host_0b430": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b430",
+   "to_symbol": "_host_0b430"
+  },
+  "exe.host_0b4a0": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b4a0",
+   "to_symbol": "_host_0b4a0"
+  },
+  "exe.host_0b4b0": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b4b0",
+   "to_symbol": "_host_0b4b0"
+  },
+  "exe.host_0b520": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b520",
+   "to_symbol": "_host_0b520"
+  },
+  "exe.host_0b570": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b570",
+   "to_symbol": "_host_0b570"
+  },
+  "exe.host_0b5c0": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b5c0",
+   "to_symbol": "_host_0b5c0"
+  },
+  "exe.host_0b610": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b610",
+   "to_symbol": "_host_0b610"
+  },
+  "exe.host_0b660": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b660",
+   "to_symbol": "_host_0b660"
+  },
+  "exe.host_0b6b0": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b6b0",
+   "to_symbol": "_host_0b6b0"
+  },
+  "exe.host_0b6f0": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b6f0",
+   "to_symbol": "_host_0b6f0"
+  },
+  "exe.host_0b720": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b720",
+   "to_symbol": "_host_0b720"
+  },
+  "exe.host_0b810": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b810",
+   "to_symbol": "_host_0b810"
+  },
+  "exe.host_0b840": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b840",
+   "to_symbol": "_host_0b840"
+  },
+  "exe.host_0b870": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b870",
+   "to_symbol": "_host_0b870"
+  },
+  "exe.host_0b880": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b880",
+   "to_symbol": "_host_0b880"
+  },
+  "exe.host_0b8c0": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b8c0",
+   "to_symbol": "_host_0b8c0"
+  },
+  "exe.host_0b8f0": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b8f0",
+   "to_symbol": "_host_0b8f0"
+  },
+  "exe.host_0b920": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b920",
+   "to_symbol": "_host_0b920"
+  },
+  "exe.host_0b970": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b970",
+   "to_symbol": "_host_0b970"
+  },
+  "exe.host_0b990": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b990",
+   "to_symbol": "_host_0b990"
+  },
+  "exe.host_0b9a0": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b9a0",
+   "to_symbol": "_host_0b9a0"
+  },
+  "exe.host_0b9b0": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b9b0",
+   "to_symbol": "_host_0b9b0"
+  },
+  "exe.host_0b320": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b320",
+   "to_symbol": "_host_0b320"
+  },
+  "exe.host_0b740": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b740",
+   "to_symbol": "_host_0b740"
+  },
+  "exe.host_0bb00": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0bb00",
+   "to_symbol": "_host_0bb00"
+  },
+  "exe.host_0c0f0": {
+   "from_source": "src/pc/host_libsnd_0bf20.c",
+   "to_source": "src/pc/u0be60_libsnd.c",
+   "from_symbol": "_host_0c0f0",
+   "to_symbol": "_host_0c0f0"
+  },
+  "exe.host_0c140": {
+   "from_source": "src/pc/host_libsnd_0bf20.c",
+   "to_source": "src/pc/u0be60_libsnd.c",
+   "from_symbol": "_host_0c140",
+   "to_symbol": "_host_0c140"
+  },
+  "exe.host_0c200": {
+   "from_source": "src/pc/host_libsnd_0bf20.c",
+   "to_source": "src/pc/u0be60_libsnd.c",
+   "from_symbol": "_host_0c200",
+   "to_symbol": "_host_0c200"
+  },
+  "exe.host_0c2b0": {
+   "from_source": "src/pc/host_libsnd_0bf20.c",
+   "to_source": "src/pc/u0be60_libsnd.c",
+   "from_symbol": "_host_0c2b0",
+   "to_symbol": "_host_0c2b0"
+  },
+  "exe.host_0b9e0": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b9e0",
+   "to_symbol": "_host_0b9e0"
+  },
+  "exe.host_0bf20": {
+   "from_source": "src/pc/host_libsnd_0bf20.c",
+   "to_source": "src/pc/u0be60_libsnd.c",
+   "from_symbol": "_host_0bf20",
+   "to_symbol": "_host_0bf20"
+  },
+  "exe.host_0bfe0": {
+   "from_source": "src/pc/host_libsnd_0bf20.c",
+   "to_source": "src/pc/u0be60_libsnd.c",
+   "from_symbol": "_host_0bfe0",
+   "to_symbol": "_host_0bfe0"
+  },
+  "exe.host_0c0e0": {
+   "from_source": "src/pc/host_libsnd_0bf20.c",
+   "to_source": "src/pc/u0be60_libsnd.c",
+   "from_symbol": "_host_0c0e0",
+   "to_symbol": "_host_0c0e0"
+  },
+  "exe.host_0c100": {
+   "from_source": "src/pc/host_libsnd_0bf20.c",
+   "to_source": "src/pc/u0be60_libsnd.c",
+   "from_symbol": "_host_0c100",
+   "to_symbol": "_host_0c100"
+  },
+  "exe.host_0c160": {
+   "from_source": "src/pc/host_libsnd_0bf20.c",
+   "to_source": "src/pc/u0be60_libsnd.c",
+   "from_symbol": "_host_0c160",
+   "to_symbol": "_host_0c160"
+  },
+  "exe.host_0c1c0": {
+   "from_source": "src/pc/host_libsnd_0bf20.c",
+   "to_source": "src/pc/u0be60_libsnd.c",
+   "from_symbol": "_host_0c1c0",
+   "to_symbol": "_host_0c1c0"
+  },
+  "exe.host_0c220": {
+   "from_source": "src/pc/host_libsnd_0bf20.c",
+   "to_source": "src/pc/u0be60_libsnd.c",
+   "from_symbol": "_host_0c220",
+   "to_symbol": "_host_0c220"
+  },
+  "exe.host_0c250": {
+   "from_source": "src/pc/host_libsnd_0bf20.c",
+   "to_source": "src/pc/u0be60_libsnd.c",
+   "from_symbol": "_host_0c250",
+   "to_symbol": "_host_0c250"
+  },
+  "exe.host_0c2d0": {
+   "from_source": "src/pc/host_libsnd_0bf20.c",
+   "to_source": "src/pc/u0be60_libsnd.c",
+   "from_symbol": "_host_0c2d0",
+   "to_symbol": "_host_0c2d0"
+  },
+  "exe.host_0c280": {
+   "from_source": "src/pc/host_libsnd_0bf20.c",
+   "to_source": "src/pc/u0be60_libsnd.c",
+   "from_symbol": "_host_0c280",
+   "to_symbol": "_host_0c280"
+  },
+  "exe.host_0c8f0": {
+   "from_source": "src/pc/host_raster_0c2e0.c",
+   "to_source": "src/pc/u0c2e0_raster.c",
+   "from_symbol": "_host_0c8f0",
+   "to_symbol": "_host_0c8f0"
+  },
+  "exe.host_0cc50": {
+   "from_source": "src/pc/host_raster_0c2e0.c",
+   "to_source": "src/pc/u0c2e0_raster.c",
+   "from_symbol": "_host_0cc50",
+   "to_symbol": "_host_0cc50"
+  },
+  "exe.host_0d420": {
+   "from_source": "src/pc/host_raster_0c2e0.c",
+   "to_source": "src/pc/u0c2e0_raster.c",
+   "from_symbol": "_host_0d420",
+   "to_symbol": "_host_0d420"
+  },
+  "exe.host_0dd70": {
+   "from_source": "src/pc/host_raster_0c2e0.c",
+   "to_source": "src/pc/u0c2e0_raster.c",
+   "from_symbol": "_host_0dd70",
+   "to_symbol": "_host_0dd70"
+  },
+  "exe.host_0e680": {
+   "from_source": "src/pc/host_raster_0c2e0.c",
+   "to_source": "src/pc/u0c2e0_raster.c",
+   "from_symbol": "_host_0e680",
+   "to_symbol": "_host_0e680"
+  },
+  "exe.host_0c2e0": {
+   "from_source": "src/pc/host_raster_0c2e0.c",
+   "to_source": "src/pc/u0c2e0_raster.c",
+   "from_symbol": "_host_0c2e0",
+   "to_symbol": "_host_0c2e0"
+  },
+  "exe.host_0c700": {
+   "from_source": "src/pc/host_raster_0c2e0.c",
+   "to_source": "src/pc/u0c2e0_raster.c",
+   "from_symbol": "_host_0c700",
+   "to_symbol": "_host_0c700"
+  },
+  "exe.host_0cab0": {
+   "from_source": "src/pc/host_raster_0c2e0.c",
+   "to_source": "src/pc/u0c2e0_raster.c",
+   "from_symbol": "_host_0cab0",
+   "to_symbol": "_host_0cab0"
+  },
+  "exe.host_cd_play_9e60": {
+   "from_source": "src/pc/host_cd_play.c",
+   "to_source": "src/pc/u09cd0_cd_audio.c",
+   "from_symbol": "_host_cd_play_9e60",
+   "to_symbol": "_host_cd_play_9e60"
+  },
+  "exe.host_cd_resume_9f60": {
+   "from_source": "src/pc/host_cd_resume.c",
+   "to_source": "src/pc/u09cd0_cd_audio.c",
+   "from_symbol": "_host_cd_resume_9f60",
+   "to_symbol": "_host_cd_resume_9f60"
+  },
+  "exe.host_cd_unpause_9db0": {
+   "from_source": "src/pc/host_cd_resume.c",
+   "to_source": "src/pc/u09cd0_cd_audio.c",
+   "from_symbol": "_host_cd_unpause_9db0",
+   "to_symbol": "_host_cd_unpause_9db0"
+  },
+  "exe.host_0a3a0": {
+   "from_source": "src/pc/host_gpu_0a3a0.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_0a3a0",
+   "to_symbol": "_host_0a3a0"
+  },
+  "exe.host_0a3c0": {
+   "from_source": "src/pc/host_gpu_0a3a0.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_0a3c0",
+   "to_symbol": "_host_0a3c0"
+  },
+  "exe.host_0a3e0": {
+   "from_source": "src/pc/host_gpu_0a3a0.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_0a3e0",
+   "to_symbol": "_host_0a3e0"
+  },
+  "exe.host_0a480": {
+   "from_source": "src/pc/host_gpu_0a3a0.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_0a480",
+   "to_symbol": "_host_0a480"
+  },
+  "exe.host_0a3f0": {
+   "from_source": "src/pc/host_gpu_0a3a0.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_0a3f0",
+   "to_symbol": "_host_0a3f0"
+  },
+  "exe.host_0b9c0": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0b9c0",
+   "to_symbol": "_host_0b9c0"
+  },
+  "exe.host_0bcd0": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0bcd0",
+   "to_symbol": "_host_0bcd0"
+  },
+  "exe.host_0bc30": {
+   "from_source": "src/pc/host_gte_0b2f0.c",
+   "to_source": "src/pc/u0b2f0_gte.c",
+   "from_symbol": "_host_0bc30",
+   "to_symbol": "_host_0bc30"
+  },
+  "exe.virtual_file_open": {
+   "from_source": "src/pc/virtual_file.c",
+   "to_source": "src/pc/u0a1a0_virtual_file.c",
+   "from_symbol": "_virtual_file_open",
+   "to_symbol": "_virtual_file_open"
+  },
+  "exe.virtual_file_seek": {
+   "from_source": "src/pc/virtual_file.c",
+   "to_source": "src/pc/u0a1a0_virtual_file.c",
+   "from_symbol": "_virtual_file_seek",
+   "to_symbol": "_virtual_file_seek"
+  },
+  "exe.virtual_file_read": {
+   "from_source": "src/pc/virtual_file.c",
+   "to_source": "src/pc/u0a1a0_virtual_file.c",
+   "from_symbol": "_virtual_file_read",
+   "to_symbol": "_virtual_file_read"
+  },
+  "exe.virtual_file_close": {
+   "from_source": "src/pc/virtual_file.c",
+   "to_source": "src/pc/u0a1a0_virtual_file.c",
+   "from_symbol": "_virtual_file_close",
+   "to_symbol": "_virtual_file_close"
+  },
+  "exe.host_0ac60": {
+   "from_source": "src/pc/host_gpu_0a3a0.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_0ac60",
+   "to_symbol": "_host_0ac60"
+  },
+  "exe.host_0a8f0": {
+   "from_source": "src/pc/host_gpu_0a3a0.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_0a8f0",
+   "to_symbol": "_host_0a8f0"
+  },
+  "exe.host_0a640": {
+   "from_source": "src/pc/host_gpu_0a3a0.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_0a640",
+   "to_symbol": "_host_0a640"
+  },
+  "exe.host_cd_startup_a0b0": {
+   "from_source": "src/pc/host_cd_startup.c",
+   "to_source": "src/pc/u09cd0_cd_audio.c",
+   "from_symbol": "_host_service_a0b0",
+   "to_symbol": "_host_service_a0b0"
+  },
+  "exe.host_frame_header_copy": {
+   "from_source": "src/pc/host_frame_adapters.c",
+   "to_source": "src/pc/u0a3a0_gpu.c",
+   "from_symbol": "_host_frame_header_copy",
+   "to_symbol": "_host_frame_header_copy"
+  },
+  "exe.host_music_bank_register_c040": {
+   "from_source": "src/pc/host_music.c",
+   "to_source": "src/pc/u0be60_libsnd.c",
+   "from_symbol": "_host_music_bank_register_c040",
+   "to_symbol": "_host_music_bank_register_c040"
+  },
+  "exe.host_music_bank_preload_c090": {
+   "from_source": "src/pc/host_music.c",
+   "to_source": "src/pc/u0be60_libsnd.c",
+   "from_symbol": "_host_music_bank_preload_c090",
+   "to_symbol": "_host_music_bank_preload_c090"
+  },
+  "exe.host_setup_slots_reset_a1a0": {
+   "from_source": "src/pc/host_setup.c",
+   "to_source": "src/pc/u0a1a0_virtual_file.c",
+   "from_symbol": "_host_setup_slots_reset_a1a0",
+   "to_symbol": "_host_setup_slots_reset_a1a0"
+  },
+  "exe.host_sfx_program_attributes_be60": {
+   "from_source": "src/pc/host_sfx.c",
+   "to_source": "src/pc/u0be60_libsnd.c",
+   "from_symbol": "_host_sfx_program_attributes_be60",
+   "to_symbol": "_host_sfx_program_attributes_be60"
+  },
+  "exe.host_sfx_tone_attributes_bec0": {
+   "from_source": "src/pc/host_sfx.c",
+   "to_source": "src/pc/u0be60_libsnd.c",
+   "from_symbol": "_host_sfx_tone_attributes_bec0",
+   "to_symbol": "_host_sfx_tone_attributes_bec0"
+  },
+  "exe.cleanup_native_9e10": {
+   "from_source": "src/pc/audio_cleanup_dependencies.c",
+   "to_source": "src/pc/u09cd0_cd_audio.c",
+   "from_symbol": "_cleanup_native_9e10",
+   "to_symbol": "_cleanup_native_9e10"
+  },
+  "exe.cleanup_native_a120": {
+   "from_source": "src/pc/cleanup_services.c",
+   "to_source": "src/pc/u09cd0_cd_audio.c",
+   "from_symbol": "_cleanup_native_a120",
+   "to_symbol": "_cleanup_native_a120"
+  },
+  "exe.host_warm_delivery": {
+   "from_source": "src/pc/host_warm_delivery.cpp",
+   "to_source": "src/pc/u0bcf0_libs.c",
+   "from_symbol": "_host_warm_delivery_bcf0",
+   "to_symbol": "_host_warm_delivery_bcf0"
+  },
+  "exe.host_register_input_packet": {
+   "from_source": "src/pc/host_warm_delivery.cpp",
+   "to_source": "src/pc/u0bcf0_libs.c",
+   "from_symbol": "_host_register_input_packet_bd30",
+   "to_symbol": "_host_register_input_packet_bd30"
+  },
+  "exe.host_notify_secondary": {
+   "from_source": "src/pc/host_warm_delivery.cpp",
+   "to_source": "src/pc/u0bcf0_libs.c",
+   "from_symbol": "_host_notify_secondary_be40",
+   "to_symbol": "_host_notify_secondary_be40"
+  }
+ },
+ "created_sources": {
+  "src/pc/u09cd0_cd_audio.c": "40a37fbef00e0ecca7f6babbac8b33e54192168fe1e24d36ff76e7aca0256d6b",
+  "src/pc/u0a1a0_virtual_file.c": "4942b39c371445eb4eceab3e2eea463a06c94a55be9411fa20227cb88c7f2e11",
+  "src/pc/u0a3a0_gpu.c": "1b817821ab95fcd3a560e53b8795bc9bfac7fba9d165e7a560bd3b0115db0499",
+  "src/pc/u0b2f0_gte.c": "dc46eabfaa93e8573b393c091981c8858f7052fc40071e763ebb2b1c30d4ea10",
+  "src/pc/u0bcf0_libs.c": "93a043bdbb3d2cef6a248f417e7d56212b98ea353865adfac194c36e11f7e791",
+  "src/pc/u0be60_libsnd.c": "afac842da66fb2e08cb4af1e47642a92e6818f51663cbd1fe6b1e4a80c616f8a",
+  "src/pc/u0c2e0_raster.c": "165f4c38278e4337db7a9a545177f191908efaa1bab6b275f745c1b0af3736f9"
+ },
+ "removed_sources": {
+  "src/pc/archive_storage.c": "fd1535112fab66adefe78a9000e76559eadfec28f480f9be00b508c985de7713",
+  "src/pc/audio_cleanup_dependencies.c": "20883195bb6307e066e5ad82c27e8644222eebae9e3f1d1227e7cd95fa0b2f38",
+  "src/pc/cleanup_services.c": "c02387b8c9a2734ccfefe468ea97b9627e5a869507a04cdd920d100703859148",
+  "src/pc/exe_helpers.c": "fa5a3e055c05fee5b1e003da8e73ded75597fede24966feffebd60eca72c6dd3",
+  "src/pc/frame_chain_write.c": "188b1dcc299eb311b9f9950539486add1eba170520448d898009fb357f7c2566",
+  "src/pc/host_callback_leaves.c": "8b6a924855526a36b8389f198bbc74e0830093766cb7000b2291682a17dcfe75",
+  "src/pc/host_callback_protocol.c": "70c2092b271ef9d2992cdf4fece42bbb041dbdb8d249aadac2b10523952dc437",
+  "src/pc/host_callback_storage.c": "dec66adfc9e9dcfbb491f07363125286d59a55e2fb3f4568dab7693a1c08fdd0",
+  "src/pc/host_cd_play.c": "f60611889c58bc4a3f315823276f60912c8db606174e22f493d3287f9437eb97",
+  "src/pc/host_cd_resume.c": "124436681cd357682b30caef284e55ee39711b55f3ef141980f6df0c5c189ac2",
+  "src/pc/host_cd_startup.c": "048c64195726871b37399d90af1511217df5b4d9e314725acf792680432800d8",
+  "src/pc/host_cd_timer.c": "e26c33c62b4b21e10b435884cae9430a4b9bc88753831504b83c53803b6787ad",
+  "src/pc/host_frame_adapters.c": "cc0d2faca838302f39e89f07bd755b52857711d8cd1471e8cb6908fde802ec9a",
+  "src/pc/host_gpu_0a3a0.c": "6632ab89be6d7117ce8eab5574304b7e5d054c8ba534cf5d5d731b8258c90a3a",
+  "src/pc/host_gpu_storage.c": "0408c9689db08276d34e733236fffa4adc94892681b506a582728135ba4b0c82",
+  "src/pc/host_graphics_startup_storage.c": "5db5f7f1ca58c6dbe3c47aafb8d1f33617e4760ef45db78e5068d94d8a57fe36",
+  "src/pc/host_gte_0b2f0.c": "6700ef59167893a0430dfe94843fb4949ff53fbe41a940d45b861f97f1c79ae6",
+  "src/pc/host_gte_flags_0bd60.c": "e497e40e8b46217890ac26782f7012d30fdd936d0c2f0c6a36ae11fb9a828058",
+  "src/pc/host_gte_lookup_storage.c": "609d4a6b46795b08ae563b7062e74ddbffcd33dbb1db844c92262a5e4e7cfa03",
+  "src/pc/host_libsnd_0bf20.c": "1902b8e4a0b10991a533c64081b5c06c1219a5422ae112ef68642c690f8068f6",
+  "src/pc/host_libsnd_storage.c": "86f8b443874d9e8229171ccbab6d83a78d77aac0b76b405a805b6a1e6e85ef93",
+  "src/pc/host_mode_packet.c": "ee2cc748de687792a1f20ac13061ddbe86f6fd4583e7477fd9ded2c5131c4236",
+  "src/pc/host_music.c": "668ad36122a195132c4aec246db8c0692266a5eaa4fce537147bb8f43a066001",
+  "src/pc/host_music_storage.c": "9fded7b2e1b4f0495b0bb823c8216445bcc4446a87c2522b470914c356cc6e73",
+  "src/pc/host_raster_0c2e0.c": "1608c6089ecbe775f984e47ffcc58213097fe6c7ee082e1fd9848575ff91278e",
+  "src/pc/host_return_one.c": "7d7c704265d516bad67f691f7fc48bb8d3ff5f09aa611fc8ec8254fc36b97059",
+  "src/pc/host_sequence.c": "f49c73b2ea7527f8e6c3c80dc38953ef3406622122bb7ebfd3a4911ad4df4dc6",
+  "src/pc/host_sequence_storage.c": "7547c2c5cd29c59fc9fd426fb9b8fa47cf3260a0223f4958fac85cc282a249e7",
+  "src/pc/host_setup.c": "4f9cbffa59fd427ce9171cce2bbbad2c7475c7888694a1d540b9f08982b93e9f",
+  "src/pc/host_setup_storage.c": "924a72bfc9c19a9ddd592cdebc978285e4da7884af3484884b2166ea394760d2",
+  "src/pc/host_sfx.c": "b107ab63566c75f2e26c1e3c4ae1a657dc4c5748f2443b396c8f0436c30437dd",
+  "src/pc/host_warm_delivery.cpp": "6d1f079af5ab24db1985c9a2123d17ddf31df488f443dcc6df63c083a696c060",
+  "src/pc/host_warm_delivery_storage.cpp": "cd14cf4590f3d0c60db4b9b11032c13d5e8b1da8b2954a28ef5b7466960fb741",
+  "src/pc/host_zero_callback.c": "d9384da35f8452646f485fd412b7cb09bb87bea5f55ba04ad04c0234e676dbff",
+  "src/pc/interface_callbacks.c": "766399e0014e9209c675437648ec514c1b806d4c953f517fe58b53f27e53a281",
+  "src/pc/mci_pause.c": "d452ce81e79774f53048bb961f8d38270ad55cee3305d3104425c3558ba146e7",
+  "src/pc/mci_storage.c": "ffc36970d2cb0f507ea7598b0b9977b66c8e9b1609a92111d4d2e8b051d1ecab",
+  "src/pc/packet_command_setters.c": "7d5f66c75c2d87f267e9a47209f463ee68b7b7037f90a6a9fb9442d19ff313b5",
+  "src/pc/packet_field_neighbors.c": "8afd82c7dcf19b156af76467c9289bc4b76af691995e29442bdf8d43b5011f1d",
+  "src/pc/public_file_handles.c": "3828456d1a203ac543b90e11db8feeaac7b06139d90221b019eecf88b6a26551",
+  "src/pc/virtual_file.c": "e3554b4a3aa9c533b98332bfea34c0ecda8ed6c3d6d0451e89ef17ec3e0a3647"
+ }
+}

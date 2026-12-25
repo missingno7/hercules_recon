@@ -25,6 +25,7 @@ extern BYTE *g_exe_ba0210;
 extern DWORD g_exe_ba0214;
 
 extern int __cdecl archive_open(const char *path, const char *ignored_mode);
+extern char g_open_mode_rb[];             /* "rb" at 35fe4, a variable of the file unit */
 extern size_t __cdecl archive_read(void *destination, size_t item_size, size_t item_count, int handle);
 extern int __cdecl archive_close(int handle);
 extern void __cdecl graphics_native_06780(short index, BYTE red, BYTE green, BYTE blue);
@@ -205,7 +206,7 @@ void __cdecl host_068c0(const char *name)
     long color;
     int row;
 
-    handle = archive_open(name, "rb");     /* 35fe4, a variable of the file unit; all its users name it together */
+    handle = archive_open(name, g_open_mode_rb);
     for (i = 0; i < 256; i++) {
         archive_read(&color, 3, 1, handle);
         graphics_native_06780(i, (BYTE)color, (BYTE)(color >> 8), (BYTE)(color >> 16));

@@ -32,7 +32,7 @@ Existing definitions reused directly:
 | Tracks, layer streams, ranges | `src/eng3/track_unit_20010.cpp`: 20190, 204C0, 22690, 22710, 22790 |
 | Decoded map bindings | `src/eng3/handlers_1aac0.cpp`: 1AF10 |
 | Sprite cache and part interpretation | `src/shared/resource_data.c`; `src/shared/render_unit.cpp`: 231A0; `src/eng1/sprite_unit_03cd0.c`: 03CD0 (shared ENG3 projection) |
-| Live host VRAM | `port/indexed_texture.h`, `src/pc/host_gpu_storage.c` (18 x 64 KiB, actual modern host storage) |
+| Live host VRAM | `port/indexed_texture.h`, `src/pc/u0a3a0_gpu.c` (18 x 64 KiB, actual modern host storage) |
 | Palette, CLUT, shade/blends | `port/cpu_video.c`, `src/pc/host_graphics_table_storage.h`, `.c` |
 | Actual projection fields | `src/pc/host_gte_storage.c` (`g_host_gte`, 120-byte layout) |
 

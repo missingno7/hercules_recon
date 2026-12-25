@@ -181,7 +181,7 @@ inline bool face_red(const SceneEng1Cell &c,uint32_t packed,uint32_t corners,
  *    (WORD angle, radius, T(angle)*r>>12 and T(angle-400h)*r>>12);
  *  selector1 2EF60/2F120 (cached basis, Y=2*(y+32*(col-cachedCol))+32; at
  *    pitch0 the cached column cancels in MAC Y, so col is used here).
- * Every host step is a FUNCTION_MATCH_RELOCATED source (src/pc/host_gte_0b2f0.c).
+ * Every host step is a FUNCTION_MATCH_RELOCATED source (src/pc/u0b2f0_gte.c).
  * The caller applies the same cache/basis admission as the continuous route. */
 struct NativeGte {int32_t r[9];int32_t t[3];};
 inline void native_rotation(const int16_t *trig,int32_t vx,int32_t vy,int32_t vz,int32_t m[9]){

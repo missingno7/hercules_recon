@@ -18,21 +18,6 @@ SELECTIONS = {
                                                "host_input_joystick_7e90", "host_input_set_last_state_7f10",
                                                "host_input_keyboard_7f30", "host_input_collect_8040")),
     "mci_readiness.cpp": ("cleanup_native_9c30", ("cleanup_native_9c30",)),
-    "cleanup_services.c": ("cleanup_native_a120", ("cleanup_native_a120",)),
-    "host_setup.c": ("host_setup_slots_reset_a1a0", ("host_frame_notify_zero",)),
-    "host_gpu_0a3a0.c": ("host_0ac60", ()),
-    "host_libsnd_0bf20.c": ("host_sfx_program_attributes_be60",
-                           ("host_0bf20", "host_0bfe0", "host_0c0e0", "host_0c0f0", "host_0c100",
-                            "host_0c140", "host_0c160", "host_0c1c0",
-                            "host_0c200", "host_0c220", "host_0c250",
-                            "host_0c280", "host_0c2b0", "host_0c2d0")),
-    "host_warm_delivery.cpp": ("host_notify_secondary_be40", ("host_notify_secondary_be40", "host_warm_delivery_bcf0",
-                                "host_register_input_packet_bd30")),
-    "audio_cleanup_dependencies.c": ("cleanup_native_9e10", ("cleanup_native_9e10",)),
-    "host_cd_timer.c": ("host_timing_service_409cd0", ("host_timing_service_409cd0",)),
-    "host_cd_play.c": ("host_cd_play_9e60", ("host_cd_play_9e60",)),
-    "mci_pause.c": ("cleanup_native_9d60", ("cleanup_native_9d60",)),
-    "host_cd_resume.c": ("host_cd_unpause_9db0", ("host_cd_unpause_9db0", "host_cd_resume_9f60")),
 }
 
 # Reconstructed units that the port takes whole, except for these functions of services outside the current slice.
@@ -43,6 +28,9 @@ WHOLE = {
     "u05350_platform.cpp": ("host_05350", "host_05450", "host_05740", "graphics_native_05a50", "host_engine_resolve", "host_startup_5e10"),
     "u06440_graphics.cpp": ("host_06440", "graphics_native_06530", "graphics_native_06a60", "cleanup_native_6bb0",
                             "host_graphics_mode_callback_7170", "host_service_72a0"),
+    "u09cd0_cd_audio.c": ("host_service_a0b0",),
+    "u0a3a0_gpu.c": ("host_0ac60",),
+    "u0bcf0_libs.c": ("host_poll_input_alias_bd50",),
 }
 
 # Platform calls of those units: a redirection stands before the first function that needs it.
@@ -63,6 +51,13 @@ REDIRECTS = {
         ("graphics_native_069a0", b"#define SetPaletteEntries native_video_set_palette_entries\n"),
         ("graphics_native_06ff0", b"#define cleanup_native_6bb0 native_video_return_windowed\n"),
         ("cleanup_native_74c0", b"#define ReleaseDC native_video_release_dc\n#define InvalidateRect native_video_invalidate_rect\n")),
+    "u09cd0_cd_audio.c": (
+        ("host_timing_service_409cd0", b"extern DWORD __cdecl native_clock_milliseconds(void);\n"
+                                       b"#define timeGetTime native_clock_milliseconds\n"
+                                       b"extern MCIERROR __cdecl native_mci_cd_command(LPCSTR, LPSTR, UINT, HWND);\n"
+                                       b"#define mciSendStringA native_mci_cd_command\n"),),
+    "u0bcf0_libs.c": (("host_warm_delivery_bcf0", b"extern DWORD __cdecl native_input_poll(void);\n"
+                                                  b"#define host_input_collect_8040 native_input_poll\n"),),
 }
 
 # The last comparison of 0x68c0 deliberately reads through the bytes after the 31-row remap member. Address those bytes
@@ -147,16 +142,9 @@ def main():
                         b"#define RegQueryValueExA native_profile_query_value\n"
                         b"#define RegSetValueExA native_profile_set_value\n"
                         b"#define RegCloseKey native_profile_close_key\n")
-    if args.source.name in {"host_cd_timer.c", "host_cd_play.c", "mci_pause.c", "host_cd_resume.c"}:
-        selected.append(b"\nextern DWORD __cdecl native_clock_milliseconds(void);\n"
-                        b"#define timeGetTime native_clock_milliseconds\n")
-    if args.source.name in {"host_cd_play.c", "mci_pause.c", "host_cd_resume.c", "audio_cleanup_dependencies.c",
-                            "mci_readiness.cpp", "cleanup_services.c"}:
+    if args.source.name == "mci_readiness.cpp":
         selected.append(b"\nextern MCIERROR __cdecl native_mci_cd_command(LPCSTR, LPSTR, UINT, HWND);\n"
                         b"#define mciSendStringA native_mci_cd_command\n")
-    if args.source.name == "host_warm_delivery.cpp":
-        selected.append(b"\nextern DWORD __cdecl native_input_poll(void);\n"
-                        b"#define host_input_collect_8040 native_input_poll\n")
     if args.source.name == "u07aa0_input.c":
         selected.append(b"\nextern SHORT __cdecl window_virtual_key(int);\n"
                         b"#define GetAsyncKeyState window_virtual_key\n")

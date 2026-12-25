@@ -91,12 +91,7 @@ file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/title_host_slots.inc" CONTENT
 
 set(host_compat_sources "")
 foreach(unit
-        mci_readiness.cpp cleanup_services.c
-        host_setup.c host_gpu_0a3a0.c
-        host_libsnd_0bf20.c audio_cleanup_dependencies.c
-        host_warm_delivery.cpp
-        host_cd_timer.c
-        host_cd_play.c mci_pause.c host_cd_resume.c
+        mci_readiness.cpp
         u10460_system.c
         u10690_setup.c
         u04a30_registry.c
@@ -105,7 +100,10 @@ foreach(unit
         u01fb0_context.c
         u04e10_archive.c
         u05350_platform.cpp
-        u06440_graphics.cpp)
+        u06440_graphics.cpp
+        u09cd0_cd_audio.c
+        u0a3a0_gpu.c
+        u0bcf0_libs.c)
     set(original "${HERCULES_ROOT}/src/pc/${unit}")
     set(compat "${CMAKE_CURRENT_BINARY_DIR}/compat/${unit}")
     add_custom_command(OUTPUT "${compat}"
@@ -129,8 +127,8 @@ add_custom_command(OUTPUT "${engine_resolve}"
 set_source_files_properties("${engine_resolve}" PROPERTIES HEADER_FILE_ONLY TRUE)
 list(APPEND host_compat_sources "${engine_resolve}")
 
-set(raster_original "${HERCULES_ROOT}/src/pc/host_raster_0c2e0.c")
-set(raster_view "${CMAKE_CURRENT_BINARY_DIR}/compat/host_raster_0c2e0.c")
+set(raster_original "${HERCULES_ROOT}/src/pc/u0c2e0_raster.c")
+set(raster_view "${CMAKE_CURRENT_BINARY_DIR}/compat/u0c2e0_raster.c")
 add_custom_command(OUTPUT "${raster_view}"
     COMMAND Python3::Interpreter -B "${CMAKE_CURRENT_SOURCE_DIR}/compat/raster_unit.py"
         "${raster_original}" "${raster_view}"
@@ -146,7 +144,7 @@ if(MINGW)
     endif()
     get_filename_component(raster_tool_bin "${HERCULES_MSVC_RASTER_COMPILER}" DIRECTORY)
     get_filename_component(raster_tool_headers "${raster_tool_bin}/../../../include" ABSOLUTE)
-    set(raster_provider "${CMAKE_CURRENT_BINARY_DIR}/compat/host_raster_0c2e0.obj")
+    set(raster_provider "${CMAKE_CURRENT_BINARY_DIR}/compat/u0c2e0_raster.obj")
     add_custom_command(OUTPUT "${raster_provider}"
         COMMAND "${HERCULES_MSVC_RASTER_COMPILER}" /nologo /c /O2 /TC /Zl /DWIN32_LEAN_AND_MEAN
             "/I${HERCULES_ROOT}/src/pc" "/I${raster_tool_headers}"
@@ -161,43 +159,18 @@ endif()
 add_library(hercules_title_host_services STATIC
     ${host_compat_sources}
     "${raster_provider}"
+    "${HERCULES_ROOT}/src/pc/u0a1a0_virtual_file.c"
+    "${HERCULES_ROOT}/src/pc/u0b2f0_gte.c"
+    "${HERCULES_ROOT}/src/pc/u0be60_libsnd.c"
     "${HERCULES_ROOT}/src/pc/u0f3d0_dsound.cpp"
-    "${HERCULES_ROOT}/src/pc/host_music.c"
-    "${HERCULES_ROOT}/src/pc/exe_helpers.c"
     "${HERCULES_ROOT}/src/pc/u02410_adpcm.c"
     "${HERCULES_ROOT}/src/pc/u02530_rnc.c"
     "${HERCULES_ROOT}/src/pc/u03b50_files.c"
     "${HERCULES_ROOT}/src/pc/u04180_pads.c"
     "${HERCULES_ROOT}/src/pc/u04450_pool.c"
-    "${HERCULES_ROOT}/src/pc/archive_storage.c"
-    "${HERCULES_ROOT}/src/pc/virtual_file.c"
-    "${HERCULES_ROOT}/src/pc/public_file_handles.c"
-    "${HERCULES_ROOT}/src/pc/host_music_storage.c"
-    "${HERCULES_ROOT}/src/pc/host_sfx.c"
-    "${HERCULES_ROOT}/src/pc/host_callback_protocol.c"
-    "${HERCULES_ROOT}/src/pc/host_callback_storage.c"
-    "${HERCULES_ROOT}/src/pc/host_warm_delivery_storage.cpp"
-    "${HERCULES_ROOT}/src/pc/host_libsnd_storage.c"
-    "${HERCULES_ROOT}/src/pc/host_zero_callback.c"
-    "${HERCULES_ROOT}/src/pc/host_sequence.c"
-    "${HERCULES_ROOT}/src/pc/host_sequence_storage.c"
-    "${HERCULES_ROOT}/src/pc/host_setup_storage.c"
-    "${HERCULES_ROOT}/src/pc/host_return_one.c"
-    "${HERCULES_ROOT}/src/pc/frame_chain_write.c"
-    "${HERCULES_ROOT}/src/pc/host_frame_adapters.c"
-    "${HERCULES_ROOT}/src/pc/host_mode_packet.c"
-    "${HERCULES_ROOT}/src/pc/host_gpu_storage.c"
-    "${HERCULES_ROOT}/src/pc/host_gte_0b2f0.c"
     "${HERCULES_ROOT}/src/pc/host_gte_storage.c"
-    "${HERCULES_ROOT}/src/pc/host_gte_lookup_storage.c"
-    "${HERCULES_ROOT}/src/pc/host_callback_leaves.c"
     "${HERCULES_ROOT}/src/pc/host_cd_shim_0a150.c"
-    "${HERCULES_ROOT}/src/pc/mci_storage.c"
-    "${HERCULES_ROOT}/src/pc/host_graphics_startup_storage.c"
-    "${HERCULES_ROOT}/src/pc/packet_command_setters.c"
-    "${HERCULES_ROOT}/src/pc/packet_field_neighbors.c"
-    "${HERCULES_ROOT}/src/pc/host_diagnostic.c"
-    "${HERCULES_ROOT}/src/pc/interface_callbacks.c")
+    "${HERCULES_ROOT}/src/pc/host_diagnostic.c")
 target_compile_definitions(hercules_title_host_services PRIVATE DIRECTSOUND_VERSION=0x0300)
 if(MINGW)
     target_compile_options(hercules_title_host_services PRIVATE -fwrapv -fno-strict-aliasing -fsigned-char)

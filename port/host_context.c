@@ -5,11 +5,9 @@
 #include <windows.h>
 #include "cpu_video.h"
 
-EngineInterface g_host_engine_interface;
-
-/* Table word 5 aliases the canonical signed Q12 owner at EXE 0x37480. */
+/* Table word 5 is the address of the signed Q12 cosines at EXE 0x37480; the rotation matrices 0xb9e0 and 0xbb00 read it here. */
 extern short g_host_cosine_table[4096];
-short *g_exe_4361cc = g_host_cosine_table;
+EngineInterface g_host_engine_interface = { .opaque_010 = { 0, (unsigned long)g_host_cosine_table } };
 
 void bind_host_context(ResourceCallbackContext *context, void *arena, unsigned long bytes)
 {

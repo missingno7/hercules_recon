@@ -647,7 +647,7 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
 // ENG3 camera space of the GPU vertex shader (zero pitch): x right, y down, z forward.
 static Vec eng3_camera(const SceneCamera &c,Vec p){double a=c.view[4]*tau/4096,sn=sin(a),cs=cos(a);double dx=p.x-c.view[0]/4096.,dz=p.z-c.view[2]/4096.;
     return{float(2*(cs*dx-sn*dz)),float(2*(p.y-c.view[1])),float(2*(sn*dx+cs*dz+c.height))};}
-// Host polygon admission (HERCULES.EXE AC60 -> D420/E680, src/pc/host_raster_0c2e0.c):
+// Host polygon admission (HERCULES.EXE AC60 -> D420/E680, src/pc/u0c2e0_raster.c):
 // a polygon whose screen bounding box spans >= 0x800 in X or Y is not drawn.
 // Its corners come from host 0B920: MAC Z below 1 is clamped to 1, so a corner
 // at or behind the eye projects to |SX| ~ H*MACx (WORD-wrapped), i.e. outside

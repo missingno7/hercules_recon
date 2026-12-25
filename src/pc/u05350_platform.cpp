@@ -32,6 +32,7 @@ extern void __cdecl cleanup_native_9e10(void);
 extern void __cdecl cleanup_native_ff40(int value);
 extern void __cdecl host_service_1ff0(void);
 extern int __cdecl archive_open(const char *path, const char *ignored_mode);
+extern char g_open_mode_rb[];             /* "rb" at 35fe4, a variable of the file unit */
 extern int __cdecl archive_seek(int handle, long offset, int origin);
 extern size_t __cdecl archive_read(void *destination, size_t item_size, size_t item_count, int handle);
 extern int __cdecl archive_close(int handle);
@@ -194,7 +195,7 @@ void __cdecl host_05760(int level, const char *archive_name)
     int i;
 
     if (archive_name != NULL) {
-        handle = archive_open(archive_name, "rb");     /* 35fe4, a variable of the file unit; all its users name it together */
+        handle = archive_open(archive_name, g_open_mode_rb);
         archive_seek(handle, 0x12, 0);
         archive_read(palette, 0x300, 1, handle);
         archive_close(handle);

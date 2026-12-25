@@ -83,6 +83,7 @@ extern FILE *g_archive_stream;
 extern unsigned long g_archive_directory_count;
 
 extern void __cdecl archive_fatal(const char *message);
+extern char g_open_mode_rb[];             /* "rb" at 35fe4, a variable of the file unit */
 void __cdecl archive_initialize(void)
 {
     int outer;
@@ -95,7 +96,7 @@ void __cdecl archive_initialize(void)
     for (clear_index = 3072UL; clear_index < 4096UL; ++clear_index)
         g_archive_array_state_5177d0.dwords[clear_index] = 0xffffffffUL;
 
-    g_archive_stream = fopen("hercules.fs", "rb");     /* 35fe4, a variable of the file unit; all its users name it together */
+    g_archive_stream = fopen("hercules.fs", g_open_mode_rb);
     if (g_archive_stream == NULL)
         archive_fatal("PC_InitFileSys(1)");
 
