@@ -200,16 +200,18 @@ def _function_list(item, key, flags=None):
 
 
 def check_refresh_additions(plan, inventory_refresh):
-    """A reviewed unit delta and the plan must declare the same added function definitions.
+    """A reviewed unit delta and the plan must declare the same added and removed function definitions.
 
     added_functions in plan.sources drives the alias function-count receipts; the
     reviewed-unit-delta-v3 added_functions admits the new COMDAT groups in the unit
-    inventory. Both describe one source change, so they must agree exactly.
+    inventory. removed_functions (v4) is their mirror. Both describe one source change, so they must agree exactly.
     """
-    from unit_refresh import declared_added_functions
+    from unit_refresh import declared_added_functions, declared_removed_functions
     for name, declaration in inventory_refresh.items():       # refuses a unit with one list per profile
         if sorted(declared_added_functions(declaration)) != sorted(declared_additions(plan['sources'][name])):
             raise ValueError('Inventory refresh and plan disagree about added functions: ' + name)
+        if sorted(declared_removed_functions(declaration)) != sorted(declared_removals(plan['sources'][name])):
+            raise ValueError('Inventory refresh and plan disagree about removed functions: ' + name)
 
 
 def expected_after(result, added, after_object, removed=()):

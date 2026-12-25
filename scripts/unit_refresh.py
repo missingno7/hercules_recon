@@ -31,6 +31,17 @@ reviewed-unit-delta-v3 adds reviewed function contributions of unaccepted functi
     group of every declared function (before_sha256 is null for an added one).
 Every other section, symbol, auxiliary record and relocation stays identical, with section
 numbers compared through the insertion map and v2 renames still applying.
+
+reviewed-unit-delta-v4 is v3 for a unit that also loses unaccepted functions, which a reviewed row move takes
+to another unit:
+  * removed_functions: function definitions that exist only before the change. Each owned one /Gy COMDAT code
+    section, plus any COMDAT sections associative to it; nothing else may disappear. The list must equal the
+    repin plan's removed_functions, and none may be an accepted contribution of the unit.
+  * contributions pins the group of a removed function with after_sha256 null.
+  * VC5 lists an external behind its first user. A plain UNDEF external that stays and whose first user left has
+    another place in the symbol table; it is declared in both removed and added, as the exact same record.
+  * symbol_renames give each record as its own object has it: the section numbers differ by the groups left out.
+Every section, symbol, auxiliary record and relocation that stays is compared as in v3.
 """
 import copy
 import hashlib
@@ -47,9 +58,11 @@ DELTA_KEYS = {
     'reviewed-unit-delta-v1': {'profile', 'removed', 'added', 'rebases', 'review', 'review_sha256'},
     'reviewed-unit-delta-v2': V2_KEYS,
     'reviewed-unit-delta-v3': V2_KEYS | {'added_functions', 'changed_functions', 'contributions'},
+    'reviewed-unit-delta-v4': V2_KEYS | {'added_functions', 'changed_functions', 'removed_functions', 'contributions'},
 }
+FUNCTION_DELTAS = ('reviewed-unit-delta-v3', 'reviewed-unit-delta-v4')
 PLAIN_UNDEF_TYPES = {'reviewed-unit-delta-v1': {0}, 'reviewed-unit-delta-v2': {0, 0x20},
-                     'reviewed-unit-delta-v3': {0, 0x20}}
+                     'reviewed-unit-delta-v3': {0, 0x20}, 'reviewed-unit-delta-v4': {0, 0x20}}
 REL32, DIR32 = 20, 6
 CODE, COMDAT, ASSOCIATIVE = 0x20, 0x1000, 5
 FUNCTION_NAME = re.compile(r'[_?@$A-Za-z][\w@?$]*')
@@ -121,19 +134,23 @@ def _symbol_renames(declaration, before, after):
     """Validate declared in-place renames; return {before_name: after_name}."""
     names = {}
     a_records, b_records = symbol_records(before), symbol_records(after)
+    place = lambda record: record
+    if declaration['profile'] == 'reviewed-unit-delta-v4':      # a defined record keeps its section, whose number may be another
+        new_of = _aligned(before, after, _added_sections(declaration, after), _removed_sections(declaration, before))[2]
+        place = lambda record: dict(record, section=new_of.get(record['section'])) if record.get('section', 0) > 0 else record
     for change in declaration.get('symbol_renames', []):
         if not isinstance(change, dict) or set(change) != {'before', 'after'}:
             raise ValueError('Invalid declared symbol rename')
         old, new = change['before'], change['after']
         if (not isinstance(old, dict) or not isinstance(new, dict) or set(old) != set(new) or
-                {k: v for k, v in old.items() if k != 'name'} != {k: v for k, v in new.items() if k != 'name'} or
+                {k: v for k, v in place(old).items() if k != 'name'} != {k: v for k, v in new.items() if k != 'name'} or
                 not isinstance(old.get('name'), str) or not isinstance(new.get('name'), str) or
                 old['name'] == new['name'] or not _renameable(old, new)):
             raise ValueError('Symbol rename must change only the name of one external symbol record')
-        if declaration['profile'] == 'reviewed-unit-delta-v3':
-            # Positions are compared without the declared added groups and UNDEF deltas.
-            dropped = _added_sections(declaration, after)
-            a_check = [r for r in a_records if r not in declaration['removed']]
+        if declaration['profile'] in FUNCTION_DELTAS:
+            # Positions are compared without the declared added and removed groups and UNDEF deltas.
+            dropped, gone = _added_sections(declaration, after), _removed_sections(declaration, before)
+            a_check = [r for r in a_records if r['section'] not in gone and r not in declaration['removed']]
             b_check = [r for r in b_records if r['section'] not in dropped and r not in declaration['added']]
         else:
             a_check, b_check = a_records, b_records
@@ -163,24 +180,39 @@ def _added_sections(declaration, after):
     return {n for name in declaration.get('added_functions', []) for n in contribution_group(after, name)}
 
 
+def _removed_sections(declaration, before):
+    return {n for name in declaration.get('removed_functions', []) for n in contribution_group(before, name)}
+
+
 def _function_changes(declaration, before, after, protected):
-    """Validate v3 function declarations; return (added section numbers, changed old section numbers)."""
+    """Validate v3/v4 function declarations; return (added, changed (old, new), removed) section numbers."""
     added, changed, contributions = (declaration['added_functions'], declaration['changed_functions'],
                                      declaration['contributions'])
-    for names in (added, changed):
+    removed = declaration.get('removed_functions', [])
+    for names in (added, changed, removed):
         if (not isinstance(names, list) or len(set(names)) != len(names) or
                 any(not isinstance(n, str) or not FUNCTION_NAME.fullmatch(n) for n in names)):
-            raise ValueError('added_functions/changed_functions must list distinct COFF function symbols')
-    if set(added) & set(changed) or not isinstance(contributions, dict) or set(contributions) != set(added) | set(changed):
+            raise ValueError('added_functions/changed_functions/removed_functions must list distinct COFF function symbols')
+    if (len(set(added) | set(changed) | set(removed)) != len(added) + len(changed) + len(removed) or
+            not isinstance(contributions, dict) or set(contributions) != set(added) | set(changed) | set(removed)):
         raise ValueError('Every declared function needs exactly one pinned contribution')
     defined_before = {s['name'] for s in before.symbols.values() if s['section'] > 0 and s['type'] & 0x20}
-    added_sections, changed_sections = set(), set()
-    for name in added + changed:
+    defined_after = {s['name'] for s in after.symbols.values() if s['section'] > 0 and s['type'] & 0x20}
+    added_sections, changed_sections, removed_sections = set(), set(), set()
+    for name in added + changed + removed:
         pin = contributions[name]
         if not isinstance(pin, dict) or set(pin) != {'before_sha256', 'after_sha256'}:
             raise ValueError('Invalid pinned contribution: ' + name)
         if name in protected:
             raise ValueError('A declared function contribution touches an accepted contribution: ' + name)
+        if name in removed:
+            group = contribution_group(before, name)
+            if name in defined_after or pin['after_sha256'] is not None:
+                raise ValueError('A removed function must not exist after the change: ' + name)
+            if group_digest(before, group) != pin['before_sha256']:
+                raise ValueError('Declared before contribution differs: ' + name)
+            removed_sections.update(group)
+            continue
         group = contribution_group(after, name)
         if group_digest(after, group) != pin['after_sha256']:
             raise ValueError('Declared after contribution differs: ' + name)
@@ -193,7 +225,7 @@ def _function_changes(declaration, before, after, protected):
             if group_digest(before, old_group) != pin['before_sha256']:
                 raise ValueError('Declared before contribution differs: ' + name)
             changed_sections.add((tuple(old_group), tuple(group)))
-    return added_sections, changed_sections
+    return added_sections, changed_sections, removed_sections
 
 
 def _number(coff, name):
@@ -205,10 +237,11 @@ def _number(coff, name):
     return hits[0]
 
 
-def _aligned(after, added_sections):
-    """After section numbers in before order (added groups removed): (list, old->new map)."""
+def _aligned(before, after, added_sections, removed_sections):
+    """Section numbers that stay, in order: (before, after, old->new map); added and removed groups are left out."""
+    kept = [n for n in range(1, len(before.sections) + 1) if n not in removed_sections]
     remaining = [n for n in range(1, len(after.sections) + 1) if n not in added_sections]
-    return remaining, {old: new for old, new in enumerate(remaining, 1)}
+    return kept, remaining, dict(zip(kept, remaining))
 
 
 def _placeholder(section):
@@ -227,17 +260,19 @@ def check_delta(before, after, declaration, protected, allow_protected_renames=F
             set(declaration) != DELTA_KEYS[declaration['profile']]):
         raise ValueError('Invalid reviewed unit delta')
     profile = declaration['profile']
-    v3 = profile == 'reviewed-unit-delta-v3'
-    added_sections, changed_pairs = _function_changes(declaration, before, after, protected) if v3 else (set(), set())
-    remaining, new_of = _aligned(after, added_sections)
-    if len(before.sections) != len(remaining):
+    v3 = profile in FUNCTION_DELTAS
+    added_sections, changed_pairs, removed_sections = (_function_changes(declaration, before, after, protected) if v3
+                                                       else (set(), set(), set()))
+    kept, remaining, new_of = _aligned(before, after, added_sections, removed_sections)
+    position = {number: index for index, number in enumerate(kept)}
+    if len(kept) != len(remaining):
         raise ValueError('Unit section inventory changed')
     changed_old = {n for pair in changed_pairs for n in pair[0]}
     for old_group, new_group in changed_pairs:
-        if [new_of[n] for n in old_group] != list(new_group):
+        if [new_of.get(n) for n in old_group] != list(new_group):
             raise ValueError('A changed contribution must keep its section positions')
     in_place = _symbol_renames(declaration, before, after) if profile != 'reviewed-unit-delta-v1' else {}
-    old = copy.deepcopy(before.sections)
+    old = [copy.deepcopy(before.sections[n - 1]) for n in kept]
     new = [copy.deepcopy(after.sections[n - 1]) for n in remaining]
     for sec in old:
         for rel in sec['relocations']:
@@ -251,7 +286,7 @@ def check_delta(before, after, declaration, protected, allow_protected_renames=F
             raise ValueError('Rename touches an accepted contribution: ' + name)
         a, b = before.function(name), after.function(after_name)
         renamed = dict(a, relocations=[dict(r, symbol=in_place.get(r['symbol'], r['symbol'])) for r in a['relocations']])
-        if renamed != b or new_of[_number(before, name)] != _number(after, after_name):
+        if renamed != b or new_of.get(_number(before, name)) != _number(after, after_name):
             raise ValueError('Accepted contribution changed: ' + name)
         references += [dict(function=name, offset=r['offset'], before_symbol=r['symbol'], after_symbol=in_place[r['symbol']])
                        for r in a['relocations'] if r['symbol'] in in_place]
@@ -262,7 +297,7 @@ def check_delta(before, after, declaration, protected, allow_protected_renames=F
         number = _number(before, name)
         if new_of.get(number) != _number(after, name) or number in changed_old:
             raise ValueError('Invalid or duplicate rebase/rename location: ' + name)
-        return before.sections[number - 1], number - 1
+        return before.sections[number - 1], position[number]
 
     seen = set()
     for change in declaration['rebases']:
@@ -307,13 +342,13 @@ def check_delta(before, after, declaration, protected, allow_protected_renames=F
             # Only the name is masked: the stored addend bytes stay in the comparison.
             sec['relocations'][sec['relocations'].index(wanted)] = dict(offset=off, symbol='<declared-rename>', type=typ)
     for number in changed_old:  # pinned by their declared digests
-        old[number - 1] = _placeholder(old[number - 1])
-        new[number - 1] = _placeholder(new[number - 1])
+        old[position[number]] = _placeholder(old[position[number]])
+        new[position[number]] = _placeholder(new[position[number]])
     if old != new:
         raise ValueError('Undeclared section/byte/ordered-relocation delta')
     old_of = {n: o for o, n in new_of.items()}
     a = [dict(s, name=in_place[s['name']]) if s['name'] in in_place and s.get('storage') in (2, 6) else s
-         for s in _comparable_symbols(before, changed_old, {})]
+         for s in _comparable_symbols(before, changed_old, {}, removed_sections)]
     b = _comparable_symbols(after, {new_of[n] for n in changed_old}, old_of, added_sections)
     for symbols, changes in ((a, declaration['removed']), (b, declaration['added'])):
         for symbol in changes:
@@ -332,13 +367,15 @@ def check_delta(before, after, declaration, protected, allow_protected_renames=F
     if v3:
         result.update(added_functions=list(declaration['added_functions']),
                       changed_functions=list(declaration['changed_functions']))
+    if 'removed_functions' in declaration:
+        result.update(removed_functions=list(declaration['removed_functions']))
     return result
 
 
 def _comparable_symbols(coff, masked_sections, old_of, dropped=frozenset()):
     """Ordered symbol records in before numbering; declared groups' variable fields masked.
 
-    Symbols defined in dropped (added) sections are removed. Section numbers, and the
+    Symbols defined in dropped (added or removed) sections are left out. Section numbers, and the
     associated-section number of associative COMDAT definitions, map through old_of.
     Inside a changed group only the section-definition length/relocation/line/checksum
     fields and the symbol values are masked; names, types and order are still compared.
@@ -434,8 +471,15 @@ def refresh(rows, old_results, declarations, original_root, renamed=None, change
 
 def declared_added_functions(declaration):
     """Added function definitions declared by a reviewed delta (v1/v2 declare none)."""
-    if isinstance(declaration, dict) and declaration.get('profile') == 'reviewed-unit-delta-v3':
+    if isinstance(declaration, dict) and declaration.get('profile') in FUNCTION_DELTAS:
         return list(declaration.get('added_functions', []))
+    return []
+
+
+def declared_removed_functions(declaration):
+    """Removed function definitions declared by a reviewed delta (v1 to v3 declare none)."""
+    if isinstance(declaration, dict) and declaration.get('profile') == 'reviewed-unit-delta-v4':
+        return list(declaration.get('removed_functions', []))
     return []
 
 
